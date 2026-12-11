@@ -48,11 +48,16 @@ existing subprocess tests intentionally rely on that explicit runtime setting.
 Edit direct requirements intentionally, then regenerate locks with Python 3.14,
 pip 25.3 and pip-tools 7.5.2 in a disposable environment. Existing locks preserve
 versions unless the requested change requires one; review every version/hash diff.
-From backend:
+GitHub reads the requirements text files in isolation. Supply the runtime lock
+as a compiler constraint for the test, analysis and table profiles so those
+manifests remain readable without generated files. Run these commands from
+the backend directory.
 
 ~~~bash
 pip-compile --generate-hashes --strip-extras --no-emit-index-url --no-emit-trusted-host --no-header --no-annotate -o requirements.lock requirements.txt
 pip-compile --generate-hashes --strip-extras --no-emit-index-url --no-emit-trusted-host --no-header --no-annotate -c requirements.lock -o requirements-test.lock requirements-test.txt
+pip-compile --generate-hashes --strip-extras --no-emit-index-url --no-emit-trusted-host --no-header --no-annotate -c requirements.lock -o requirements-adapters.lock requirements-adapters.txt
+pip-compile --generate-hashes --strip-extras --no-emit-index-url --no-emit-trusted-host --no-header --no-annotate -c requirements.lock -o requirements-extraction.lock requirements-extraction.txt
 ~~~
 
 From the root, run `python3 scripts/check_dependency_locks.py`, the backend suite,
