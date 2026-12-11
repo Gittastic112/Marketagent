@@ -77,6 +77,7 @@ class MarketQuoteResult(BaseModel):
     pe_ratio: Decimal | None = None
     fifty_two_week_high: Decimal | None = Field(default=None, gt=0)
     fifty_two_week_low: Decimal | None = Field(default=None, gt=0)
+    source_date: date | None = Field(default=None, description="Trading date explicitly supplied by the provider.")
     source_timestamp: datetime | None = None
     observed_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     price_type: PriceType = "unknown"
@@ -105,6 +106,8 @@ class AdapterCoverageGap(BaseModel):
     end_date: date | None = None
     code: str
     retryable: bool = False
+    scope: Literal["prices", "actions"] = "prices"
+    reported_series: str | None = None
 
 
 class AdapterHistoryResult(BaseModel):
@@ -234,6 +237,8 @@ class CalendarScheduleRequest(BaseModel):
     exchange: Literal["XNYS", "XNAS", "XNSE", "XBOM"]
     start_date: date
     end_date: date
+    published_as_of: date | None = None
+    observed_as_of: date | None = None
     overrides: list[CalendarSessionOverride] = Field(default_factory=list, max_length=100)
 
     @model_validator(mode="after")
@@ -243,7 +248,23 @@ class CalendarScheduleRequest(BaseModel):
         days = [o.date for o in self.overrides]
         if len(days) != len(set(days)) or any(not self.start_date <= d <= self.end_date for d in days):
             raise ValueError("Overrides must have unique dates inside the request window")
+        if self.overrides and (self.published_as_of or self.observed_as_of):
+            raise ValueError("Historical notice lookups cannot include undated user overrides")
         return self
+
+
+class CalendarExchangeNotice(BaseModel):
+    exchange: str
+    session_date: date
+    published_on: date
+    observed_on: date
+    notice_id: str
+    source_url: str
+    reviewed_via_url: str | None = None
+    status: Literal["closed", "scheduled", "times_pending"]
+    session_scope: str
+    opens_at: datetime | None = None
+    closes_at: datetime | None = None
 
 
 class CalendarSession(BaseModel):
@@ -251,17 +272,23 @@ class CalendarSession(BaseModel):
     opens_at: datetime
     closes_at: datetime
     interruptions: list[tuple[datetime, datetime]] = Field(default_factory=list)
-    source: Literal["library", "user_source_override"] = "library"
+    source: Literal["library", "user_source_override", "exchange_notice"] = "library"
     source_url: str | None = None
+    session_scope: str = "Cash equity regular session"
 
 
 class CalendarScheduleResult(BaseModel):
     exchange: str
     timezone: str
-    library_version: str
+    library_version: str | None
     coverage_start: date
     coverage_end: date
     override_hash: str
+    basis: Literal["library_with_notices", "dated_notices"] = "library_with_notices"
+    notice_catalog_version: str
+    notices: list[CalendarExchangeNotice] = Field(default_factory=list)
+    unverified_dates: list[date] = Field(default_factory=list)
+    coverage: Literal["complete", "partial"]
     sessions: list[CalendarSession]
     warnings: list[str]
 

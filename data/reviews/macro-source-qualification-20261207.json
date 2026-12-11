@@ -1,0 +1,232 @@
+{
+  "reviewed_on": "2026-12-07",
+  "review_timezone": "America/New_York",
+  "classification": "Source Summary and Calculation",
+  "method": "Four fresh, read-only official FRED queries through the configured application provider. Each acquisition used a separate in-memory database for its Processing Run. The stored response hash covers canonical decoded original JSON including its vintage metadata, separately from the retained package file hash. The authenticated offline replay verification used disposable storage.",
+  "official_fred_captures": [
+    {
+      "series": "DGS10",
+      "mode": "as_of",
+      "observation_start": "2020-12-25",
+      "observation_end": "2020-12-25",
+      "as_of": "2020-12-31",
+      "source": "https://api.stlouisfed.org/fred/series/observations",
+      "metadata_source": "https://api.stlouisfed.org/fred/series",
+      "retrieved_at_utc": "2026-12-08T01:21:21.397325+00:00",
+      "requested_realtime_start": "2020-12-31",
+      "requested_realtime_end": "2020-12-31",
+      "output_type": 1,
+      "received_rows": [
+        {
+          "realtime_start": "2020-12-31",
+          "realtime_end": "2020-12-31",
+          "date": "2020-12-25",
+          "value": "."
+        }
+      ],
+      "units": "Percent",
+      "frequency": "Daily",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "metadata_vintage": "2020-12-31",
+      "raw_payload_sha256": "f7fb27df42cca574cb65e32bcca000d2701d0d13c30bd7423bd7af8d7bb8bc7c",
+      "retained_path": "output/milestones/macro-vintage-20261207/dgs10-20201225.json",
+      "retained_file_sha256": "db1cbe984b745d177c512585fcb9a1c77e0f97a3bb93a3304f3e62b655275d69"
+    },
+    {
+      "series": "GDP",
+      "mode": "initial_release",
+      "observation_start": "2020-01-01",
+      "observation_end": "2020-01-01",
+      "as_of": "2020-06-30",
+      "source": "https://api.stlouisfed.org/fred/series/observations",
+      "metadata_source": "https://api.stlouisfed.org/fred/series",
+      "retrieved_at_utc": "2026-12-08T01:18:07.963465+00:00",
+      "requested_realtime_start": "1776-07-04",
+      "requested_realtime_end": "2020-06-30",
+      "output_type": 4,
+      "received_rows": [
+        {
+          "realtime_start": "2020-04-29",
+          "realtime_end": "2020-05-27",
+          "date": "2020-01-01",
+          "value": "21537.94"
+        }
+      ],
+      "units": "Billions of Dollars",
+      "frequency": "Quarterly",
+      "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+      "metadata_vintage": "2020-04-29",
+      "raw_payload_sha256": "6af19eb79d8fa23cad8f6c08139f0750b7dc4d2c70471f4cf3bbc6b57049f59b",
+      "retained_path": "output/milestones/macro-vintage-20261207/gdp-initial-20200630.json",
+      "retained_file_sha256": "f9d8be79b2dbcd5733139aecc81979a1ae9c90687711f18bba15d6daa89b9c7b"
+    },
+    {
+      "series": "GDP",
+      "mode": "as_of",
+      "observation_start": "2020-01-01",
+      "observation_end": "2020-01-01",
+      "as_of": "2020-04-01",
+      "source": "https://api.stlouisfed.org/fred/series/observations",
+      "metadata_source": "https://api.stlouisfed.org/fred/series",
+      "retrieved_at_utc": "2026-12-08T01:18:41.224477+00:00",
+      "requested_realtime_start": "1776-07-04",
+      "requested_realtime_end": "2020-04-01",
+      "output_type": 1,
+      "received_rows": [],
+      "units": "Billions of Dollars",
+      "frequency": "Quarterly",
+      "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+      "metadata_vintage": "2020-04-01",
+      "raw_payload_sha256": "39a998697efc21d3898c54b3eaf44008dbabeade9109ff3ccf473363d0da5185",
+      "retained_path": "output/milestones/macro-vintage-20261207/gdp-prerelease-20200401.json",
+      "retained_file_sha256": "d4e49738d157eed042da1d88e6128d0d871708baa9b9745b58eede08af7326cf"
+    },
+    {
+      "series": "GDP",
+      "mode": "as_of",
+      "observation_start": "2020-01-01",
+      "observation_end": "2020-01-01",
+      "as_of": "2020-06-30",
+      "source": "https://api.stlouisfed.org/fred/series/observations",
+      "metadata_source": "https://api.stlouisfed.org/fred/series",
+      "retrieved_at_utc": "2026-12-08T01:18:36.865002+00:00",
+      "requested_realtime_start": "1776-07-04",
+      "requested_realtime_end": "2020-06-30",
+      "output_type": 1,
+      "received_rows": [
+        {
+          "realtime_start": "2020-04-29",
+          "realtime_end": "2020-05-27",
+          "date": "2020-01-01",
+          "value": "21537.94"
+        },
+        {
+          "realtime_start": "2020-05-28",
+          "realtime_end": "2020-06-24",
+          "date": "2020-01-01",
+          "value": "21534.907"
+        },
+        {
+          "realtime_start": "2020-06-25",
+          "realtime_end": "2020-06-30",
+          "date": "2020-01-01",
+          "value": "21539.689"
+        }
+      ],
+      "units": "Billions of Dollars",
+      "frequency": "Quarterly",
+      "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+      "metadata_vintage": "2020-06-30",
+      "raw_payload_sha256": "d4b262e5abd06346c7ca7d12ce94b165f125f72c7845b98b9e903b05dc313bc0",
+      "retained_path": "output/milestones/macro-vintage-20261207/gdp-revised-20200630.json",
+      "retained_file_sha256": "c4727e67290e8924a3898ba42e63887ec119b2f80ee0a399221a98e8edbfed8b"
+    }
+  ],
+  "independent_gdp_check": {
+    "series": "GDP",
+    "economic_observation": "2020-01-01",
+    "definition": "Nominal GDP, seasonally adjusted annual rate in billions of dollars.",
+    "advance_bea": {
+      "release_date": "2020-04-29",
+      "table": 3,
+      "printed_value": 21537.9,
+      "url": "https://www.bea.gov/sites/default/files/2020-05/gdp1q20_adv.pdf#page=9"
+    },
+    "third_estimate_bea": {
+      "release_date": "2020-06-25",
+      "table": 3,
+      "printed_value": 21539.7,
+      "url": "https://www.bea.gov/sites/default/files/2020-06/gdp1q20_3rd_1.pdf#page=9"
+    },
+    "advance_fred": 21537.94,
+    "third_fred": 21539.689,
+    "change_billions": 1.749,
+    "precision": "The BEA tables round to one decimal. Each FRED release independently rounds to the corresponding BEA figure. Source precision is retained."
+  },
+  "nfci": {
+    "prior_receipt": "data/reviews/nfci-vintage-reconciliation-20261207.json",
+    "official_urls": [
+      "https://fred.stlouisfed.org/series/NFCI",
+      "https://alfred.stlouisfed.org/series?seid=NFCI",
+      "https://www.chicagofed.org/research/data/nfci/current-data"
+    ],
+    "cutoff": "2026-12-02",
+    "acquisition_started_at_utc": "2026-12-07T20:47:10.588807+00:00",
+    "compressed_sha256": "d14240bc55828090052637f926e0ef53e631c2a6422b367029850d4b0af1db44",
+    "canonical_sha256": "7d7e8e39781ca1dc4ac2c829ce9ada0694079aca3690adf596654f500376f3f8",
+    "retained_path": "output/milestones/nfci-vintage-20261207/official-public-nfci-vintage-20261202.json.gz",
+    "official_revision_rows": 3977,
+    "official_pages": [
+      1000,
+      1000,
+      1000,
+      977
+    ],
+    "selected_observations": 100,
+    "earlier_cutoff": "2026-10-11",
+    "retained_earlier_values_reproduced": 92,
+    "prior_values_changed_later": 89,
+    "first_page_only": {
+      "rows_examined": 1000,
+      "complete": false,
+      "status": "partial"
+    },
+    "last_observation": "2026-11-27",
+    "last_selected_revision_start": "2026-12-02",
+    "native_unit": "Index",
+    "latest_original_value": -0.407,
+    "existing_regime_formula": "clamp(-50 × NFCI, -100, 100)",
+    "independent_decimal_result": 20.35
+  },
+  "checks": {
+    "GDP_first_release": "Fed output type 4 directly returned April 29 as the initial release. A type 1 archive cannot replay as type 4.",
+    "GDP_before_release": "April 1 cutoff returned zero rows; the raw source receipt is retained, availability is empty and the Processing Run records unavailable.",
+    "DGS10_market_holiday": "The broad archive query returned HTTP 400. A single as-of-day request then returned the official missing marker for December 25. Both availability dates in this source equal the query cutoff; the original release day is unknown. The observation stays null and cannot be treated as zero.",
+    "missing_series": "Provider-declined series/window records a failed Processing Run. It is distinct from a valid empty vintage and a reported missing marker.",
+    "account_fences": "Only an authenticated owner with an existing ALFRED acquisition receipt may replay. Series, mode, observation dates, vintage cutoff and payload hash are verified. A narrower page budget can replay available pages; a partial source cannot supply additional pages.",
+    "writes": "These qualifications wrote only disposable evidence and test measurements. Archived replay never mutates ordinary macro observations.",
+    "source_roles": "The economic period, the provider interval start, the as-of cutoff, original retrieval and later offline replay are distinct. All official interval dates have day precision.",
+    "interrupted_paging": "A confirmed earlier page survives a subsequent temporary provider failure as partial with VINTAGE_PAGE_FETCH_INTERRUPTED. A first-page outage remains unavailable. Inconsistent counts, a changed echo or overlapping intervals fail validation.",
+    "stale_regime": "Current NFCI market regime uses its 31-day observation freshness threshold. A stale source is labelled stale, while a missing series or unverified weekly-index basis cannot be applied."
+  },
+  "historical_regime": {
+    "current": "The current-day NFCI preview requires verified FRED provenance, index units and weekly frequency. Stale observations retain a warning.",
+    "historical": "As-of reconstructions ignore ordinary FRED rows without vintage provenance, future user entries, and pre-guard cached scores. Only inputs recorded by the cutoff can participate. The response is computed without inserting a score. The separate macro vintage adapter does not automatically grant a historical regime factor."
+  },
+  "conditional_liquidity_factor": {
+    "status": "manual",
+    "official_candidate": "OFR Financial Stress Index funding contribution",
+    "source": "https://www.financialresearch.gov/financial-stress-index/",
+    "indicators": "https://www.financialresearch.gov/financial-stress-index/files/indicators/",
+    "application_definition": "The current input is a user-supplied signed liquidity score from -100 to 100, weighted 25%, with a two-day freshness threshold. The product has no approved instrument universe or transform that maps institutional funding stress to that score.",
+    "source_definition": "OFR's funding category measures institutional funding stress and contributes to a global financial stress index. Its release is current through two business days earlier.",
+    "decision": "The OFR factor remains a documented candidate. No replacement, calibration or new automated liquidity score has been introduced."
+  },
+  "official_api_documentation": "https://fred.stlouisfed.org/docs/api/fred/series_observations.html",
+  "processing_runs": {
+    "database": "ma_expansion_stage4_e2e disposable qualification database only",
+    "authenticated_archive_imports": {
+      "nfci_full": {
+        "document_id": 18,
+        "run_id": 62
+      },
+      "gdp_initial": {
+        "document_id": 23,
+        "run_id": 64
+      },
+      "gdp_as_of": {
+        "document_id": 24,
+        "run_id": 66
+      },
+      "gdp_pre_release": {
+        "document_id": 25,
+        "run_id": 65
+      },
+      "dgs10_missing": {
+        "document_id": 30,
+        "run_id": 63
+      }
+    },
+    "account_isolation": "An unrelated login without its own acquisition was denied. A separate acquisition under the signed-in qualification user reused identical public document IDs and recorded a distinct owned audit trail."
+  }
+}

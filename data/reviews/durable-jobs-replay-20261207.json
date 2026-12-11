@@ -1,0 +1,81 @@
+{
+  "section": "MA-12 and MA-13",
+  "verified_at": "2026-12-07T23:45:37.820Z",
+  "environment": "Network-isolated personal-data-free PostgreSQL test installation, source-mounted backend and production compiled standalone frontend. Separate one-shot public OpenFIGI worker for the genuine input.",
+  "frontend_image": "sha256:d06cb84adde35e5e89039080234e130c0c300dc9518f74b9240e863ab535cc9e",
+  "migrations": {
+    "from": "x6x6x6x6x6x6",
+    "to": "z8z8z8z8z8z8",
+    "original_tables": 110,
+    "original_nonempty_tables": 3,
+    "changed_original_tables": [],
+    "added_tables": [
+      "research_preset_revisions",
+      "research_replay_requests",
+      "source_jobs",
+      "source_worker_heartbeats"
+    ],
+    "check": "Ordered per-table counts and sorted MD5 row fingerprints in read-only repeatable-read transactions on the upgrade fixture."
+  },
+  "backend": {
+    "passed": 174,
+    "subtests_passed": 2,
+    "additional_postgres": 8
+  },
+  "browser": {
+    "passed": 6,
+    "fixture": "Actual signed-in Firefox requests to a disposable application. Only interrupted-response scenarios intercepted an already-committed server response. Preset research inputs were labeled Mock Data.",
+    "cases": [
+      "Historical ticker correction and notice vintages",
+      "Mobile listing ambiguity and MIC filter",
+      "Lost job reply survives reload and cancellation clears open detail",
+      "Lost preset replay reply survives reload without a second run",
+      "Queue and cancel a lookup; reopen after reload",
+      "Save, reopen and replay named inputs; original/replay hashes and reopened evidence match"
+    ]
+  },
+  "live_openfigi": {
+    "candidates": 25,
+    "attempts": 1,
+    "duplicates_reused": true
+  },
+  "checks": [
+    {
+      "path": "data/reviews/durable-source-live-20261207.json",
+      "sha256": "21636d142705a4a09ef984335e8d39dfea969cff95536609bd1b3113fcefdf87"
+    },
+    {
+      "path": "backend/tests/integration/test_source_jobs_postgres.py",
+      "sha256": "a6400f0f42fe1757e51fcefaac658300ad3661b89f8d9d97aeb4745639b8dce1"
+    },
+    {
+      "path": "backend/tests/integration/test_research_presets_postgres.py",
+      "sha256": "760325f21ca6a26dac39442b8f86f4e1628cc64a220ad4284ba4d8027deed3ae"
+    },
+    {
+      "path": "frontend/e2e/source-jobs-presets.spec.ts",
+      "sha256": "c64f6b477dfdce8621fa43dd9d20eddc7a0993031926505ae092e1f7b6fef732"
+    },
+    {
+      "path": "frontend/e2e/source-job-replay-recovery.spec.ts",
+      "sha256": "d469ff30dd487308d23cb0247232e433ca42f910573d6c770de9b186d0b145d4"
+    },
+    {
+      "path": "backend/app/providers/identity/history.py",
+      "sha256": "b6cff6c34ff2d19f79cfdb3558476d38c235baed411205d4db34b5ac9a691336"
+    },
+    {
+      "path": "backend/app/services/market_data/source_jobs.py",
+      "sha256": "33f47a8aa7db56d38d08dbc347623f03086fe2799ce1cd63c395d8b8d1962238"
+    },
+    {
+      "path": "backend/app/services/research_lab/presets.py",
+      "sha256": "64fb03144147f9069804a90cdca8ceed786487996b59996e33c86485a078fb27"
+    },
+    {
+      "path": "frontend/lib/api/generated/adapters.openapi.json",
+      "sha256": "32a2be58832687d18e8aa2dd5875af2005eade475b6c6ead8a981986266ceb19"
+    }
+  ],
+  "deployment": "Verified on the isolated installation; personal installation remained on accepted demo revision."
+}

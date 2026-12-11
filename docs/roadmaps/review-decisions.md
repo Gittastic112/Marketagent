@@ -1,22 +1,24 @@
 # Research and review decisions
 
-The [versioned register](../../data/reviews/research-demo-decisions.json) owns
-financial decisions, evidence, rationale and supersession. This page also owns
-the November 15 returned-review design defaults. Defaults guide future repairs;
-they are not by themselves claims that the application behaves that way. The
-[research/recovery receipt](../../data/reviews/review-research-recovery-nine-sets-20261116.json)
-records implementation and verification of the brief-coverage and preserving thesis decisions.
+The [versioned register](../../data/reviews/research-demo-decisions.json) owns financial decisions, evidence, rationale and supersession. The November 15 design defaults below guide future repairs. Implemented brief-coverage and thesis decisions have a separate [research and recovery receipt](../../data/reviews/review-research-recovery-nine-sets-20261116.json).
 
 ## Current scope
 
-The historical company universe and eleven saved scenarios were removed on
-November 5. November 9 authorized a four-company demo with hypothetical holdings
-and Sample research. The [current-state record](../current-state.md) owns those
-boundaries. Historical approvals do not recreate removed data or certify current facts.
-The [acceptance tracker](completion-tracker.md) owns gates; the
-[limitation ledger](../limitations.md) owns unresolved prerequisites.
+The historical company universe and eleven saved scenarios were removed on November 5. November 9 authorized a four-company demo with hypothetical holdings and Sample research. The current scope, acceptance gates and outstanding prerequisites each have a designated record. [Current state](../current-state.md) · [Acceptance tracker](completion-tracker.md) · [Limitation ledger](../limitations.md)
+
+On December 6 the user moved the five-business-day research study to after the full product build. Earlier release receipts reflect the scope in effect when they were written. The installation passed its technical checks. On December 7 the user explicitly selected **Accept the local demo**, covering four-company financials, assumption-based valuations, the example portfolio and saved research. The decision closes M10 under the local scope. Broader company coverage and real-account validation retain their own roadmap. [Post-build study](product-roadmap.md#after-the-full-product-is-built) · [Decision register](../../data/reviews/research-demo-decisions.json)
+
+After accepting the demo, the user explicitly authorized the full build on December 7. Complete security identities and trading calendars first, then advance through the remaining sections in order without another routine approval. The four-company check ran separately at the time. [Expansion order](product-roadmap.md#source-and-expansion-prerequisites)
+
+The user subsequently selected **Keep real-account verification pending and finish the software**. Use the labeled example portfolio and publicly sourced prices to qualify portfolio workflows. Personal opening balances, activity, distributions, fees, cash and FX reconciliation remain a separate verification task when authorized records are supplied.
+
+For the expansion release, the user initially chose to keep the installed demo, then explicitly selected **Upgrade it**. The December 7 installed upgrade passed its recovery, preservation and signed-in checks. On December 8 the user stopped automatic follow-ups, and both Codex schedules were deleted. The app retains its own 07:00 New York weekday collection. On December 10 the user resumed work that could proceed independently in this chat. Personal-account reconciliation awaits authorized records. The [post-build study](product-roadmap.md#after-the-full-product-is-built) now records assisted observations and tracks personal research days.
+
+The December 6 financial handoff authorizes valuation work on the reviewed inputs while the scheduled collection is monitored separately. It preserves the recorded historical holds and the release acceptance evidence. [Handoff decision](../../data/reviews/research-demo-decisions.json)
 
 ## Review authority
+
+On December 6 the user approved separately labeled assumption-based scenarios alongside the strict historical view for all four companies. Historical evidence keeps its reporting period, publication date and accounting basis. An analyst can test an explicit conditional amount with a stated calculation and knowledge date. Later evidence must be visible in that scenario. Approval covers the method. Each company input, estimate and model version retains its own decision. [Decision M05-SCENARIO-20261206](../../data/reviews/research-demo-decisions.json)
 
 AUTH-20261017-DELEGATED-REVIEW records delegation for research/demo financial,
 valuation and interpretation-review choices within the stated scope. The
@@ -79,7 +81,4 @@ and populated recovery also need the explicit scope required by Operations.
 
 ## Revisit a choice
 
-Identify the exact decision, evidence, input versions and scope. Add a dated
-superseding decision with rationale, affected records and uncertainty; preserve
-prior receipts. Recheck current source and authorization before applying a material
-change. A decision alone does not close an acceptance gate.
+Record the decision, date, evidence, versions, rationale and remaining uncertainty. Preserve the prior receipt. Recheck the source and authority before changing a record or closing an acceptance gate.

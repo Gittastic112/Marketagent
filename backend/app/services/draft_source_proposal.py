@@ -14,10 +14,11 @@ SUPPORTED = {"starting_revenue": ("revenue", "annual"), "net_income": ("net_inco
 REVENUE_CONCEPTS = {"Revenues", "SalesRevenueNet", "RevenueFromContractWithCustomerExcludingAssessedTax"}
 
 
-def resolve_selections(db, company_id, currency, day, selections):
+def resolve_selections(db, company_id, currency, day, selections, *, report=None):
     if not selections:
         return []
-    report = dated_financial_inputs(db, company_id, valuation_date=day)
+    if report is None:
+        report = dated_financial_inputs(db, company_id, valuation_date=day)
     rows = {row["metric"]: row for row in report["rows"]}
     result = []
     for ref in selections:

@@ -54,8 +54,8 @@ def _latest_contenders(records, knowledge):
 
 
 def dated_financial_inputs(db: Session, company_id: int, *, valuation_date: date,
-                           knowledge="available_by_date", track="operating"):
-    records = db.execute(select(Revision.id, Revision.fact_key, Revision.value, Revision.unit,
+                           knowledge="available_by_date", track="operating", period_end: date | None = None):
+    query = (select(Revision.id, Revision.fact_key, Revision.value, Revision.unit,
         Revision.effective_at, Revision.observed_at, Revision.revision_number, Revision.claim_type,
         Candidate.id.label("candidate_id"), Candidate.fiscal_year, Candidate.period_type,
         Candidate.source_locator_json, Candidate.source_text, Candidate.extraction_method,
@@ -69,8 +69,10 @@ def dated_financial_inputs(db: Session, company_id: int, *, valuation_date: date
         .join(Candidate, Candidate.id == Revision.financial_candidate_id)
         .join(RawDocument, RawDocument.id == Revision.raw_document_id)
         .where(Revision.company_id == company_id, Candidate.company_id == company_id,
-               RawDocument.company_id == company_id, Revision.effective_at <= valuation_date)
-        .order_by(Revision.effective_at.desc(), Revision.observed_at.desc(), Revision.id.desc())
+               RawDocument.company_id == company_id, Revision.effective_at <= valuation_date))
+    if period_end is not None:
+        query = query.where(Revision.effective_at == period_end)
+    records = db.execute(query.order_by(Revision.effective_at.desc(), Revision.observed_at.desc(), Revision.id.desc())
         .limit(MAX_REVISIONS + 1)).all()
     truncated = len(records) > MAX_REVISIONS
     grouped = defaultdict(list)

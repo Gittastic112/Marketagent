@@ -9,6 +9,7 @@ from app.models import Alert, DcfAssumptionSet, DcfOutput, MarketPrice, Portfoli
 from app.models.market_price import DAILY_PRICE_TYPES
 from app.services.fx_rates import FxRateUnavailable, convert_amount
 from app.services.portfolio_replay import latest_share_actions, replay_portfolio
+from app.services.valuation_review import financial_scenario_receipt_column, portfolio_scenario_warning
 
 
 def get_latest_price(
@@ -106,10 +107,10 @@ def calculate_portfolio_valuation(
         else:
             latest_price_by_ticker.setdefault(price.ticker.upper(), price)
 
-    latest_valuation_by_company: dict[int, tuple[DcfAssumptionSet, DcfOutput | None]] = {}
+    latest_valuation_by_company: dict[int, tuple[DcfAssumptionSet, DcfOutput | None, str | None]] = {}
     if company_ids:
         valuation_query = (
-            select(ValuationModel.company_id, DcfAssumptionSet, DcfOutput)
+            select(ValuationModel.company_id, DcfAssumptionSet, DcfOutput, financial_scenario_receipt_column())
             .join(DcfAssumptionSet, DcfAssumptionSet.valuation_model_id == ValuationModel.id)
             .outerjoin(DcfOutput, DcfOutput.assumption_set_id == DcfAssumptionSet.id)
             .where(
@@ -128,8 +129,9 @@ def calculate_portfolio_valuation(
             cutoff = datetime.combine(target_date, time.max, tzinfo=UTC)
             valuation_query = valuation_query.where(DcfAssumptionSet.created_at <= cutoff,
                 or_(DcfOutput.id.is_(None), DcfOutput.created_at <= cutoff))
-        for company_id, assumption_set, output in db.execute(valuation_query):
-            latest_valuation_by_company.setdefault(company_id, (assumption_set, output))
+        for company_id, assumption_set, output, receipt in db.execute(valuation_query):
+            if company_id not in latest_valuation_by_company:
+                latest_valuation_by_company[company_id] = (assumption_set, output, portfolio_scenario_warning(receipt))
 
     thesis_status_by_company: dict[int, str] = {}
     if company_ids:
@@ -192,6 +194,7 @@ def calculate_portfolio_valuation(
 
         market_price = None
         market_price_as_of = None
+        market_price_date_basis = None
         market_value = None
         unrealized_pnl = None
         unrealized_pnl_percent = None
@@ -214,6 +217,12 @@ def calculate_portfolio_valuation(
         if latest_price:
             market_price = float(latest_price.price)
             market_price_as_of = latest_price.as_of_date
+            if latest_price.price_type in {"close", "end_of_day", "adjusted_close", "official_close", "manual_close", "nav"}:
+                market_price_date_basis = "daily_observation"
+            elif latest_price.source_timestamp is not None:
+                market_price_date_basis = "provider_timestamp"
+            else:
+                market_price_date_basis = "stored_date_only"
             market_value = qty * market_price
             unrealized_pnl = market_value - total_cost
             if total_cost > 0:
@@ -238,8 +247,7 @@ def calculate_portfolio_valuation(
                 total_market_value += market_value_base
 
         base_valuation = latest_valuation_by_company.get(holding.company_id)
-        assumption_set = base_valuation[0] if base_valuation else None
-        dcf_output = base_valuation[1] if base_valuation else None
+        assumption_set, dcf_output, scenario_warning = base_valuation or (None, None, None)
         is_valuation_stale = assumption_set.is_stale if assumption_set else False
         stale_valuation_reason = assumption_set.stale_reason if assumption_set else None
         raw_intrinsic_value = (
@@ -264,6 +272,9 @@ def calculate_portfolio_valuation(
         if assumption_set is None or dcf_output is None:
             valuation_status = "unavailable"
             valuation_status_reason = "No completed Base DCF output is available."
+        elif scenario_warning:
+            valuation_status = "unavailable"
+            valuation_status_reason = scenario_warning
         elif assumption_set.is_stale:
             valuation_status = "stale"
             valuation_status_reason = assumption_set.stale_reason or "Base DCF assumptions are stale."
@@ -302,6 +313,7 @@ def calculate_portfolio_valuation(
             "market_price_id": latest_price.id if latest_price else None,
             "market_price_provider": latest_price.provider_name if latest_price else None,
             "market_price_as_of": market_price_as_of,
+            "market_price_date_basis": market_price_date_basis,
             "market_value": market_value,
             "total_cost": total_cost,
             "unrealized_pnl": unrealized_pnl,

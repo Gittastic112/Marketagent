@@ -1,3 +1,4 @@
+from datetime import date
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query
@@ -24,9 +25,19 @@ from app.services.peer_valuation_import import (
 from app.schemas.common import ApiResponse
 from app.services.relative_valuation import SavedRelativeValuationRequest
 from app.services.saved_relative_inputs import load_saved_relative_inputs, saved_input_meta
+from app.services.published_peer_comparison import compare_published_peers, comparison_digest
 
 router = APIRouter(prefix="/api/valuation/relative", tags=["relative-valuation"])
 legacy_router = APIRouter(prefix="/relative-valuation", tags=["relative-valuation"])
+
+
+@router.get("/saved-models/{model_id}/published-peers", response_model=ApiResponse)
+def get_published_peer_comparison(model_id: int = Path(ge=1), assumption_set_id: int = Query(ge=1),
+                                  db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
+    result = compare_published_peers(db, model_id=model_id, assumption_id=assumption_set_id, user_id=current_user["id"])
+    result["input_sha256"] = comparison_digest(result)
+    return ApiResponse(data=result, meta={"source":"published_peer_reference","confidence":"medium",
+        "last_updated":result["reviewed_at"], "warnings":result["reasons"]})
 
 
 @router.get("/assumptions/{assumption_id}/inputs", response_model=ApiResponse)
@@ -55,7 +66,8 @@ def run_saved_relative_valuation(
         raise HTTPException(status_code=422, detail=" ".join(basis["blockers"]))
     request = RelativeValuationRequest(**payload.model_dump(exclude={"confirmInputBasis", "inputBasisSha256"}),
         companyId=str(basis["companyId"]), financials=basis["financials"])
-    result = RelativeValuationRunService.run_valuation(db, request, user_id=current_user["id"])
+    day = date.fromisoformat(basis["valuationDate"]) if "valuationDate" in basis else None
+    result = RelativeValuationRunService.run_valuation(db, request, user_id=current_user["id"], valuation_date=day)
     if "error" in result:
         raise HTTPException(status_code=422, detail=result["error"])
     result["inputBasis"] = basis

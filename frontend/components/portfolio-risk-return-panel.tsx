@@ -86,7 +86,7 @@ export function PortfolioRiskReturnPanel({ comparison, requestFailed = false }: 
                   </div>
                 </div>
 
-                <p className="cell-secondary">Price as of {holding.latest_market_price_as_of || "not available"}{holding.is_stale_price ? ` · Stale (${holding.price_age_days} days)` : ""}</p>
+                <p className="cell-secondary">Stored price date {holding.latest_market_price_as_of || "not available"}{holding.is_stale_price ? ` · Stale (${holding.price_age_days} days)` : ""}</p>
                 <dl style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "0.75rem 1rem", margin: "1rem 0 0" }}>
                   <div><dt style={{ color: "var(--text-secondary)", fontSize: "0.75rem" }}>Portfolio weight</dt><dd style={{ margin: "0.2rem 0 0", fontWeight: 600 }}>{percent(holding.portfolio_weight_decimal)}</dd></div>
                   <div><dt style={{ color: "var(--text-secondary)", fontSize: "0.75rem" }}>Historical return</dt><dd style={{ margin: "0.2rem 0 0", fontWeight: 600 }}>{percent(holding.historical_return_decimal)}</dd></div>

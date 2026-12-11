@@ -1,13 +1,17 @@
 from datetime import UTC, datetime
 from time import perf_counter
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_current_user
-from app.api.schemas import ApiMeta, ApiResponse, EvidenceSearchResultRead, SearchResultType
+from app.schemas.common import ApiMeta, ApiResponse
+from app.schemas.evidence import EvidenceSearchResultRead, SearchResultType
+from app.schemas.evidence_passages import PassageHit, PassageSearchQuery, PassageSearchRead
 from app.db.session import get_db
 from app.services.evidence_search import search_evidence
+from app.services.evidence_passages import read_passage, search_passages
 
 
 router = APIRouter()
@@ -59,3 +63,19 @@ def search_stored_evidence(
             warnings=warnings,
         ),
     )
+
+
+@router.get("/search/evidence/passages", response_model=ApiResponse[PassageSearchRead])
+def search_original_passages(params: Annotated[PassageSearchQuery, Query()],
+                             db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
+    started = perf_counter()
+    result = search_passages(db, params.q, user_id=current_user["id"], filters=params, limit=params.limit)
+    elapsed = round((perf_counter() - started) * 1000)
+    return ApiResponse(data=result, meta=ApiMeta(source="stored_source_passages", processing_time_ms=elapsed,
+        warnings=["Passage search exceeded the local response budget."] if elapsed > SEARCH_RESPONSE_BUDGET_MS else []))
+
+
+@router.get("/search/evidence/passages/{passage_id}", response_model=ApiResponse[PassageHit])
+def open_original_passage(passage_id: str, db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
+    return ApiResponse(data=read_passage(db, user_id=current_user["id"], passage_id=passage_id),
+                       meta=ApiMeta(source="stored_source_passages"))

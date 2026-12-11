@@ -1,0 +1,236 @@
+{
+  "installed_public_data_mount": "bind /workspace/data rw=false",
+  "verified_at": "2026-12-06T22:37:41.522Z",
+  "scope": "Local candidate packaging and verification before operator installation.",
+  "status_at_verification": "staged_and_verified",
+  "operator_activation_performed_by_verifier": false,
+  "observed_roles_at_verification": [
+    "/market_intel_backend sha256:39ffce4ad5385c6f4680ca46d1aa02b90e9dbdee7490b0778f146ef9adff6f67 running",
+    "/market_intel_scheduler sha256:39ffce4ad5385c6f4680ca46d1aa02b90e9dbdee7490b0778f146ef9adff6f67 running",
+    "/market_intel_source_scheduler sha256:39ffce4ad5385c6f4680ca46d1aa02b90e9dbdee7490b0778f146ef9adff6f67 running",
+    "/market_intel_frontend sha256:c745cc4b27d5f2bc12c760e7f03bf54d73ac9175dfe323ce63c9d25e38c2ccb0 running",
+    "/market_intel_postgres sha256:ba023b77f84f85def321997ce68bf869bb0674e1bc71c674db2b0b0035dbfc8e running"
+  ],
+  "backend": {
+    "tag": "market-intelligence-review-backend:20261206-portfolio-reconciliation-dc7eeda900f1",
+    "id": "sha256:8eef1799ef4babd6e1405bc7c8a18868fb44649ac0232cce585335bea3b4cee5",
+    "rollback_tag": "market-intelligence-review-backend:20261206-valuation-scenarios-aebfc8f316ab",
+    "rollback_id": "sha256:39ffce4ad5385c6f4680ca46d1aa02b90e9dbdee7490b0778f146ef9adff6f67",
+    "source_manifest_sha256": "dc7eeda900f1fd9ee0804b98869f7d3f5558a6e31230bc047f86de14f0e5bd0f",
+    "backend_id": "sha256:8eef1799ef4babd6e1405bc7c8a18868fb44649ac0232cce585335bea3b4cee5",
+    "base_id": "sha256:39ffce4ad5385c6f4680ca46d1aa02b90e9dbdee7490b0778f146ef9adff6f67",
+    "baked_files_sha256": {
+      "backend/app/schemas/portfolio.py": "c7241068cb0508696ba86c8be0ba2465c2c672ba0ef3ce03dede8195d517c8d6",
+      "backend/app/services/market_data/risk_sessions.py": "e3da042193b3ec1475b4a9b98bf6cf8621b77d6d0cf74c5f6b3527a8cf03792e",
+      "backend/app/services/portfolio_risk_return.py": "3e034501d4049c533e4473ad6f1f3650c4033d5c9f08c531de5175e0314b6f42",
+      "backend/app/services/portfolio_valuation.py": "26618d9d922f1257598376f7631fd234efe6083c763d9d094f51b7dc724eee9d",
+      "backend/scripts/check_example_portfolio_reconciliation.py": "4e1530135316484faa92aff2a150293ec9c763ffdab8fe6a645e76d32b5c353a"
+    },
+    "compared_asset_and_python_files": 411,
+    "changed_package_paths": [
+      "backend/app/schemas/portfolio.py",
+      "backend/app/services/market_data/risk_sessions.py",
+      "backend/app/services/portfolio_risk_return.py",
+      "backend/app/services/portfolio_valuation.py",
+      "backend/scripts/check_example_portfolio_reconciliation.py"
+    ],
+    "base_layers": 21,
+    "image_layers": 22,
+    "operator_replay_verified_with_no_network_mounts_or_installed_database": true,
+    "issuer_count": 4
+  },
+  "frontend": {
+    "tag": "market-intelligence-review-frontend:20261206-portfolio-reconciliation-50b1d9ae0bf3",
+    "id": "sha256:39a4bf06c1d067489d4c96dc89eb4a5a2c30ad48292205c590e87c219fe3d8fe",
+    "rollback_tag": "market-intelligence-review-frontend:20261206-valuation-scenarios-205c99830067",
+    "rollback_id": "sha256:c745cc4b27d5f2bc12c760e7f03bf54d73ac9175dfe323ce63c9d25e38c2ccb0",
+    "public_context_files": 414,
+    "source_manifest_sha256": "50b1d9ae0bf38c02688dcdb816e2662e4abe0f51a7724429f9a3dcaa5d68a6e8",
+    "changed_files": [
+      "components/portfolio/overview.tsx",
+      "components/portfolio/performance-view.tsx",
+      "components/portfolio/period-end-values.tsx",
+      "components/portfolio/portfolio-evidence-importer.tsx",
+      "e2e/portfolio-import-corrections.spec.ts",
+      "lib/api/portfolio.ts",
+      "lib/portfolio-replay.test.ts",
+      "lib/portfolio-replay.ts"
+    ],
+    "verified": "All files in the explicit build context matched the checkout. Booted the tested immutable production image."
+  },
+  "checks": {
+    "combined_runtime": "API and schema ready at x6x6x6x6x6x6, sign-in rendered, auth readiness configured, portfolio performance, first-model and version receipt contracts present.",
+    "disposable_runtime": "Separate internal Docker network, tmpfs PostgreSQL, no host ports published. All temporary containers and network removed after boot check.",
+    "operator_preflight": "Running backend and both worker roles, frontend, original database and volume, readiness, loopback-only port bindings, source manifests, eligible owner and four issuers, idle window and known rollback/candidate images verified.",
+    "negative_control": "Tampering with a disposable copy of the proposed selector stopped the guard before any Compose action.",
+    "isolated_valuation_workflow": "The packaged replay on an empty in-memory database reproduced all four issuer results and eight saved versions without mounts, network or an installed database connection."
+  },
+  "selector_sha256": "773e0318bd0daed96afb284436c9c5f894fdf03432373777942c3ae9857bb2ff",
+  "rollback_selector_sha256": "14e3712980e077224f73277ca9c42c5926077262946e235d347df3dbc46eeb3f",
+  "guard_sha256": "27654dfb2937c2258f93cb902fdcfd15edc03b09d1f5f1dfbdae843dd693cab5",
+  "operator_command": "bash output/milestones/portfolio-reconciliation-20261206/activate.command --apply",
+  "rollback_command": "bash output/milestones/portfolio-reconciliation-20261206/activate.command --rollback",
+  "product_qualification": {
+    "frontend_unit": {
+      "passed": 432,
+      "failed": 0,
+      "source_manifest": "50b1d9ae0bf38c02688dcdb816e2662e4abe0f51a7724429f9a3dcaa5d68a6e8"
+    },
+    "backend_suite": {
+      "passed": 73,
+      "failed": 0,
+      "coverage": "Risk, portfolio valuation, replay, integrity, query budgets and independent checker, including four price-date-basis cases."
+    },
+    "pre_import_database_reconciliation": {
+      "independent_comparisons_passed": 698,
+      "failed": 0,
+      "basis": "Actual sample evidence before the exchange close import, assessed read-only with frozen candidate risk logic."
+    },
+    "packaged_calendar_and_price_date_checks": {
+      "calendar_version": "5.6.1",
+      "adjacent_session_cases": [
+        [
+          "XNAS",
+          "2026-11-06",
+          "2026-11-09",
+          true
+        ],
+        [
+          "XNYS",
+          "2026-11-25",
+          "2026-11-27",
+          true
+        ],
+        [
+          "XNYS",
+          "2026-11-06",
+          "2026-12-04",
+          false
+        ],
+        [
+          "XNAS",
+          "2026-11-21",
+          "2026-11-22",
+          false
+        ],
+        [
+          "UNKNOWN",
+          "2026-11-06",
+          "2026-11-09",
+          false
+        ]
+      ],
+      "price_date_bases": [
+        "daily_observation",
+        "provider_timestamp",
+        "stored_date_only"
+      ],
+      "calendar_cache_entries": 2
+    },
+    "frontend_product_receipt": "data/reviews/example-portfolio-ui-20261206.json",
+    "portfolio_product_receipt": "data/reviews/example-portfolio-reconciliation-20261206.json",
+    "final_frontend_browser": {
+      "mode": "Final immutable frontend with final checkout backend in isolated sample database",
+      "file_and_paste_same_preview_hash": true,
+      "imported_closes": 4,
+      "on_retry_skipped": 4,
+      "capture_date": "2026-12-04",
+      "saved_nav_usd": "43299.11",
+      "reopened_november_6_and_9_originals": true,
+      "both_interval_returns_checked": true,
+      "current_and_dated_desktop_and_mobile_checked": true,
+      "apple_legacy_quote_stored_date_disclosed": true
+    },
+    "exact_packaged_pair_browser": {
+      "backend_image": "sha256:8eef1799ef4babd6e1405bc7c8a18868fb44649ac0232cce585335bea3b4cee5",
+      "frontend_image": "sha256:39a4bf06c1d067489d4c96dc89eb4a5a2c30ad48292205c590e87c219fe3d8fe",
+      "post_import_desktop_and_mobile": "passed",
+      "compared_to_final_source_observations": "Identical",
+      "screenshots_verified": 8,
+      "evidence_file": "data/reviews/example-portfolio-ui-20261206.json",
+      "evidence_sha256": "68fb7fee64a8e32996b232abc2105ced530d9db9ac83b69a9db8fa8e6cc04d5c"
+    }
+  },
+  "installation": {
+    "verified_at": "2026-12-06T22:57:51.955Z",
+    "status": "installed_and_verified",
+    "activation_completion": "The operator selected and recreated the candidate. Backend was healthy and the activation mutex was absent. The verifier started the three already-created, image- and Compose-identity-checked frontend, scheduler and source_scheduler containers. No selector or Compose settings were read or changed by the verifier.",
+    "services": {
+      "market_intel_backend": {
+        "id": "c1f6c3e70d0c9bcc9cfe8ca6cadbe98509e442f4985a2b48f29470525aa1cde6",
+        "image": "sha256:8eef1799ef4babd6e1405bc7c8a18868fb44649ac0232cce585335bea3b4cee5",
+        "status": "running",
+        "healthcheck": "healthy",
+        "restart_policy": "unless-stopped",
+        "restart_count": 0
+      },
+      "market_intel_frontend": {
+        "id": "cf4e7174c9635946265ff3a4aa300043734869cb93846469c20280fe71aead43",
+        "image": "sha256:39a4bf06c1d067489d4c96dc89eb4a5a2c30ad48292205c590e87c219fe3d8fe",
+        "status": "running",
+        "healthcheck": "healthy",
+        "restart_policy": "unless-stopped",
+        "restart_count": 0
+      },
+      "market_intel_scheduler": {
+        "id": "9a53f702b6a0c4d4be86391a594fc9eb40e0f024dd2b3e129e4b886a042fa366",
+        "image": "sha256:8eef1799ef4babd6e1405bc7c8a18868fb44649ac0232cce585335bea3b4cee5",
+        "status": "running",
+        "healthcheck": "unconfigured",
+        "restart_policy": "unless-stopped",
+        "restart_count": 0
+      },
+      "market_intel_source_scheduler": {
+        "id": "78edd41a2f3816d794db23b0fc197fb58ef5b2b04e4f50b89eb6e94a1683e826",
+        "image": "sha256:8eef1799ef4babd6e1405bc7c8a18868fb44649ac0232cce585335bea3b4cee5",
+        "status": "running",
+        "healthcheck": "unconfigured",
+        "restart_policy": "unless-stopped",
+        "restart_count": 0
+      },
+      "market_intel_postgres": {
+        "id": "2e7314405f4e7c7b2d551e5e30c3db9d8239a8a5cee89cbdb76bc6f828cbbdc5",
+        "image": "sha256:ba023b77f84f85def321997ce68bf869bb0674e1bc71c674db2b0b0035dbfc8e",
+        "status": "running",
+        "healthcheck": "healthy",
+        "restart_policy": "unless-stopped",
+        "restart_count": 0
+      }
+    },
+    "published_ports": {
+      "market_intel_postgres": "5432/tcp=127.0.0.1:5432",
+      "market_intel_backend": "8000/tcp=127.0.0.1:8000",
+      "market_intel_frontend": "3000/tcp=127.0.0.1:3000"
+    },
+    "original_postgres_container_and_volume_preserved": true,
+    "backend_readiness": {
+      "status": "ready",
+      "schema": [
+        "x6x6x6x6x6x6"
+      ]
+    },
+    "frontend_auth_readiness": {
+      "configured": true
+    },
+    "post_activation_guard": "passed, including eligible issuer identities, both worker processes, restart counts and idle window",
+    "prior_valuation_scenarios": {
+      "replayed_issuers": [
+        "AAPL",
+        "NVDA",
+        "META",
+        "GOOGL"
+      ],
+      "all_matched_exact_saved_results": true
+    },
+    "first_unattended_refresh": {
+      "status": "pending",
+      "scheduled_for": "2026-12-07T07:00:00-05:00",
+      "universe": [
+        "AAPL",
+        "NVDA",
+        "META",
+        "GOOGL"
+      ]
+    }
+  }
+}

@@ -1,0 +1,344 @@
+{
+  "verified_on": "2026-12-06",
+  "valuation_cutoff": "2026-11-12",
+  "timezone": "America/New_York",
+  "amount_unit": "USD millions",
+  "scope": "Filed consolidated annual working-capital components for four issuers. No application records or review decisions changed.",
+  "summary": {
+    "issuer_years": 12,
+    "component_series": 9,
+    "separate_annual_component_changes": 27,
+    "distinct_component_date_balances": 36,
+    "comparative_balances_matching_another_filing": 18,
+    "expanded_operating_cash_flow_subtotals": 4,
+    "new_complete_company_input_combinations": 0,
+    "whole_input_ledger": {
+      "supported_on_stated_basis": 5,
+      "partial": 14,
+      "held": 1
+    }
+  },
+  "method": "The SHA-256 of each retained public filing HTML matched the recorded original HTML hash. Read the numerical inline XBRL fact, units, scaling, issuer identifier, period, and absence of dimensional qualifications. The fact IDs locate the cells within the corresponding URL. Each annual change uses both dates from one filing. Overlapping comparative balances matched. The separate cash-flow calculations use statement cash signs and agree with the prior annual trade subtotal.",
+  "balance_change_basis": "Opening and closing balances are Facts. Each component change and subtotal is a Calculation, closing liability less opening liability. An increase reduces a balance-sheet measure of operating working capital by that amount, all else held equal. A change in a balance can include currency translation, acquisition, reclassification and other noncash activity. It cannot be added to a cash-flow subtotal. The component list differs by issuer.",
+  "sources_and_balances": {
+    "AAPL": {
+      "table": "Consolidated Balance Sheets, current liabilities",
+      "scope": "The current customer-contract liability is separate from total deferred revenue and the deferred-tax asset sharing its label. Other current assets and liabilities still require classification.",
+      "components_in_order": [
+        {
+          "label": "Deferred revenue",
+          "concept": "us-gaap:ContractWithCustomerLiabilityCurrent"
+        }
+      ],
+      "periods": [
+        {
+          "fiscal_year": 2024,
+          "opening_as_of": "2023-09-30",
+          "closing_as_of": "2024-09-28",
+          "filing_date": "2024-11-01",
+          "accession": "0000320193-24-000123",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+          "html_sha256": "1e2f36be646ba9f0873ce76dfb5c24f15d14e1ed24f8bde680d266a3680b56a0",
+          "opening_closing_balances": [[8061,8249]],
+          "opening_closing_fact_ids": [["f-176","f-175"]],
+          "component_changes": [188],
+          "selected_liability_change": 188
+        },
+        {
+          "fiscal_year": 2025,
+          "opening_as_of": "2024-09-28",
+          "closing_as_of": "2025-09-27",
+          "filing_date": "2025-10-31",
+          "accession": "0000320193-25-000079",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+          "html_sha256": "7f20c467eb2bea320749a97e28ef82c9a959d76d81ff08cdaf84fd906b19e512",
+          "opening_closing_balances": [[8249,9055]],
+          "opening_closing_fact_ids": [["f-188","f-187"]],
+          "component_changes": [806],
+          "selected_liability_change": 806
+        },
+        {
+          "fiscal_year": 2026,
+          "opening_as_of": "2025-09-27",
+          "closing_as_of": "2026-09-26",
+          "filing_date": "2026-11-03",
+          "accession": "0000320193-26-000026",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "html_sha256": "26f653329048525930ff2f4983ece2e2ec57a69b36b377dd1f0abcb61f331402",
+          "opening_closing_balances": [[9055,9636]],
+          "opening_closing_fact_ids": [["f-188","f-187"]],
+          "component_changes": [581],
+          "selected_liability_change": 581
+        }
+      ]
+    },
+    "GOOGL": {
+      "table": "Consolidated Balance Sheets, current liabilities",
+      "scope": "Contract liabilities include only the current portion here. The cash-flow statement combines current and noncurrent deferred revenue. Compensation can include restructuring accruals. The mixed other accounts still need classification.",
+      "components_in_order": [
+        {
+          "label": "Accrued compensation and benefits",
+          "concept": "us-gaap:EmployeeRelatedLiabilitiesCurrent"
+        },
+        {
+          "label": "Accrued revenue share",
+          "concept": "goog:AccruedRevenueShare"
+        },
+        {
+          "label": "Deferred revenue",
+          "concept": "us-gaap:ContractWithCustomerLiabilityCurrent"
+        }
+      ],
+      "periods": [
+        {
+          "fiscal_year": 2023,
+          "opening_as_of": "2022-12-31",
+          "closing_as_of": "2023-12-31",
+          "filing_date": "2024-01-31",
+          "accession": "0001652044-24-000022",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm",
+          "html_sha256": "6ec3a4637478456ffc690c4770552689e92723d53bdaba926b89fe5363775f32",
+          "opening_closing_balances": [[14028,15140],[8370,8876],[3908,4137]],
+          "opening_closing_fact_ids": [["f-72","f-73"],["f-76","f-77"],["f-78","f-79"]],
+          "component_changes": [1112,506,229],
+          "selected_liability_change": 1847
+        },
+        {
+          "fiscal_year": 2024,
+          "opening_as_of": "2023-12-31",
+          "closing_as_of": "2024-12-31",
+          "filing_date": "2025-02-05",
+          "accession": "0001652044-25-000014",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm",
+          "html_sha256": "e74f9fe92f246979322dbd9505043aa80dc14d4e872e33f01fdfba3cb0a80490",
+          "opening_closing_balances": [[15140,15069],[8876,9802],[4137,5036]],
+          "opening_closing_fact_ids": [["f-87","f-88"],["f-91","f-92"],["f-93","f-94"]],
+          "component_changes": [-71,926,899],
+          "selected_liability_change": 1754
+        },
+        {
+          "fiscal_year": 2025,
+          "opening_as_of": "2024-12-31",
+          "closing_as_of": "2025-12-31",
+          "filing_date": "2026-02-05",
+          "accession": "0001652044-26-000018",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+          "html_sha256": "cc684e02ec4e8edd2e25637a14348ca780633670631db86f58004ed7050444f3",
+          "opening_closing_balances": [[15069,17546],[9802,10864],[5036,6578]],
+          "opening_closing_fact_ids": [["f-120","f-121"],["f-124","f-125"],["f-126","f-127"]],
+          "component_changes": [2477,1062,1542],
+          "selected_liability_change": 5081
+        }
+      ]
+    },
+    "META": {
+      "table": "Notes, Accrued Expenses and Other Current Liabilities",
+      "scope": "Compensation is one disclosed current liability. The parent accrued-liabilities line also contains legal, equipment, taxes and unclassified balances. Finance leases can appear in the mixed liabilities line.",
+      "components_in_order": [
+        {
+          "label": "Accrued compensation and benefits",
+          "concept": "us-gaap:EmployeeRelatedLiabilitiesCurrent"
+        }
+      ],
+      "periods": [
+        {
+          "fiscal_year": 2023,
+          "opening_as_of": "2022-12-31",
+          "closing_as_of": "2023-12-31",
+          "filing_date": "2024-02-02",
+          "accession": "0001326801-24-000012",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000012/meta-20231231.htm",
+          "html_sha256": "952a02e1429b2485b61c962b95b1e2175edd07045e4cfc183bfa771753dd2663",
+          "opening_closing_balances": [[4591,6659]],
+          "opening_closing_fact_ids": [["f-1013","f-1012"]],
+          "component_changes": [2068],
+          "selected_liability_change": 2068
+        },
+        {
+          "fiscal_year": 2024,
+          "opening_as_of": "2023-12-31",
+          "closing_as_of": "2024-12-31",
+          "filing_date": "2025-01-30",
+          "accession": "0001326801-25-000017",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+          "html_sha256": "a9343f904a73c9879914929ec0d757606762834af6d1a6bfef13b81097fbd040",
+          "opening_closing_balances": [[6659,6350]],
+          "opening_closing_fact_ids": [["f-961","f-960"]],
+          "component_changes": [-309],
+          "selected_liability_change": -309
+        },
+        {
+          "fiscal_year": 2025,
+          "opening_as_of": "2024-12-31",
+          "closing_as_of": "2025-12-31",
+          "filing_date": "2026-01-29",
+          "accession": "0001628280-26-003942",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+          "html_sha256": "d1ac32b2a731fe3fcd07e91b24b5670028477fa8bdbdeb896c2559cba704c11d",
+          "opening_closing_balances": [[6350,7151]],
+          "opening_closing_fact_ids": [["f-902","f-901"]],
+          "component_changes": [801],
+          "selected_liability_change": 801
+        }
+      ]
+    },
+    "NVDA": {
+      "table": "Notes, Balance Sheet Components, accrued and other current liabilities",
+      "scope": "Customer program accruals cover rebates and marketing development funds. The excess-inventory provision is a liability separate from inventory itself. Acquisition consideration, taxes, noncurrent contract liabilities and the unallocated residual are outside this subtotal. Warranty was excluded because prior reports group warranty and return provisions together.",
+      "components_in_order": [
+        {
+          "label": "Customer program accruals",
+          "concept": "nvda:AccruedCustomerProgramsCurrent"
+        },
+        {
+          "label": "Excess inventory purchase obligations",
+          "concept": "nvda:ExcessInventoryPurchaseObligationsCurrent"
+        },
+        {
+          "label": "Deferred revenue",
+          "concept": "us-gaap:ContractWithCustomerLiabilityCurrent"
+        },
+        {
+          "label": "Accrued payroll and related expenses",
+          "concept": "us-gaap:EmployeeRelatedLiabilitiesCurrent"
+        }
+      ],
+      "periods": [
+        {
+          "fiscal_year": 2024,
+          "opening_as_of": "2023-01-29",
+          "closing_as_of": "2024-01-28",
+          "filing_date": "2024-02-21",
+          "accession": "0001045810-24-000029",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "html_sha256": "26fa2dad8c04e8899fd5027943648cbca42af3a616d698f35eb043c39e5f0375",
+          "opening_closing_balances": [[1196,2081],[954,1655],[354,764],[530,675]],
+          "opening_closing_fact_ids": [["f-909","f-908"],["f-911","f-910"],["f-913","f-912"],["f-915","f-914"]],
+          "component_changes": [885,701,410,145],
+          "selected_liability_change": 2141
+        },
+        {
+          "fiscal_year": 2025,
+          "opening_as_of": "2024-01-28",
+          "closing_as_of": "2025-01-26",
+          "filing_date": "2025-02-26",
+          "accession": "0001045810-25-000023",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm",
+          "html_sha256": "1874d05364a5d37332ac9f4663bb99b3960872c599dac24cce1182fc25384f69",
+          "opening_closing_balances": [[2081,4880],[1655,2095],[764,837],[675,848]],
+          "opening_closing_fact_ids": [["f-890","f-889"],["f-892","f-891"],["f-900","f-899"],["f-898","f-897"]],
+          "component_changes": [2799,440,73,173],
+          "selected_liability_change": 3485
+        },
+        {
+          "fiscal_year": 2026,
+          "opening_as_of": "2025-01-26",
+          "closing_as_of": "2026-01-25",
+          "filing_date": "2026-02-25",
+          "accession": "0001045810-26-000021",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "html_sha256": "e73d877b9beb873f8fd733e3eca68b5bacc3f3b0595db6627958f26e119b82aa",
+          "opening_closing_balances": [[4880,5318],[2095,2739],[837,1379],[848,1146]],
+          "opening_closing_fact_ids": [["f-780","f-779"],["f-786","f-785"],["f-790","f-789"],["f-792","f-791"]],
+          "component_changes": [438,644,542,298],
+          "selected_liability_change": 1922
+        }
+      ]
+    }
+  },
+  "cash_flow_bridge": {
+    "basis": "Calculation from separately stated operating cash movements for the same annual period. Negative amounts indicate cash absorption. These subtotals add one identifiable liability to AR and AP. Use them only within their stated scope. Alphabet excludes the deferred-revenue cash movement, which has no current/noncurrent split.",
+    "years": {
+      "GOOGL_FY2023": {
+        "annual_filing": "GOOGL_FY2025",
+        "period_start": "2023-01-01",
+        "period_end": "2023-12-31",
+        "prior_trade_cash_effect": -7169,
+        "accrued_revenue_share_cash_effect": 482,
+        "expanded_cash_effect": -6687,
+        "ar_ap_revenue_share_fact_ids": ["f-358","f-367","f-373"],
+        "excluded_all_maturities_deferred_revenue_cash_effect": 525,
+        "deferred_revenue_fact_id": "f-376"
+      },
+      "GOOGL_FY2024": {
+        "annual_filing": "GOOGL_FY2025",
+        "period_start": "2024-01-01",
+        "period_end": "2024-12-31",
+        "prior_trade_cash_effect": -5532,
+        "accrued_revenue_share_cash_effect": 1059,
+        "expanded_cash_effect": -4473,
+        "ar_ap_revenue_share_fact_ids": ["f-359","f-368","f-374"],
+        "excluded_all_maturities_deferred_revenue_cash_effect": 1043,
+        "deferred_revenue_fact_id": "f-377"
+      },
+      "GOOGL_FY2025": {
+        "annual_filing": "GOOGL_FY2025",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "prior_trade_cash_effect": -7872,
+        "accrued_revenue_share_cash_effect": 899,
+        "expanded_cash_effect": -6973,
+        "ar_ap_revenue_share_fact_ids": ["f-360","f-369","f-375"],
+        "excluded_all_maturities_deferred_revenue_cash_effect": 2420,
+        "deferred_revenue_fact_id": "f-378"
+      },
+      "META_FY2023": {
+        "annual_filing": "META_FY2023",
+        "period_start": "2023-01-01",
+        "period_end": "2023-12-31",
+        "prior_trade_cash_effect": -2348,
+        "partners_payable_cash_effect": -271,
+        "expanded_cash_effect": -2619,
+        "ar_ap_partners_fact_ids": ["f-256","f-265","f-268"],
+        "separately_presented_mixed_accrual_cash_effect": 5352,
+        "accrual_cash_effect_fact_id": "f-271",
+        "partners_payable_year_end_balances": [1117,863],
+        "opening_closing_fact_ids": ["f-69","f-68"],
+        "mixed_accrual_year_end_balance": 24625,
+        "mixed_accrual_fact_id": "f-72"
+      }
+    },
+    "meta_comparative_reconciliation": {
+      "source": "META_FY2024, Note 1 (Summary of Significant Accounting Policies), subsection Balance Sheets Reclassifications, and the Consolidated Balance Sheets and Statements of Cash Flows.",
+      "treatment": "Meta folded partners payable into accrued expenses and other current liabilities. Its restated FY2023 comparator exactly matches the two older lines on both bases. Subsequent mixed accruals cannot recover a partners-only annual cash movement. Use the separately shown partners line only once.",
+      "recast_mixed_accrual_balance": {
+        "value": 25488,
+        "fact_id": "f-84"
+      },
+      "recast_mixed_accrual_cash_effect": {
+        "value": 5081,
+        "fact_id": "f-287"
+      }
+    }
+  },
+  "alphabet_amortization_scope": {
+    "classification": "Source Summary",
+    "finding": "Alphabet expected USD 466m of FY2024 amortization from definite-lived assets held on September 30, 2023. In Q3 2024 it recorded USD 413m of intangible assets in the Character transaction. This acquisition amount measures the assets recorded. It supplies no FY2024 expense amount. The earlier forecast excludes later additions and cannot establish full-year actual amortization.",
+    "prior_schedule_original": "https://www.sec.gov/Archives/edgar/data/1652044/000165204423000094/goog-20230930.htm",
+    "prior_schedule_locator": "Note 8, Other Intangible Assets, expected expense table, 2024 row",
+    "transaction_original": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000118/goog-20240930.htm",
+    "transaction_filed": "2024-10-30",
+    "transaction_locator": "Note 7, Business Combinations, character.ai",
+    "prior_schedule_filed": "2023-10-25",
+    "fy2025_cross_check": {
+      "held_asset_schedule_as_of": "2023-09-30",
+      "schedule_for_fy2025": 335,
+      "actual_start": "2025-01-01",
+      "actual_end": "2025-09-30",
+      "actual_intangible_amortization": 375,
+      "ytd_already_above_earlier_full_year_schedule": 40,
+      "actual_source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+      "actual_filed": "2026-10-29",
+      "actual_locator": "Intangible Assets, nine months ended September 30, 2025 comparative",
+      "interpretation": "The company had already recognized more in the first nine months of FY2025 than it had projected for all of FY2025 on the September 2023 asset base. The USD 40m difference compares unequal periods and asset populations. It is neither full-year forecast error nor a Q4 expense."
+    }
+  },
+  "open_inputs": "The selected liabilities and cash-flow subtotals do not reconcile the remaining mixed tax, asset or liability categories. The twelve complete annual working-capital movements and all three Alphabet annual combined D&A inputs remain unresolved. None of these amounts is an incremental adjustment to a sales-to-capital reinvestment method.",
+  "previous_evidence": [
+    "data/reviews/financial-five-input-review-20261112.json",
+    "data/reviews/financial-review-completion-20261112.json",
+    "data/reviews/financial-source-followup-20261112.json",
+    "data/reviews/issuer-workflow-verification-20261121.json",
+    "data/reviews/financial-scenario-verification-20261206.json"
+  ]
+}

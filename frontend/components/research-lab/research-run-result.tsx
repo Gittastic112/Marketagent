@@ -32,9 +32,29 @@ export function ResearchRunResult({ run }: { run: ResearchRun }) {
   const pageCount = Math.max(1, Math.ceil(curve.length / 50));
   const currentPage = Math.min(page, pageCount - 1);
   const exported = `/api/backend/api/research-lab/runs/${run.run_id}`;
+  const historyRun = typeof run.result.dataset_sha256 === "string";
+  const curveTitle = historyRun && run.kind === "report" ? "Recorded portfolio wealth index" : "Hypothetical wealth index";
+  const historyOutcome = run.result.outcome === "held" ? "Calculation held" : "Calculated";
+  const composition = Array.isArray(run.result.composition) ? run.result.composition.map(record).filter(item => item !== null) : [];
   return <section className="research-run-result" aria-label="Saved research result">
-    <div className="section-intro"><h3>Saved {run.kind} run #{run.run_id}</h3><span className="badge">Hypothetical research</span></div>
-    <p>This result describes the saved run, not a live preview of changes in the form. It does not modify actual holdings or approve source evidence.</p>
+    <div className="section-intro"><h3>Saved {run.kind} run #{run.run_id}</h3><span className="badge">{historyRun ? historyOutcome : "Hypothetical research"}</span></div>
+    {historyRun && <section aria-label="Portfolio calculation basis">
+      <p>{typeof run.result.basis === "string" ? run.result.basis : "Basis unavailable"}</p>
+      {run.result.origin === "sample" && <p>Sample holdings</p>}
+      {typeof run.result.constraint_method === "string" && <p>Allocation limits · {run.result.constraint_method.replaceAll("_"," ")}</p>}
+      {Array.isArray(run.result.hold_reasons) && <ul>{run.result.hold_reasons.filter((r):r is string => typeof r === "string").map(reason => <li key={reason}>{reason.replaceAll("_"," ").toLowerCase()}</li>)}</ul>}
+      <p>Source dataset SHA-256 · <code>{String(run.result.dataset_sha256)}</code></p>
+      {!!composition.length && <details><summary>Saved period contributions</summary>
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Saved portfolio contributions"><table>
+          <thead><tr><th>Period</th><th>Net investment result</th><th>Attribution basis</th></tr></thead>
+          <tbody>{composition.map((row,index) => <tr key={index}>
+            <th scope="row">{String(row.start_date)} to {String(row.end_date)}</th>
+            <td>{row.net_investment_result_base == null ? "Unavailable" : String(row.net_investment_result_base)}</td>
+            <td>{String(row.attribution_basis ?? "Unavailable")}</td>
+          </tr>)}</tbody>
+        </table></div>
+      </details>}
+    </section>}
     <dl className="research-run-provenance">
       <div><dt>Adapter</dt><dd>{run.manifest.adapter} · {run.manifest.adapter_version}</dd></div>
       <div><dt>Saved</dt><dd><time dateTime={run.manifest.created_at}>{run.manifest.created_at}</time></dd></div>
@@ -59,8 +79,8 @@ export function ResearchRunResult({ run }: { run: ResearchRun }) {
       <p className="basis-note">Benchmark return and annualized tracking error are percentages. Beta and correlation are unitless ratios. Unavailable means the saved inputs do not define the ratio.</p>
     </div>}
     {!!curve.length && <>
-      <h4>Hypothetical wealth index</h4><p className="basis-note">Initial capital basis: 1. Source: saved run #{run.run_id}; {curve[0].date} to {curve.at(-1)?.date}. Calculated by {run.manifest.adapter}; saved {run.manifest.created_at}.</p>
-      <ResearchCurve points={curve} />
+      <h4>{curveTitle}</h4><p className="basis-note">The index starts at 1. Saved run #{run.run_id} covers {curve[0].date} to {curve.at(-1)?.date}. {run.manifest.adapter} calculated it on {run.manifest.created_at}.</p>
+      <ResearchCurve points={curve} title={curveTitle} />
       <details><summary>Inspect return and drawdown observations ({curve.length})</summary>
         <div className="table-wrap" role="region" aria-label="Saved research return observations" tabIndex={0}><table>
           <thead><tr><th scope="col">Date</th><th scope="col">Wealth index</th><th scope="col">Period return</th><th scope="col">Drawdown</th></tr></thead>
@@ -80,7 +100,12 @@ export function ResearchRunResult({ run }: { run: ResearchRun }) {
     </>}
     <div className="button-row"><a className="secondary-button" href={`${exported}/export`} download>Download saved inputs and result (JSON)</a>
       {run.kind === "report" && <a className="secondary-button" href={`${exported}/report.html`} download>Download research report (HTML)</a>}</div>
+    {run.replay && <section aria-label="Saved replay provenance">
+      <h4>{run.replay.preset_name} · version {run.replay.preset_version}</h4>
+      <p>Original run #{run.replay.source_run_id} · {run.replay.output_matches ? "Output hashes match" : "Output changed"}</p>
+      {run.replay.changes.length ? <ul>{run.replay.changes.map(change => <li key={change.component}>{change.component}: {change.before ?? "absent"} → {change.after ?? "absent"}</li>)}</ul> : <p>Adapter and dependency versions match.</p>}
+    </section>}
     <details><summary>Exact manifest and result</summary><p>Input SHA-256: <code>{run.manifest.input_sha256}</code></p><p>Output SHA-256: <code>{run.manifest.output_sha256}</code></p>
-      <pre className="research-json-result">{JSON.stringify({ manifest: run.manifest, result: run.result }, null, 2)}</pre></details>
+      <pre className="research-json-result">{JSON.stringify({ manifest: run.manifest, result: run.result, replay: run.replay ?? undefined }, null, 2)}</pre></details>
   </section>;
 }

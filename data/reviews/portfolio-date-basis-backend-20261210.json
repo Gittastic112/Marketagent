@@ -1,0 +1,127 @@
+{
+  "checked_at": "2026-12-10T22:11:41.882Z",
+  "status": "qualified_local_candidate",
+  "baseline": {
+    "id": "sha256:72ff34056b75647a284a60036188605ef5e0716644636f3d67b618b1d2d9001a",
+    "tag": "market-intelligence-review-backend:expansion-20261207-4254c187e4fa",
+    "source_manifest_sha256": "240dc692c562edfb4717e162af02d937db1fe98b1d78c0c452ee861ea307767b"
+  },
+  "backend": {
+    "id": "sha256:5106e2813a7905e7949148627df7a3d16b50a23ed21a42e8b119b688312632ab",
+    "tag": "market-intelligence-review-backend:expansion-20261207-5f8c0bf50ee7",
+    "source_manifest_sha256": "4362f30d7f2f13298ec07aa5f9b2d6a6cda5cf87f7d55165cc5ad46a7ba212af"
+  },
+  "changed_sources": [
+    {
+      "path": "backend/app/services/portfolio_analytics.py",
+      "before_sha256": "fd88745d24827dec3d8b878cdced127bf409f9a46622b1757af1d1f74aab053f",
+      "after_sha256": "8fc8be0d485d701cc60ce5920448839ae3238020cf9fb33ccd9d40c1ebf5cf8a"
+    },
+    {
+      "path": "backend/scripts/check_example_portfolio_reconciliation.py",
+      "before_sha256": "4e1530135316484faa92aff2a150293ec9c763ffdab8fe6a645e76d32b5c353a",
+      "after_sha256": "bc8afdcce79fc1c974420e927d681e740d4ffb11e46f6b30f02bf3f5202a8df1"
+    },
+    {
+      "path": "backend/scripts/evaluate_passage_retrieval.py",
+      "before_sha256": "3d9467b52daff4651195c2f9e5b9c485e1cb15198e1390c529adfb87afe4658e",
+      "after_sha256": "3a5aba42148fb2e73c1d78482ced2df55216eab5278db5a9676bbf7dbcfebb6e"
+    }
+  ],
+  "source_comparison": {
+    "manifest_paths": 594,
+    "added": 0,
+    "removed": 0,
+    "other_changes": 0,
+    "identical_alembic_files": 85
+  },
+  "build": {
+    "packager": "docker/releases/research-expansion-20261207/build.mjs",
+    "packager_sha256": "d5d9968799dcf7aa1c99d820dea426853c48dacd7fd98b6d0600e6acf7def249",
+    "recipe": "docker/releases/research-expansion-20261207/backend.Dockerfile",
+    "recipe_sha256": "507b7b9637ce3d1700ada384f8eb654e5da21a5539fb15e1c74031bf03785d79",
+    "release_recipe_sha256": "a248ea09401f54433326e49c983c2881202750fdc717631d50b1e5c84a732a37",
+    "runtime_parent_id": "sha256:16c87fd6d06e8131a47fbf113f0bfac45e392f04115d414206e477ac122f9121",
+    "build_network": "none",
+    "verified": [
+      "source manifest",
+      "all 594 packaged source hashes",
+      "pinned dependency locks",
+      "runtime parent layers",
+      "dependency consistency",
+      "OpenAPI schema generation"
+    ]
+  },
+  "verification": {
+    "snapshot_price_date_basis": true,
+    "financial_checker": true,
+    "portfolio_checker": true,
+    "migration_tree_unchanged": true,
+    "retrieval_evaluator": true,
+    "regression_before_fix": "All three normal HTTP capture regressions failed because the stored holding omitted market_price_date_basis.",
+    "regressions_after_fix": {
+      "passed": 68,
+      "failed": 0,
+      "environment": "Source mounted into the local tools image. Disposable SQLite fixtures and no network.",
+      "files": [
+        "test_example_portfolio_reconciliation.py",
+        "test_portfolio_time_weighted_return.py",
+        "test_portfolio_snapshot_capture.py",
+        "test_portfolio_valuation.py",
+        "test_api_portfolio_performance.py",
+        "test_financial_refresh_acceptance.py"
+      ]
+    },
+    "packaged_capture": {
+      "api_status": 200,
+      "source_basis": {
+        "CLOSE": "daily_observation",
+        "STAMP": "provider_timestamp",
+        "STORED": "stored_date_only",
+        "MISSING": null
+      },
+      "prior_legacy_row_intact": true,
+      "capture_scope": "isolated in-memory Mock Data"
+    },
+    "financial_checker_basis": "The financial refresh checker source matches the installed baseline. Its acceptance tests passed in the focused 68-case suite.",
+    "portfolio_checkout_replay": {
+      "path": "data/reviews/example-portfolio-after-close-20261210.json",
+      "sha256": "7a7af749501a08394071df97375cafbdf92659fd99eb2976c0aee84f2b6815a0",
+      "script_sha256": "bc8afdcce79fc1c974420e927d681e740d4ffb11e46f6b30f02bf3f5202a8df1",
+      "checked": [
+        {
+          "start": "2026-12-07",
+          "end": "2026-12-10",
+          "checks_passed": 870,
+          "failures": 0
+        },
+        {
+          "start": "2026-12-09",
+          "end": "2026-12-10",
+          "checks_passed": 766,
+          "failures": 0
+        },
+        {
+          "start": "2026-12-08",
+          "end": "2026-12-09",
+          "checks_passed": 643,
+          "failures": 0
+        },
+        {
+          "start": "2026-12-04",
+          "end": "2026-12-07",
+          "checks_passed": 814,
+          "failures": 0
+        }
+      ]
+    },
+    "passage_checkout_replay": {
+      "path": "data/reviews/passage-retrieval-replay-20261210.json",
+      "sha256": "b43ed1971a7badd294ac42717586927b2294652e938428276c88c0c43feeee69",
+      "script_sha256": "3a5aba42148fb2e73c1d78482ced2df55216eab5278db5a9676bbf7dbcfebb6e",
+      "queries": 44,
+      "identical": true
+    }
+  },
+  "scope": "New captures persist the basis already derived by account valuation. No migration, backfill, or installed capture request was performed. The existing explicit same-date recapture workflow can still replace that date’s snapshot."
+}

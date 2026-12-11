@@ -419,6 +419,7 @@ export async function resolveStaleValuation(modelId: number, assumptionId: numbe
 }
 
 export type SavedValuationExport = {
+  financial_scenario?: import("./dated-inputs.ts").FinancialScenarioComparison | null;
   model_id: number; assumption_set_id: number; export_kind: "raw_saved_valuation_v1";
   saved_version: Record<string, unknown>; decision_receipts: Record<string, unknown>[]; limitations: string[];
 };

@@ -1,0 +1,398 @@
+{
+  "local_date": "2026-12-06",
+  "scope": "Unused local project Docker artifacts identified while the integrated release was building.",
+  "method": "Compared tagged and digest-pinned images, all containers and their ancestors, release/rollback receipts and the active test owners. The two cleanup passes used exact image IDs. The system prune command was not used.",
+  "measurements": {
+    "before": {
+      "docker_image_storage_reported": "12.6 GB",
+      "host_available_bytes": 48516468736
+    },
+    "after": {
+      "docker_image_storage_reported": "7.66 GB",
+      "host_available_bytes": 56283361280
+    },
+    "docker_image_storage_decrease_approx_gb": 4.94,
+    "host_net_available_increase_bytes": 7766892544,
+    "scope": "Docker reports rounded image totals. Host free space is an observed net change during concurrent builds and tests. Shared image sizes cannot be added to derive reclaimed bytes.",
+    "removed_container_writable_layer_bytes": 484995072
+  },
+  "removed": {
+    "completed_containers": [
+      {
+        "id": "4065d02f840a1e8e5f403b2c40db5f79130b7e1ad3f06c48a101f321a0b95725",
+        "name": "ma-m09-matrix-check-workflows-finance-quiet",
+        "writable_layer_bytes": 18300928
+      },
+      {
+        "id": "1bf397b65c27668217a726f795fea86359fabcfd6b2d22dad9feb345abd50865",
+        "name": "ma-m09-matrix-check-workflows-finance",
+        "writable_layer_bytes": 3289088
+      },
+      {
+        "id": "3748a8bd9a04ecd19477ac4d4dc9e7f99f4498c025397bb95a532ac09c37cd5a",
+        "name": "ma-m09-matrix-check-workflows-final",
+        "writable_layer_bytes": 34086912
+      },
+      {
+        "id": "562f23454bb4ccbc911d02faab5615bc0090156f16aff990d032e808e5751995",
+        "name": "ma-m09-matrix-check-matrix",
+        "writable_layer_bytes": 36376576
+      },
+      {
+        "id": "5337d39ca9a8940f650f2bf34cb23c7377681a0c1e2e62beba6534a54d78b068",
+        "name": "ma-m09-matrix-check-ordinary",
+        "writable_layer_bytes": 105455616
+      },
+      {
+        "id": "131dc4dc882e51a22c161505f747784684a36e81d2bd11a5748fb055a921054d",
+        "name": "zealous_cannon",
+        "writable_layer_bytes": 134303744
+      },
+      {
+        "id": "b1a87666c3fca3174d7a6d1de1088003797e450a10fb90f5b3a8123e45d4c6fe",
+        "name": "loving_chandrasekhar",
+        "writable_layer_bytes": 134246400
+      },
+      {
+        "id": "bd8a605a5e12a44d7b1fc678b31f39f99b9fe3c0c84407de905208f55f318e55",
+        "name": "pedantic_curran",
+        "writable_layer_bytes": 18935808
+      }
+    ],
+    "superseded_tagged_images": [
+      {
+        "id": "sha256:23b804e105a18f1fa286472853405cf1627389f6b92d81733fa71bbc6c7f1981",
+        "tag": "ma-m09-integrated:release"
+      },
+      {
+        "id": "sha256:b5ee606ffed45d19dde049a8bdab42a0ba64b304661e11bc59303042656e27d2",
+        "tag": "ma-m08-research:release"
+      },
+      {
+        "id": "sha256:937cb9629985339f547f99c3afd18f3efaed5d9be77f5769b2d15bcd6aba2a60",
+        "tag": "market-intelligence-review-backend:20261206-research-review-0c999b6b9fdc"
+      },
+      {
+        "id": "sha256:6230028adff67f24856e49a886b56fccdf233114d01f9e441311e07a17dce772",
+        "tag": "ma-m07-portfolio:checked"
+      },
+      {
+        "id": "sha256:c216af6e3ab068f28eac5a9e34d1cfe5530c7489c956e14debd9b656cdc02605",
+        "tag": "market-intelligence-review-backend:20261206-valuation-scenarios-fee0250fe323"
+      },
+      {
+        "id": "sha256:9501dda8e0b2a87683b8e2aee7cd9d0520e5b17c204020c5e30364ca4eb0d395",
+        "tag": "ma-m06-ui-check:complete"
+      },
+      {
+        "id": "sha256:4833a5d18b44355638d4455e14645690af70fa62fbb02b4bc0502bc5b535a065",
+        "tag": "market-intelligence-review-backend:20261206-valuation-scenarios-f9aa22d68183"
+      },
+      {
+        "id": "sha256:bd6e1e2a71dfaae82bf0a2a6069050a8c51ed03391bb96e8d7678d1ec875a9ee",
+        "tag": "ma-m06-ui-check:editor"
+      },
+      {
+        "id": "sha256:3638d813b81c1a27160aac2f5658d0990488a48a2ee74099f471fd097fe688c9",
+        "tag": "ma-m06-ui-check:frontend"
+      },
+      {
+        "id": "sha256:280a2449606ec3186400e7fed07585e93fd8e1ee93468d64863d1ac23ad8ca00",
+        "tag": "market-intelligence-review-frontend:20261120-completion-r2"
+      },
+      {
+        "id": "sha256:87d5d8fb94f50e0665c28983f187fe272d80ac9f18306920cc8a0fc7fc8d7ead",
+        "tag": "market-intelligence-review-backend:20261120-completion"
+      }
+    ],
+    "untagged_intermediate_image_ids": [
+      "sha256:a208475f7c7863d2a4ae1734ddf4c9716bd1f3e56f4f7d294f7efad6756508fb",
+      "sha256:a438939cbb599c58c0f3175303dcb1b85f0bfaa80bf3e677360e9f92c37824f3",
+      "sha256:b00c7d3f9258eba294ced6c3a7ee2ecac5826403cb7d8eae26ee8f9720ce0783",
+      "sha256:d337e1ff46b32c4549c420a3db1de2f09affa290ea3231408644152d7f42ae23",
+      "sha256:eb4c1264ff3ec37280197aa4d38948b044f72c74d4c91deb7779975e9bc5d035",
+      "sha256:7793193eef067e5f46525b2997d8f809abf488cf723eb05481dd0c090ad4f927",
+      "sha256:b7865f1d16697e95f1327847a4011586063b8c9c26d531866bb4c23e4f64b183",
+      "sha256:c45def1ba0b08a1396dc45981ca48990db27e2dcd19aa0bcb65521a1a82812fe",
+      "sha256:2aa148d9aaa334c51a6eff904e754795a16d6887a0e1787227a132056603051b",
+      "sha256:45443f8ac0d1afd41a889f81bf522854c2938b90cde6b2b4317036bc2e960606",
+      "sha256:2a17d40aded741f20a9ca795b6035e97db4310f2816e9e6814ad52865bd8f041",
+      "sha256:4c5842d164edb0de458d3a1d4ca03a7be82c36757863ba1fdf2d8dddc5b23aee",
+      "sha256:054d4a3e0333a4824ed253228f35f994ff7588a5b17eaffbd72b33707d421ab3",
+      "sha256:a5908f6e51f37582c8499d0a80abdc90f690fa4571be46bb34a44ff7c9125d50",
+      "sha256:af58d1551e8bca139468ae2b03ab4843bcf6f4f0a672d4cbb033123a7da97882",
+      "sha256:eaad5fa031c382cc98d521a4136c536217bfa0353d5af96c4ab6c89fbc9da61a",
+      "sha256:625b9f3438ebbd2bc971a28912603d28ee5684d63267a045a35ef2f4ef8a1fea",
+      "sha256:e3aa7631d14ca04acdc5a0f58da3f9096d401c9e98a67c17c8927bfb2d317cfb",
+      "sha256:b18822f1bf5dfb6b892fdaafb92ec8f1d3f34c7b6674334d9e673c3245ed325c",
+      "sha256:c9614551935645eca4f1bc35f4023b1ded176d65c7474c51a93166e996406843",
+      "sha256:d5c2790f019ac602b3c07d058aff9080134f46aed27ef63c6636cbcf4da1d674",
+      "sha256:3197cac02500f52d82610dac741a96ef5b70bffd347eb2958dc010d1fc5c3c17",
+      "sha256:2b3f76892ab3a1f1122af09e736554bb84b57a4845e1a267570f78f39c193b21",
+      "sha256:b6ff2639a1127f30f7161fc34b26510d3a482059ac61c0926cfbc17750994a08",
+      "sha256:abeb3e2c453219e63f88fc80ba2a27a9b61e45067a3a6d70d34d6a37a4931798",
+      "sha256:cd415a9bcf11158cbdb7d5efa638784237df1508a95d38d90a8e04fc759f3299",
+      "sha256:7e37e1bb493b6c8cd2f75f931b3c6b347d5292ff007e8d1a97f5b58237a40d0b",
+      "sha256:f3624a3fcbf44eadaeac236d20cece191f1e70573877d6767dd533821e835b22",
+      "sha256:32779664578d61c3aff1774cd3eb52bd106dbeeb7e1a682e065716812908caf4",
+      "sha256:2ecff26e9ad343928b819f112aa7475b714d6bec567f2d5c9b25d73e13715f00",
+      "sha256:a7c4535bc5e80707bffa1d0657a2b0d9210073d8ecec4bf3ccf911db0dd3e32a",
+      "sha256:dc14d25514240cc8e2e387a469c409550bfdb4a5a2a0b7f07f7ca9ea46240e3e",
+      "sha256:9b4f8997784f10e0a14423f94a6e84a14725309fcf6c5e9b01d1971258d094c0",
+      "sha256:174fd2481819fbf1eed15ebc51159ecddf944b8dabbb07da2a2b68f01974702c",
+      "sha256:f600a63cf6307db22f57a75e98dc8903d694de766bba69bda8dd5b0f63035380",
+      "sha256:fcf77edc44accb5cdcdfdda7ff60f34edc5caac50fe9e10f40e8368b8710999c",
+      "sha256:b30878f4c3c2cc1b344a7fa64c45992770747bb95cad2ba823037100e8df722f",
+      "sha256:2426a001bfc3694ef908be671101b640c503bfd50278e89f982bf82a5b718b0c",
+      "sha256:f61ea6c94d1d8c443aaa30f3dde44cf5177fd32626ed3855aa4975a5bf248603",
+      "sha256:3a36c25dde23c42e1995d574dff85c5b79ceb4e0321cc2efc05aec8b92d74f1d",
+      "sha256:42e4b4740f30a67c6f76de8e7ecb2318bb0879ce282175ea56b4bbf4109ec58c",
+      "sha256:5c0ff312acf165d1e7b8dcd76351bb3cc31154da30a4221e924c1ca3e6b5d68f",
+      "sha256:55d3e666e5fb5056fa63f3305a17b3cbe909518c33ac3bc57c83713617d166c4",
+      "sha256:a54bacfcc1bf8004003fd7bc7dc2b976cc42c5de3b6498ee1cf00fdba31610ab",
+      "sha256:727e4a9033c300fd723f3b7bc6e56dbe7fddc4849e88c5f3d261b693c8d4a2fe",
+      "sha256:0b00a2806bb0b3d5a747a7df82ce5830be9ce54de759c3114b1d7567b73eb1e3",
+      "sha256:2b11367f6143a516f9e435f3b73a831aa4f4200f6c5e3767f10238c3c1cafe3a",
+      "sha256:260d23ad1a6573fa11878b338c9f6c354adfd475dedad94aa354a242c3cc0134",
+      "sha256:8b722413f6c4064cd2a8e1859b10928b6d96915a52db179c338cced120b1c7d3",
+      "sha256:757be6d2ed422f99a76cdcbc2083c40a8c17c54fbaf355cbe23a11e8c3f4fa12",
+      "sha256:77f31c249cb25623aad3b8818c00594ca9b39401a2cdf6d3ce7122062d61ab54",
+      "sha256:6069c939da08e0d1be5e2019e33364dc0152a800966a4d5c5dcf095652fc1edf",
+      "sha256:e30d693dfe9ec7a87236b50d591f3bcae6e6f8301030f0394c0734bb6efe950f",
+      "sha256:087f25a89b508965eefa2dfad6db5acba5a70ce261acffcd668b13a31cc2503c",
+      "sha256:2d141dd9a07ea97a984f5856f07d54057d04738a343711c6541dfad64f7ad651",
+      "sha256:d83065f1fcdb5295a0b3b95d8aa9b786d1e9a3eb1a673decbc84e4d221376dc6",
+      "sha256:b1d08e105fe866e20c765b5e809e053edccea011edded77bcfaf4d9a6a0e39d2",
+      "sha256:cf240c983942da842c45c813e03b2c947c7aa98e6dfc08bdde3e574694c918d1",
+      "sha256:16569c9a788af7dc2ec2260b3fb13a4eb08509054a6b391ef33925a0da3bebc9",
+      "sha256:cceede5cb968b26bdfc5c4d4fe675d4413595dc994df968eafd6b9f128712796",
+      "sha256:5ea4a82c2c81455f14cae04e4f2af22f1636ca7802a821225f542362eaf9ae02",
+      "sha256:19f9df768900db9f46fb310c7bc9724f21273b6fe337a46a3af629fd64059a6e",
+      "sha256:e61198685cab8fdf52ac76de651387a2df5c15b9cab7ca616dbccce37d9c95f9",
+      "sha256:b2e9b5ef7a931b715b21c6a5ccce817c5669a5ddb08163c7af38a0199b3d61e4",
+      "sha256:584c1d7c903d6f432f2a8b458ad2baa6df15efa7469bf8d59cb8fbc9d0fd61f2",
+      "sha256:f3f9fa504d9b8c8c56b4858b5e4ea5199d17cd77e456128ba646982517e81b60",
+      "sha256:222ce99f68b4f2879cf3c8771cc7bea6cbed18e7c3e9ee7e141dd6507a2f4c69",
+      "sha256:6c20708be52c3725c56e421b6fb84299d5f38057fcb39ecb026cc31f457c9e18",
+      "sha256:59b9587e4a25c7352c1795e045433ea4f9b233ec71e0989a37b7e6ecefb92bea",
+      "sha256:0557c4b6853e56b3e3188338a71162023624f5eeb1465bd6c6fdb0443ca8db5a",
+      "sha256:2a40ffb8950576db446d2cef4978c8481c3a654a631acbf444e7e0efd7eab934",
+      "sha256:e19dc899bba88246da4658ce3846643cc456ac5eaa00e340c68c1731185e2acb",
+      "sha256:67617f699960d7b683d0155e2ee0df5d1ceeb05e2dc37ae3fd0c36ff00c1f698",
+      "sha256:6b5e6ab5ca7ac353bba2ca6e9a9fcc6212ce21f18fd8b1d5b807c4ba6f043d6f",
+      "sha256:7da48a50df9c939dff634650e4aea2dcb9ec9fba00859893ccc6ba8ab71abb3e",
+      "sha256:284f9e809cb3e9b43e5488e92dc79f08620f2810d7c8143d4a537d1b55e1fb99"
+    ],
+    "ocr_fixture_volume": {
+      "name": "ma-m10-ocr-lock-f8uz9w21",
+      "disposition": "Its owning run verified the ownership label and retired it after testing. A transient 5.064 GB total was reported for unused volumes while this fixture occupied disk. Removal confirmed from the final volume list."
+    }
+  },
+  "retained": {
+    "installed_roles": [
+      "market_intel_postgres",
+      "market_intel_backend",
+      "market_intel_frontend",
+      "market_intel_scheduler",
+      "market_intel_source_scheduler"
+    ],
+    "installed_and_rollback_images": "Both installed app images and the runnable M06 fallback retained, including pinned dependencies. New build phases, test images and the scanner remained available.",
+    "volumes": [
+      "bb0769eb2d4134fd84a56d8b844c24999afcd8abe0133a329c2ad674d42a0882",
+      "ma-m09-preserved-fixture-iz4pwi",
+      "market-intelligence-md-filescopy_marketintel_postgres_data"
+    ],
+    "storage": "Original data volume, historical admin volume and actively used disposable PostgreSQL test data retained. Build cache reported zero. The two untagged images at the final measurement had just been created by the running release build."
+  },
+  "verification": {
+    "installed_frontend_readiness_http": 200,
+    "installed_backend_readiness_http": 200,
+    "initial_backend_request": "One request timed out at 8 seconds during concurrent disk work. The repeated read returned HTTP 200 in 1.30 seconds.",
+    "installed_db_container_unchanged": "2e7314405f4e7c7b2d551e5e30c3db9d8239a8a5cee89cbdb76bc6f828cbbdc5",
+    "running_worker_restarts": [
+      0,
+      0
+    ]
+  },
+  "later_completed_test_runners": {
+    "stopped_after_suite_output": true,
+    "separate_from_storage_measurement": true,
+    "owner_confirmed_all_assertions_finished": true,
+    "normal_app_containers_touched": 0,
+    "removed_by_docker_after_stop": [
+      {
+        "id": "582c6000adf703c2151235e9996d55e2d5c449c05cc3fc5d3449e11fdfa260d7",
+        "name": "mystifying_swirles",
+        "cpu_percent_before_stop": 150.92,
+        "memory": "1.073 GiB"
+      },
+      {
+        "id": "c68e25b68d2d499acdd8098b426cffaa7d0ba91adf955949ba4197412c5aefe7",
+        "name": "ma-m09-final-reviewed-adapters",
+        "cpu_percent_before_stop": 137.2,
+        "memory": "369.8 MiB"
+      }
+    ],
+    "verification": "Both IDs stopped and disappeared via their existing auto-remove setting. Both test outputs had already been captured on the host."
+  },
+  "later_image_scanner_cache": {
+    "scope": "Separate host-side temporary database used only by the completed Docker image scans.",
+    "removed_path": "/private/tmp/marketagent-integrated-qualification.F8uZ9W21/advisories/cache",
+    "allocated_bytes_before": 1929908224,
+    "allocated_bytes_after": 0,
+    "observed_host_available_increase_bytes": 1930321920,
+    "original_reports_retained": 6,
+    "evidence": "data/reviews/integrated-security-20261206.json#temporary_scan_cache_cleanup",
+    "included_in_earlier_storage_window": false
+  },
+  "interrupted_browser_runner": {
+    "removed_container_id": "a337f788946d1ebf61b6386af66b5d8625033e69ed03782245e60055c8872381",
+    "writable_layer_bytes": 508719104,
+    "when": "After the main storage measurement, December 7 New York",
+    "retained_evidence": "data/reviews/production-browser-matrix-20261206.json#interrupted_ordinary_run",
+    "result": "36 completed passing cases, 14 measurements, 62 accessibility reports and two screenshots retained. Removed the exited test container by immutable ID."
+  },
+  "follow_up_20261207": {
+    "phases": [
+      {
+        "phase": "retired_m05_frontend",
+        "scope": "Removed market-intelligence-review-frontend:20261206-m05-financial-evidence-yngu8qrh and five build intermediates belonging only to its retired branch. The current M07 installation, its M06 rollback pair, both M09 candidates and the builder used for the ongoing frontend correction remained available.",
+        "measured_from_utc": "2026-12-07T06:15:21.011Z",
+        "measured_through_utc": "2026-12-07T06:18:01.387Z",
+        "removed_image_and_intermediate_ids": [
+          "sha256:3977b10c32a4b4ecce02f491d5a80f3f87bc5a426865d7c5e5e91bed41a4da57",
+          "sha256:347d74d1218a609e83bc6a369ef015074e8294579512f60ce94558db0278d25d",
+          "sha256:0e5821428bfe3fcf7ac4685ce16170b2194f9833f9ae3618181d0d83d9e98b84",
+          "sha256:b866f75d87ffd275c222e1a56c001e65962ae61b0c3cd7f8127d7a8e82764817",
+          "sha256:71bc09b4323f738ebbe38795ffb595dcda83cfe1128ed3f5ef7f650b3cd8b357",
+          "sha256:79537f75c02441e954a60dd7b52c0896f240a1631167e4ec614e01c203183bde"
+        ],
+        "new_image_or_intermediate_ids_during_measurement": [],
+        "engine_image_layer_bytes_before": 9301796774,
+        "engine_image_layer_bytes_after": 9232974331,
+        "engine_image_layer_net_reduction_bytes": 68822443,
+        "host_available_bytes_before": 57721118720,
+        "host_available_bytes_after": 57743749120,
+        "host_net_available_increase_bytes": 22630400,
+        "method": "Docker Engine system/df image LayersSize measured separately from net APFS free space during concurrent QA and builds.",
+        "verification": {
+          "database_container_id": "2e7314405f4e7c7b2d551e5e30c3db9d8239a8a5cee89cbdb76bc6f828cbbdc5",
+          "same_five_running_installed_containers": true,
+          "installed_frontend_auth_and_backend_ready_http": [
+            200,
+            200
+          ],
+          "worker_restart_counts": [
+            0,
+            0
+          ],
+          "same_volumes": [
+            "bb0769eb2d4134fd84a56d8b844c24999afcd8abe0133a329c2ad674d42a0882",
+            "ma-m09-preserved-fixture-iz4pwi",
+            "market-intelligence-md-filescopy_marketintel_postgres_data"
+          ],
+          "installed_fallback_and_staged_image_identities_present": true
+        }
+      },
+      {
+        "phase": "completed_security_scan",
+        "scope": "Retired the unused public Trivy scanner image after release verification completed. Six original scan reports and the exact public pull reference in scripts/scan_container_images.sh remain available.",
+        "measured_from_utc": "2026-12-07T06:28:14.234Z",
+        "measured_through_utc": "2026-12-07T06:28:41.341Z",
+        "removed_image_and_intermediate_ids": [
+          "sha256:af6acf9a6b85dfe389a1941505c0ce9efef52a4719635e1a962f022a3d855daa"
+        ],
+        "new_image_or_intermediate_ids_during_measurement": [],
+        "engine_image_layer_bytes_before": 9604622227,
+        "engine_image_layer_bytes_after": 9361585481,
+        "engine_image_layer_net_reduction_bytes": 243036746,
+        "host_available_bytes_before": 55100760064,
+        "host_available_bytes_after": 55348236288,
+        "host_net_available_increase_bytes": 247476224,
+        "method": "Docker Engine system/df image LayersSize measured separately from net APFS free space during concurrent QA and builds.",
+        "verification": {
+          "database_container_id": "2e7314405f4e7c7b2d551e5e30c3db9d8239a8a5cee89cbdb76bc6f828cbbdc5",
+          "same_five_running_installed_containers": true,
+          "installed_frontend_auth_and_backend_ready_http": [
+            200,
+            200
+          ],
+          "worker_restart_counts": [
+            0,
+            0
+          ],
+          "same_volumes": [
+            "bb0769eb2d4134fd84a56d8b844c24999afcd8abe0133a329c2ad674d42a0882",
+            "ma-m09-preserved-fixture-iz4pwi",
+            "market-intelligence-md-filescopy_marketintel_postgres_data"
+          ],
+          "installed_fallback_and_staged_image_identities_present": true
+        }
+      },
+      {
+        "phase": "qualified_frontend_build_stages",
+        "scope": "After all 360 control measurements passed, retired the original and replacement compile-stage branches and their standalone dependency-install stage. Docker recursively retired three additional untagged intermediate image records. Its command reported three already-absent parents when revisiting the explicit list. A fresh Engine inventory confirmed every requested ID absent and all release, fallback, browser and recovery images present.",
+        "measured_from_utc": "2026-12-07T06:49:49.318Z",
+        "measured_through_utc": "2026-12-07T06:50:22.763Z",
+        "removed_image_and_intermediate_ids": [
+          "sha256:601f412a0139736b970774bfa6e36a706f3ed5a2fdc05a34a97e76908e0ef9ea",
+          "sha256:56e8153d663ff60105ee1f4c1d91a87b8371d07ebffca02f73881c1580f26d55",
+          "sha256:12786e6533759cf3faa1f09de2cc132b7c4b515959c219c120905aaf4801eec6",
+          "sha256:82ade88642d56be99bbf5ffcbbc38778035953e658948ac8d71b6782b30f111b",
+          "sha256:8163e3ece4335c9c2b17538192fd8856e6eded2772c12126b1d8f33f0f26121a",
+          "sha256:ca3d37e1aedf551aeaa8d7abb667d54e34f5bfdde28b6e2c21091311b47fcded",
+          "sha256:160d107b323ce9a3fb6e2f11451c8b1ab177eef587a6d95713479e4f25534371",
+          "sha256:7639e6c73ecd83758060b1f12f6b10ba7ea2455bf2ea2af925f2caaaae4ed77e",
+          "sha256:755a1f3b3be13b1aec5d82429f68b6a8eed36fc7bbc2f688ca0a5551a0e2f2bd",
+          "sha256:59f1d43d63e7431f4446b910ec09862a45a581cebdd96dfc6368876a98892652",
+          "sha256:3f40ac90ce0b0199c09eb9115db40f1fd6ae7f8906d22d3aca29ef3bce239c2b"
+        ],
+        "new_image_or_intermediate_ids_during_measurement": [],
+        "engine_image_layer_bytes_before": 9361585481,
+        "engine_image_layer_bytes_after": 7486475601,
+        "engine_image_layer_net_reduction_bytes": 1875109880,
+        "host_available_bytes_before": 57345851392,
+        "host_available_bytes_after": 60290613248,
+        "host_net_available_increase_bytes": 2944761856,
+        "method": "Docker Engine system/df image LayersSize measured separately from net APFS free space during concurrent QA and builds.",
+        "verification": {
+          "database_container_id": "2e7314405f4e7c7b2d551e5e30c3db9d8239a8a5cee89cbdb76bc6f828cbbdc5",
+          "same_five_running_installed_containers": true,
+          "installed_frontend_auth_and_backend_ready_http": [
+            200,
+            200
+          ],
+          "worker_restart_counts": [
+            0,
+            0
+          ],
+          "same_volumes": [
+            "bb0769eb2d4134fd84a56d8b844c24999afcd8abe0133a329c2ad674d42a0882",
+            "ma-m09-preserved-fixture-iz4pwi",
+            "market-intelligence-md-filescopy_marketintel_postgres_data"
+          ],
+          "installed_fallback_and_staged_image_identities_present": true
+        },
+        "docker_automatically_retired_parent_image_ids": [
+          "sha256:755a1f3b3be13b1aec5d82429f68b6a8eed36fc7bbc2f688ca0a5551a0e2f2bd",
+          "sha256:59f1d43d63e7431f4446b910ec09862a45a581cebdd96dfc6368876a98892652",
+          "sha256:3f40ac90ce0b0199c09eb9115db40f1fd6ae7f8906d22d3aca29ef3bce239c2b"
+        ]
+      }
+    ],
+    "sum_of_measured_image_layer_reductions_bytes": 2186969069,
+    "final_engine_image_layer_bytes": 7486475601,
+    "final_observed_host_available_bytes": 60290613248,
+    "measurement_scope": "Each phase compares Docker Engine layer storage immediately before and after its own removals. The CSS correction built a new image between phases. The sum excludes that build and the QA team’s independent container cleanup.",
+    "retained_reason": "Both installed release selectors and their fallbacks resolve to the recorded image IDs. The Firefox harness, offline dependencies and recovery tool are needed for the installed acceptance check. Earlier build inputs that are ancestors of current images, and the retained pre-repair release, were excluded.",
+    "portfolio_test_network": {
+      "name": "ma-m07-portfolio-check-net",
+      "id": "047da27354cf69183c7df4e0b993d559845cfd6dd6a31bab75b6d1cc61b76cb6",
+      "endpoints_before": 0,
+      "internal": true,
+      "driver": "bridge",
+      "removed_at_utc": "2026-12-07T07:00:31.159Z",
+      "image_bytes_claimed": 0
+    }
+  }
+}

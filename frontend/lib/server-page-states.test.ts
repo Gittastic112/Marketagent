@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToReadableStream, renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 import { errorResponse, type ApiResponse } from "./api/contract.ts";
 import type { DashboardOverview } from "./api/health.ts";
@@ -22,7 +22,7 @@ function success(data: unknown): ApiResponse<unknown> {
 // exercises successful-empty versus failed-envelope behavior, not source text.
 async function pageHtml(relative: string, responseFor: (url: string) => ApiResponse<unknown> & {httpStatus?: number},
   component?: {exportName: string; props: Record<string, unknown>},
-  searchParams: Record<string, string | string[]> = {tab: "series"}) {
+  searchParams: Record<string, string | string[]> = {tab: "series"}, asyncChildren = false) {
   const cache = new Map<string, any>();
   function load(relative: string): any {
     const candidate = path.resolve(root, relative);
@@ -58,6 +58,11 @@ async function pageHtml(relative: string, responseFor: (url: string) => ApiRespo
   const page = component
     ? createElement(load(relative)[component.exportName], component.props)
     : await load(relative).default({params: Promise.resolve({id: "7"}), searchParams: Promise.resolve(searchParams)});
+  if (asyncChildren) {
+    const stream = await renderToReadableStream(page);
+    await stream.allReady;
+    return new Response(stream).text();
+  }
   return renderToStaticMarkup(page);
 }
 
@@ -194,7 +199,7 @@ test("an event search link selects that record and provides a route back to all 
 });
 
 test("financial review plan renders source actions and keeps absent evidence distinct", async () => {
-  const report = {basis: "Mock Data review", source_document_count: 1, generated_at: "2026-11-07T12:00:00Z", actions: [],
+  const report = {company_id: 7, basis: "Mock Data review", source_document_count: 1, generated_at: "2026-11-07T12:00:00Z", actions: [],
     periods: [{year: 2025, currency: "USD", report_date: null, source_linked_count: 1, checklist_count: 2, notes: [], fields: [
       {metric: "debt", label: "Debt", status: "recorded_with_source", action: "Inspect exact evidence", candidate_count: 1,
         source_links: [{candidate_id: 4, document_id: 3, href: "/documents/3/sections"}]},
@@ -209,6 +214,137 @@ test("financial review plan renders source actions and keeps absent evidence dis
   assert.match(html, /href="\/documents\/3\/sections"/);
   assert.match(html, /Bank \/ financial-services equity/);
   assert.doesNotMatch(html, /NaN|undefined|100% complete/);
+});
+
+test("a changed filing puts the exact new source ahead of the recorded amount and component disclosures", async () => {
+  const old = {candidate_id: 1, document_id: 10, href: "/documents/10/sections?candidate_id=1", metric: "debt", value: 10, unit: "USD"};
+  const next = {...old, candidate_id: 2, document_id: 11, href: "/documents/11/sections?candidate_id=2", value: 11};
+  const report = {company_id: 7, basis: "Mock Data", source_document_count: 2, generated_at: "2026-12-06", actions: [], limitations: [],
+    periods: [{year: 2025, currency: "USD", source_linked_count: 1, checklist_count: 1, notes: [], fields: [
+      {metric: "debt", label: "Debt", status: "candidate_review", action: "Review amendment", candidate_count: 2,
+        source_links: [next, old], recorded_source: old, component_count: 1, component_sources: [{...next, metric: "commercial_paper"}]},
+    ]}]};
+  const html = await pageHtml("components/financial-review-plan", () => success(null), {
+    exportName: "FinancialReviewPlanPanel", props: {report, track: "operating", year: "2025"},
+  });
+  assert.match(html, /New evidence for recorded inputs/);
+  assert.match(html, /href="\/documents\/11\/sections\?candidate_id=2"[^>]*>Open new candidate/);
+  assert.match(html, /Recorded basis/);
+  assert.match(html, /Supporting disclosures/);
+  assert.match(html, /q=borrowings&amp;type=document&amp;company_id=7/);
+});
+
+test("financial keyword search stays on the issuer and rejects an invalid scope", async () => {
+  const calls: string[] = [];
+  const read = (url: string) => { calls.push(url); return success([]); };
+  const html = await pageHtml("app/search/page", read, undefined, {q: "working capital", type: "document", company_id: "7"});
+  assert.deepEqual(calls, ["/search/evidence?q=working%20capital&type=document&company_id=7"]);
+  assert.match(html, /name="company_id" value="7"/);
+  const bad = await pageHtml("app/search/page", read, undefined, {q: "working capital", company_id: "-1"});
+  assert.match(bad, /company filter is invalid/);
+  assert.equal(calls.length, 1);
+});
+
+test("duplicate evidence search fields reject ambiguous scope before requesting results", async () => {
+  const inputs: Record<string, string | string[]>[] = [
+    {q: ["cash", "debt"]},
+    {mode: "passages", q: "cash", company_id: ["1", "2"]},
+    {mode: "passages", passage: ["first", "second"]},
+  ];
+  for (const params of inputs) {
+    const html = await pageHtml("app/search/page", () => assert.fail("Ambiguous search reached the API"),
+      undefined, params, true);
+    assert.match(html, /appears more than once/);
+  }
+});
+
+test("passage cutoff inputs preserve offset instants and precision when a search is resubmitted", async () => {
+  const calls: URLSearchParams[] = [];
+  const read = (url: string) => {
+    calls.push(new URL(url, "http://local.invalid").searchParams);
+    return success({ranking_method: "Mock Data", results: []});
+  };
+  const params = {mode: "passages", q: "cash", published_before: "2026-12-07T21:30:04.125-05:00",
+    known_at: "2026-12-08T03:00:01.123456Z"};
+  const html = await pageHtml("app/search/page", read, undefined, params, true);
+  assert.match(html, /type="datetime-local"[^>]*name="published_before"[^>]*value="2026-12-08T02:30:04.125"/);
+  assert.match(html, /type="text"[^>]*name="known_at"[^>]*value="2026-12-08T03:00:01.123456Z"/);
+  const submitted = Object.fromEntries(["published_before", "known_at"].map(name =>
+    [name, html.match(new RegExp('name="' + name + '"[^>]*value="([^"]+)"'))![1]]));
+  await pageHtml("app/search/page", read, undefined, {...params, ...submitted}, true);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[1].get("published_before"), "2026-12-08T02:30:04.125Z");
+  assert.equal(calls[1].get("known_at"), params.known_at);
+});
+
+test("portfolio tables distinguish dated price evidence from unverified and absent dates", async () => {
+  const day = "2026-12-10";
+  const evidence = [
+    {ticker: "STORED", market_price_as_of: day, market_price_date_basis: "stored_date_only", label: "Stored date only. Market time unverified."},
+    {ticker: "LEGACY", market_price_as_of: day, label: "Date basis unavailable. Market time unverified."},
+    {ticker: "DAILY", market_price_as_of: day, market_price_date_basis: "daily_observation", label: "Daily price observation."},
+    {ticker: "TIMED", market_price_as_of: day, market_price_date_basis: "provider_timestamp", label: "Provider timestamp available."},
+    {ticker: "UNDATED", market_price_as_of: null, label: null},
+  ];
+  const rows = evidence.map(({label, ...row}, i) => ({...row, id: i + 1, holding_id: i + 1, company_id: null,
+    portfolio_id: 7, quantity: 1, average_cost: 2, currency: "USD", market_price: row.market_price_as_of ? 3 : null}));
+  const valuation = {portfolio_id: 7, base_currency: "USD", holdings: rows};
+  const listing = await pageHtml("app/portfolio/page", url => success(url === "/portfolios" ? [{id: 7, name: "Mock Data", base_currency: "USD"}]
+    : url === "/portfolio-holdings" ? rows : url.endsWith("/valuation") ? valuation : []));
+  assert.doesNotMatch(listing, /<th>Price as of<\/th>/);
+  const history = await pageHtml("components/portfolio/period-end-values", () => success(null), {exportName: "PeriodEndValues",
+    props: {endDate: day, snapshot: {snapshot_date: day, payload_json: {holdings: rows}}, replay: valuation, replayFailed: false, baseCurrency: "USD"}});
+  const listings = listing.match(/<tr>[\s\S]*?<\/tr>/g) ?? [];
+  const observations = history.match(/<li>[\s\S]*?<\/li>/g) ?? [];
+  for (const {ticker, label} of evidence) {
+    const cells = [...listings, ...observations].filter(row => row.includes(">" + ticker + "<"));
+    assert.equal(cells.length, 3, ticker + " must appear in the listing, snapshot and replay");
+    for (const cell of cells) {
+      if (label) {
+        assert.ok(cell.includes(day) && cell.includes(label), ticker + " missing its date or basis");
+        if (ticker === "DAILY" || ticker === "TIMED") assert.doesNotMatch(cell, /unverified/);
+      } else {
+        assert.match(cell, /(?:Not available|Date unavailable)/);
+        assert.doesNotMatch(cell, /Market time unverified|Provider timestamp available|Daily price observation/);
+      }
+    }
+  }
+});
+
+test("an outlook hit retains the original source and stays labeled for review", async () => {
+  const search = {status: "candidates_found", documents_scanned: 1, documents_requested: 2, truncated: true,
+    scope: "Mock Data annual filing", passages: [{document_id: 87, href: "https://www.sec.gov/Archives/mock.htm",
+      publication_date: "2024-05-01", metric_labels: ["Capital expenditures"], start: 10, end: 61,
+      quote: "We expect capital expenditures to increase next year."}]};
+  const html = await pageHtml("components/valuation/source-refresh-panel", () => success(null), {
+    exportName: "AnnualOutlookPassages", props: {search},
+  });
+  assert.match(html, /Needs review/);
+  assert.match(html, /We expect capital expenditures/);
+  assert.match(html, /href="https:\/\/www\.sec\.gov\/Archives\/mock.htm"/);
+  assert.match(html, /reached its limit/);
+});
+
+test("FRED revision reviews preserve the recorded refresh outcome and only clear fully matched warnings", async () => {
+  const code = "FRED_OBSERVATION_REVISION_REQUIRES_REVIEW";
+  const base = {id: 40, company_id: 7, status: "partial_success", started_at: "2026-12-10T12:00:00Z",
+    warnings: [code, "Mock Data price feed delayed"], steps: []};
+  const reviewed = {series_id: "NFCI", reviewed_count: 92, pending_count: 0, vintage_date: "2026-12-09"};
+  const step = {name: "FRED NFCI", status: "partial_success", warnings: [code], revision_review: reviewed};
+  const render = (steps: unknown[]) => pageHtml("components/valuation/source-refresh-panel", () => success(null), {
+    exportName: "SourceRefreshResults", props: {run: {...base, steps}, companyId: 7},
+  });
+  const cleared = await render([step]);
+  assert.match(cleared, /partial success · run #40/);
+  assert.match(cleared, /92 reviewed · 0 pending/);
+  assert.match(cleared, /2026-12-09/);
+  assert.match(cleared, /price feed delayed/);
+  assert.doesNotMatch(cleared, /FRED_OBSERVATION_REVISION_REQUIRES_REVIEW|FRED observations require review/);
+  const mixed = await render([{...step, revision_review: {...reviewed, pending_count: 1}}]);
+  assert.match(mixed, /92 reviewed · 1 pending/);
+  assert.match(mixed, /FRED observations require review/);
+  const legacy = await render([step, {name: "FRED DGS10", status: "partial_success", warnings: [code]}]);
+  assert.match(legacy, /FRED observations require review/);
 });
 
 test("bottom-up macro results render partial coverage without a complete company estimate", async () => {
@@ -496,6 +632,19 @@ test("data health preserves successful empty states and discloses its recent-run
   assert.match(html, /No processing runs recorded/);
   assert.match(html, /latest 100 runs/);
   assert.doesNotMatch(html, /across the current local database|Processing runs could not be loaded/);
+});
+
+test("data health shows per-run revision counts alongside its original processing errors", async () => {
+  const run = {id: 48, run_type: "fred_ingestion", source_type: "macro", source_id: null, company_id: null,
+    started_at: "2026-12-10T12:00:00Z", finished_at: "2026-12-10T12:00:01Z", status: "partial_success",
+    fetched_count: 100, created_count: 0, skipped_duplicate_count: 8, error_count: 92, metadata_json: null,
+    revision_review: {series_id: "NFCI", reviewed_count: 92, pending_count: 0}};
+  const html = await pageHtml("app/data-health/page", url => url === "/processing-runs" ? success([run]) :
+    errorResponse("NETWORK_ERROR", "Mock Data unavailable"));
+  assert.match(html, /NFCI revisions/);
+  assert.match(html, /92 reviewed · 0 pending/);
+  assert.match(html, /partial_success/);
+  assert.match(html, />92<\/td>/);
 });
 
 test("a failed evidence audit is unavailable, not an audit that was never requested", async () => {

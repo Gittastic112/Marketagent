@@ -17,8 +17,11 @@ from app.models import (
     ValuationModel,
 )
 from app.models.market_price import DAILY_PRICE_TYPES
+from app.providers.market_data.parsing import EXCHANGES
 from app.services.fx_rates import FxRateUnavailable, convert_amount
+from app.services.market_data.risk_sessions import is_daily_interval
 from app.services.portfolio_replay import latest_share_actions, replay_portfolio
+from app.services.valuation_review import financial_scenario_receipt_column, portfolio_scenario_warning
 
 
 TRADING_DAYS_PER_YEAR = 252
@@ -81,12 +84,12 @@ def _latest_dcf_output(
     company_id: int | None,
     target_date: date,
     user_id: str | None,
-) -> tuple[DcfAssumptionSet, DcfOutput] | None:
+) -> tuple[DcfAssumptionSet, DcfOutput, str | None] | None:
     if company_id is None:
         return None
     cutoff = datetime.combine(target_date, time.max, tzinfo=UTC)
     query = (
-        select(DcfAssumptionSet, DcfOutput)
+        select(DcfAssumptionSet, DcfOutput, financial_scenario_receipt_column())
         .join(ValuationModel, ValuationModel.id == DcfAssumptionSet.valuation_model_id)
         .join(DcfOutput, DcfOutput.assumption_set_id == DcfAssumptionSet.id)
         .where(
@@ -100,7 +103,7 @@ def _latest_dcf_output(
     if user_id is not None:
         query = query.where(ValuationModel.user_id == user_id)
     result = db.execute(query).first()
-    return (result[0], result[1]) if result else None
+    return (result[0], result[1], portfolio_scenario_warning(result[2])) if result else None
 
 
 def _dcf_valuation_gap(
@@ -109,10 +112,13 @@ def _dcf_valuation_gap(
     market_price: float | None,
     valuation_currency: str | None,
     market_price_currency: str | None,
+    scenario_warning: str | None,
 ) -> tuple[float | None, list[str]]:
     warnings: list[str] = []
     if assumption_set is None or output is None:
         return None, ["No completed Base DCF output is available."]
+    if scenario_warning:
+        warnings.append(scenario_warning)
     if assumption_set.is_stale:
         reason = f" Reason: {assumption_set.stale_reason}." if assumption_set.stale_reason else ""
         warnings.append(f"The Base DCF assumption set is stale.{reason}")
@@ -208,9 +214,6 @@ def calculate_portfolio_risk_return(
         if (holding.company_id, holding.ticker.upper(), holding.currency.upper()) in actions:
             row_warnings.append("Price-only risk across a recorded corporate action is unavailable until the historical price adjustment basis is reconciled.")
             prices = []
-        elif len({price.adjustment_state for price in prices}) > 1:
-            row_warnings.append("Price adjustment bases differ within the history window; risk is unavailable.")
-            prices = []
         converted_prices: list[tuple[date, float]] = []
         holding_price_ids: set[int] = set()
         holding_fx_ids: set[int] = set()
@@ -250,17 +253,39 @@ def calculate_portfolio_risk_return(
 
         returns: dict[tuple[date, date], float] = {}
         converted_by_date = dict(converted_prices)
+        company = holding.company
+        venue = (company.primary_exchange or company.exchange) if company else None
+        session_gaps: list[tuple[date, date]] = []
+        basis_breaks = 0
         # Preserve the original observation boundaries. Dropping an unavailable
         # FX conversion must not turn a multi-period change into a daily return.
         for previous, current in zip(prices, prices[1:]):
             left = converted_by_date.get(previous.as_of_date)
             right = converted_by_date.get(current.as_of_date)
+            price_venue = previous.exchange if previous.exchange == current.exchange else None
+            exchange = EXCHANGES.get((venue or price_venue or "").strip().upper())
+            declared_daily = all(p.price_type in {"manual", "Mock Data"} or p.claim_type == "Mock Data"
+                                 for p in (previous, current))
+            daily = is_daily_interval(exchange, previous.as_of_date, current.as_of_date, declared_daily=declared_daily)
+            same_basis = previous.adjustment_state == current.adjustment_state
+            if not daily:
+                session_gaps.append((previous.as_of_date, current.as_of_date))
+            basis_breaks += int(not same_basis)
+            if not daily or not same_basis:
+                continue
             if left is not None and right is not None and left > 0:
                 change = (right / left) - 1
                 if isfinite(change):
                     returns[(previous.as_of_date, current.as_of_date)] = change
                 else:
                     row_warnings.append("A nonfinite historical return is unavailable.")
+        if session_gaps:
+            gap_start, gap_end = session_gaps[0]
+            row_warnings.append(f"Daily volatility excludes intervals spanning multiple or unverified trading sessions. "
+                                f"The first runs from {gap_start} to {gap_end}. Total excluded for session gaps: {len(session_gaps)}.")
+        if basis_breaks:
+            row_warnings.append("Daily volatility excludes intervals crossing a change in adjustment basis. "
+                                "Comparable intervals on each side remain eligible.")
         return_series[position_key] = returns
 
         latest = _latest_price(db, holding, target_date)
@@ -309,7 +334,7 @@ def calculate_portfolio_risk_return(
         historical_return = None
         annualized_volatility = None
         ordered_return_values = [returns[day] for day in sorted(returns)]
-        if len(converted_prices) >= 2 and converted_prices[0][1] > 0:
+        if not basis_breaks and len(converted_prices) >= 2 and converted_prices[0][1] > 0:
             historical_return = converted_prices[-1][1] / converted_prices[0][1] - 1
         if len(ordered_return_values) >= 2:
             annualized_volatility = sqrt(
@@ -324,14 +349,14 @@ def calculate_portfolio_risk_return(
         dcf_pair = _latest_dcf_output(
             db, holding.company_id, target_date, user_id
         )
-        assumption_set = dcf_pair[0] if dcf_pair else None
-        dcf_output = dcf_pair[1] if dcf_pair else None
+        assumption_set, dcf_output, scenario_warning = dcf_pair or (None, None, None)
         expected_return, dcf_warnings = _dcf_valuation_gap(
             assumption_set,
             dcf_output,
             None if stale_price else current_price,
             assumption_set.cash_flow_currency if assumption_set else None,
             (latest.currency or holding.currency) if latest else None,
+            scenario_warning,
         )
         row_warnings.extend(dcf_warnings)
         if dcf_output is not None:
@@ -342,6 +367,7 @@ def calculate_portfolio_risk_return(
                 "holding_id": holding.id,
                 "_position_key": position_key,
                 "_stale_fx": stale_fx,
+                "_missing_intervals": bool(session_gaps or basis_breaks),
                 "company_id": holding.company_id,
                 "ticker": holding.ticker,
                 "portfolio_weight_decimal": None,
@@ -441,7 +467,7 @@ def calculate_portfolio_risk_return(
             )
         reconciliation_error = sum(components) - portfolio_volatility
         risk_status = "complete" if len(eligible_rows) == len(holdings) and not any(
-            row["is_stale_price"] or row["_stale_fx"] or len(aligned_dates) < row["observation_count"]
+            row["is_stale_price"] or row["_stale_fx"] or row["_missing_intervals"] or len(aligned_dates) < row["observation_count"]
             for row in eligible_rows
         ) else "partial"
     elif eligible_rows:
@@ -482,6 +508,7 @@ def calculate_portfolio_risk_return(
     for row in rows:
         row.pop("_position_key")
         row.pop("_stale_fx")
+        row.pop("_missing_intervals")
     if len(current_values) != len(holdings):
         warnings.append(
             "Portfolio weights cover only holdings with an available base-currency market value."
@@ -517,7 +544,7 @@ def calculate_portfolio_risk_return(
         "risk_claim_type": "Calculation" if portfolio_volatility is not None else "Unavailable",
         "expected_return_claim_type": "Estimate" if portfolio_expected_return is not None else "Unavailable",
         "contains_mock_data": contains_mock_data,
-        "risk_formula": "Sample covariance of base-currency price returns with matching start and end dates, annualized using an assumed 252 trading periods and fixed weights on the requested date; not realized portfolio total return. Missing observations are not filled and exchange calendars are not verified. Component risk sums to portfolio volatility.",
+        "risk_formula": "Sample covariance of aligned daily base-currency price returns, annualized at 252 trading periods using fixed weights on the requested date. Multi-day intervals require consecutive sessions in a supported exchange calendar. Intervals crossing adjustment bases are excluded. Component risk sums to portfolio volatility.",
         "expected_return_formula": "Current portfolio weight multiplied by the latest trusted Base DCF valuation gap. This is not an annualized return forecast.",
         "holdings": rows,
         "warnings": sorted(set(warnings)),

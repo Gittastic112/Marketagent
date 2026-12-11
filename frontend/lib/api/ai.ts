@@ -109,6 +109,9 @@ export type ValuationAIEvidence = {
   assumption_set_id: number; assumptions_updated_at?: string; valuation_model_id: number;
   scenario: string; output_id?: number | null; output_calculated_at?: string | null; currency?: string | null;
   output_hash?: string | null;
+  assumptions_hash?: string | null; memo_text_sha256?: string | null;
+  saved_basis_status?: "matched" | "changed" | "legacy";
+  citation_validation_status?: string; failed_source_ids?: string[];
   ai_output_id: number; claim_type: "AI Interpretation"; is_current: boolean; basis_verified: boolean;
   provider_name: string; model_name: string; prompt_version: string; input_hash: string;
   source_ids: string[]; generated_at: string; review_status: string; is_mock: boolean;
@@ -161,7 +164,10 @@ export async function generateValuationMemo(valuationId: number, scenario: strin
   });
 }
 
-export async function fetchValuationMemo(valuationId: number, scenario: string, assumptionId?: number): Promise<ValuationMemoResponse> {
-  const suffix = assumptionId === undefined ? "" : `?assumption_set_id=${assumptionId}`;
+export async function fetchValuationMemo(valuationId: number, scenario: string, assumptionId?: number, editionId?: number): Promise<ValuationMemoResponse> {
+  const query = new URLSearchParams();
+  if (assumptionId !== undefined) query.set("assumption_set_id", String(assumptionId));
+  if (editionId !== undefined) query.set("ai_output_id", String(editionId));
+  const suffix = query.size ? `?${query}` : "";
   return fetchApi<ValuationMemoResponse>(`/valuation/${valuationId}/scenarios/${encodeURIComponent(scenario)}/ai/memo${suffix}`);
 }

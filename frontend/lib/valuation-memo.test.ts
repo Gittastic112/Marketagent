@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { ValuationAIEvidence, ValuationMemoResponse } from "./api/ai.ts";
-import { memoBasisError, memoLink, memoSessionKey, valuationMemoExport } from "./valuation-memo.ts";
+import { memoBasisError, memoLink, memoSessionKey, valuationMemoExport, verifyMemoText } from "./valuation-memo.ts";
+import { createHash } from "node:crypto";
 
 const selected = { valuationId: 7, assumptionSetId: 11, scenario: "Base", assumptionsUpdatedAt: "2026-11-17T10:00:00Z", outputId: 19 };
 const evidence: ValuationAIEvidence = {
@@ -50,4 +51,13 @@ test("legacy memo export does not invent saved identity", () => {
   assert.equal(memoBasisError(legacy, selected), null);
   assert.equal(valuationMemoExport(legacy).filename, "valuation-unverified-assumptions-unverified-memo-3.md");
   assert.ok(valuationMemoExport(legacy).content.includes("legacy_unverified"));
+});
+
+test("memo text and exact timestamps are checked before a saved edition can be downloaded", async () => {
+  const saved = { ...memo, evidence: { ...evidence, memo_text_sha256: createHash("sha256").update(memo.memo_markdown!).digest("hex") } };
+  assert.equal(await verifyMemoText(saved), saved);
+  await assert.rejects(verifyMemoText({ ...saved, memo_markdown: "different original" }), /differs/);
+  assert.equal(memoLink("source_id:valuation:7", evidence.source_ids, "memo-42", ["valuation:7"]), null);
+  assert.ok(memoBasisError({ ...memo, evidence: { ...evidence, assumptions_updated_at: "2026-11-17T10:00:00.000002Z" } },
+    { ...selected, assumptionsUpdatedAt: "2026-11-17T10:00:00.000001Z" }));
 });

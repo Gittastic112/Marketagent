@@ -1,0 +1,116 @@
+{
+  "scope": "Local candidate build and isolated acceptance of research review changes and the dated SEC replay command.",
+  "status": "isolated_candidate_verified",
+  "verified_at_utc": "2026-12-06T22:56:07.312Z",
+  "operator_installation_performed": false,
+  "backend": {
+    "backend_id": "sha256:bd4f44c89f6186c3ee91100b2bf57026d4203b3c577cadea30ac33d00d4bed13",
+    "base_id": "sha256:8eef1799ef4babd6e1405bc7c8a18868fb44649ac0232cce585335bea3b4cee5",
+    "baked_files_sha256": {
+      "backend/app/api/routers/ingestion.py": "2bb574f80e098c15c93518d4c963df8bd4147ff192adb10cf17d069e565ffd72",
+      "backend/app/services/price_timeline.py": "e49c41d9860ac8313f71a31ac7c6940cc55bdaef86972e638a118095342d4071",
+      "backend/app/services/processing_run_visibility.py": "5f05e844ad898fa889308fa55cc7ae9f8b40ceb27b674cc302b662af92e21996",
+      "backend/app/services/review_queue.py": "c3a79638c15f35ef740153321542504977ad0cef5a5305db65c95368228d381b",
+      "backend/app/services/source_retry_scope.py": "781c8d76f6666f8652333960e0a7f920f6da178a2dde6e9bbdd8045158710cfd",
+      "backend/scripts/replay_financial_companyfacts.py": "cd9791083fc99949b1669c78588c8ff1ae231b14a6137819aea08fd8b3dc83b4"
+    },
+    "compared_asset_and_python_files": 412,
+    "changed_package_paths": [
+      "backend/app/api/routers/ingestion.py",
+      "backend/app/services/price_timeline.py",
+      "backend/app/services/processing_run_visibility.py",
+      "backend/app/services/review_queue.py",
+      "backend/app/services/source_retry_scope.py",
+      "backend/scripts/replay_financial_companyfacts.py"
+    ],
+    "base_layers": 22,
+    "image_layers": 23,
+    "operator_replay_verified_with_no_network_mounts_or_installed_database": true,
+    "issuer_count": 4,
+    "tag": "market-intelligence-review-backend:20261206-research-review-af481c9fd2f0",
+    "source_manifest_sha256": "af481c9fd2f0daa6efbc23d0ca94858e7af56f84ea5fc2c96ae140b5cc914244",
+    "integrated_research_tests_passed": 55,
+    "postgresql_retry_projection": {
+      "passes": 5,
+      "attempts_per_pass": 485,
+      "valid_pending_ids": 121
+    },
+    "financial_replay_tests_passed": 22
+  },
+  "frontend": {
+    "image": "sha256:b5ee606ffed45d19dde049a8bdab42a0ba64b304661e11bc59303042656e27d2",
+    "browser_test_tag": "ma-m08-research:release",
+    "public_context_source_manifest_sha256": "9c80daad3746acd8a8622925b6ef91ff823341d3e2f669ff013da5c05a430b1e",
+    "public_files": 416,
+    "differences_from_portfolio_release": [
+      "app/companies/[id]/page.tsx",
+      "app/documents/[id]/sections/page.tsx",
+      "app/thesis-notes/[id]/page.tsx",
+      "components/chart-return-links.tsx",
+      "components/company-price-chart.tsx",
+      "components/portfolio/overview.tsx",
+      "components/price-pin-decision.tsx",
+      "components/review-queue.tsx",
+      "lib/api/price-decisions.ts",
+      "lib/research-return.test.ts",
+      "lib/research-return.ts"
+    ],
+    "unit_tests_passed": 433
+  },
+  "startup": "Internal network, empty tmpfs PostgreSQL, no host port mappings. Database ready at the expected migration, public auth and sign-in ready. OpenAPI exposed the review queue, timeline, portfolio, date-basis and saved-scenario contracts.",
+  "actual_database_replay": {
+    "mode": "Checkout CLI via stdin in the installed backend. PostgreSQL repeatable-read, read-only; extraction in empty SQLite per issuer. No providers contacted.",
+    "current_checked_at": "2026-12-06T22:47:08.397719+00:00",
+    "friday_checked_at": "2026-12-06T22:47:26.509983+00:00",
+    "friday_cutoff_timezone": "America/New_York",
+    "early_cutoff": "2026-11-08",
+    "early_issuers_withheld": 4,
+    "rows": [
+      {
+        "ticker": "AAPL",
+        "document_id": 21,
+        "source_retrieved_at": "2026-11-09T15:20:24.256099+00:00",
+        "sha256": "318ec41504bbfc17c05a974991cb9c56e3f5958c11b8ad083a2f6085d324f45f",
+        "first_created": 145,
+        "repeat_created": 0,
+        "repeat_duplicates": 145
+      },
+      {
+        "ticker": "NVDA",
+        "document_id": 26,
+        "source_retrieved_at": "2026-11-12T18:27:57.211303+00:00",
+        "sha256": "c8d2deb79257bf637db44c1166c78aa5f344a138d9e9071ba49c532054ee6e6f",
+        "first_created": 142,
+        "repeat_created": 0,
+        "repeat_duplicates": 142
+      },
+      {
+        "ticker": "META",
+        "document_id": 29,
+        "source_retrieved_at": "2026-11-12T18:28:00.227622+00:00",
+        "sha256": "bf3e14729040f61769bf8bd0961e990ee916030b8bae23265d5df37c2d87d808",
+        "first_created": 121,
+        "repeat_created": 0,
+        "repeat_duplicates": 121
+      },
+      {
+        "ticker": "GOOGL",
+        "document_id": 32,
+        "source_retrieved_at": "2026-11-12T18:28:02.913759+00:00",
+        "sha256": "a2a32b65d22f488794d01a886600f19a0eafa50bc17c82aaacd90d5549ed2cc6",
+        "first_created": 120,
+        "repeat_created": 0,
+        "repeat_duplicates": 120
+      }
+    ],
+    "matching_records": "data/reviews/financial-weekend-replay-20261206.json"
+  },
+  "other_verified_evidence": "data/reviews/research-queue-recovery-20261206.json",
+  "final_packaged_browser": {
+    "status": "verified",
+    "coverage": "The signed-in user followed the public source to the exact chart pin and saved version, recorded a no-change decision, returned to the same filtered queue and resolved a matching retry.",
+    "source": "data/reviews/connected-research-ui-20261206.json",
+    "sha256": "41946dd1b59ff8f311632d8770eb43a4997aae98730f75332066ce3a78895109",
+    "numerical_proposal_proven": true
+  }
+}

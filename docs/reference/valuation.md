@@ -8,10 +8,23 @@ For an issuer valuation, start with a dated financial revision, review the draft
 |---|---|
 | How are cash flow, WACC, terminal value, the equity bridge, projections and sensitivity calculated? | [DCF engine](../../backend/app/services/dcf.py) · [Valuation owners and tests](../code-map.md#valuation-and-assumptions) |
 | Which other models are available? | [Reverse DCF](../../backend/app/services/reverse_dcf_service.py) solves against a supported saved basis subject to convergence. [FCFE and dividend discounts](../../backend/app/services/fcfe_ddm_engine.py) use explicit, single-stage inputs. The [feature register](../roadmaps/feature-register.md) covers sector-specific models, synthetic ratings, macro sensitivity and experimental options. |
-| How are relative prices compared? | [Relative valuation](../../backend/app/services/relative_valuation.py) uses reviewed benchmark or peer inputs. A saved DCF comparison retains net income, book equity, revenue, margin, currency and scale. Missing EBITDA stays unavailable. Applying a reviewed peer input requires the exact preview and its source basis. [Peer review limits](../limitations.md#relative-valuation-and-peer-review) |
+| How are relative prices compared? | [Relative valuation](../../backend/app/services/relative_valuation.py) uses reviewed benchmark or peer inputs. A saved DCF comparison retains net income, book equity, revenue, margin, currency and scale. Missing EBITDA stays unavailable. Applying a reviewed peer input requires the exact preview and its source basis. For a dated saved model, the comparison checks every included peer and target source against its valuation date, returns the reviewed set version and withholds unverified workbook editions. An archived workbook can qualify if its exact publication is documented. [Peer review limits](../limitations.md#relative-valuation-and-peer-review) |
 | What happens on save or retry? | The [first-model review](../../frontend/components/valuation/first-model-review.tsx) previews before confirmation. Subsequent edits use [saved assumption versions](../../backend/app/services/assumption_versions.py). Each version retains its calculation basis, source selections and decision history. |
 
 Draft and saved-model forms accept decimal rates where specified. Historical invalid units remain visible and block calculation and sensitivity until corrected. Missing comparison prices require acknowledgement in the draft, and a supplied price must be positive. Quality diagnostics and any estimate remain attached to their basis. The option panel checks saved FCFF currency, equity and shares. Legacy custom-base option calculations retain their compatibility status. [Valuation boundaries](../limitations.md#valuation-boundary)
+
+## November 12 four-company valuation exercise
+
+Each example uses a filed annual revenue revision and an explicit financing, cash and share-count basis. The strict preview withheld a per-share value for all four companies. In the conditional case, starting sales growth follows the last annual change with a 0% floor and a 10% cap, then fades to 2% by year ten. Operating margin stays at the reported base. The example uses a 25% tax rate, sales-to-capital of 2, a 10% discount rate and 10% terminal return on capital. These are illustrative assumptions for an independent calculation check.
+
+| Issuer | Filed sales revision | Conditional enterprise value, USD billions | Conditional equity value per diluted share, USD |
+|---|---:|---:|---:|
+| AAPL | 1123 | 1,751.1 | 115.89 |
+| NVDA | 1185 | 1,490.7 | 60.33 |
+| META | 1246 | 935.8 | 329.84 |
+| GOOGL | 1304 | 1,426.5 | 108.49 |
+
+The installed owner had zero saved peer sets for the four companies. The database also had zero US pricing workbook editions with verified publication by November 12, so this exercise supplies no peer-relative price. The second version increases target operating margin by one percentage point and preserves the original version. Both versions preserve the conditions on financing. The receipt identifies the original filings and the dates and basis of all eight conditional inputs for each issuer. Rerun the public example with the packaged verification script. [Inputs, independent calculations and results](../../data/reviews/issuer-valuation-scenarios-20261206.json) · [Replay command](../../backend/scripts/README.md)
 
 ## Assumption methods
 

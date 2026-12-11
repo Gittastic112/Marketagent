@@ -40,7 +40,8 @@ test("real option form mounts outside DCF form on demand and invalidates request
   const panel = readFileSync(new URL("../components/valuation/real-options-panel.tsx", import.meta.url), "utf8");
   assert.ok(workspace.indexOf("<RealOptionsPanel") > workspace.indexOf("</form>"));
   assert.match(workspace, /activeSection === "real_options" && latestAssumptionSet/);
-  assert.match(workspace, /display: activeSection === "real_options" \|\| activeSection === "reverse_dcf" \? "none"/);
+  assert.match(workspace, /\["real_options","reverse_dcf","valuation_memo"\]\.includes\(activeSection\) \? "none"/);
+  assert.ok(workspace.indexOf("<ValuationMemoPanel") > workspace.indexOf("</form>"));
   assert.match(panel, /createRequestGate/);
   assert.match(panel, /useEffect\(\(\) => \(\) => gate.invalidate\(\)/);
   assert.match(panel, /event.preventDefault\(\)/);

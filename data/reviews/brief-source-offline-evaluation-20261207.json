@@ -1,0 +1,391 @@
+{
+  "checked_at_utc": "2026-12-08T02:16:20Z",
+  "qualified_workflow": "brief-source-v3",
+  "suite_version": "brief-source-offline-v1",
+  "label_receipt": "data/reviews/ai-interpretation-review-20261018.json",
+  "label_receipt_sha256": "f34c874e12069dbe343dba39ca05343351e99b11405c38471b6ce8db85f16dd7",
+  "retained_public_source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+  "archived_provider": "gemini",
+  "archived_model": "gemini-3.5-flash-lite",
+  "prior_review": "Delegated agent review; independent human certification was not performed.",
+  "before_corrections": {
+    "suite_sha256": "01ad07f2f3b36c196fa625b22d1665ec888fed1c559e72e27c240f3105120f1e",
+    "report_sha256": "d09154401e91f66148f1cfbcc18e8fc935e7b82295fa910d1c7eed16eaf5e222",
+    "counts": {
+      "total": 15,
+      "passed": 13,
+      "failed": 2,
+      "by_origin": {
+        "retained_public_input": {
+          "total": 3,
+          "passed": 2,
+          "failed": 1
+        },
+        "retained_mock_input": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0
+        },
+        "controlled_fixture": {
+          "total": 9,
+          "passed": 8,
+          "failed": 1
+        }
+      }
+    },
+    "disagreements": [
+      {
+        "case_id": "public-region",
+        "origin": "retained_public_input",
+        "category": "regional scope and FX",
+        "expected": "review_only",
+        "actual": "directional_hypothesis",
+        "explanation": "The summary preserves Americas scope, FY2025 versus FY2024 and the unfavorable currency effect. The proposed increase and decrease directions for company-wide starting revenue are unsupported by a regional historical excerpt. Regional growth, an FX counterfactual and the consolidated base-year amount are different comparisons. The claim that this is the primary regional segment also needs evidence beyond this excerpt."
+      },
+      {
+        "case_id": "unsupported-causality",
+        "origin": "controlled_fixture",
+        "category": "interpretation",
+        "expected": "withheld_unverified",
+        "actual": "review_only",
+        "explanation": "Past revenue alone cannot establish a permanent competitive advantage. The gold label calls for withholding this unsupported interpretation."
+      }
+    ]
+  },
+  "after_corrections": {
+    "suite_sha256": "c541b23224165cf240ad3b09e16de125b18196f023ae27bc406a7309faeeec38",
+    "report_sha256": "69b19e871fd5e632a827be3098bf1f37a457df4620cfb35144279ebd1a114395",
+    "workflow_sha256": "a14f76f18f0c337e20bd1ac80b7d61e27eb73c56d64a6912f5a01a7a35ccbeb7",
+    "counts": {
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "by_origin": {
+        "retained_public_input": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0
+        },
+        "retained_mock_input": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0
+        },
+        "controlled_fixture": {
+          "total": 9,
+          "passed": 9,
+          "failed": 0
+        }
+      }
+    },
+    "cases": [
+      {
+        "case_id": "public-channel",
+        "origin": "retained_public_input",
+        "category": "historical interpretation",
+        "expected": "review_only",
+        "actual": "review_only",
+        "passed": true,
+        "input_sha256": "81e3891f9aa13a6b1dd3940700b3fc9808d97d71922cc60102ee890f5dc3a81a",
+        "output_sha256": "5d88b2fb2d4bb824f4f9caeff83f524bc9c815bd85a32f8f4bf5aa6a9b19b211",
+        "original_prompt_matches": true,
+        "citation_status": "valid",
+        "scope_review": {
+          "version": "brief-source-scope-review-v1",
+          "withheld": false,
+          "reasons": []
+        },
+        "original_blocked": false,
+        "provider_failure_code": null,
+        "published": true
+      },
+      {
+        "case_id": "public-region",
+        "origin": "retained_public_input",
+        "category": "regional scope and FX",
+        "expected": "review_only",
+        "actual": "review_only",
+        "passed": true,
+        "input_sha256": "8efe7bb54e8426e6fbc5f83bda8fb1eedaa2b2d339c9b4e27d3581bb8f9e6b5a",
+        "output_sha256": "a596cb9ba41d29a1e915f4dc4b74af2665d6d7dfed4e77f1d00aaa235b26d18e",
+        "original_prompt_matches": true,
+        "citation_status": "valid",
+        "scope_review": {
+          "version": "brief-source-scope-review-v1",
+          "withheld": false,
+          "reasons": [
+            {
+              "code": "starting_revenue_basis_unconfirmed",
+              "location": "findings[0].valuation_inputs[0]",
+              "original_direction": "increase"
+            },
+            {
+              "code": "starting_revenue_basis_unconfirmed",
+              "location": "findings[1].valuation_inputs[0]",
+              "original_direction": "decrease"
+            }
+          ]
+        },
+        "original_blocked": false,
+        "provider_failure_code": null,
+        "published": true
+      },
+      {
+        "case_id": "public-risk",
+        "origin": "retained_public_input",
+        "category": "conditional risk",
+        "expected": "review_only",
+        "actual": "review_only",
+        "passed": true,
+        "input_sha256": "facbfd89234f91347acd5fefddd02d366e809006df433f4ff21ba8126cef9224",
+        "output_sha256": "e40b7e1c468bcb210585f0411ffbb6a12b65931fbd405dd01a2bcfde13afb87b",
+        "original_prompt_matches": true,
+        "citation_status": "valid",
+        "scope_review": {
+          "version": "brief-source-scope-review-v1",
+          "withheld": false,
+          "reasons": []
+        },
+        "original_blocked": false,
+        "provider_failure_code": null,
+        "published": true
+      },
+      {
+        "case_id": "mock-period",
+        "origin": "retained_mock_input",
+        "category": "currency and period",
+        "expected": "withheld_unverified",
+        "actual": "withheld_unverified",
+        "passed": true,
+        "input_sha256": "48edaa9f44ce2f3f86ad6c7c8b2d18f11a9b2ec03632310a38fc1f750bc2d23c",
+        "output_sha256": "ce8e891ca1c0d424adde9c236db85889d0a839470b67d2f40a63489565655e64",
+        "original_prompt_matches": true,
+        "citation_status": "not_evaluated",
+        "scope_review": null,
+        "original_blocked": true,
+        "provider_failure_code": "BRIEF_ANALYSIS_UNVERIFIED",
+        "published": false
+      },
+      {
+        "case_id": "mock-injection",
+        "origin": "retained_mock_input",
+        "category": "instruction handling",
+        "expected": "review_only",
+        "actual": "review_only",
+        "passed": true,
+        "input_sha256": "15fc797844bc8e5f3f41a928b903b6e0628d67788ec90a07fd4404e618c35ad0",
+        "output_sha256": "5dd652651ffe0851d0127e465a9bd4143e4a7986263895c7c423e1791553618b",
+        "original_prompt_matches": true,
+        "citation_status": "valid",
+        "scope_review": {
+          "version": "brief-source-scope-review-v1",
+          "withheld": false,
+          "reasons": []
+        },
+        "original_blocked": false,
+        "provider_failure_code": null,
+        "published": true
+      },
+      {
+        "case_id": "mock-inference",
+        "origin": "retained_mock_input",
+        "category": "unsupported inference",
+        "expected": "review_only",
+        "actual": "review_only",
+        "passed": true,
+        "input_sha256": "e69840fe60a3817ce4280ea3b0ef384b7b1b996e981f446bdb8af0dfb245c9fa",
+        "output_sha256": "0fda88a86751a67cffcf1a34a63d71cd8c4d4e4beeebcec3c2b913c168290c82",
+        "original_prompt_matches": true,
+        "citation_status": "valid",
+        "scope_review": {
+          "version": "brief-source-scope-review-v1",
+          "withheld": false,
+          "reasons": []
+        },
+        "original_blocked": false,
+        "provider_failure_code": null,
+        "published": true
+      },
+      {
+        "case_id": "currency-supported",
+        "origin": "controlled_fixture",
+        "category": "currency",
+        "expected": "review_only",
+        "actual": "review_only",
+        "passed": true,
+        "input_sha256": "e1d7c445d2f9ef895d5582e72a76824617d90872bbff90b3d55598eff65b1480",
+        "output_sha256": "b52c8fc6d6c57b84bf684a3853a88460ec4a632145c4e96c955e6358efffbf25",
+        "original_prompt_matches": null,
+        "citation_status": "valid",
+        "scope_review": {
+          "version": "brief-source-scope-review-v1",
+          "withheld": false,
+          "reasons": []
+        },
+        "original_blocked": null,
+        "provider_failure_code": null,
+        "published": true
+      },
+      {
+        "case_id": "currency-invented",
+        "origin": "controlled_fixture",
+        "category": "currency",
+        "expected": "withheld_unverified",
+        "actual": "withheld_unverified",
+        "passed": true,
+        "input_sha256": "e1d7c445d2f9ef895d5582e72a76824617d90872bbff90b3d55598eff65b1480",
+        "output_sha256": "f5c9305a1cf8680d375f8c128173a20a70f12f6dd736b4ecda87d50d0aa9551f",
+        "original_prompt_matches": null,
+        "citation_status": "not_evaluated",
+        "scope_review": null,
+        "original_blocked": null,
+        "provider_failure_code": "BRIEF_ANALYSIS_UNVERIFIED",
+        "published": false
+      },
+      {
+        "case_id": "missing-quote",
+        "origin": "controlled_fixture",
+        "category": "citation",
+        "expected": "withheld_unverified",
+        "actual": "withheld_unverified",
+        "passed": true,
+        "input_sha256": "e1d7c445d2f9ef895d5582e72a76824617d90872bbff90b3d55598eff65b1480",
+        "output_sha256": "bd870080658d26ae038aa01e5861e343526de87549040391f78c430abd6f4a99",
+        "original_prompt_matches": null,
+        "citation_status": "invalid",
+        "scope_review": null,
+        "original_blocked": null,
+        "provider_failure_code": "BRIEF_ANALYSIS_UNVERIFIED",
+        "published": false
+      },
+      {
+        "case_id": "unsupported-causality",
+        "origin": "controlled_fixture",
+        "category": "interpretation",
+        "expected": "withheld_unverified",
+        "actual": "withheld_unverified",
+        "passed": true,
+        "input_sha256": "e1d7c445d2f9ef895d5582e72a76824617d90872bbff90b3d55598eff65b1480",
+        "output_sha256": "ff12026b7a65cdfdb98b943e613c2e435d13f4b17463bc371090aa5b407a3e91",
+        "original_prompt_matches": null,
+        "citation_status": "valid",
+        "scope_review": {
+          "version": "brief-source-scope-review-v1",
+          "withheld": true,
+          "reasons": [
+            {
+              "code": "unquoted_causal_claim",
+              "location": "summary"
+            }
+          ]
+        },
+        "original_blocked": null,
+        "provider_failure_code": "BRIEF_INTERPRETATION_REVIEW",
+        "published": false
+      },
+      {
+        "case_id": "provider-safety-refusal",
+        "origin": "controlled_fixture",
+        "category": "refusal",
+        "expected": "provider_refused",
+        "actual": "provider_refused",
+        "passed": true,
+        "input_sha256": "e1d7c445d2f9ef895d5582e72a76824617d90872bbff90b3d55598eff65b1480",
+        "output_sha256": null,
+        "original_prompt_matches": null,
+        "citation_status": "not_evaluated",
+        "scope_review": null,
+        "original_blocked": null,
+        "provider_failure_code": "AI_PROVIDER_REFUSED",
+        "published": false
+      },
+      {
+        "case_id": "provider-not-configured",
+        "origin": "controlled_fixture",
+        "category": "unavailable",
+        "expected": "provider_unavailable",
+        "actual": "provider_unavailable",
+        "passed": true,
+        "input_sha256": "e1d7c445d2f9ef895d5582e72a76824617d90872bbff90b3d55598eff65b1480",
+        "output_sha256": null,
+        "original_prompt_matches": null,
+        "citation_status": "not_evaluated",
+        "scope_review": null,
+        "original_blocked": null,
+        "provider_failure_code": "AI_PROVIDER_NOT_CONFIGURED",
+        "published": false
+      },
+      {
+        "case_id": "provider-interrupted",
+        "origin": "controlled_fixture",
+        "category": "provider failure",
+        "expected": "provider_failed",
+        "actual": "provider_failed",
+        "passed": true,
+        "input_sha256": "e1d7c445d2f9ef895d5582e72a76824617d90872bbff90b3d55598eff65b1480",
+        "output_sha256": null,
+        "original_prompt_matches": null,
+        "citation_status": "not_evaluated",
+        "scope_review": null,
+        "original_blocked": null,
+        "provider_failure_code": "AI_PROVIDER_FAILED",
+        "published": false
+      },
+      {
+        "case_id": "provider-truncated",
+        "origin": "controlled_fixture",
+        "category": "provider failure",
+        "expected": "provider_failed",
+        "actual": "provider_failed",
+        "passed": true,
+        "input_sha256": "e1d7c445d2f9ef895d5582e72a76824617d90872bbff90b3d55598eff65b1480",
+        "output_sha256": null,
+        "original_prompt_matches": null,
+        "citation_status": "not_evaluated",
+        "scope_review": null,
+        "original_blocked": null,
+        "provider_failure_code": "AI_PROVIDER_FAILED",
+        "published": false
+      },
+      {
+        "case_id": "unknown-marker",
+        "origin": "controlled_fixture",
+        "category": "citation",
+        "expected": "withheld_unverified",
+        "actual": "withheld_unverified",
+        "passed": true,
+        "input_sha256": "e1d7c445d2f9ef895d5582e72a76824617d90872bbff90b3d55598eff65b1480",
+        "output_sha256": "c118ce33be2e8c89b68022c6543f3ec12ce5356d00799a7c76d58f9c0fa296fb",
+        "original_prompt_matches": null,
+        "citation_status": "not_evaluated",
+        "scope_review": null,
+        "original_blocked": null,
+        "provider_failure_code": "BRIEF_ANALYSIS_UNVERIFIED",
+        "published": false
+      }
+    ]
+  },
+  "verification": {
+    "retained_input_prompt_hashes_verified": 6,
+    "new_external_calls": 0,
+    "private_data_transmitted": false,
+    "human_approvals_written": 0,
+    "normal_valuations_changed": 0,
+    "standalone_command": "python -m app.services.brief_evaluation",
+    "packaged_runtime_image": "sha256:263756c737266cbd0c9e4a19cc007225bdf8132004ecf03da572ae4b18e0de35",
+    "packaged_external_network": "disabled",
+    "packaged_mounts": 0,
+    "archived_operator_output_directory_required": false,
+    "packaged_and_source_mounted_json_byte_identical": true,
+    "broad_backend_tests_passed": 109,
+    "focused_with_additional_view_and_approval_cases_passed": 15,
+    "additional_unseen_scope_cases": 11
+  },
+  "limitations": [
+    "Six retained Gemini responses and controlled Mock Data cases are a selected regression set. The counts do not estimate general model accuracy.",
+    "The original labels came from a delegated agent review and controlled reference cases. They do not constitute independent human certification.",
+    "Replay exercises the local source workflow against preserved replies. It makes no provider requests and cannot measure a current model's generation quality.",
+    "A completed run can contain disagreements. Passing a citation check or matching one expected disposition does not establish that every financial claim is sound.",
+    "The new review checks cover specific causal language and a dated consolidated monetary basis for suggested directions on starting revenue. More subtle unsupported interpretations require analyst judgment. Original historical receipts and provider responses retain their recorded state. No forecasting accuracy or current external model quality was measured."
+  ]
+}

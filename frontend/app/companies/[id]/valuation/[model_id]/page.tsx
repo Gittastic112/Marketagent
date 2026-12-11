@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import {ModelResearchWorkspace} from "@/components/valuation/model-research-workspace";
 import Link from "next/link";
 import type { Company, DcfAssumptionSet, ValuationCompanyContext, ValuationModel } from "@/lib/api";
 import { serverFetchApi, serverFetchApiResponse } from "@/lib/server-api";
@@ -78,6 +79,8 @@ export default async function ValuationModelDetailPage(props: { params: Promise<
       </Panel>
       <ValuationVersionHistory companyId={companyId} modelId={modelId} versions={assumptions}
         selectedId={latestAssumptionSet?.id} receipts={receiptsResult.status === "fulfilled" ? receiptsResult.value : null} />
+      {latestAssumptionSet && <ModelResearchWorkspace model={model} version={latestAssumptionSet}
+        receipt={receiptsResult.status === "fulfilled" ? receiptsResult.value.find(row => row.assumption_set_id === latestAssumptionSet.id) : undefined}/>}
       {historical && <p role="status">Viewing historical version #{latestAssumptionSet?.id}. <Link href={`/companies/${companyId}/valuation/${modelId}`}>Return to latest version</Link></p>}
 
       {assumptionsRes?.meta ? (
@@ -118,6 +121,7 @@ export default async function ValuationModelDetailPage(props: { params: Promise<
           companyId={companyId}
           latestAssumptionSet={latestAssumptionSet}
           valuationContext={context}
+          versionReceipt={receiptsResult.status === "fulfilled" ? receiptsResult.value.find(row => row.assumption_set_id === latestAssumptionSet?.id) : undefined}
           readOnly={historical}
         />
       ) : null}

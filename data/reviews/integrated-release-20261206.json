@@ -1,0 +1,43 @@
+{
+  "verified_at_utc": "2026-12-06T23:36:18.228Z",
+  "status": "Superseded pre-advisory candidate; release activation on hold. See the dated security findings.",
+  "scope": "Integrated M08 research and M09 accessibility changes. This staged receipt does not assert installation.",
+  "backend": {
+    "tag": "market-intelligence-review-backend:20261206-research-review-af481c9fd2f0",
+    "id": "sha256:bd4f44c89f6186c3ee91100b2bf57026d4203b3c577cadea30ac33d00d4bed13",
+    "rollback_tag": "market-intelligence-review-backend:20261206-portfolio-reconciliation-dc7eeda900f1",
+    "rollback_id": "sha256:8eef1799ef4babd6e1405bc7c8a18868fb44649ac0232cce585335bea3b4cee5",
+    "source_manifest_sha256": "af481c9fd2f0daa6efbc23d0ca94858e7af56f84ea5fc2c96ae140b5cc914244"
+  },
+  "frontend": {
+    "tag": "market-intelligence-review-frontend:20261206-integrated-local-448707cf6cfa",
+    "id": "sha256:b5934f040a6dfadf9f98bd3ae9b85e0e21818da6344d85b3d2f8cd38353e3035",
+    "rollback_tag": "market-intelligence-review-frontend:20261206-portfolio-reconciliation-50b1d9ae0bf3",
+    "rollback_id": "sha256:39a4bf06c1d067489d4c96dc89eb4a5a2c30ad48292205c590e87c219fe3d8fe",
+    "source_manifest_sha256": "448707cf6cfae98fd1d881a7ce3197cc4604bf139ab429d2f83d4b5e76005307",
+    "source_files": 416
+  },
+  "selector_sha256": "2330ff7cbc067cf15fee09656c46d8757b7d84c66f86227d70e71e10c8d89a24",
+  "rollback_selector_sha256": "773e0318bd0daed96afb284436c9c5f894fdf03432373777942c3ae9857bb2ff",
+  "guard_sha256": "7b4f741eb652f3521edc4a15e51043b8b0172dd2c1fc144afa5b81ea39f44630",
+  "source_performance_receipt": "data/reviews/integrated-source-performance-20261206.json",
+  "checks": {
+    "installed_read_only_preflight": "Preflight passed. Staged selectors, candidate source manifest, running role identities, readiness, database, owner, four issuers and the 15-minute idle window verified. Active selection was not read.",
+    "tampered_staged_selector": "A staged selector does not match its release fingerprint.",
+    "created_role_recovery": "Exact guard functions rejected a wrong pin without starting any of the three Created roles. With the correct pins, existing frontend and workers started by immutable ID, both healthy roles became ready, all four retained the same IDs with zero restarts, and a repeated recovery made zero starts.",
+    "recovery_rehearsal_scope": "Four network-disabled scratch containers using the exact pinned application images, synthetic role commands and short health checks. The guard functions first validated every identity and expected pin. The live preflight independently validated the production loopback bindings and installed role identities.",
+    "database_recreation": "The switch targets only backend, frontend and both workers. Final verification compares the PostgreSQL container ID and validates the database mount, schema, volume, workers and readiness.",
+    "installed_publication": "The verification did not activate either selector or make an external deployment.",
+    "frontend_source": "433 frontend tests passed on the final corrected sources; production build and TypeScript passed."
+  },
+  "operator_command": "bash output/milestones/integrated-local-release-20261206/activate.command --apply",
+  "rollback_command": "bash output/milestones/integrated-local-release-20261206/activate.command --rollback",
+  "installed_data_preservation": {
+    "baseline_and_postactivation": "data/reviews/integrated-installed-preservation-20261206.json",
+    "operator_checker_sha256": "80f6b88f8fed4c87e1a985a7ceb0b73e28ead0ad1a50f070dda4f35b31efeb1e",
+    "preactivation_guard": "Running --verify against the previous release rejected the request before sampling or changing the post-activation record."
+  },
+  "security": "data/reviews/integrated-security-20261206.json",
+  "previous_guard_sha256": "a78e9a428de41d1e817a815c4b19176f0b7b4e68e35ed80bbf46f700f8f175d5",
+  "superseded_by": "data/reviews/integrated-repaired-release-20261206.json"
+}

@@ -121,6 +121,8 @@ or overwrite saved models. Financial promotion checks source identity, scope,
 units, and concurrent versions. Normalization uses explicit compatible inputs;
 missing values do not become zero.
 
+The dated financial comparison resolves the exact issuer, metric and period at the historical cutoff. It evaluates each supplied scenario amount against a separate knowledge date and returns both results in one read-only response. The draft and model services continue to own preview and confirmed writes. [Comparison contract](reference/api-map.md) · [Evidence and forecasting design](roadmaps/financial-automation.md)
+
 External AI requires both the feature's current disclosure acknowledgement and
 an append-only owner/provider/action permission. The executor checks immediately
 before each send and records the permitting decision. New schemas or migrations
@@ -174,6 +176,4 @@ optimistic conflicts and UUID retry receipts. Preview/history reads do not write
 The date is a research label, not a historical market-data reconstruction.
 The review queue projects bounded scalar queries over existing sources and owned
 research; optional portfolio filtering uses current declared holdings. It creates
-no parallel task store and performs no provider/AI calls. Wider period identities,
-dated draft proposals and remaining queue scope stay in the
-[workspace plan](roadmaps/research-workspace-plan.md#data-and-backend-design).
+no parallel task store and performs no provider/AI calls. First-model proposals bind eligible consolidated annual revenue and net income to explicit filing revisions. Wider period identities, additional mappings and queue coverage remain open. [First-model implementation](../backend/app/services/first_valuation.py) · [Workspace gaps](limitations.md#workspace-follow-up)

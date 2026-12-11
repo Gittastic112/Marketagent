@@ -1,0 +1,46 @@
+name: market-intelligence-review-20261112-financial-history
+services:
+  postgres:
+    image: "market-intelligence-review-postgres:20261206-integrated-repaired-0f9612659940"
+  backend:
+    image: "market-intelligence-review-backend:20261206-integrated-repaired-445fd98e9977"
+    environment:
+      VALUATION_REFRESH_ENABLED: "true"
+      VALUATION_REFRESH_OWNER_ID: "local-user"
+    build:
+      args:
+        INSTALL_RESEARCH_ADAPTERS: "true"
+        INSTALL_TABLE_ADAPTERS: "true"
+  frontend:
+    image: "market-intelligence-review-frontend:20261207-integrated-contrast-c6b0afb251fc"
+  scheduler:
+    image: "market-intelligence-review-backend:20261206-integrated-repaired-445fd98e9977"
+    build:
+      args:
+        INSTALL_RESEARCH_ADAPTERS: "true"
+        INSTALL_TABLE_ADAPTERS: "true"
+  source_scheduler:
+    restart: unless-stopped
+    image: "market-intelligence-review-backend:20261206-integrated-repaired-445fd98e9977"
+    environment:
+      VALUATION_REFRESH_ENABLED: "true"
+      VALUATION_REFRESH_OWNER_ID: "local-user"
+    build:
+      args:
+        INSTALL_RESEARCH_ADAPTERS: "true"
+        INSTALL_TABLE_ADAPTERS: "true"
+  pgadmin:
+    image: "dpage/pgadmin4@sha256:8a68677a97b8c8d1427dc915672a26d2c4a04376916a68256f53d669d6171be7"
+    volumes:
+      - preserved_pgadmin_data:/var/lib/pgadmin
+networks:
+  default:
+    external: true
+    name: "market-intelligence-md-filescopy_default"
+volumes:
+  marketintel_postgres_data:
+    external: true
+    name: "market-intelligence-md-filescopy_marketintel_postgres_data"
+  preserved_pgadmin_data:
+    external: true
+    name: "bb0769eb2d4134fd84a56d8b844c24999afcd8abe0133a329c2ad674d42a0882"

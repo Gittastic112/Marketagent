@@ -2,7 +2,7 @@
 
 Design began November 13, 2026. P0, P1 and the first explicit draft/source actions were verified, followed by [ten bounded P2 through P5 improvements](../../data/reviews/research-workspace-ten-sets-20261114.json). The [returned-review repairs](../limitations.md#returned-code-review) subsequently shipped. The installed Today layout and company price chart below reflect the user's later design choices.
 
-Dated source proposals, first-model confirmation and decisions on pinned prices are implemented. Wider period identity, issuer completeness and actual-use acceptance remain open. [Product priorities](product-roadmap.md#immediate-delivery-order)
+Dated source proposals, first-model confirmation and decisions on pinned prices are implemented. The user accepted the four-company demo. The expansion candidate qualified reviewed interim periods, named lists, version-specific workspace recovery and historical memo editions. Issuer coverage follows the dated evidence in the [qualification record](../../data/reviews/research-workspace-qualification-20261207.json). The five-day research study follows the full product build. [Product priorities](product-roadmap.md#immediate-delivery-order)
 
 ## Read this plan
 
@@ -12,7 +12,7 @@ Dated source proposals, first-model confirmation and decisions on pinned prices 
 - [Connected workflows](#connected-workflows): how research becomes a reviewed model update.
 - [Data and backend design](#data-and-backend-design): identity, dates, contracts and safe writes.
 - [Interface rules](#interface-rules): presentation, accessibility and recovery.
-- [Delivery sequence](#delivery-sequence): ordered, bounded implementation packages.
+- [Workspace packages](#delivery-sequence) map screen and workflow designs to release gates.
 - [Acceptance matrix](#acceptance-matrix): evidence required to call the work done.
 - [Storage and operating discipline](#storage-and-operating-discipline): essential retention.
 - [Managing the work](#managing-the-work): status, decisions, handoffs and change control.
@@ -579,9 +579,11 @@ region; the whole page must not overflow. Mobile prioritises identity, status an
 next action before advanced tables. Reuse existing accessible navigation/form
 patterns rather than introducing a second component system.
 
-## Delivery sequence
+<a id="delivery-sequence"></a>
 
-Statuses below describe this programme, not earlier app implementation.
+## Workspace packages
+
+P0–P7 identify related designs and their technical dependencies. Use them inside the active [roadmap section](product-roadmap.md#immediate-delivery-order).
 **P0 is Verified; P1 and P2.1/P2.2 are Verified and Installed** on November 13.
 The November 14 receipt records ten further bounded P2-P5 slices. Package completion
 is not inferred from those slices; the [limitation ledger](../limitations.md#workspace-follow-up)
@@ -612,12 +614,9 @@ The analyst selects the dated financial revisions used in a first-model proposal
 | P4 | Today review queue and thesis/source/model handoffs | P1/P3 contracts | M08/M09 workflow and interpretation boundaries |
 | P5 | Portfolio research linkage and secondary feature placement | P1/P4 | M07 existing example basis, M09 navigation |
 | P6 | Bounded refresh reliability, targeted contract generation and measured performance | Stable P2-P4 contracts | M04 follow-up plus M09/M10 operating evidence |
-| P7 | Installed end-to-end verification, actual research-use record and acceptance | Applicable prior packages | Existing M09/M10 gates |
+| P7 | Installed end-to-end verification and scoped release acceptance | Applicable prior packages | Existing M09/M10 gates |
 
-P1 can improve usability without waiting for an unavailable company disclosure.
-P2 correctness guards should precede any expansion of quarterly ingestion. Open
-facts remain visible; they do not justify marking M05/M06 complete. Package order
-does not change the milestone denominator or waive cumulative prerequisites.
+For M05 use P2’s annual identity and evidence rules. M06 consumes P3’s valuation workflow. M07 uses the existing portfolio example. M08 owns its links back into Today and thesis decisions, including relevant P4 and P5 gaps. M09 qualifies changed read paths, contracts, worker recovery and the integrated interface. M10 owns the candidate installation, technical checks and final user acceptance. Wider period support and new automation have a [separate expansion order](product-roadmap.md#source-and-expansion-prerequisites).
 
 ### Commit-sized work within packages
 
@@ -643,7 +642,7 @@ does not change the milestone denominator or waive cumulative prerequisites.
 | P6.1 | Worker status and bounded transient retry | Retry classifications, limits, interruption/restart, cancellation and duplicate-import tests |
 | P6.2 | One-domain contract pilot and read-path optimisation | Contract compatibility, source/type checks, query budgets and measured before/after timings |
 | P7.1 | Scoped installation and integrated browser checks | Correct image identity, local ports, readiness, old records/versions preserved and resource check |
-| P7.2 | Actual research-use and final acceptance | User-reported dated sessions/failures; automated tests never count as use days |
+| P7.2 | Scoped local release acceptance | Verify technical recovery and record user sign-off. Personal research sessions are tracked in the [post-build study](product-roadmap.md#after-the-full-product-is-built). |
 
 Do not bundle all P1-P7 work into a single change. A task may split when it affects
 multiple trust boundaries. Before a package touches more than ten files, explain
@@ -687,8 +686,7 @@ records or unauthorised disposable databases are introduced to close a gate.
   the change. Verification matches the actual mutation scope.
 - The installed app passes the affected browser flows and the applicable runbook
   checks. Compilation is not browser proof; fixture proof is not real-data acceptance.
-- Actual research-use evidence is recorded by the user under the existing
-  five-business-day gate. No dates or observations are invented by the agent.
+- After the full product build, record dated research sessions in the [five-business-day study](product-roadmap.md#after-the-full-product-is-built).
 
 Useful measurable UX targets for implementation: one source-detail action from a
 financial row; one resume action from a model list; no primary task hidden below
@@ -730,7 +728,7 @@ For this programme:
 
 Use Planned -> In progress -> Verified -> Installed for software packages. Use
 Blocked only with a specific unresolved dependency and a next action. Accepted
-belongs to the milestone tracker and the user's actual-use/final gates. A source
+belongs to the milestone tracker and requires final user acceptance. A source
 gap can remain open while a UI package is correctly installed.
 
 At package completion, record its task IDs, changed owners, verified source/image
@@ -743,8 +741,8 @@ Do not create a new full handoff, duplicate plan and database dump for every tas
 
 | Owner | Update when |
 |---|---|
-| This plan | Target design, task sequence or design decisions change |
-| [Roadmap](product-roadmap.md) | Product priorities change |
+| This plan | Target designs, technical dependencies or workflow acceptance cases change |
+| [Roadmap](product-roadmap.md) | Section order, scope or exit criteria change |
 | [Limitations](../limitations.md) | A gap is discovered, resolved or changes scope |
 | [Current State](../current-state.md) | Behavior is verified or installed, with dated evidence |
 | [Feature register](feature-register.md) | A capability changes between built/partial/experimental/unavailable |
@@ -785,7 +783,7 @@ a question for the user. Identify the exact missing source or decision first.
 
 ## Next implementation session
 
-Start with the [current handoff](../HANDOFF.md#next-work). When extending the financial source map, cover both an accepted revision and one that must be held. Verify its economic definition, currency, period and publication date before applying it to a draft. Use the [execution runbook](../execution-runbook.md) for the affected layers.
+Follow the [current handoff](../HANDOFF.md#next-work) for the expansion release and the [post-build study](product-roadmap.md#after-the-full-product-is-built) for actual research use. Source coverage, dated examples and release boundaries are recorded in the [roadmap](product-roadmap.md#source-and-expansion-prerequisites).
 
 ### Optional review suggestions
 
@@ -796,8 +794,8 @@ new completion claims. They do not precede preservation and correctness repairs.
 |---|---|
 | P2/P3 | Preserve unrelated Financials filters and show promotion blockers before submission. Prefer editable growth-year rows with advanced JSON; explain direct versus derived WACC without changing saved rates |
 | P4 | Carry selected thesis/evidence/model context into decisions and review status into research prompts. Support a truthful no-relevant-findings result for private sources |
-| P6 / R8 proof | Add a two-worker/two-schedule PostgreSQL claim case; no duplicate-work incident is asserted. Worker verification remains distinct from actual-use acceptance |
+| P6 / R8 proof | Add a two-worker/two-schedule PostgreSQL claim case; no duplicate-work incident is asserted. Record the technical verification at M10 |
 | R6 UI repair | Distinguish deterministic invalid input from an uncertain write result; preserve edits and show an appropriate retry/recovery action |
 
 The narrow missing-share and blanket-backup documentation inconsistencies were
-corrected during intake. Shipped software repairs and their residual limits are recorded in the [review ledger](../limitations.md#returned-code-review). Financial evidence and actual use have separate acceptance gates.
+corrected during intake. Shipped software repairs and their residual limits are recorded in the [review ledger](../limitations.md#returned-code-review). The [post-build study](product-roadmap.md#after-the-full-product-is-built) records actual use.

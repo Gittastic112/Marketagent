@@ -1,0 +1,217 @@
+{
+  "checked_at_utc": "2026-12-10T23:08:38.595680+00:00",
+  "operation": "One signed-in manual valuation-source refresh for Alphabet (company 16). Follow-up checks used the installed review-queue service and a read-only PostgreSQL transaction.",
+  "parent": {
+    "id": 346,
+    "status": "partial_success",
+    "started_at_utc": "2026-12-10T23:07:21.721541+00:00",
+    "finished_at_utc": "2026-12-10T23:07:29.663218+00:00",
+    "target_companies": [
+      {
+        "company_id": 16,
+        "ticker": "GOOGL"
+      }
+    ],
+    "counts": {
+      "fetched_count": 1,
+      "created_count": 1,
+      "skipped_duplicate_count": 0,
+      "error_count": 1
+    },
+    "steps": [
+      {
+        "name": "FRED DGS10",
+        "status": "success"
+      },
+      {
+        "name": "FRED NFCI",
+        "status": "partial_success"
+      },
+      {
+        "name": "SEC annual filings",
+        "status": "success"
+      },
+      {
+        "name": "SEC annual facts",
+        "status": "success"
+      },
+      {
+        "name": "Prices",
+        "status": "success"
+      },
+      {
+        "name": "Draft",
+        "status": "success"
+      }
+    ]
+  },
+  "children": [
+    {
+      "id": 347,
+      "run_type": "fred_ingestion",
+      "provider_or_series": "DGS10",
+      "status": "success",
+      "fetched_count": 100,
+      "created_count": 1,
+      "skipped_duplicate_count": 95,
+      "error_count": 0,
+      "skipped_missing_count": 4
+    },
+    {
+      "id": 348,
+      "run_type": "fred_ingestion",
+      "provider_or_series": "NFCI",
+      "status": "partial_success",
+      "fetched_count": 100,
+      "created_count": 0,
+      "skipped_duplicate_count": 8,
+      "error_count": 92
+    },
+    {
+      "id": 349,
+      "run_type": "sec_filing_ingestion",
+      "provider_or_series": "SEC submissions",
+      "status": "success",
+      "fetched_count": 3,
+      "created_count": 0,
+      "skipped_duplicate_count": 3,
+      "error_count": 0
+    },
+    {
+      "id": 350,
+      "run_type": "sec_xbrl_extraction",
+      "provider_or_series": "SEC companyfacts",
+      "status": "success",
+      "fetched_count": 120,
+      "created_count": 0,
+      "skipped_duplicate_count": 120,
+      "error_count": 0
+    },
+    {
+      "id": 351,
+      "run_type": "market_data_ingestion",
+      "provider_or_series": "yfinance_personal",
+      "status": "completed",
+      "fetched_count": 6,
+      "created_count": 0,
+      "skipped_duplicate_count": 6,
+      "error_count": 0
+    }
+  ],
+  "companyfacts": {
+    "original_child": {
+      "id": 342,
+      "parent_id": 329,
+      "status": "failed",
+      "errors": 1,
+      "parent_status_after_retry": "partial_success",
+      "parent_error_count_after_retry": 2
+    },
+    "standalone_retry": {
+      "id": 345,
+      "status": "success",
+      "duplicates": 120,
+      "owner_or_parent_recorded": false
+    },
+    "matching_owned_child": 350,
+    "matches_original_owner_and_child_context": true,
+    "retained_raw_document_id": 63,
+    "recomputed_original_sha256": "208020a8b9f4e36d2193b73fd8a908e5f8f5a49b1d140b65fa9092dc5bff7c8d",
+    "matches_child_pin": true,
+    "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+    "selected_fiscal_years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "prices": {
+    "market_price_id": 3873,
+    "quote_source_date": null,
+    "history_count": 5,
+    "history_first_date": "2026-12-03",
+    "history_last_date": "2026-12-09"
+  },
+  "nfci": {
+    "child": 348,
+    "complete_revision_pairs": 92,
+    "identical_to_children": [
+      316,
+      331
+    ],
+    "added_pairs": 0,
+    "removed_pairs": 0,
+    "ascending_pair_sha256": "b515567c7fd0be12946ccea83858c28cb7cb4394fae8561c0430f81637c43161",
+    "prior_alfred_verification": "data/reviews/nfci-vintage-reconciliation-20261210.json",
+    "disposition": "Every reported value pair matches the original vintage reconciliation. The retained values require a review decision before any changes. No new official-vintage request was needed for this comparison."
+  },
+  "review_queue": {
+    "state": "waiting_for_source",
+    "sample_portfolio_id": 2,
+    "alphabet_waiting_ids_before_refresh": [
+      342
+    ],
+    "alphabet_waiting_ids_after_refresh": [],
+    "all_sample_holdings_waiting_ids_after_refresh": [],
+    "all_workspace_waiting_after_refresh": [
+      {
+        "id": 348,
+        "series": "NFCI",
+        "status": "partial_success",
+        "revision_count": 92
+      },
+      {
+        "id": 331,
+        "series": "NFCI",
+        "status": "partial_success",
+        "revision_count": 92
+      },
+      {
+        "id": 316,
+        "series": "NFCI",
+        "status": "partial_success",
+        "revision_count": 92
+      },
+      {
+        "id": 300,
+        "series": "NFCI",
+        "status": "partial_success",
+        "revision_count": 89,
+        "count_basis": "Run 300 recorded 89 errors. The December 7 independent comparison reconstructed the 89 differences before the child receipts recorded detailed pairs."
+      }
+    ],
+    "separate_december_7_vintage_verification": "data/reviews/nfci-vintage-reconciliation-20261207.json",
+    "interpretation": "Every remaining source action is a shared-series NFCI partial attempt with retained revision conflicts. They remain distinct dated processing records and have no later fully successful matching source attempt."
+  },
+  "alphabet_effects_since_run_start": {
+    "candidates_created": 0,
+    "candidates_updated": 0,
+    "reviewed_period_revisions_recorded": 0,
+    "saved_models_created_or_updated": 0,
+    "saved_assumption_sets_created_or_updated": 0,
+    "draft": {
+      "id": 17,
+      "status": "draft",
+      "promoted_model_id": null,
+      "created_at_utc": "2026-12-07T18:43:05.670773+00:00",
+      "updated_at_utc": "2026-12-10T23:07:29.653599+00:00"
+    },
+    "meaning": "The parent counted one refreshed draft. The draft already existed and was not promoted."
+  },
+  "example_portfolio": {
+    "verified_by": "Coordinator using the installed check_example_portfolio_reconciliation in a repeatable-read, read-only transaction after refresh 346",
+    "checked_at_utc": "2026-12-10T23:08:26.545503Z",
+    "passed": 870,
+    "total": 870,
+    "snapshot_ids_with_unchanged_whole_row_sha256": [
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "compare_to": "data/reviews/passage-search-installed-20261210.json#portfolio.full_row_hashes"
+  }
+}

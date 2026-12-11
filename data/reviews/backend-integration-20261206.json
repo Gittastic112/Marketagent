@@ -1,0 +1,164 @@
+{
+  "review_date": "2026-12-06",
+  "status": "Passed across the full source, PostgreSQL, adapter and focused retry runs.",
+  "scope": "Backend integration, optional adapters and isolated PostgreSQL qualification for the M09 release rehearsal.",
+  "inputs": {
+    "classification": "Mock Data for integrated backend failure, concurrency, migration and source-boundary fixtures; actual optional library execution where labeled.",
+    "runtime_network": "No outbound network in source and adapter runs. PostgreSQL integration used its isolated internal network.",
+    "price_receipts": "Review the separate example-portfolio-reconciliation-20261206.json receipt for the independently verified installed Friday prices and portfolio snapshots.",
+    "first_unattended_weekday": "This deterministic offline rehearsal does not exercise scheduled live providers on the installed four-company Monday run."
+  },
+  "images": {
+    "source_test": "sha256:68c98ecd57186b0a5ec07af2a2901513b0ed494273dae7967c076c703728c993",
+    "original_backend": "sha256:bd4f44c89f6186c3ee91100b2bf57026d4203b3c577cadea30ac33d00d4bed13",
+    "corrected_backend": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee"
+  },
+  "coverage": {
+    "original_collected": 2468,
+    "default_passed_first_attempt": 2419,
+    "default_passed_on_targeted_retry": 1,
+    "postgresql_specific": 31,
+    "optional_specific": 17,
+    "new_joined_recovery_case": 1,
+    "new_marker_version_cases": 2,
+    "final_collection_count": 2471,
+    "qualification": "The 48 default-profile skips were exercised by the actual PostgreSQL or optional-library profiles. Profile totals overlap and must not be added as unique cases. The only changed runtime Python module received focused coverage on the corrected image."
+  },
+  "source_suite": {
+    "command": "pytest -q -ra --durations=10 -p no:cacheprovider backend/tests",
+    "passed": 2419,
+    "failed": 1,
+    "skipped": 48,
+    "subtests_passed": 2,
+    "warnings": 49,
+    "elapsed_seconds": 4993.08,
+    "elapsed_context": "Includes time deliberately paused during the browser performance runs and time under concurrent build load on the 3.825 GiB Docker VM.",
+    "skips": {
+      "disposable_postgresql": 31,
+      "optional_adapter_libraries": 17
+    },
+    "first_failure": "backend/tests/test_yfinance_job_limits.py::test_sdk_import_fits_limits_and_os_enforces_cpu_memory_and_output: the bounded SDK import subprocess did not complete in its 15-second wall-clock budget.",
+    "source_collection_note": "The first invocation used python -m pytest with the repository root on sys.path and stopped before collecting the APSEZ fixture module. The documented pytest console entry collected and executed the suite.",
+    "quiet_retry": {
+      "tested_case": "backend/tests/test_yfinance_job_limits.py::test_sdk_import_fits_limits_and_os_enforces_cpu_memory_and_output",
+      "source_image": {
+        "case_seconds": 9.81,
+        "pytest_seconds": 10.11,
+        "exit_code": 0
+      },
+      "corrected_backend_image": {
+        "case_seconds": 7.99,
+        "pytest_seconds": 8.42,
+        "exit_code": 0
+      },
+      "diagnostic_history": "The first targeted reruns still overlapped other release jobs and reached the same 15-second SDK-import timeout on both images. On the reserved VM, the unchanged case passed on both images, including real OS CPU, address-space and output-size enforcement. The final focused command used --noconftest because this case requires only pytest's tmp_path fixture.",
+      "thresholds": {
+        "sdk_import_test_seconds": 15,
+        "production_worker_wall_seconds": 45,
+        "production_worker_cpu_seconds": 10
+      }
+    }
+  },
+  "application_coverage": {
+    "original_baked_python_files_matching_original_checkout": 489,
+    "final_baked_python_files_matching_final_checkout": 489,
+    "unchanged_python_files": 488,
+    "added": 0,
+    "removed": 0,
+    "app_python_files_per_image": 399,
+    "app_python_files_identical": 398,
+    "only_changed_python_path": "backend/app/providers/extraction/jobs.py",
+    "original_path_sha256": "a6fb1cb5954bcdf1fa386aec0afa7eacca3ebaaff158d666ce38e18a495a1522",
+    "final_path_sha256": "f7a79e5a29dbca90a370acb106e6ab99511dbe3d87ef78dad2b8c6df185defcb",
+    "original_python_manifest_sha256": "44d7b3450791b73df354a2f099824675e31c289f3853dd05016d1105d8e635b1",
+    "final_python_manifest_sha256": "ca9aec05f24bd1f5acbbab4a226d24466bbacab36d4a41b655184db76f6e4b0a",
+    "final_changed_source_qualification": "The corrected immutable adapter job exercises every extraction test, including test_marker_enforces_reviewed_filelock_floor for the previously admitted version and the corrected minimum."
+  },
+  "postgresql": {
+    "test_files": [
+      "backend/tests/integration/test_ingestion_postgres.py",
+      "backend/tests/integration/test_legacy_preservation_postgres.py"
+    ],
+    "passed": 31,
+    "failed": 0,
+    "warnings": 3,
+    "elapsed_seconds": 244.42,
+    "evidence": [
+      "The pre-existing disposable E2E database was on an internal Docker network. The tests allocated distinct randomly named schemas.",
+      "The real PostgreSQL advisory lock rejected an overlapping worker. Once released, a replacement cycle marked both interrupted parent and child attempts failed with finish times.",
+      "The concurrent four-company scheduler test allowed exactly one scheduled financial receipt. Tests exercised source deduplication, immutable valuation versions, daily brief worker ownership and preservation of populated predecessor rows."
+    ]
+  },
+  "original_optional_adapters": {
+    "test_paths": [
+      "backend/tests/adapters_market",
+      "backend/tests/adapters_sources",
+      "backend/tests/adapters_research"
+    ],
+    "initial_passed": 138,
+    "initial_failed": 2,
+    "initial_subtests_passed": 2,
+    "initial_warnings": 215,
+    "initial_elapsed_seconds": 440.24,
+    "initial_findings": [
+      "The direct in-process EdgarTools fixture attempted to create its default cache inside the read-only app-user home.",
+      "The SEC facts API returned the expected bounded-worker error after a 60-second timeout during concurrent release verification."
+    ],
+    "retry": {
+      "passed": 2,
+      "failed": 0,
+      "elapsed_seconds": 12.84,
+      "parser_call_seconds": 4.13,
+      "sec_review_api_call_seconds": 7.96,
+      "changes": "Pointed the direct fixture's EDGAR_LOCAL_DATA_DIR inside the runner's private tmpfs and ran the two failed cases alone on the original backend image. Network access remained disabled. The bounded child still set its own private cache and enforced the original 60-second hard limit."
+    }
+  },
+  "corrected_optional_adapters_and_recovery": {
+    "image": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee",
+    "paths": [
+      "backend/tests/test_valuation_source_refresh.py::test_queued_refresh_recovers_from_worker_stop_and_provider_timeout",
+      "backend/tests/adapters_sources",
+      "backend/tests/adapters_market",
+      "backend/tests/adapters_research"
+    ],
+    "passed": 143,
+    "failed": 0,
+    "skipped": 0,
+    "subtests_passed": 2,
+    "warnings": 215,
+    "elapsed_seconds": 319.72,
+    "qualification": "The release application files and installed adapter libraries ran in the immutable image. The isolated QA runner mounted pytest and test fixtures read-only, used private writable scratch and disabled the network."
+  },
+  "adverse_cases": [
+    {
+      "case": "backend/tests/integration/test_ingestion_postgres.py::test_worker_lock_prevents_overlap_then_recovers_interrupted_children",
+      "environment": "Disposable PostgreSQL with Mock Data",
+      "coverage": "A held advisory lock prevents concurrent work. On release, the replacement worker closes both the interrupted parent and child as failed and gives both a finish time."
+    },
+    {
+      "case": "backend/tests/integration/test_ingestion_postgres.py::test_two_due_financial_workers_create_one_scheduled_receipt",
+      "environment": "Disposable PostgreSQL with Mock Data",
+      "coverage": "Two due worker cycles compete on PostgreSQL. One scheduled receipt wins for the same configured owner/day."
+    },
+    {
+      "case": "backend/tests/adapters_research/test_receipts.py::test_missing_adapter_is_failure_receipt_not_mock_success",
+      "environment": "Baked release API with a simulated missing optional dependency",
+      "coverage": "The authenticated research API reports an unavailable optional dependency and records its failure."
+    },
+    {
+      "case": "backend/tests/test_sec_ingestion_compatibility.py::test_sec_failure_is_audited_sanitized_and_never_success",
+      "environment": "Source suite with injected Mock Data upstream exception",
+      "coverage": "The normal and legacy SEC extraction APIs return 502 and a durable finished failure with zero financial candidates. Raw provider details stay out of the response, log and failure record."
+    },
+    {
+      "case": "backend/tests/test_valuation_source_refresh.py::test_queued_refresh_recovers_from_worker_stop_and_provider_timeout",
+      "environment": "Baked release backend with isolated Mock Data source boundaries and test identity",
+      "coverage": "The owned company API queues three explicit attempts. A simulated worker exit leaves an interrupted SEC child. A restarted cycle closes the attempt. A subsequent provider timeout records a sanitized, retryable price failure and zero prices. An explicit third run stores a quote and close, recovers the latest status, and leaves both prior API receipts intact.",
+      "original_image_result": {
+        "passed": 1,
+        "elapsed_seconds": 20.97
+      }
+    }
+  ],
+  "runner_cleanup": "The full source and corrected adapter containers remained active after pytest printed the complete reports and final assertion totals. The operator stopped these two disposable runners to release VM resources. Both container processes returned 137 in teardown. The independent final SDK reruns exited 0 normally."
+}

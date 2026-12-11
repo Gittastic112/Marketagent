@@ -77,8 +77,8 @@ def extraction_dependency_conflict(adapter: str, python_executable: str | None =
         parsed = {name: Version(value) for name, value in versions.items()}
     except (InvalidVersion, TypeError):
         return "The Marker dependency versions could not be verified."
-    if parsed["Pillow"] < Version("13.0.0") or parsed["filelock"] < Version("4.2.12"):
-        return "Marker is blocked by the approved dependency floor: Pillow 13.0.0 and filelock 4.2.12 are required."
+    if parsed["Pillow"] < Version("13.0.0") or parsed["filelock"] < Version("4.3.1"):
+        return "Marker requires Pillow 13.0.0 or later and filelock 4.3.1 or later."
     if parsed["marker-pdf"] <= Version("2.2.0") or parsed["surya-ocr"] < Version("0.24.0"):
         return "The published Marker 2.2.0 / Surya 0.23 dependency requirements conflict with the approved Pillow/filelock versions."
     return None

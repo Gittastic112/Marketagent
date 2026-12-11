@@ -3,6 +3,7 @@ import { test } from "node:test";
 
 import type { FinancialExtractionCandidate } from "@/lib/api";
 import {
+  continuedTableReviews,
   eventEvidenceGeometry,
   eventEvidenceHref,
   financialEvidenceGeometry,
@@ -34,6 +35,23 @@ const candidate = {
   source_section: null,
   source_locator_json: null,
 } as FinancialExtractionCandidate;
+
+test("continued statement links require consecutive physical PDF pages", () => {
+  const source = {status: "linked", page: 14, previous_page: 13, period_headers: ["March 31, 2026", 2026],
+    currency: "INR", scale: "thousand", statement_scope: "standalone"};
+  const [review] = continuedTableReviews([source]);
+  assert.equal(review.previousPage, 13);
+  assert.equal(review.unit, "INR thousand");
+  assert.deepEqual(review.headers, ["March 31, 2026"]);
+  assert.equal(continuedTableReviews([{ ...source, previous_page: 2 }])[0].previousPage, null);
+  assert.deepEqual(continuedTableReviews([{ ...source, page: -1 }]), []);
+  const cell = { ...candidate, source_page: 14, source_locator_json: {
+    type: "pdf_table_cell", page: 14, coordinate_system: "top_left_pdf_points", page_width: 500, page_height: 600,
+    cell_bbox: {x0: 20, top: 30, x1: 40, bottom: 50},
+  } };
+  assert.equal(financialEvidenceGeometry(cell)?.boxes[0].label, "Reported cell");
+  assert.equal(financialEvidenceGeometry({...cell, source_locator_json: {...cell.source_locator_json, coordinate_system: "marker_native_points"}}), null);
+});
 
 test("financial evidence separates reviewed facts, calculations, and overrides", () => {
   assert.equal(financialEvidenceClaimType({ ...candidate, review_status: "needs_review", source_locator_json: { claim_type: "Fact" } }), "Source Summary");

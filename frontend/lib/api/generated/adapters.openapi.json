@@ -157,10 +157,30 @@
             ],
             "title": "End Date"
           },
+          "reported_series": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reported Series"
+          },
           "retryable": {
             "default": false,
             "title": "Retryable",
             "type": "boolean"
+          },
+          "scope": {
+            "default": "prices",
+            "enum": [
+              "prices",
+              "actions"
+            ],
+            "title": "Scope",
+            "type": "string"
           },
           "start_date": {
             "anyOf": [
@@ -630,6 +650,57 @@
         "title": "ApiMeta",
         "type": "object"
       },
+      "ApiResponse": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiErrorDetail"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        },
+        "title": "ApiResponse",
+        "type": "object"
+      },
+      "ApiResponse_BriefEvaluationBasis_": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BriefEvaluationBasis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiErrorDetail"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        },
+        "title": "ApiResponse[BriefEvaluationBasis]",
+        "type": "object"
+      },
       "ApiResponse_DataAdapterReceipt_AdapterActionsResult__": {
         "properties": {
           "data": {
@@ -812,6 +883,188 @@
         "title": "ApiResponse[DataAdapterReceipt[SecurityReferenceResult]]",
         "type": "object"
       },
+      "ApiResponse_EvaluationRunRead_": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvaluationRunRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiErrorDetail"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        },
+        "title": "ApiResponse[EvaluationRunRead]",
+        "type": "object"
+      },
+      "ApiResponse_FinancialPeriodHistoryPage_": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FinancialPeriodHistoryPage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiErrorDetail"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        },
+        "title": "ApiResponse[FinancialPeriodHistoryPage]",
+        "type": "object"
+      },
+      "ApiResponse_IdentityHistoryResult_": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IdentityHistoryResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiErrorDetail"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        },
+        "title": "ApiResponse[IdentityHistoryResult]",
+        "type": "object"
+      },
+      "ApiResponse_MarketEvidenceRead_": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MarketEvidenceRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiErrorDetail"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        },
+        "title": "ApiResponse[MarketEvidenceRead]",
+        "type": "object"
+      },
+      "ApiResponse_PassageHit_": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PassageHit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiErrorDetail"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        },
+        "title": "ApiResponse[PassageHit]",
+        "type": "object"
+      },
+      "ApiResponse_PassageSearchRead_": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PassageSearchRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiErrorDetail"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        },
+        "title": "ApiResponse[PassageSearchRead]",
+        "type": "object"
+      },
+      "ApiResponse_PortfolioResearchInputs_": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PortfolioResearchInputs"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiErrorDetail"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        },
+        "title": "ApiResponse[PortfolioResearchInputs]",
+        "type": "object"
+      },
       "ApiResponse_ResearchCapabilities_": {
         "properties": {
           "data": {
@@ -836,6 +1089,84 @@
           }
         },
         "title": "ApiResponse[ResearchCapabilities]",
+        "type": "object"
+      },
+      "ApiResponse_ResearchListPage_": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResearchListPage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiErrorDetail"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        },
+        "title": "ApiResponse[ResearchListPage]",
+        "type": "object"
+      },
+      "ApiResponse_ResearchListRead_": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResearchListRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiErrorDetail"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        },
+        "title": "ApiResponse[ResearchListRead]",
+        "type": "object"
+      },
+      "ApiResponse_ResearchPresetRead_": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResearchPresetRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiErrorDetail"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        },
+        "title": "ApiResponse[ResearchPresetRead]",
         "type": "object"
       },
       "ApiResponse_ResearchRunResult_": {
@@ -888,6 +1219,166 @@
           }
         },
         "title": "ApiResponse[SourceAdapterResult]",
+        "type": "object"
+      },
+      "ApiResponse_SourceJobRead_": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SourceJobRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiErrorDetail"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        },
+        "title": "ApiResponse[SourceJobRead]",
+        "type": "object"
+      },
+      "ApiResponse_SourceWorkerStatus_": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SourceWorkerStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiErrorDetail"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        },
+        "title": "ApiResponse[SourceWorkerStatus]",
+        "type": "object"
+      },
+      "ApiResponse_TranscriptResearchRead_": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TranscriptResearchRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiErrorDetail"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        },
+        "title": "ApiResponse[TranscriptResearchRead]",
+        "type": "object"
+      },
+      "ApiResponse_TranscriptReviewRead_": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TranscriptReviewRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiErrorDetail"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        },
+        "title": "ApiResponse[TranscriptReviewRead]",
+        "type": "object"
+      },
+      "ApiResponse_TranscriptScheduleRead_": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TranscriptScheduleRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiErrorDetail"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        },
+        "title": "ApiResponse[TranscriptScheduleRead]",
+        "type": "object"
+      },
+      "ApiResponse_list_ResearchPresetRead__": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ResearchPresetRead"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiErrorDetail"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        },
+        "title": "ApiResponse[list[ResearchPresetRead]]",
         "type": "object"
       },
       "ApiResponse_list_ResearchRunSummary__": {
@@ -950,6 +1441,196 @@
         "title": "ApiResponse[list[SourceAdapterCapability]]",
         "type": "object"
       },
+      "ApiResponse_list_SourceJobSummary__": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/SourceJobSummary"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ApiErrorDetail"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        },
+        "title": "ApiResponse[list[SourceJobSummary]]",
+        "type": "object"
+      },
+      "BriefEvaluationBasis": {
+        "properties": {
+          "case_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Case Counts",
+            "type": "object"
+          },
+          "label_receipt": {
+            "title": "Label Receipt",
+            "type": "string"
+          },
+          "label_receipt_sha256": {
+            "title": "Label Receipt Sha256",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "prompt_version": {
+            "title": "Prompt Version",
+            "type": "string"
+          },
+          "suite_sha256": {
+            "title": "Suite Sha256",
+            "type": "string"
+          },
+          "suite_version": {
+            "title": "Suite Version",
+            "type": "string"
+          },
+          "workflow_sha256": {
+            "title": "Workflow Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "suite_version",
+          "prompt_version",
+          "suite_sha256",
+          "workflow_sha256",
+          "case_counts",
+          "label_receipt",
+          "label_receipt_sha256",
+          "limitations"
+        ],
+        "title": "BriefEvaluationBasis",
+        "type": "object"
+      },
+      "BriefEvaluationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_suite_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Expected Suite Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_suite_sha256"
+        ],
+        "title": "BriefEvaluationRequest",
+        "type": "object"
+      },
+      "CalendarExchangeNotice": {
+        "properties": {
+          "closes_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closes At"
+          },
+          "exchange": {
+            "title": "Exchange",
+            "type": "string"
+          },
+          "notice_id": {
+            "title": "Notice Id",
+            "type": "string"
+          },
+          "observed_on": {
+            "format": "date",
+            "title": "Observed On",
+            "type": "string"
+          },
+          "opens_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opens At"
+          },
+          "published_on": {
+            "format": "date",
+            "title": "Published On",
+            "type": "string"
+          },
+          "reviewed_via_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed Via Url"
+          },
+          "session_date": {
+            "format": "date",
+            "title": "Session Date",
+            "type": "string"
+          },
+          "session_scope": {
+            "title": "Session Scope",
+            "type": "string"
+          },
+          "source_url": {
+            "title": "Source Url",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "closed",
+              "scheduled",
+              "times_pending"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "exchange",
+          "session_date",
+          "published_on",
+          "observed_on",
+          "notice_id",
+          "source_url",
+          "status",
+          "session_scope"
+        ],
+        "title": "CalendarExchangeNotice",
+        "type": "object"
+      },
       "CalendarScheduleRequest": {
         "additionalProperties": false,
         "properties": {
@@ -968,6 +1649,18 @@
             "title": "Exchange",
             "type": "string"
           },
+          "observed_as_of": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed As Of"
+          },
           "overrides": {
             "items": {
               "$ref": "#/components/schemas/CalendarSessionOverride"
@@ -975,6 +1668,18 @@
             "maxItems": 100,
             "title": "Overrides",
             "type": "array"
+          },
+          "published_as_of": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published As Of"
           },
           "start_date": {
             "format": "date",
@@ -992,6 +1697,23 @@
       },
       "CalendarScheduleResult": {
         "properties": {
+          "basis": {
+            "default": "library_with_notices",
+            "enum": [
+              "library_with_notices",
+              "dated_notices"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
+          "coverage": {
+            "enum": [
+              "complete",
+              "partial"
+            ],
+            "title": "Coverage",
+            "type": "string"
+          },
           "coverage_end": {
             "format": "date",
             "title": "Coverage End",
@@ -1007,8 +1729,26 @@
             "type": "string"
           },
           "library_version": {
-            "title": "Library Version",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Library Version"
+          },
+          "notice_catalog_version": {
+            "title": "Notice Catalog Version",
             "type": "string"
+          },
+          "notices": {
+            "items": {
+              "$ref": "#/components/schemas/CalendarExchangeNotice"
+            },
+            "title": "Notices",
+            "type": "array"
           },
           "override_hash": {
             "title": "Override Hash",
@@ -1025,6 +1765,14 @@
             "title": "Timezone",
             "type": "string"
           },
+          "unverified_dates": {
+            "items": {
+              "format": "date",
+              "type": "string"
+            },
+            "title": "Unverified Dates",
+            "type": "array"
+          },
           "warnings": {
             "items": {
               "type": "string"
@@ -1040,6 +1788,8 @@
           "coverage_start",
           "coverage_end",
           "override_hash",
+          "notice_catalog_version",
+          "coverage",
           "sessions",
           "warnings"
         ],
@@ -1082,11 +1832,17 @@
             "title": "Opens At",
             "type": "string"
           },
+          "session_scope": {
+            "default": "Cash equity regular session",
+            "title": "Session Scope",
+            "type": "string"
+          },
           "source": {
             "default": "library",
             "enum": [
               "library",
-              "user_source_override"
+              "user_source_override",
+              "exchange_notice"
             ],
             "title": "Source",
             "type": "string"
@@ -1692,6 +2448,279 @@
         "title": "DocumentExtractionRequest",
         "type": "object"
       },
+      "EvaluationRunRead": {
+        "properties": {
+          "completed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "evaluation_type": {
+            "title": "Evaluation Type",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "report_json": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Report Json"
+          },
+          "run_name": {
+            "title": "Run Name",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "run_name",
+          "evaluation_type",
+          "status",
+          "created_at"
+        ],
+        "title": "EvaluationRunRead",
+        "type": "object"
+      },
+      "FinancialPeriodHistoryPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/FinancialPeriodHistoryRead"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_before_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Before Id"
+          }
+        },
+        "required": [
+          "items",
+          "next_before_id"
+        ],
+        "title": "FinancialPeriodHistoryPage",
+        "type": "object"
+      },
+      "FinancialPeriodHistoryRead": {
+        "properties": {
+          "accession": {
+            "title": "Accession",
+            "type": "string"
+          },
+          "accounting_basis": {
+            "title": "Accounting Basis",
+            "type": "string"
+          },
+          "candidate_id": {
+            "title": "Candidate Id",
+            "type": "integer"
+          },
+          "cik": {
+            "title": "Cik",
+            "type": "string"
+          },
+          "claim_type": {
+            "enum": [
+              "Fact",
+              "Mock Data",
+              "User Assumption"
+            ],
+            "title": "Claim Type",
+            "type": "string"
+          },
+          "company_id": {
+            "title": "Company Id",
+            "type": "integer"
+          },
+          "companyfacts_document_id": {
+            "title": "Companyfacts Document Id",
+            "type": "integer"
+          },
+          "consolidation_scope": {
+            "title": "Consolidation Scope",
+            "type": "string"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "duration_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Days"
+          },
+          "end": {
+            "format": "date",
+            "title": "End",
+            "type": "string"
+          },
+          "filing_document_id": {
+            "title": "Filing Document Id",
+            "type": "integer"
+          },
+          "fiscal_quarter": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fiscal Quarter"
+          },
+          "fiscal_year": {
+            "title": "Fiscal Year",
+            "type": "integer"
+          },
+          "form": {
+            "title": "Form",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "metric_code": {
+            "title": "Metric Code",
+            "type": "string"
+          },
+          "period_type": {
+            "enum": [
+              "quarterly",
+              "ytd",
+              "transition",
+              "instant"
+            ],
+            "title": "Period Type",
+            "type": "string"
+          },
+          "published_on": {
+            "format": "date",
+            "title": "Published On",
+            "type": "string"
+          },
+          "raw_document_id": {
+            "title": "Raw Document Id",
+            "type": "integer"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "revision_number": {
+            "title": "Revision Number",
+            "type": "integer"
+          },
+          "source_locator": {
+            "additionalProperties": true,
+            "title": "Source Locator",
+            "type": "object"
+          },
+          "source_url": {
+            "title": "Source Url",
+            "type": "string"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "company_id",
+          "candidate_id",
+          "raw_document_id",
+          "filing_document_id",
+          "companyfacts_document_id",
+          "cik",
+          "metric_code",
+          "value",
+          "unit",
+          "period_type",
+          "fiscal_year",
+          "fiscal_quarter",
+          "start",
+          "end",
+          "duration_days",
+          "accounting_basis",
+          "consolidation_scope",
+          "currency",
+          "accession",
+          "form",
+          "published_on",
+          "recorded_at",
+          "revision_number",
+          "claim_type",
+          "source_url",
+          "source_locator"
+        ],
+        "title": "FinancialPeriodHistoryRead",
+        "type": "object"
+      },
       "FredVintageRequest": {
         "additionalProperties": false,
         "properties": {
@@ -1725,6 +2754,18 @@
             "format": "date",
             "title": "Observation Start",
             "type": "string"
+          },
+          "replay_document_id": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replay Document Id"
           },
           "series_id": {
             "pattern": "^[A-Za-z0-9_.-]{1,80}$",
@@ -1885,6 +2926,237 @@
           "figi"
         ],
         "title": "IdentityCandidate",
+        "type": "object"
+      },
+      "IdentityHistoryRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "announced_effective": {
+            "default": false,
+            "description": "The source explicitly announced the future start date",
+            "title": "Announced Effective",
+            "type": "boolean"
+          },
+          "basis": {
+            "minLength": 1,
+            "title": "Basis",
+            "type": "string"
+          },
+          "fact_id": {
+            "minLength": 1,
+            "title": "Fact Id",
+            "type": "string"
+          },
+          "issuer_id": {
+            "minLength": 1,
+            "title": "Issuer Id",
+            "type": "string"
+          },
+          "issuer_name": {
+            "minLength": 1,
+            "title": "Issuer Name",
+            "type": "string"
+          },
+          "listing_id": {
+            "minLength": 1,
+            "title": "Listing Id",
+            "type": "string"
+          },
+          "mic": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z0-9]{4}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mic"
+          },
+          "observed_on": {
+            "format": "date",
+            "title": "Observed On",
+            "type": "string"
+          },
+          "security_id": {
+            "minLength": 1,
+            "title": "Security Id",
+            "type": "string"
+          },
+          "share_class": {
+            "minLength": 1,
+            "title": "Share Class",
+            "type": "string"
+          },
+          "source_title": {
+            "minLength": 1,
+            "title": "Source Title",
+            "type": "string"
+          },
+          "source_url": {
+            "pattern": "^https://[^/\\s]+/",
+            "title": "Source Url",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "listed",
+              "quoted",
+              "delisted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "ticker": {
+            "minLength": 1,
+            "title": "Ticker",
+            "type": "string"
+          },
+          "valid_from": {
+            "format": "date",
+            "title": "Valid From",
+            "type": "string"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Exclusive end of this assertion",
+            "title": "Valid Until"
+          }
+        },
+        "required": [
+          "fact_id",
+          "observed_on",
+          "valid_from",
+          "issuer_id",
+          "issuer_name",
+          "security_id",
+          "share_class",
+          "listing_id",
+          "mic",
+          "ticker",
+          "status",
+          "source_url",
+          "source_title",
+          "basis"
+        ],
+        "title": "IdentityHistoryRecord",
+        "type": "object"
+      },
+      "IdentityHistoryResult": {
+        "properties": {
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/IdentityHistoryRecord"
+            },
+            "title": "Candidates",
+            "type": "array"
+          },
+          "coverage_note": {
+            "title": "Coverage Note",
+            "type": "string"
+          },
+          "date_basis": {
+            "enum": [
+              "historical",
+              "prospective"
+            ],
+            "title": "Date Basis",
+            "type": "string"
+          },
+          "effective_on": {
+            "format": "date",
+            "title": "Effective On",
+            "type": "string"
+          },
+          "identifier": {
+            "title": "Identifier",
+            "type": "string"
+          },
+          "identifier_type": {
+            "enum": [
+              "ticker",
+              "issuer_id",
+              "security_id",
+              "listing_id"
+            ],
+            "title": "Identifier Type",
+            "type": "string"
+          },
+          "inactive_candidates": {
+            "items": {
+              "$ref": "#/components/schemas/IdentityHistoryRecord"
+            },
+            "title": "Inactive Candidates",
+            "type": "array"
+          },
+          "known_on": {
+            "format": "date",
+            "title": "Known On",
+            "type": "string"
+          },
+          "mic": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mic"
+          },
+          "previous_versions": {
+            "items": {
+              "$ref": "#/components/schemas/IdentityHistoryRecord"
+            },
+            "title": "Previous Versions",
+            "type": "array"
+          },
+          "resolution": {
+            "enum": [
+              "resolved",
+              "ambiguous",
+              "delisted",
+              "unresolved"
+            ],
+            "title": "Resolution",
+            "type": "string"
+          },
+          "reviewed_on": {
+            "format": "date",
+            "title": "Reviewed On",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "reviewed_on",
+          "coverage_note",
+          "identifier",
+          "identifier_type",
+          "mic",
+          "effective_on",
+          "known_on",
+          "date_basis",
+          "resolution",
+          "candidates",
+          "inactive_candidates",
+          "previous_versions"
+        ],
+        "title": "IdentityHistoryResult",
         "type": "object"
       },
       "IdentityMappingRequest": {
@@ -2055,6 +3327,99 @@
         "title": "MarketDataRequest",
         "type": "object"
       },
+      "MarketEvidenceRead": {
+        "properties": {
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewedMarketAction"
+            },
+            "title": "Actions",
+            "type": "array"
+          },
+          "coverage": {
+            "enum": [
+              "reviewed_events",
+              "no_reviewed_events"
+            ],
+            "title": "Coverage",
+            "type": "string"
+          },
+          "end_date": {
+            "format": "date",
+            "title": "End Date",
+            "type": "string"
+          },
+          "interruptions": {
+            "items": {
+              "$ref": "#/components/schemas/MarketInterruption"
+            },
+            "title": "Interruptions",
+            "type": "array"
+          },
+          "known_on": {
+            "format": "date",
+            "title": "Known On",
+            "type": "string"
+          },
+          "mic": {
+            "title": "Mic",
+            "type": "string"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "start_date": {
+            "format": "date",
+            "title": "Start Date",
+            "type": "string"
+          },
+          "ticker": {
+            "title": "Ticker",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mic",
+          "ticker",
+          "start_date",
+          "end_date",
+          "known_on",
+          "coverage",
+          "actions",
+          "interruptions",
+          "notes"
+        ],
+        "title": "MarketEvidenceRead",
+        "type": "object"
+      },
+      "MarketEvidenceSource": {
+        "properties": {
+          "public_on": {
+            "format": "date",
+            "title": "Public On",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "url",
+          "public_on"
+        ],
+        "title": "MarketEvidenceSource",
+        "type": "object"
+      },
       "MarketHistoryResult": {
         "properties": {
           "adjustment_state": {
@@ -2143,6 +3508,61 @@
           "close_price"
         ],
         "title": "MarketHistoryResult",
+        "type": "object"
+      },
+      "MarketInterruption": {
+        "properties": {
+          "affected_scope": {
+            "title": "Affected Scope",
+            "type": "string"
+          },
+          "all_symbols_halted_by": {
+            "format": "date-time",
+            "title": "All Symbols Halted By",
+            "type": "string"
+          },
+          "exception_note": {
+            "title": "Exception Note",
+            "type": "string"
+          },
+          "general_resumption_at": {
+            "format": "date-time",
+            "title": "General Resumption At",
+            "type": "string"
+          },
+          "mic": {
+            "title": "Mic",
+            "type": "string"
+          },
+          "quote_feed_loss_at": {
+            "format": "date-time",
+            "title": "Quote Feed Loss At",
+            "type": "string"
+          },
+          "session_date": {
+            "format": "date",
+            "title": "Session Date",
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/MarketEvidenceSource"
+            },
+            "title": "Sources",
+            "type": "array"
+          }
+        },
+        "required": [
+          "mic",
+          "session_date",
+          "affected_scope",
+          "quote_feed_loss_at",
+          "all_symbols_halted_by",
+          "general_resumption_at",
+          "exception_note",
+          "sources"
+        ],
+        "title": "MarketInterruption",
         "type": "object"
       },
       "MarketQuoteResult": {
@@ -2273,6 +3693,19 @@
             "title": "Provider Symbol",
             "type": "string"
           },
+          "source_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Trading date explicitly supplied by the provider.",
+            "title": "Source Date"
+          },
           "source_timestamp": {
             "anyOf": [
               {
@@ -2318,6 +3751,283 @@
           "current_price"
         ],
         "title": "MarketQuoteResult",
+        "type": "object"
+      },
+      "OpeningResearchAsset": {
+        "properties": {
+          "company_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company Id"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "mic": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mic"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "string"
+          },
+          "ticker": {
+            "title": "Ticker",
+            "type": "string"
+          },
+          "value_base": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Base"
+          },
+          "weight": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight"
+          }
+        },
+        "required": [
+          "key",
+          "ticker",
+          "currency",
+          "quantity"
+        ],
+        "title": "OpeningResearchAsset",
+        "type": "object"
+      },
+      "PassageHit": {
+        "properties": {
+          "company_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company Id"
+          },
+          "end_char": {
+            "title": "End Char",
+            "type": "integer"
+          },
+          "href": {
+            "title": "Href",
+            "type": "string"
+          },
+          "observed_at": {
+            "format": "date-time",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "original_end_char": {
+            "title": "Original End Char",
+            "type": "integer"
+          },
+          "original_span_sha256": {
+            "title": "Original Span Sha256",
+            "type": "string"
+          },
+          "original_start_char": {
+            "title": "Original Start Char",
+            "type": "integer"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "passage_id": {
+            "title": "Passage Id",
+            "type": "string"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          },
+          "rank": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rank"
+          },
+          "record_id": {
+            "title": "Record Id",
+            "type": "integer"
+          },
+          "scope": {
+            "enum": [
+              "shared",
+              "private"
+            ],
+            "title": "Scope",
+            "type": "string"
+          },
+          "source_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Date"
+          },
+          "source_href": {
+            "title": "Source Href",
+            "type": "string"
+          },
+          "source_kind": {
+            "enum": [
+              "document",
+              "brief_source"
+            ],
+            "title": "Source Kind",
+            "type": "string"
+          },
+          "source_text_sha256": {
+            "title": "Source Text Sha256",
+            "type": "string"
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Url"
+          },
+          "source_version": {
+            "title": "Source Version",
+            "type": "string"
+          },
+          "start_char": {
+            "title": "Start Char",
+            "type": "integer"
+          },
+          "text_basis": {
+            "enum": [
+              "stored_text",
+              "html_visible_text_v1"
+            ],
+            "title": "Text Basis",
+            "type": "string"
+          },
+          "text_sha256": {
+            "title": "Text Sha256",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "passage_id",
+          "source_kind",
+          "record_id",
+          "company_id",
+          "title",
+          "source_version",
+          "source_date",
+          "published_at",
+          "source_url",
+          "observed_at",
+          "scope",
+          "quote",
+          "start_char",
+          "end_char",
+          "page",
+          "text_sha256",
+          "text_basis",
+          "source_text_sha256",
+          "original_start_char",
+          "original_end_char",
+          "original_span_sha256",
+          "href",
+          "source_href"
+        ],
+        "title": "PassageHit",
+        "type": "object"
+      },
+      "PassageSearchRead": {
+        "properties": {
+          "ranking_method": {
+            "title": "Ranking Method",
+            "type": "string"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/PassageHit"
+            },
+            "title": "Results",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ranking_method",
+          "results"
+        ],
+        "title": "PassageSearchRead",
         "type": "object"
       },
       "PeerDiscoveryRequest": {
@@ -2384,6 +4094,633 @@
           }
         },
         "title": "PeerDiscoveryRequest",
+        "type": "object"
+      },
+      "PortfolioAssetBounds": {
+        "additionalProperties": false,
+        "properties": {
+          "max_weight": {
+            "default": 1,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Max Weight",
+            "type": "number"
+          },
+          "min_weight": {
+            "default": 0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Min Weight",
+            "type": "number"
+          }
+        },
+        "title": "PortfolioAssetBounds",
+        "type": "object"
+      },
+      "PortfolioHistoryRunRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "allow_retrospective_opening": {
+            "default": false,
+            "title": "Allow Retrospective Opening",
+            "type": "boolean"
+          },
+          "asset_bounds": {
+            "maxProperties": 40,
+            "patternProperties": {
+              "^[A-Za-z0-9_.:^/=-]+$": {
+                "$ref": "#/components/schemas/PortfolioAssetBounds"
+              }
+            },
+            "propertyNames": {
+              "maxLength": 40,
+              "minLength": 1
+            },
+            "title": "Asset Bounds",
+            "type": "object"
+          },
+          "decision_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Date"
+          },
+          "end_date": {
+            "format": "date",
+            "title": "End Date",
+            "type": "string"
+          },
+          "expected_dataset_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Expected Dataset Sha256",
+            "type": "string"
+          },
+          "known_at": {
+            "format": "date-time",
+            "title": "Known At",
+            "type": "string"
+          },
+          "operation": {
+            "enum": [
+              "allocation",
+              "simulation",
+              "report"
+            ],
+            "title": "Operation",
+            "type": "string"
+          },
+          "rebalance": {
+            "anyOf": [
+              {
+                "enum": [
+                  "monthly",
+                  "quarterly",
+                  "yearly",
+                  "each_period"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rebalance"
+          },
+          "request_key": {
+            "format": "uuid",
+            "title": "Request Key",
+            "type": "string"
+          },
+          "start_date": {
+            "format": "date",
+            "title": "Start Date",
+            "type": "string"
+          },
+          "strategy": {
+            "anyOf": [
+              {
+                "enum": [
+                  "buy_and_hold",
+                  "constant_weight"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strategy"
+          },
+          "transaction_cost_bps": {
+            "anyOf": [
+              {
+                "maximum": 1000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transaction Cost Bps"
+          },
+          "weight_basis": {
+            "anyOf": [
+              {
+                "enum": [
+                  "equal_weight",
+                  "opening_weights"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight Basis"
+          }
+        },
+        "required": [
+          "operation",
+          "start_date",
+          "end_date",
+          "known_at",
+          "expected_dataset_sha256",
+          "request_key"
+        ],
+        "title": "PortfolioHistoryRunRequest",
+        "type": "object"
+      },
+      "PortfolioResearchInputs": {
+        "properties": {
+          "base_currency": {
+            "title": "Base Currency",
+            "type": "string"
+          },
+          "benchmark_returns": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ReportObservation"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Benchmark Returns"
+          },
+          "dataset": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResearchDataset"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "end_date": {
+            "format": "date",
+            "title": "End Date",
+            "type": "string"
+          },
+          "exclusions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Exclusions",
+            "type": "array"
+          },
+          "fx_sources": {
+            "items": {
+              "$ref": "#/components/schemas/ResearchFxSource"
+            },
+            "title": "Fx Sources",
+            "type": "array"
+          },
+          "input_sha256": {
+            "default": "",
+            "title": "Input Sha256",
+            "type": "string"
+          },
+          "intervals": {
+            "items": {
+              "$ref": "#/components/schemas/PortfolioResearchInterval"
+            },
+            "title": "Intervals",
+            "type": "array"
+          },
+          "known_at": {
+            "format": "date-time",
+            "title": "Known At",
+            "type": "string"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "origin": {
+            "enum": [
+              "sample",
+              "owned"
+            ],
+            "title": "Origin",
+            "type": "string"
+          },
+          "portfolio_id": {
+            "title": "Portfolio Id",
+            "type": "integer"
+          },
+          "price_sources": {
+            "items": {
+              "$ref": "#/components/schemas/ResearchPriceSource"
+            },
+            "title": "Price Sources",
+            "type": "array"
+          },
+          "report_returns": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ReportObservation"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Report Returns"
+          },
+          "source_transaction_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Source Transaction Ids",
+            "type": "array"
+          },
+          "start_date": {
+            "format": "date",
+            "title": "Start Date",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "complete",
+              "partial",
+              "unavailable"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "windows": {
+            "items": {
+              "$ref": "#/components/schemas/PortfolioResearchWindow"
+            },
+            "title": "Windows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "portfolio_id",
+          "base_currency",
+          "start_date",
+          "end_date",
+          "known_at",
+          "origin",
+          "status"
+        ],
+        "title": "PortfolioResearchInputs",
+        "type": "object"
+      },
+      "PortfolioResearchInterval": {
+        "properties": {
+          "asset_returns": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Asset Returns"
+          },
+          "benchmark_config_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Benchmark Config Id"
+          },
+          "benchmark_return": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Benchmark Return"
+          },
+          "closing_activity_count": {
+            "title": "Closing Activity Count",
+            "type": "integer"
+          },
+          "closing_cash_base": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closing Cash Base"
+          },
+          "dividends_base": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dividends Base"
+          },
+          "end_date": {
+            "format": "date",
+            "title": "End Date",
+            "type": "string"
+          },
+          "end_nav": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Nav"
+          },
+          "exclusions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Exclusions",
+            "type": "array"
+          },
+          "fees_base": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fees Base"
+          },
+          "interval_transaction_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Interval Transaction Ids",
+            "type": "array"
+          },
+          "knowledge_basis": {
+            "enum": [
+              "as_recorded",
+              "retrospective"
+            ],
+            "title": "Knowledge Basis",
+            "type": "string"
+          },
+          "membership_basis": {
+            "enum": [
+              "reconciled_opening_snapshot",
+              "recorded_activity_only"
+            ],
+            "title": "Membership Basis",
+            "type": "string"
+          },
+          "nav_basis": {
+            "enum": [
+              "reconciled_snapshots",
+              "unavailable"
+            ],
+            "title": "Nav Basis",
+            "type": "string"
+          },
+          "net_external_flow": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net External Flow"
+          },
+          "opening_activity_count": {
+            "title": "Opening Activity Count",
+            "type": "integer"
+          },
+          "opening_assets": {
+            "items": {
+              "$ref": "#/components/schemas/OpeningResearchAsset"
+            },
+            "title": "Opening Assets",
+            "type": "array"
+          },
+          "opening_cash_base": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opening Cash Base"
+          },
+          "opening_known_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opening Known At"
+          },
+          "portfolio_return": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Portfolio Return"
+          },
+          "source_fx_observation_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Source Fx Observation Ids",
+            "type": "array"
+          },
+          "source_market_price_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Source Market Price Ids",
+            "type": "array"
+          },
+          "source_snapshot_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Source Snapshot Ids",
+            "type": "array"
+          },
+          "source_transaction_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Source Transaction Ids",
+            "type": "array"
+          },
+          "start_date": {
+            "format": "date",
+            "title": "Start Date",
+            "type": "string"
+          },
+          "start_nav": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Nav"
+          },
+          "taxes_base": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taxes Base"
+          }
+        },
+        "required": [
+          "start_date",
+          "end_date",
+          "opening_assets",
+          "membership_basis",
+          "opening_known_at",
+          "knowledge_basis",
+          "start_nav",
+          "end_nav",
+          "opening_cash_base",
+          "closing_cash_base",
+          "net_external_flow",
+          "fees_base",
+          "dividends_base",
+          "taxes_base",
+          "asset_returns",
+          "portfolio_return",
+          "nav_basis",
+          "benchmark_return",
+          "source_snapshot_ids",
+          "source_transaction_ids",
+          "opening_activity_count",
+          "closing_activity_count",
+          "interval_transaction_ids",
+          "source_market_price_ids",
+          "source_fx_observation_ids",
+          "exclusions"
+        ],
+        "title": "PortfolioResearchInterval",
+        "type": "object"
+      },
+      "PortfolioResearchWindow": {
+        "properties": {
+          "dataset": {
+            "$ref": "#/components/schemas/ResearchDataset"
+          },
+          "end_date": {
+            "format": "date",
+            "title": "End Date",
+            "type": "string"
+          },
+          "knowledge_basis": {
+            "enum": [
+              "as_recorded",
+              "retrospective"
+            ],
+            "title": "Knowledge Basis",
+            "type": "string"
+          },
+          "opening_known_at": {
+            "format": "date-time",
+            "title": "Opening Known At",
+            "type": "string"
+          },
+          "opening_weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Opening Weights",
+            "type": "object"
+          },
+          "start_date": {
+            "format": "date",
+            "title": "Start Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start_date",
+          "end_date",
+          "dataset",
+          "opening_weights",
+          "opening_known_at",
+          "knowledge_basis"
+        ],
+        "title": "PortfolioResearchWindow",
         "type": "object"
       },
       "ReportObservation": {
@@ -2591,6 +4928,506 @@
         "title": "ResearchDataset",
         "type": "object"
       },
+      "ResearchFxSource": {
+        "properties": {
+          "base_currency": {
+            "title": "Base Currency",
+            "type": "string"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "observed_at": {
+            "format": "date-time",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "quote_currency": {
+            "title": "Quote Currency",
+            "type": "string"
+          },
+          "rate": {
+            "title": "Rate",
+            "type": "string"
+          },
+          "source_timestamp": {
+            "format": "date-time",
+            "title": "Source Timestamp",
+            "type": "string"
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Url"
+          }
+        },
+        "required": [
+          "id",
+          "base_currency",
+          "quote_currency",
+          "date",
+          "rate",
+          "provider",
+          "source_url",
+          "source_timestamp",
+          "observed_at"
+        ],
+        "title": "ResearchFxSource",
+        "type": "object"
+      },
+      "ResearchListArchive": {
+        "additionalProperties": false,
+        "properties": {
+          "archived": {
+            "title": "Archived",
+            "type": "boolean"
+          },
+          "expected_version": {
+            "exclusiveMinimum": 0.0,
+            "title": "Expected Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "expected_version",
+          "archived"
+        ],
+        "title": "ResearchListArchive",
+        "type": "object"
+      },
+      "ResearchListInput": {
+        "additionalProperties": false,
+        "properties": {
+          "company_ids": {
+            "items": {
+              "exclusiveMinimum": 0.0,
+              "type": "integer"
+            },
+            "maxItems": 500,
+            "title": "Company Ids",
+            "type": "array"
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "company_ids"
+        ],
+        "title": "ResearchListInput",
+        "type": "object"
+      },
+      "ResearchListMemberRead": {
+        "properties": {
+          "company_id": {
+            "title": "Company Id",
+            "type": "integer"
+          },
+          "market": {
+            "title": "Market",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "ticker": {
+            "title": "Ticker",
+            "type": "string"
+          }
+        },
+        "required": [
+          "company_id",
+          "name",
+          "ticker",
+          "market",
+          "position"
+        ],
+        "title": "ResearchListMemberRead",
+        "type": "object"
+      },
+      "ResearchListPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ResearchListRead"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "offset",
+          "limit"
+        ],
+        "title": "ResearchListPage",
+        "type": "object"
+      },
+      "ResearchListRead": {
+        "properties": {
+          "archived": {
+            "title": "Archived",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "members": {
+            "items": {
+              "$ref": "#/components/schemas/ResearchListMemberRead"
+            },
+            "title": "Members",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "version",
+          "archived",
+          "members",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "ResearchListRead",
+        "type": "object"
+      },
+      "ResearchListReplace": {
+        "additionalProperties": false,
+        "properties": {
+          "company_ids": {
+            "items": {
+              "exclusiveMinimum": 0.0,
+              "type": "integer"
+            },
+            "maxItems": 500,
+            "title": "Company Ids",
+            "type": "array"
+          },
+          "expected_version": {
+            "exclusiveMinimum": 0.0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "company_ids",
+          "expected_version"
+        ],
+        "title": "ResearchListReplace",
+        "type": "object"
+      },
+      "ResearchPresetRead": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "input_sha256": {
+            "title": "Input Sha256",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "output_sha256": {
+            "title": "Output Sha256",
+            "type": "string"
+          },
+          "source_run_id": {
+            "title": "Source Run Id",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "version",
+          "source_run_id",
+          "kind",
+          "input_sha256",
+          "output_sha256",
+          "created_at"
+        ],
+        "title": "ResearchPresetRead",
+        "type": "object"
+      },
+      "ResearchPresetReplayRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "input_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Input Sha256",
+            "type": "string"
+          },
+          "request_key": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Key"
+          }
+        },
+        "required": [
+          "input_sha256"
+        ],
+        "title": "ResearchPresetReplayRequest",
+        "type": "object"
+      },
+      "ResearchPresetSave": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "default": 0,
+            "maximum": 2147483646.0,
+            "minimum": 0.0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "input_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Input Sha256",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "run_id": {
+            "minimum": 1.0,
+            "title": "Run Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "run_id",
+          "input_sha256"
+        ],
+        "title": "ResearchPresetSave",
+        "type": "object"
+      },
+      "ResearchPriceSource": {
+        "properties": {
+          "adjustment_state": {
+            "title": "Adjustment State",
+            "type": "string"
+          },
+          "company_id": {
+            "title": "Company Id",
+            "type": "integer"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "observed_at": {
+            "format": "date-time",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "price": {
+            "title": "Price",
+            "type": "string"
+          },
+          "price_type": {
+            "title": "Price Type",
+            "type": "string"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "provider_symbol": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider Symbol"
+          },
+          "source_timestamp": {
+            "format": "date-time",
+            "title": "Source Timestamp",
+            "type": "string"
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Url"
+          },
+          "ticker": {
+            "title": "Ticker",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "company_id",
+          "ticker",
+          "date",
+          "price",
+          "currency",
+          "provider",
+          "provider_symbol",
+          "price_type",
+          "source_url",
+          "source_timestamp",
+          "observed_at",
+          "adjustment_state"
+        ],
+        "title": "ResearchPriceSource",
+        "type": "object"
+      },
+      "ResearchReplayEvidence": {
+        "properties": {
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/ResearchVersionChange"
+            },
+            "title": "Changes",
+            "type": "array"
+          },
+          "output_matches": {
+            "title": "Output Matches",
+            "type": "boolean"
+          },
+          "preset_id": {
+            "title": "Preset Id",
+            "type": "integer"
+          },
+          "preset_name": {
+            "title": "Preset Name",
+            "type": "string"
+          },
+          "preset_version": {
+            "title": "Preset Version",
+            "type": "integer"
+          },
+          "source_output_sha256": {
+            "title": "Source Output Sha256",
+            "type": "string"
+          },
+          "source_run_id": {
+            "title": "Source Run Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "preset_id",
+          "preset_name",
+          "preset_version",
+          "source_run_id",
+          "source_output_sha256",
+          "output_matches",
+          "changes"
+        ],
+        "title": "ResearchReplayEvidence",
+        "type": "object"
+      },
       "ResearchRunManifest": {
         "additionalProperties": false,
         "properties": {
@@ -2638,7 +5475,8 @@
           "knowledge_policy": {
             "enum": [
               "unverified_research",
-              "reference_snapshot"
+              "reference_snapshot",
+              "portfolio_history_cutoff"
             ],
             "title": "Knowledge Policy",
             "type": "string"
@@ -2673,7 +5511,8 @@
           "source_assertion": {
             "enum": [
               "user_supplied_unverified",
-              "pinned_reference_snapshot"
+              "pinned_reference_snapshot",
+              "owned_portfolio_history"
             ],
             "title": "Source Assertion",
             "type": "string"
@@ -2720,6 +5559,27 @@
           },
           "manifest": {
             "$ref": "#/components/schemas/ResearchRunManifest"
+          },
+          "receipt_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Receipt Sha256"
+          },
+          "replay": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResearchReplayEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "result": {
             "additionalProperties": true,
@@ -2805,6 +5665,43 @@
         "title": "ResearchRunSummary",
         "type": "object"
       },
+      "ResearchVersionChange": {
+        "properties": {
+          "after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "After"
+          },
+          "before": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Before"
+          },
+          "component": {
+            "title": "Component",
+            "type": "string"
+          }
+        },
+        "required": [
+          "component",
+          "before",
+          "after"
+        ],
+        "title": "ResearchVersionChange",
+        "type": "object"
+      },
       "ReturnObservation": {
         "additionalProperties": false,
         "properties": {
@@ -2844,6 +5741,203 @@
         "title": "ReturnObservation",
         "type": "object"
       },
+      "ReviewedMarketAction": {
+        "properties": {
+          "action_type": {
+            "enum": [
+              "split",
+              "dividend"
+            ],
+            "title": "Action Type",
+            "type": "string"
+          },
+          "announcement_date": {
+            "format": "date",
+            "title": "Announcement Date",
+            "type": "string"
+          },
+          "cash_amount": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cash Amount"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "distribution_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distribution Date"
+          },
+          "effective_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Effective Date"
+          },
+          "ex_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ex Date"
+          },
+          "issuer_id": {
+            "title": "Issuer Id",
+            "type": "string"
+          },
+          "listing_id": {
+            "title": "Listing Id",
+            "type": "string"
+          },
+          "mic": {
+            "title": "Mic",
+            "type": "string"
+          },
+          "new_shares": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "New Shares"
+          },
+          "old_shares": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Old Shares"
+          },
+          "payment_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payment Date"
+          },
+          "per_share_basis": {
+            "title": "Per Share Basis",
+            "type": "string"
+          },
+          "prior_price_multiplier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prior Price Multiplier"
+          },
+          "public_on": {
+            "format": "date",
+            "title": "Public On",
+            "type": "string"
+          },
+          "record_date": {
+            "format": "date",
+            "title": "Record Date",
+            "type": "string"
+          },
+          "security_id": {
+            "title": "Security Id",
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/MarketEvidenceSource"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "split_trading_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Split Trading Date"
+          },
+          "status": {
+            "default": "announced",
+            "enum": [
+              "announced",
+              "issuer_confirmed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "ticker": {
+            "title": "Ticker",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action_type",
+          "ticker",
+          "mic",
+          "issuer_id",
+          "security_id",
+          "listing_id",
+          "announcement_date",
+          "public_on",
+          "record_date",
+          "per_share_basis",
+          "sources"
+        ],
+        "title": "ReviewedMarketAction",
+        "type": "object"
+      },
       "SecFactsAdapterRequest": {
         "additionalProperties": false,
         "properties": {
@@ -2859,6 +5953,16 @@
             ],
             "title": "As Of"
           },
+          "filing_period": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SecFilingPeriod"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "max_years": {
             "default": 5,
             "maximum": 10.0,
@@ -2868,6 +5972,62 @@
           }
         },
         "title": "SecFactsAdapterRequest",
+        "type": "object"
+      },
+      "SecFilingPeriod": {
+        "additionalProperties": false,
+        "properties": {
+          "accession": {
+            "pattern": "^[0-9]{10}-[0-9]{2}-[0-9]{6}$",
+            "title": "Accession",
+            "type": "string"
+          },
+          "end": {
+            "format": "date",
+            "title": "End",
+            "type": "string"
+          },
+          "period_type": {
+            "enum": [
+              "quarterly",
+              "ytd",
+              "transition",
+              "instant"
+            ],
+            "title": "Period Type",
+            "type": "string"
+          },
+          "replay_document_id": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replay Document Id"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start"
+          }
+        },
+        "required": [
+          "accession",
+          "period_type",
+          "end"
+        ],
+        "title": "SecFilingPeriod",
         "type": "object"
       },
       "SecurityReferenceResult": {
@@ -3180,6 +6340,535 @@
         "title": "SourceAdapterResult",
         "type": "object"
       },
+      "SourceJobRead": {
+        "properties": {
+          "attempt_count": {
+            "title": "Attempt Count",
+            "type": "integer"
+          },
+          "checkpoint_document_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkpoint Document Id"
+          },
+          "finalization_attempts": {
+            "title": "Finalization Attempts",
+            "type": "integer"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "last_error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Error Code"
+          },
+          "lease_expires_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lease Expires At"
+          },
+          "max_attempts": {
+            "default": 3,
+            "title": "Max Attempts",
+            "type": "integer"
+          },
+          "max_finalization_attempts": {
+            "default": 3,
+            "title": "Max Finalization Attempts",
+            "type": "integer"
+          },
+          "next_attempt_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Attempt At"
+          },
+          "processing_run_id": {
+            "title": "Processing Run Id",
+            "type": "integer"
+          },
+          "request": {
+            "$ref": "#/components/schemas/IdentityMappingRequest"
+          },
+          "request_hash": {
+            "title": "Request Hash",
+            "type": "string"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IdentityMappingResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "retrying",
+              "succeeded",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "submitted_at": {
+            "format": "date-time",
+            "title": "Submitted At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "processing_run_id",
+          "request",
+          "request_hash",
+          "status",
+          "attempt_count",
+          "finalization_attempts",
+          "submitted_at",
+          "next_attempt_at",
+          "finished_at",
+          "lease_expires_at",
+          "checkpoint_document_id",
+          "last_error_code"
+        ],
+        "title": "SourceJobRead",
+        "type": "object"
+      },
+      "SourceJobSubmit": {
+        "additionalProperties": false,
+        "properties": {
+          "idempotency_key": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "request": {
+            "$ref": "#/components/schemas/IdentityMappingRequest"
+          }
+        },
+        "required": [
+          "idempotency_key",
+          "request"
+        ],
+        "title": "SourceJobSubmit",
+        "type": "object"
+      },
+      "SourceJobSummary": {
+        "properties": {
+          "attempt_count": {
+            "title": "Attempt Count",
+            "type": "integer"
+          },
+          "checkpoint_document_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkpoint Document Id"
+          },
+          "finalization_attempts": {
+            "title": "Finalization Attempts",
+            "type": "integer"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "last_error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Error Code"
+          },
+          "lease_expires_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lease Expires At"
+          },
+          "max_attempts": {
+            "default": 3,
+            "title": "Max Attempts",
+            "type": "integer"
+          },
+          "max_finalization_attempts": {
+            "default": 3,
+            "title": "Max Finalization Attempts",
+            "type": "integer"
+          },
+          "next_attempt_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Attempt At"
+          },
+          "processing_run_id": {
+            "title": "Processing Run Id",
+            "type": "integer"
+          },
+          "request": {
+            "$ref": "#/components/schemas/IdentityMappingRequest"
+          },
+          "request_hash": {
+            "title": "Request Hash",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "retrying",
+              "succeeded",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "submitted_at": {
+            "format": "date-time",
+            "title": "Submitted At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "processing_run_id",
+          "request",
+          "request_hash",
+          "status",
+          "attempt_count",
+          "finalization_attempts",
+          "submitted_at",
+          "next_attempt_at",
+          "finished_at",
+          "lease_expires_at",
+          "checkpoint_document_id",
+          "last_error_code"
+        ],
+        "title": "SourceJobSummary",
+        "type": "object"
+      },
+      "SourceWorkerStatus": {
+        "properties": {
+          "checked_at": {
+            "format": "date-time",
+            "title": "Checked At",
+            "type": "string"
+          },
+          "last_seen_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Seen At"
+          },
+          "stale_after_seconds": {
+            "title": "Stale After Seconds",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "recent",
+              "stale",
+              "never_seen"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "last_seen_at",
+          "checked_at",
+          "stale_after_seconds"
+        ],
+        "title": "SourceWorkerStatus",
+        "type": "object"
+      },
+      "TranscriptCallRead": {
+        "additionalProperties": false,
+        "properties": {
+          "call_date": {
+            "format": "date",
+            "title": "Call Date",
+            "type": "string"
+          },
+          "call_id": {
+            "title": "Call Id",
+            "type": "string"
+          },
+          "editions": {
+            "items": {
+              "$ref": "#/components/schemas/TranscriptEditionRead"
+            },
+            "title": "Editions",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "call_id",
+          "call_date",
+          "title",
+          "editions"
+        ],
+        "title": "TranscriptCallRead",
+        "type": "object"
+      },
+      "TranscriptComparisonRead": {
+        "additionalProperties": false,
+        "properties": {
+          "basis": {
+            "title": "Basis",
+            "type": "string"
+          },
+          "earlier_anchor": {
+            "title": "Earlier Anchor",
+            "type": "string"
+          },
+          "earlier_call_id": {
+            "title": "Earlier Call Id",
+            "type": "string"
+          },
+          "earlier_document_id": {
+            "title": "Earlier Document Id",
+            "type": "integer"
+          },
+          "later_anchor": {
+            "title": "Later Anchor",
+            "type": "string"
+          },
+          "later_call_id": {
+            "title": "Later Call Id",
+            "type": "string"
+          },
+          "later_document_id": {
+            "title": "Later Document Id",
+            "type": "integer"
+          },
+          "topic": {
+            "title": "Topic",
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic",
+          "earlier_call_id",
+          "later_call_id",
+          "earlier_document_id",
+          "later_document_id",
+          "earlier_anchor",
+          "later_anchor",
+          "basis"
+        ],
+        "title": "TranscriptComparisonRead",
+        "type": "object"
+      },
+      "TranscriptEditionRead": {
+        "additionalProperties": false,
+        "properties": {
+          "accession": {
+            "title": "Accession",
+            "type": "string"
+          },
+          "document_id": {
+            "title": "Document Id",
+            "type": "integer"
+          },
+          "observed_at": {
+            "format": "date-time",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "offset_basis": {
+            "default": "Character offsets in whitespace-normalized exhibit prose blocks, joined by one newline.",
+            "title": "Offset Basis",
+            "type": "string"
+          },
+          "previous_document_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Document Id"
+          },
+          "published_at": {
+            "format": "date-time",
+            "title": "Published At",
+            "type": "string"
+          },
+          "removed_anchors": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Removed Anchors",
+            "type": "array"
+          },
+          "segments": {
+            "items": {
+              "$ref": "#/components/schemas/TranscriptSegmentRead"
+            },
+            "title": "Segments",
+            "type": "array"
+          },
+          "source_sha256": {
+            "title": "Source Sha256",
+            "type": "string"
+          },
+          "source_url": {
+            "title": "Source Url",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "document_id",
+          "accession",
+          "source_url",
+          "source_sha256",
+          "published_at",
+          "observed_at",
+          "version",
+          "segments"
+        ],
+        "title": "TranscriptEditionRead",
+        "type": "object"
+      },
+      "TranscriptPoll": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "format": "date",
+            "title": "As Of",
+            "type": "string"
+          },
+          "overlap_days": {
+            "default": 30,
+            "maximum": 3660.0,
+            "minimum": 1.0,
+            "title": "Overlap Days",
+            "type": "integer"
+          },
+          "published_before": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published Before"
+          },
+          "replay": {
+            "default": false,
+            "title": "Replay",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "as_of"
+        ],
+        "title": "TranscriptPoll",
+        "type": "object"
+      },
       "TranscriptRequest": {
         "additionalProperties": false,
         "properties": {
@@ -3231,6 +6920,311 @@
         "title": "TranscriptRequest",
         "type": "object"
       },
+      "TranscriptResearchRead": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "calls": {
+            "items": {
+              "$ref": "#/components/schemas/TranscriptCallRead"
+            },
+            "title": "Calls",
+            "type": "array"
+          },
+          "comparison": {
+            "items": {
+              "$ref": "#/components/schemas/TranscriptComparisonRead"
+            },
+            "title": "Comparison",
+            "type": "array"
+          },
+          "coverage": {
+            "title": "Coverage",
+            "type": "string"
+          },
+          "reviews": {
+            "items": {
+              "$ref": "#/components/schemas/TranscriptReviewRead"
+            },
+            "title": "Reviews",
+            "type": "array"
+          },
+          "schedule": {
+            "$ref": "#/components/schemas/TranscriptScheduleRead"
+          }
+        },
+        "required": [
+          "available",
+          "coverage",
+          "calls",
+          "reviews",
+          "comparison",
+          "schedule"
+        ],
+        "title": "TranscriptResearchRead",
+        "type": "object"
+      },
+      "TranscriptReviewInput": {
+        "additionalProperties": false,
+        "properties": {
+          "anchor": {
+            "pattern": "^[a-f0-9]{32}$",
+            "title": "Anchor",
+            "type": "string"
+          },
+          "classification": {
+            "enum": [
+              "historical",
+              "management_guidance",
+              "aspiration",
+              "explicit_non_guidance",
+              "analyst_question",
+              "unclassified"
+            ],
+            "title": "Classification",
+            "type": "string"
+          },
+          "document_id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Document Id",
+            "type": "integer"
+          },
+          "expected_version": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 1000,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "document_id",
+          "anchor",
+          "classification"
+        ],
+        "title": "TranscriptReviewInput",
+        "type": "object"
+      },
+      "TranscriptReviewRead": {
+        "additionalProperties": false,
+        "properties": {
+          "anchor": {
+            "pattern": "^[a-f0-9]{32}$",
+            "title": "Anchor",
+            "type": "string"
+          },
+          "classification": {
+            "enum": [
+              "historical",
+              "management_guidance",
+              "aspiration",
+              "explicit_non_guidance",
+              "analyst_question",
+              "unclassified"
+            ],
+            "title": "Classification",
+            "type": "string"
+          },
+          "document_id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Document Id",
+            "type": "integer"
+          },
+          "expected_version": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 1000,
+            "title": "Note",
+            "type": "string"
+          },
+          "numeric_assumption_allowed": {
+            "const": false,
+            "default": false,
+            "title": "Numeric Assumption Allowed",
+            "type": "boolean"
+          },
+          "reviewed_at": {
+            "format": "date-time",
+            "title": "Reviewed At",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "document_id",
+          "anchor",
+          "classification",
+          "id",
+          "version",
+          "reviewed_at"
+        ],
+        "title": "TranscriptReviewRead",
+        "type": "object"
+      },
+      "TranscriptScheduleInput": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "overlap_days": {
+            "default": 7,
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Overlap Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "title": "TranscriptScheduleInput",
+        "type": "object"
+      },
+      "TranscriptScheduleRead": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "last_run_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Run Id"
+          },
+          "next_run_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Run At"
+          },
+          "overlap_days": {
+            "default": 7,
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Overlap Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "title": "TranscriptScheduleRead",
+        "type": "object"
+      },
+      "TranscriptSegmentRead": {
+        "additionalProperties": false,
+        "properties": {
+          "anchor": {
+            "title": "Anchor",
+            "type": "string"
+          },
+          "change": {
+            "enum": [
+              "original",
+              "unchanged",
+              "corrected",
+              "added"
+            ],
+            "title": "Change",
+            "type": "string"
+          },
+          "classification": {
+            "enum": [
+              "historical",
+              "management_guidance",
+              "aspiration",
+              "explicit_non_guidance",
+              "analyst_question",
+              "unclassified"
+            ],
+            "title": "Classification",
+            "type": "string"
+          },
+          "end": {
+            "title": "End",
+            "type": "integer"
+          },
+          "numeric_assumption_allowed": {
+            "const": false,
+            "default": false,
+            "title": "Numeric Assumption Allowed",
+            "type": "boolean"
+          },
+          "section": {
+            "title": "Section",
+            "type": "string"
+          },
+          "speaker": {
+            "title": "Speaker",
+            "type": "string"
+          },
+          "speaker_role": {
+            "title": "Speaker Role",
+            "type": "string"
+          },
+          "start": {
+            "title": "Start",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "topic": {
+            "title": "Topic",
+            "type": "string"
+          }
+        },
+        "required": [
+          "anchor",
+          "speaker",
+          "speaker_role",
+          "section",
+          "text",
+          "start",
+          "end",
+          "change",
+          "classification",
+          "topic"
+        ],
+        "title": "TranscriptSegmentRead",
+        "type": "object"
+      },
       "ValidationError": {
         "properties": {
           "ctx": {
@@ -3279,6 +7273,113 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/companies/{company_id}/financial-period-history": {
+      "get": {
+        "operationId": "get_financial_period_history_api_companies__company_id__financial_period_history_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "company_id",
+            "required": true,
+            "schema": {
+              "title": "Company Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "public_on",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Public On"
+            }
+          },
+          {
+            "in": "query",
+            "name": "recorded_as_of",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Recorded As Of"
+            }
+          },
+          {
+            "in": "query",
+            "name": "before_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Before Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_FinancialPeriodHistoryPage_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Financial Period History"
+      }
+    },
     "/api/companies/{company_id}/source-adapters/documents/{document_id}/extract": {
       "post": {
         "operationId": "document_extract_api_companies__company_id__source_adapters_documents__document_id__extract_post",
@@ -3516,6 +7617,239 @@
         ]
       }
     },
+    "/api/companies/{company_id}/source-adapters/transcript-research": {
+      "get": {
+        "operationId": "issuer_transcript_view_api_companies__company_id__source_adapters_transcript_research_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "company_id",
+            "required": true,
+            "schema": {
+              "title": "Company Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "published_before",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Published Before"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_TranscriptResearchRead_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Issuer Transcript View",
+        "tags": [
+          "source_adapters"
+        ]
+      },
+      "post": {
+        "operationId": "issuer_transcript_poll_api_companies__company_id__source_adapters_transcript_research_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "company_id",
+            "required": true,
+            "schema": {
+              "title": "Company Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TranscriptPoll"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_SourceAdapterResult_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Issuer Transcript Poll",
+        "tags": [
+          "source_adapters"
+        ]
+      }
+    },
+    "/api/companies/{company_id}/source-adapters/transcript-research/reviews": {
+      "post": {
+        "operationId": "issuer_transcript_review_api_companies__company_id__source_adapters_transcript_research_reviews_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "company_id",
+            "required": true,
+            "schema": {
+              "title": "Company Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TranscriptReviewInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_TranscriptReviewRead_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Issuer Transcript Review",
+        "tags": [
+          "source_adapters"
+        ]
+      }
+    },
+    "/api/companies/{company_id}/source-adapters/transcript-research/schedule": {
+      "put": {
+        "operationId": "issuer_transcript_schedule_api_companies__company_id__source_adapters_transcript_research_schedule_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "company_id",
+            "required": true,
+            "schema": {
+              "title": "Company Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TranscriptScheduleInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_TranscriptScheduleRead_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Issuer Transcript Schedule",
+        "tags": [
+          "source_adapters"
+        ]
+      }
+    },
     "/api/data-adapters/calendars/schedule": {
       "post": {
         "operationId": "adapter_calendar_api_data_adapters_calendars_schedule_post",
@@ -3562,6 +7896,109 @@
         ]
       }
     },
+    "/api/data-adapters/identity/history": {
+      "get": {
+        "operationId": "reviewed_identity_history_api_data_adapters_identity_history_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "effective_on",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "title": "Effective On",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "known_on",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "title": "Known On",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "\\S",
+              "title": "Identifier",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "identifier_type",
+            "required": false,
+            "schema": {
+              "default": "ticker",
+              "enum": [
+                "ticker",
+                "issuer_id",
+                "security_id",
+                "listing_id"
+              ],
+              "title": "Identifier Type",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "mic",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[a-zA-Z0-9]{4}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mic"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_IdentityHistoryResult_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Reviewed Identity History",
+        "tags": [
+          "data-adapters"
+        ]
+      }
+    },
     "/api/data-adapters/identity/openfigi": {
       "post": {
         "operationId": "adapter_identity_api_data_adapters_identity_openfigi_post",
@@ -3603,6 +8040,317 @@
           }
         ],
         "summary": "Adapter Identity",
+        "tags": [
+          "data-adapters"
+        ]
+      }
+    },
+    "/api/data-adapters/jobs": {
+      "get": {
+        "operationId": "list_source_jobs_api_data_adapters_jobs_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_list_SourceJobSummary__"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Source Jobs",
+        "tags": [
+          "data-adapters",
+          "data-adapters"
+        ]
+      }
+    },
+    "/api/data-adapters/jobs/openfigi": {
+      "post": {
+        "operationId": "submit_source_job_api_data_adapters_jobs_openfigi_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourceJobSubmit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_SourceJobRead_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Submit Source Job",
+        "tags": [
+          "data-adapters",
+          "data-adapters"
+        ]
+      }
+    },
+    "/api/data-adapters/jobs/worker-status": {
+      "get": {
+        "operationId": "source_worker_status_api_data_adapters_jobs_worker_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_SourceWorkerStatus_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Source Worker Status",
+        "tags": [
+          "data-adapters",
+          "data-adapters"
+        ]
+      }
+    },
+    "/api/data-adapters/jobs/{job_id}": {
+      "get": {
+        "operationId": "read_source_job_api_data_adapters_jobs__job_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_SourceJobRead_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Read Source Job",
+        "tags": [
+          "data-adapters",
+          "data-adapters"
+        ]
+      }
+    },
+    "/api/data-adapters/jobs/{job_id}/cancel": {
+      "post": {
+        "operationId": "cancel_source_job_api_data_adapters_jobs__job_id__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_SourceJobRead_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Cancel Source Job",
+        "tags": [
+          "data-adapters",
+          "data-adapters"
+        ]
+      }
+    },
+    "/api/data-adapters/market-evidence": {
+      "get": {
+        "operationId": "reviewed_market_evidence_api_data_adapters_market_evidence_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "mic",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9]{4}$",
+              "title": "Mic",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "ticker",
+            "required": true,
+            "schema": {
+              "maxLength": 40,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9._&/-]+$",
+              "title": "Ticker",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "start_date",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "title": "Start Date",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "end_date",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "title": "End Date",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "known_on",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "title": "Known On",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_MarketEvidenceRead_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Reviewed Market Evidence",
         "tags": [
           "data-adapters"
         ]
@@ -4036,6 +8784,231 @@
         ]
       }
     },
+    "/api/research-lab/portfolio-history/{portfolio_id}/runs": {
+      "post": {
+        "operationId": "portfolio_history_run_api_research_lab_portfolio_history__portfolio_id__runs_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "portfolio_id",
+            "required": true,
+            "schema": {
+              "title": "Portfolio Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PortfolioHistoryRunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_ResearchRunResult_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Portfolio History Run",
+        "tags": [
+          "research-lab"
+        ]
+      }
+    },
+    "/api/research-lab/presets": {
+      "get": {
+        "operationId": "list_presets_api_research_lab_presets_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "before_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Before Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_list_ResearchPresetRead__"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Presets",
+        "tags": [
+          "research-lab"
+        ]
+      },
+      "post": {
+        "operationId": "save_preset_api_research_lab_presets_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResearchPresetSave"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_ResearchPresetRead_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Save Preset",
+        "tags": [
+          "research-lab"
+        ]
+      }
+    },
+    "/api/research-lab/presets/{preset_id}/replay": {
+      "post": {
+        "operationId": "replay_preset_api_research_lab_presets__preset_id__replay_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "preset_id",
+            "required": true,
+            "schema": {
+              "title": "Preset Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResearchPresetReplayRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_ResearchRunResult_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Replay Preset",
+        "tags": [
+          "research-lab"
+        ]
+      }
+    },
     "/api/research-lab/report": {
       "post": {
         "operationId": "report_api_research_lab_report_post",
@@ -4322,6 +9295,280 @@
         ]
       }
     },
+    "/api/research-lists": {
+      "get": {
+        "operationId": "list_research_lists_api_research_lists_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "archived",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Archived",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_ResearchListPage_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Research Lists",
+        "tags": [
+          "research lists"
+        ]
+      },
+      "post": {
+        "operationId": "create_research_list_api_research_lists_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResearchListInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_ResearchListRead_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Research List",
+        "tags": [
+          "research lists"
+        ]
+      }
+    },
+    "/api/research-lists/{list_id}": {
+      "get": {
+        "operationId": "read_research_list_api_research_lists__list_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "list_id",
+            "required": true,
+            "schema": {
+              "title": "List Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_ResearchListRead_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Read Research List",
+        "tags": [
+          "research lists"
+        ]
+      },
+      "put": {
+        "operationId": "replace_research_list_api_research_lists__list_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "list_id",
+            "required": true,
+            "schema": {
+              "title": "List Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResearchListReplace"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_ResearchListRead_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Replace Research List",
+        "tags": [
+          "research lists"
+        ]
+      }
+    },
+    "/api/research-lists/{list_id}/archive": {
+      "patch": {
+        "operationId": "archive_research_list_api_research_lists__list_id__archive_patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "list_id",
+            "required": true,
+            "schema": {
+              "title": "List Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResearchListArchive"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_ResearchListRead_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Archive Research List",
+        "tags": [
+          "research lists"
+        ]
+      }
+    },
     "/api/source-adapters": {
       "get": {
         "operationId": "source_capabilities_api_source_adapters_get",
@@ -4392,6 +9639,469 @@
         "tags": [
           "source_adapters"
         ]
+      }
+    },
+    "/api/valuation/relative/saved-models/{model_id}/published-peers": {
+      "get": {
+        "operationId": "get_published_peer_comparison_api_valuation_relative_saved_models__model_id__published_peers_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "model_id",
+            "required": true,
+            "schema": {
+              "minimum": 1,
+              "title": "Model Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "assumption_set_id",
+            "required": true,
+            "schema": {
+              "minimum": 1,
+              "title": "Assumption Set Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Published Peer Comparison",
+        "tags": [
+          "relative-valuation"
+        ]
+      }
+    },
+    "/evaluations/ai/brief-source": {
+      "get": {
+        "operationId": "read_brief_evaluation_suite_evaluations_ai_brief_source_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_BriefEvaluationBasis_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Read Brief Evaluation Suite",
+        "tags": [
+          "evaluations"
+        ]
+      }
+    },
+    "/evaluations/ai/brief-source/runs": {
+      "post": {
+        "operationId": "run_brief_evaluation_evaluations_ai_brief_source_runs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BriefEvaluationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_EvaluationRunRead_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Run Brief Evaluation",
+        "tags": [
+          "evaluations"
+        ]
+      }
+    },
+    "/portfolios/{portfolio_id}/research-inputs": {
+      "get": {
+        "operationId": "portfolio_research_inputs_portfolios__portfolio_id__research_inputs_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "portfolio_id",
+            "required": true,
+            "schema": {
+              "title": "Portfolio Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "start_date",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "title": "Start Date",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "end_date",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "title": "End Date",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "known_at",
+            "required": true,
+            "schema": {
+              "format": "date-time",
+              "title": "Known At",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_PortfolioResearchInputs_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Portfolio Research Inputs"
+      }
+    },
+    "/search/evidence/passages": {
+      "get": {
+        "operationId": "search_original_passages_search_evidence_passages_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "company_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Company Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source_kind",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "document",
+                    "brief_source"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Kind"
+            }
+          },
+          {
+            "in": "query",
+            "name": "record_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Record Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source_version",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 128,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Version"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date_from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date From"
+            }
+          },
+          {
+            "in": "query",
+            "name": "date_to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date To"
+            }
+          },
+          {
+            "in": "query",
+            "name": "known_at",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Known At"
+            }
+          },
+          {
+            "in": "query",
+            "name": "published_before",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Published Before"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Page"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "maxLength": 200,
+              "minLength": 2,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_PassageSearchRead_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Search Original Passages"
+      }
+    },
+    "/search/evidence/passages/{passage_id}": {
+      "get": {
+        "operationId": "open_original_passage_search_evidence_passages__passage_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "passage_id",
+            "required": true,
+            "schema": {
+              "title": "Passage Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse_PassageHit_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Open Original Passage"
       }
     }
   }

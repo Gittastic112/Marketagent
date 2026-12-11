@@ -41,6 +41,7 @@ class FredIngestionRead(BaseModel):
     observations_skipped_duplicate: int
     observations_skipped_missing: int
     observations_rejected: int
+    observations_reviewed: int = 0
 
 
 class ScoringConfigRead(BaseModel):
@@ -289,7 +290,7 @@ class MarketRegimeInputRead(MarketRegimeInputCreate):
 class MarketRegimeScoreRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
-    id: int
+    id: int | None
     score_date: date
     overall_score: float
     options_score: float | None = None

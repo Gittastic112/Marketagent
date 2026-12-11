@@ -39,14 +39,16 @@ export function Panel({
   className,
   actions,
   collapsible = false,
+  onToggle,
 }: {
   title: ReactNode;
   children: ReactNode;
   className?: string;
   actions?: ReactNode;
   collapsible?: boolean;
+  onToggle?: React.ToggleEventHandler<HTMLDetailsElement>;
 }) {
-  if (collapsible) return <details className={["panel", "panel-disclosure", className].filter(Boolean).join(" ")}>
+  if (collapsible) return <details onToggle={onToggle} className={["panel", "panel-disclosure", className].filter(Boolean).join(" ")}>
     <summary className="panel-header"><h2>{title}</h2>{actions}</summary>
     <div className="panel-content">{children}</div>
   </details>;

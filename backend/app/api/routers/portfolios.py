@@ -1,4 +1,7 @@
 from datetime import date
+from pydantic import AwareDatetime
+from app.schemas.portfolio_research import PortfolioResearchInputs
+from app.services.portfolio_research_inputs import build_portfolio_research_inputs
 from app.services.portfolio_replay import manual_snapshot_basis
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
@@ -71,6 +74,14 @@ from app.services.portfolio_real_input_readiness import audit_portfolio_real_inp
 
 
 router = APIRouter()
+
+
+@router.get("/portfolios/{portfolio_id}/research-inputs", response_model=ApiResponse[PortfolioResearchInputs])
+def portfolio_research_inputs(portfolio_id: int, start_date: date, end_date: date, known_at: AwareDatetime,
+                              db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
+    result = build_portfolio_research_inputs(db, portfolio_id, current_user["id"], start_date, end_date, known_at)
+    return ApiResponse(data=result, meta={"status": {"complete":"success", "partial":"partial", "unavailable":"empty"}[result.status],
+                                         "source":"recorded_portfolio", "is_mock":result.origin == "sample"})
 
 
 def normalize_portfolio_symbol_fields(payload: object) -> None:

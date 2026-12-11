@@ -1,0 +1,37 @@
+{
+  "build_recipe_sha256": "a248ea09401f54433326e49c983c2881202750fdc717631d50b1e5c84a732a37",
+  "packager_sha256": "d5d9968799dcf7aa1c99d820dea426853c48dacd7fd98b6d0600e6acf7def249",
+  "selector_sha256": "56c45ff8df72dcd8635a08b6fa4734349e9cb17f6d2d8e93bc727aace620e7e1",
+  "previous_selector_sha256": "981eaa678fd7fc2e78dc481a96c9e74374b37745deda90f7dc1db51604c105b4",
+  "backend_manifest_file": "backend-source.sha256",
+  "frontend_manifest_file": "frontend-source.sha256",
+  "builder": {
+    "tag": "ma-m06-ui-check:deps",
+    "id": "sha256:57d4fc8c78c7d7ce284008b4d3547deee7b44d6247bd175105ca36503a763c56"
+  },
+  "postgres": {
+    "tag": "market-intelligence-review-postgres:20261206-integrated-repaired-0f9612659940",
+    "id": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4",
+    "source_manifest_sha256": "0f96126599405fad6c2088a78bcfd040d89063d85997ca40271ce10381d35af5",
+    "previous_tag": "market-intelligence-review-postgres:20261206-integrated-repaired-0f9612659940",
+    "previous_id": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4"
+  },
+  "frontend": {
+    "id": "sha256:224778cf45443debd30773aad9c35dc2e19f7640b212f9b21dc632cf79bf6eb4",
+    "tag": "market-intelligence-review-frontend:expansion-20261207-45fa28af7a76",
+    "source_manifest_sha256": "3203368ed204711bcee2b7538d223566e701b78cdc33de7440382affc98d2306",
+    "parent_image": "sha256:a0e33a948c21421e37a3d817be7555a566361f32556e034ecd3fe37ae976d319",
+    "previous_tag": "market-intelligence-review-frontend:20261207-integrated-contrast-c6b0afb251fc",
+    "previous_id": "sha256:a0e33a948c21421e37a3d817be7555a566361f32556e034ecd3fe37ae976d319",
+    "source_count": 456
+  },
+  "backend": {
+    "id": "sha256:72ff34056b75647a284a60036188605ef5e0716644636f3d67b618b1d2d9001a",
+    "tag": "market-intelligence-review-backend:expansion-20261207-4254c187e4fa",
+    "source_manifest_sha256": "240dc692c562edfb4717e162af02d937db1fe98b1d78c0c452ee861ea307767b",
+    "parent_image": "sha256:16c87fd6d06e8131a47fbf113f0bfac45e392f04115d414206e477ac122f9121",
+    "previous_tag": "market-intelligence-review-backend:20261207-financial-revision-628716405d8a",
+    "previous_id": "sha256:16c87fd6d06e8131a47fbf113f0bfac45e392f04115d414206e477ac122f9121",
+    "source_count": 594
+  }
+}

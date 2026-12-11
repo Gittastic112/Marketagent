@@ -1,0 +1,172 @@
+{
+  "checked_at_utc": "2026-12-07T21:15:59.401300+00:00",
+  "classification": "Source Summary from read-only installed verification",
+  "installed_container": "market_intel_backend",
+  "installed_backend_image": "sha256:16c87fd6d06e8131a47fbf113f0bfac45e392f04115d414206e477ac122f9121",
+  "baked_checker": {
+    "path": "/workspace/backend/scripts/check_financial_refresh_acceptance.py",
+    "sha256": "c55f4d83d540763c14025e231dd895a12408b45ec34e18d4e5a6c668d022fd0b",
+    "argv": [
+      "--date",
+      "2026-12-07",
+      "--ticker",
+      "AAPL",
+      "--ticker",
+      "NVDA",
+      "--ticker",
+      "META",
+      "--ticker",
+      "GOOGL"
+    ],
+    "invocation": "Called the Python file inside the running container directly. It opened a PostgreSQL read-only repeatable-read transaction. The separate price and Processing Run lookups also used explicitly read-only transactions.",
+    "exit_code": 1,
+    "output_sha256": "9b246413030c7fbeaacfe24d531e9e44271970815b4d536ed1c2934c48d66797"
+  },
+  "scheduled_parent": {
+    "id": 298,
+    "stored_status": "partial_success",
+    "checker_status": "review_required",
+    "expected_tickers": [
+      "AAPL",
+      "NVDA",
+      "META",
+      "GOOGL"
+    ],
+    "expected_company_ids": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "verified_steps": 17,
+    "total_steps": 18,
+    "financial_evidence": {
+      "annual_filings": {
+        "created_count": 6,
+        "fetched_count": 17,
+        "skipped_duplicate_count": 11
+      },
+      "companyfacts": {
+        "created_count": 80,
+        "fetched_count": 528,
+        "skipped_duplicate_count": 448
+      },
+      "expected_issuer_count": 4,
+      "owned_drafts_verified": 4,
+      "status": "verified",
+      "verified_company_ids": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "verified_issuer_count": 4
+    },
+    "revision_step": {
+      "child_id": 300,
+      "company_id": null,
+      "created_count": 8,
+      "error_count": 89,
+      "fetched_count": 100,
+      "reason": "historical_values_differ",
+      "requires_review_count": 89,
+      "skipped_duplicate_count": 3,
+      "skipped_missing_count": 0,
+      "source": {
+        "series": "NFCI",
+        "series_id": 2,
+        "url": "https://fred.stlouisfed.org/series/NFCI"
+      },
+      "status": "review_required",
+      "step": "FRED NFCI"
+    }
+  },
+  "successor_check": {
+    "series": "NFCI",
+    "searched_run_type": "fred_ingestion",
+    "after_child": 300,
+    "subsequent_installed_runs": [],
+    "detailed_successor_observed": false,
+    "scope": "Looked up installed NFCI ingestion rows with a later run ID and start time. Child 300 predates the change to record individual pairs; its independently corroborated values are preserved in the separate vintage reconciliation. A new ordinary run was not requested."
+  },
+  "closing_prices": {
+    "latest_common_market_date": "2026-12-04",
+    "applicable_usd_closes": [
+      {
+        "ticker": "AAPL",
+        "price_id": 3832,
+        "usd": "345.869995",
+        "provider": "yfinance_personal",
+        "basis": "end_of_day",
+        "adjustment": "unadjusted"
+      },
+      {
+        "ticker": "NVDA",
+        "price_id": 3838,
+        "usd": "138.809998",
+        "provider": "yfinance_personal",
+        "basis": "end_of_day",
+        "adjustment": "unadjusted"
+      },
+      {
+        "ticker": "META",
+        "price_id": 3844,
+        "usd": "625.700012",
+        "provider": "yfinance_personal",
+        "basis": "end_of_day",
+        "adjustment": "unadjusted"
+      },
+      {
+        "ticker": "GOOGL",
+        "price_id": 3850,
+        "usd": "285.390015",
+        "provider": "yfinance_personal",
+        "basis": "end_of_day",
+        "adjustment": "unadjusted"
+      }
+    ],
+    "all_later_price_rows_by_kind": [
+      {
+        "date": "2026-12-06",
+        "ticker": "AAPL",
+        "type": "unknown",
+        "provider": "yfinance_personal",
+        "rows": 1
+      },
+      {
+        "date": "2026-12-07",
+        "ticker": "AAPL",
+        "type": "unknown",
+        "provider": "yfinance_personal",
+        "rows": 1
+      },
+      {
+        "date": "2026-12-07",
+        "ticker": "GOOGL",
+        "type": "unknown",
+        "provider": "yfinance_personal",
+        "rows": 1
+      },
+      {
+        "date": "2026-12-07",
+        "ticker": "META",
+        "type": "unknown",
+        "provider": "yfinance_personal",
+        "rows": 1
+      },
+      {
+        "date": "2026-12-07",
+        "ticker": "NVDA",
+        "type": "unknown",
+        "provider": "yfinance_personal",
+        "rows": 1
+      }
+    ],
+    "result": "All later rows held at verification were yfinance_personal quotes classified as unknown price type. A December 7 daily closing value was unavailable for each of the four companies. No source fetch or portfolio capture was executed."
+  },
+  "references": [
+    "data/reviews/financial-refresh-followup-20261207.json",
+    "data/reviews/nfci-vintage-reconciliation-20261207.json",
+    "data/reviews/nfci-packaged-replay-20261207.json"
+  ]
+}

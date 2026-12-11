@@ -1,0 +1,48 @@
+{
+  "checked_at_utc": "2026-12-11T00:14:54.444Z",
+  "scope": "Qualified frontend candidate using isolated Mock Data. Installed records are verified in the installed release check.",
+  "frontend": {
+    "tag": "market-intelligence-review-frontend:expansion-20261207-f57b1abf2ff5",
+    "id": "sha256:529bcd3fc72851597d30b5671c3746f57058e5f799e32d1bfd46bac8d03f3510",
+    "source_manifest_sha256": "2797e973d97606ca4a3550163e6c7110ec78d0ce5764b8339f463245e7a0ac8b",
+    "source_files": 457,
+    "release_recipe_sha256": "a248ea09401f54433326e49c983c2881202750fdc717631d50b1e5c84a732a37",
+    "runtime_parent_image": "sha256:a0e33a948c21421e37a3d817be7555a566361f32556e034ecd3fe37ae976d319",
+    "builder_image": "sha256:57d4fc8c78c7d7ce284008b4d3547deee7b44d6247bd175105ca36503a763c56"
+  },
+  "build": {
+    "packager": "docker/releases/research-expansion-20261207/build.mjs",
+    "frontend_recipe": "docker/releases/research-expansion-20261207/frontend.Dockerfile",
+    "network": "none",
+    "source_file_hashes_verified": true,
+    "standalone_static_and_public_hashes_verified": true,
+    "server_syntax_verified": true
+  },
+  "checks": {
+    "frontend_tests": {
+      "passed": 443,
+      "failed": 0,
+      "skipped": 0,
+      "backend_contract_manifest_sha256": "e65ca1e06c56759ec8134ec10e18171e5bde9e24e53ae862a5573c3625bcc184"
+    },
+    "typescript": "passed with --noEmit --incremental false",
+    "new_regression_tests": [
+      "Preserve FRED step and parent outcomes while showing reviewed and pending revision counts. Fully reviewed warnings clear only when every contributing step has been accounted for.",
+      "Data Health preserves recorded status and raw processing error counts alongside the per-run review counts."
+    ]
+  },
+  "browser": {
+    "browser": "Playwright Firefox",
+    "browser_image_id": "sha256:35c3bdd858ef2fee57f57b8b00438e6bf1447ff22d9c045ab195b94d982cdf5e",
+    "runtime": "Packaged standalone Next.js server, signed in using disposable local credentials, isolated loopback-only network and Mock Data API responses.",
+    "published_ports": 0,
+    "assertions": [
+      "Data Health showed NFCI 92 reviewed and 0 pending on the original partial run, with its 92 recorded errors and the ALFRED source link.",
+      "A different run displayed 92 reviewed and 1 pending.",
+      "Two company valuation drafts retained partial status. The all-reviewed case cleared the old FRED review prompt. The mixed case retained it. Both retained the unrelated price warning."
+    ],
+    "fixture_sha256": "8afdb92b14588dfdb0d4c0067725bcf65112b7d1be815a991e0b2781c8b498e2",
+    "assertion_source_sha256": "fef2d7a9d320a8a2361db238a67975bada3249edbad1895fab1a6b985b83719a",
+    "result_sha256": "3ae209e293fc71c57f4c6eba050b7b2248a16134f8886c1d8cd995c40d7cd558"
+  }
+}

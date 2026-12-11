@@ -2,9 +2,29 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Clock3, RefreshCw } from "lucide-react";
+import { FredRevisionCounts } from "@/components/fred-revision-counts";
 import { cancelValuationSourceRefresh, fetchValuationRefreshRun, fetchValuationRefreshStatus, queueValuationSourceRefresh,
-  type ValuationRefreshRun } from "@/lib/api/valuation-refresh";
+  type FilingPassageSearch, type ValuationRefreshRun } from "@/lib/api/valuation-refresh";
 import { useLatestResource } from "@/lib/use-latest-resource";
+
+export function AnnualOutlookPassages({search}: {search: FilingPassageSearch}) {
+  return <details>
+    <summary>Potential outlook passages ({search.passages.length})</summary>
+    <p>{search.documents_scanned} of {search.documents_requested} filings searched. {search.scope}</p>
+    {search.truncated && <p>The search reached its limit. Additional passages may exist.</p>}
+    {search.status === "no_match" && <p>No passage met the search rules in the scanned text.</p>}
+    {search.status === "not_available" && <p>Filing text was unavailable for this search.</p>}
+    {search.passages.map(passage => <article key={passage.document_id + "-" + passage.start}>
+      <p><strong>{passage.metric_labels.join(", ")}</strong> · Filed {passage.publication_date} · Needs review</p>
+      {passage.annual_range && <p>Management’s {passage.annual_range.target_year} range as filed was
+        {" "}{passage.annual_range.approximate && "approximately "}{passage.annual_range.lower.toLocaleString("en-US")} to
+        {" "}{passage.annual_range.upper.toLocaleString("en-US")} {passage.annual_range.unit}.</p>}
+      <blockquote>{passage.quote}</blockquote>
+      <p>{/^https:\/\/(?:www\.)?sec\.gov\/Archives\//i.test(passage.href) && <><a href={passage.href}>SEC original</a> · </>}
+        <a href={`/documents/${passage.document_id}/sections`}>Stored filing {passage.document_id}</a></p>
+    </article>)}
+  </details>;
+}
 
 export function ValuationSourceRefreshPanel({ companyId, beforeQueue, onFinished, onBusyChange, disabled = false }: {
   disabled?: boolean;
@@ -103,16 +123,12 @@ export function ValuationSourceRefreshPanel({ companyId, beforeQueue, onFinished
 
   const status = resource.data;
   const displayedRun = run ?? status?.latest_run;
-  const visibleSteps = displayedRun?.steps.filter(step => !step.company_id || step.company_id === companyId) ?? [];
-  const visibleWarnings = [...new Set(displayedRun?.company_id === null && visibleSteps.length
-    ? visibleSteps.flatMap(step => step.warnings ?? []) : displayedRun?.warnings ?? [])];
-  const incomplete = displayedRun && !["success", "queued", "running"].includes(displayedRun.status);
   return (
     <section className="panel source-refresh-panel" aria-labelledby="source-refresh-title">
       <div className="section-header">
         <div>
           <h2 id="source-refresh-title">Refresh source inputs</h2>
-          <p className="subtitle">Latest annual SEC statements, FRED rates and available prices feed this draft alongside your benchmark priors.</p>
+          <p className="subtitle">Check recent SEC annual filings and amendments, tagged financial figures, FRED rates and available prices.</p>
         </div>
         <button type="button" className="secondary-button" onClick={queue} disabled={disabled || starting || pending}>
           <RefreshCw size={16} aria-hidden="true" />
@@ -130,20 +146,39 @@ export function ValuationSourceRefreshPanel({ companyId, beforeQueue, onFinished
         {cancelling ? "Cancelling..." : run.company_id === null ? "Cancel queued batch for all companies" : "Cancel queued refresh"}
       </button> : null}
       {error || resource.error ? <p role="alert" className="form-error">Status unavailable: {error || resource.error}. The job may still be running; reload to check before retrying.</p> : null}
-      {displayedRun ? <details className="source-refresh-results" open={Boolean(incomplete)}>
-        <summary>Last {displayedRun.company_id === null ? "scheduled batch" : "refresh"}: {displayedRun.status.replaceAll("_", " ")} · run #{displayedRun.id}</summary>
-        <p className="muted"><time dateTime={displayedRun.finished_at ?? displayedRun.started_at}>{new Date(displayedRun.finished_at ?? displayedRun.started_at).toLocaleString()}</time>{displayedRun.company_id === null ? ". Showing this company and shared rate steps; batch status includes other companies." : ""}</p>
-        <ul className="source-refresh-steps">{visibleSteps.map((step, index) => <li key={`${step.name}-${index}`}>
-          <span>{step.name}</span>
-          <span className="source-refresh-state" data-state={step.status}>{step.status.replaceAll("_", " ")}</span>
-        </li>)}</ul>
-        {visibleWarnings.length > 0 ? <ul className="source-refresh-warnings">{visibleWarnings.map(warning => <li key={warning}>{warning}</li>)}</ul> : null}
-        <a href="/data-health">View processing history in Data Health</a>
-      </details> : null}
+      {displayedRun && <SourceRefreshResults run={displayedRun} companyId={companyId} />}
       <div className="source-refresh-footer">
         <small>Forecast growth, margins, terminal assumptions and missing company-specific items still require analyst judgment. India statements use the existing upload/review workflow.</small>
         <a href={`/companies/${companyId}/fundamentals`}>Review extracted financial statements and source rows</a>
       </div>
     </section>
   );
+}
+
+const revisionWarning = "FRED_OBSERVATION_REVISION_REQUIRES_REVIEW";
+
+export function SourceRefreshResults({run, companyId}: {run: ValuationRefreshRun; companyId: number}) {
+  const visibleSteps = run.steps.filter(step => !step.company_id || step.company_id === companyId);
+  const warnings = new Set(run.company_id === null && visibleSteps.length
+    ? visibleSteps.flatMap(step => step.warnings ?? []) : run.warnings);
+  const revisionSteps = visibleSteps.filter(step => step.warnings?.includes(revisionWarning));
+  if (revisionSteps.length && revisionSteps.every(step =>
+    step.revision_review && step.revision_review.reviewed_count > 0 && step.revision_review.pending_count === 0)) {
+    warnings.delete(revisionWarning);
+  }
+  const runTime = run.finished_at ?? run.started_at;
+  return <details className="source-refresh-results" open={!["success", "queued", "running"].includes(run.status)}>
+    <summary>Last {run.company_id === null ? "scheduled batch" : "refresh"}: {run.status.replaceAll("_", " ")} · run #{run.id}</summary>
+    <p className="muted"><time dateTime={runTime}>{new Date(runTime).toLocaleString()}</time>{run.company_id === null ? ". Showing this company and shared rate steps; batch status includes other companies." : ""}</p>
+    <ul className="source-refresh-steps">{visibleSteps.map((step, index) => <li key={`${step.name}-${index}`}>
+      <span>{step.name}</span>
+      <span className="source-refresh-state" data-state={step.status}>{step.status.replaceAll("_", " ")}</span>
+      {step.fetched_count != null && <small>{step.fetched_count} found · {step.created_count ?? 0} new · {step.skipped_duplicate_count ?? 0} already stored{step.completed_text_count ? ` · ${step.completed_text_count} missing texts recovered` : ""}</small>}
+      {step.revision_review && <FredRevisionCounts review={step.revision_review} />}
+      {step.guidance_passages && <AnnualOutlookPassages search={step.guidance_passages} />}
+    </li>)}</ul>
+    {warnings.size > 0 && <ul className="source-refresh-warnings">{Array.from(warnings, warning =>
+      <li key={warning}>{warning === revisionWarning ? "FRED observations require review." : warning}</li>)}</ul>}
+    <a href="/data-health">View processing history in Data Health</a>
+  </details>;
 }

@@ -1,0 +1,112 @@
+{
+  "verified_at_utc": "2026-12-07T21:16:07.543Z",
+  "status": "Backend-only financial revision release verified on the installed local pool.",
+  "qualified_release": "data/reviews/financial-revision-release-20261207.json",
+  "qualified_release_sha256": "f0526ffb0898810a67e13cab4502774085374a9bbc134f74209424da90cb123f",
+  "previous_installed_record": "data/reviews/integrated-installed-preservation-20261207T072013Z-57757.json",
+  "selector_sha256": "981eaa678fd7fc2e78dc481a96c9e74374b37745deda90f7dc1db51604c105b4",
+  "roles": {
+    "postgres": {
+      "previous_container": "d579812d2d7409632d8b271663f6dbe1c452778914b3700b2e83159369e122ae",
+      "container": "d579812d2d7409632d8b271663f6dbe1c452778914b3700b2e83159369e122ae",
+      "image": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4",
+      "still_original_container": true,
+      "restart_count": 0,
+      "restart_policy": "unless-stopped",
+      "port_bindings": [
+        "5432/tcp=127.0.0.1:5432"
+      ]
+    },
+    "backend": {
+      "previous_container": "d76adb1db8b05787fcf188d78a08be987f75f1d199b530cf33585bd1fd419005",
+      "container": "e543b50204b45b90c9adbffbd85d2f7b64e979e1930f13defea9199791d64a2f",
+      "image": "sha256:16c87fd6d06e8131a47fbf113f0bfac45e392f04115d414206e477ac122f9121",
+      "still_original_container": false,
+      "restart_count": 0,
+      "restart_policy": "unless-stopped",
+      "port_bindings": [
+        "8000/tcp=127.0.0.1:8000"
+      ]
+    },
+    "frontend": {
+      "previous_container": "91ca8d414d8f6b2f3b0d24eb1da6a065a7dca1ce6b2cd992b31217ea6d60b021",
+      "container": "91ca8d414d8f6b2f3b0d24eb1da6a065a7dca1ce6b2cd992b31217ea6d60b021",
+      "image": "sha256:a0e33a948c21421e37a3d817be7555a566361f32556e034ecd3fe37ae976d319",
+      "still_original_container": true,
+      "restart_count": 0,
+      "restart_policy": "unless-stopped",
+      "port_bindings": [
+        "3000/tcp=127.0.0.1:3000"
+      ]
+    },
+    "scheduler": {
+      "previous_container": "ed1386f901468a10a1be5a75a57848402c00fd894821cb3d0a18cc478ae8b42c",
+      "container": "abf41f6569237f64fb2ab13659258d8f072b526d3950817b700f0fe6aab1f87d",
+      "image": "sha256:16c87fd6d06e8131a47fbf113f0bfac45e392f04115d414206e477ac122f9121",
+      "still_original_container": false,
+      "restart_count": 0,
+      "restart_policy": "unless-stopped",
+      "port_bindings": []
+    },
+    "source_scheduler": {
+      "previous_container": "dc8c10ac5650a823030a67e34612ee02161cc45cfee76457e3f3e2e0399ce2b9",
+      "container": "a8f76b183d2cab023fee2735a3d74dc95ee039891a80f721b36cfabb17918a6c",
+      "image": "sha256:16c87fd6d06e8131a47fbf113f0bfac45e392f04115d414206e477ac122f9121",
+      "still_original_container": false,
+      "restart_count": 0,
+      "restart_policy": "unless-stopped",
+      "port_bindings": []
+    }
+  },
+  "project": "market-intelligence-review-20261112-financial-history",
+  "health": {
+    "postgres": "healthy",
+    "backend": "healthy",
+    "frontend": "healthy",
+    "managed_host_and_direct_container_readiness_agreed": [
+      {
+        "endpoint": "http://127.0.0.1:8000/api/readiness",
+        "status": "ready",
+        "database": "ready",
+        "schema": "ready"
+      },
+      {
+        "endpoint": "http://127.0.0.1:3000/api/auth/readiness",
+        "authentication": "local_single_user",
+        "configured": true
+      }
+    ],
+    "worker_modules": {
+      "scheduler": "app.workers.daily_brief_scheduler",
+      "source_scheduler": "app.workers.valuation_source_scheduler"
+    }
+  },
+  "postgres": {
+    "cluster": "7676870637286260774",
+    "version": "160015",
+    "mount": "/var/lib/postgresql/data",
+    "revision": "x6x6x6x6x6x6",
+    "in_recovery": false,
+    "named_volume": "market-intelligence-md-filescopy_marketintel_postgres_data",
+    "volume_read_write": true,
+    "source_assets_bind_read_only": true
+  },
+  "installed_file_verification": {
+    "roles": [
+      "backend",
+      "scheduler",
+      "source_scheduler"
+    ],
+    "sha256": {
+      "backend/app/api/routers/ingestion.py": "20a60719033065037c7ba236cac8196595894bc07060c6d362f807362497b07c",
+      "backend/app/services/macro_ingestion.py": "45de447a2c2bcaf5fe5ae4220f1b3015a4bd691a4785c5b752aff7be418b47f3",
+      "backend/scripts/check_financial_refresh_acceptance.py": "c55f4d83d540763c14025e231dd895a12408b45ec34e18d4e5a6c668d022fd0b"
+    }
+  },
+  "observation_limits": "Role and selector identities were checked before and after read-only inspection. This records the installed backend and workers. The previous signed-in browser verification used the same frontend and database containers. A future genuine revision receipt can verify forward capture in normal operations.",
+  "related_evidence": {
+    "previous_signed_in_browser": "data/reviews/integrated-installed-browser-20261207.json",
+    "monday_historical_run": "data/reviews/financial-refresh-followup-20261207.json",
+    "offline_genuine_revision_replay": "data/reviews/nfci-packaged-replay-20261207.json"
+  }
+}

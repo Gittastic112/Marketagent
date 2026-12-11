@@ -1,0 +1,98 @@
+{
+  "checked_at": "2026-12-10T21:59:06.785277+00:00",
+  "scope": "Manual offline replay on disposable PostgreSQL. Both ranking methods used the edited source and the frozen corpus. The application database was outside the test network.",
+  "script": "backend/scripts/evaluate_passage_retrieval.py",
+  "script_sha256": "3a5aba42148fb2e73c1d78482ced2df55216eab5278db5a9676bbf7dbcfebb6e",
+  "corpus": "data/reviews/retrieval-benchmark-v1.json",
+  "corpus_sha256": "efe7ac0561a83a82f6b848c4ba9da2c2fddc2f95315e21fc1d7e61985989f5f4",
+  "prior_receipt": "data/reviews/passage-retrieval-qualification-20261207.json",
+  "prior_receipt_sha256": "31148577547f6d4169b2279cfd156ff9727504876c3532a17770fa8fa7e17042",
+  "originals": [
+    {
+      "source": "AAPL",
+      "status": "exact_hash_and_normalized_spans_verified",
+      "original_sha256": "45a0dd6e8ee4bf4bf47dc48d0c66d74d053adef8f8b9c5a62926d97d0c740e6c",
+      "passages": 8
+    },
+    {
+      "source": "AMZN",
+      "status": "exact_hash_and_normalized_spans_verified",
+      "original_sha256": "a1732adb7f13ec1cc50a6534ef42b549f208670cb769dbbd41cbd0386518471a",
+      "passages": 7
+    },
+    {
+      "source": "GOOGL",
+      "status": "exact_hash_and_normalized_spans_verified",
+      "original_sha256": "5c59c9cd49235938e049a1c74d6d84376db9cdfec23c44183fc888e38f896e82",
+      "passages": 9
+    },
+    {
+      "source": "NVDA",
+      "status": "exact_hash_and_normalized_spans_verified",
+      "original_sha256": "761ccaba47a10622eaca3585fa30b7857b1d4e83fd352c6a390367407dc3c912",
+      "passages": 8
+    },
+    {
+      "source": "BALLY",
+      "status": "exact_hash_and_normalized_spans_verified",
+      "original_sha256": "89532b6f55a673b6ef2297a4efe7a7f27642b063ccfd97d20ee03f569f77fccb",
+      "passages": 6
+    }
+  ],
+  "environment": {
+    "postgresql": "16.15 (Debian 16.15-1.pgdg13+2)",
+    "pgvector_available": null,
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "scipy": "1.16.3",
+      "threadpoolctl": "3.8.0"
+    }
+  },
+  "repeats_per_arm": 7,
+  "checked_editions": [
+    "AAPL",
+    "AMZN",
+    "GOOGL",
+    "NVDA",
+    "BALLY",
+    "OWN",
+    "OTHER"
+  ],
+  "comparison": {
+    "queries": 44,
+    "identical_source_eligibility_and_top_three": true,
+    "digest_definition": "SHA-256 of the compact JSON array of per-query id, kind, split, relevant, eligible_count, eligible_ids_sha256 and top3, in original query order.",
+    "ordered_results_sha256": "5b185cda85a4f4971b8f4b6710dca6c6db71356c084c09d36932b26ce7c75588"
+  },
+  "held_out": {
+    "lexical": {
+      "queries": 36,
+      "answerable": 25,
+      "no_answer": 11,
+      "recall_at_3": 0.46,
+      "mrr_at_3": 0.48,
+      "no_answer_false_positives": 0,
+      "warm_ms_p50": 0.291,
+      "warm_ms_p95": 0.812
+    },
+    "hybrid": {
+      "queries": 36,
+      "answerable": 25,
+      "no_answer": 11,
+      "recall_at_3": 0.78,
+      "mrr_at_3": 0.753333,
+      "no_answer_false_positives": 3,
+      "warm_ms_p50": 0.602,
+      "warm_ms_p95": 1.148
+    }
+  },
+  "gate_results": {
+    "recall_at_3": true,
+    "mrr_at_3": true,
+    "no_answer_false_positives": false,
+    "excluded_records_returned": true,
+    "warm_search_p95_budget_ms": true
+  },
+  "decision": "Retain PostgreSQL lexical retrieval. The challenger failed one or more declared gates."
+}

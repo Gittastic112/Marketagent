@@ -31,7 +31,10 @@ def rebalance_indices(request: SimulationRequest) -> list[int]:
     return result
 
 
-def _summary(curve: list[dict], periods: int) -> dict:
+def _summary(curve: list[dict], periods: int, *, period_metrics_only=False) -> dict:
+    if period_metrics_only:
+        return {"total_return":curve[-1]["wealth_index"]-1,
+                "max_drawdown":min(row["drawdown"] for row in curve),"observation_count":len(curve)}
     import numpy as np
 
     values = np.array([row["return_decimal"] for row in curve], dtype=float)
@@ -51,7 +54,7 @@ def _summary(curve: list[dict], periods: int) -> dict:
     }
 
 
-def simulate(request: SimulationRequest) -> dict:
+def simulate(request: SimulationRequest, *, period_metrics_only=False) -> dict:
     keys = [asset.key for asset in request.dataset.assets]
     target = {key: float(request.initial_weights[key]) for key in keys}
     weights = {key: 0.0 for key in keys}  # Initially cash, initial entry is charged.
@@ -142,7 +145,7 @@ def simulate(request: SimulationRequest) -> dict:
     return {
         "adapter": adapter,
         "adapter_version": version,
-        "metrics": _summary(curve, request.dataset.periods_per_year),
+        "metrics": _summary(curve, request.dataset.periods_per_year, period_metrics_only=period_metrics_only),
         "equity_curve": curve,
         "final_weights": weights,
         "rebalances": rebalances,

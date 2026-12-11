@@ -22,6 +22,18 @@ class NarrativeRequest(ValuationAIRequest):
     narrative_text: str = Field(min_length=1, max_length=20000)
 
 
+class ValuationMemoEdition(BaseModel):
+    ai_output_id: int
+    assumption_set_id: int
+    generated_at: datetime
+    is_mock: bool
+
+
+class ValuationMemoHistory(BaseModel):
+    editions: list[ValuationMemoEdition]
+    next_before_id: int | None
+
+
 class NarrativeEstimates(BaseModel):
     """Provider estimates stay untrusted until their complete shape is checked."""
 

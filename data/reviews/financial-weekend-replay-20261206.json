@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-06T22:16:38.182Z",
+  "cutoff": {
+    "local_date": "2026-12-04",
+    "timezone": "America/New_York",
+    "exclusive_end": "2026-12-05T00:00:00-05:00",
+    "basis": "Entire Friday, including after the market close. SEC retrieval, ingestion, filing and fiscal dates are tested separately.",
+    "installed_candidate_identity_basis": "Candidate identity was created and last modified before the cutoff. Every candidate in the eligible issuer/method set satisfied both tests at the time of this audit."
+  },
+  "scope": "Offline replay of retained public SEC CompanyFacts for four eligible US issuers using the installed application. All installed database reads used repeatable-read, read-only transactions. Extraction wrote only to temporary in-memory databases.",
+  "result": "Four retained originals predating Friday reproduced 528 annual candidates. All four had zero additional candidates on a second extraction. There is no Friday scheduled parent receipt or Friday-effective retained daily price bar for these four issuers.",
+  "totals": {
+    "issuers": 4,
+    "first_created_in_empty_database": 528,
+    "selected_observations_already_stored_by_friday": 448,
+    "additional_candidates_requiring_review_if_imported": 80,
+    "second_pass_created": 0,
+    "second_pass_duplicates": 528,
+    "companyfacts_originals_retrieved_on_friday": 0,
+    "friday_effective_eligible_daily_bars": 0
+  },
+  "issuers": {
+    "AAPL": {
+      "latest_original_at_friday_cutoff": {
+        "document_id": 21,
+        "retrieved_at": "2026-11-09T15:20:24.256099+00:00",
+        "ingested_at": "2026-11-09 15:20:23.705721+00:00",
+        "all_retained_native_originals": 1,
+        "retained_by_friday": 1,
+        "also_selected_by_latest_source_command_at_audit": true,
+        "retained_on_friday": 0,
+        "payload_sha256": "318ec41504bbfc17c05a974991cb9c56e3f5958c11b8ad083a2f6085d324f45f"
+      },
+      "annual_extraction": {
+        "selected": 145,
+        "scratch_first_created": 145,
+        "scratch_repeat_created": 0,
+        "scratch_repeat_duplicates": 145,
+        "earliest_period_end": "2022-09-24",
+        "latest_period_end": "2026-09-26",
+        "earliest_selected_filing_date": "2022-10-28",
+        "latest_selected_filing_date": "2026-11-03",
+        "filed_on_friday": 0,
+        "periods_ending_friday": 0,
+        "selected_identities_already_stored_by_friday": 122,
+        "additional_identities_if_extracted": 23,
+        "other_existing_identities": 0
+      },
+      "annual_sec_filing_metadata": {
+        "eligible": 3,
+        "latest": {
+          "id": 20,
+          "original_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "filed": "2026-11-03",
+          "form": "10-K",
+          "period_end": "2026-09-26",
+          "ingested_at": "2026-11-09 15:20:22.669017+00:00"
+        }
+      },
+      "non_mock_retained_provider_daily_bars": {
+        "eligible_rows": 250,
+        "friday_date_rows": 0,
+        "latest": {
+          "record_id": 3063,
+          "effective_date": "2026-11-06",
+          "observed_at": "2026-11-09 15:19:04.082483+00:00",
+          "close_usd": "342.369995",
+          "provider": "yfinance_personal",
+          "adjustment_state": "unadjusted"
+        }
+      },
+      "original_companyfacts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+      "selected_fiscal_years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "missing_core_metrics_by_year": {
+        "2022": [
+          "debt"
+        ],
+        "2023": [
+          "debt"
+        ],
+        "2024": [
+          "debt"
+        ],
+        "2025": [
+          "debt"
+        ],
+        "2026": [
+          "debt"
+        ]
+      }
+    },
+    "NVDA": {
+      "latest_original_at_friday_cutoff": {
+        "document_id": 26,
+        "retrieved_at": "2026-11-12T18:27:57.211303+00:00",
+        "ingested_at": "2026-11-12 18:27:56.638716+00:00",
+        "all_retained_native_originals": 1,
+        "retained_by_friday": 1,
+        "also_selected_by_latest_source_command_at_audit": true,
+        "retained_on_friday": 0,
+        "payload_sha256": "c8d2deb79257bf637db44c1166c78aa5f344a138d9e9071ba49c532054ee6e6f"
+      },
+      "annual_extraction": {
+        "selected": 142,
+        "scratch_first_created": 142,
+        "scratch_repeat_created": 0,
+        "scratch_repeat_duplicates": 142,
+        "earliest_period_end": "2022-01-30",
+        "latest_period_end": "2026-01-25",
+        "earliest_selected_filing_date": "2022-03-18",
+        "latest_selected_filing_date": "2026-02-25",
+        "filed_on_friday": 0,
+        "periods_ending_friday": 0,
+        "selected_identities_already_stored_by_friday": 117,
+        "additional_identities_if_extracted": 25,
+        "other_existing_identities": 0
+      },
+      "annual_sec_filing_metadata": {
+        "eligible": 3,
+        "latest": {
+          "id": 24,
+          "original_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "filed": "2026-02-25",
+          "form": "10-K",
+          "period_end": "2026-01-25",
+          "ingested_at": "2026-11-12 18:27:54.684007+00:00"
+        }
+      },
+      "non_mock_retained_provider_daily_bars": {
+        "eligible_rows": 250,
+        "friday_date_rows": 0,
+        "latest": {
+          "record_id": 3314,
+          "effective_date": "2026-11-06",
+          "observed_at": "2026-11-09 15:19:08.391510+00:00",
+          "close_usd": "186.639999",
+          "provider": "yfinance_personal",
+          "adjustment_state": "unadjusted"
+        }
+      },
+      "original_companyfacts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+      "selected_fiscal_years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "missing_core_metrics_by_year": {
+        "2022": [
+          "debt"
+        ],
+        "2023": [
+          "debt"
+        ],
+        "2024": [
+          "debt"
+        ],
+        "2025": [
+          "debt"
+        ],
+        "2026": [
+          "debt"
+        ]
+      }
+    },
+    "META": {
+      "latest_original_at_friday_cutoff": {
+        "document_id": 29,
+        "retrieved_at": "2026-11-12T18:28:00.227622+00:00",
+        "ingested_at": "2026-11-12 18:27:59.638697+00:00",
+        "all_retained_native_originals": 1,
+        "retained_by_friday": 1,
+        "also_selected_by_latest_source_command_at_audit": true,
+        "retained_on_friday": 0,
+        "payload_sha256": "bf3e14729040f61769bf8bd0961e990ee916030b8bae23265d5df37c2d87d808"
+      },
+      "annual_extraction": {
+        "selected": 121,
+        "scratch_first_created": 121,
+        "scratch_repeat_created": 0,
+        "scratch_repeat_duplicates": 121,
+        "earliest_period_end": "2021-12-31",
+        "latest_period_end": "2025-12-31",
+        "earliest_selected_filing_date": "2022-02-03",
+        "latest_selected_filing_date": "2026-01-29",
+        "filed_on_friday": 0,
+        "periods_ending_friday": 0,
+        "selected_identities_already_stored_by_friday": 106,
+        "additional_identities_if_extracted": 15,
+        "other_existing_identities": 0
+      },
+      "annual_sec_filing_metadata": {
+        "eligible": 3,
+        "latest": {
+          "id": 27,
+          "original_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+          "filed": "2026-01-29",
+          "form": "10-K",
+          "period_end": "2025-12-31",
+          "ingested_at": "2026-11-12 18:27:57.366437+00:00"
+        }
+      },
+      "non_mock_retained_provider_daily_bars": {
+        "eligible_rows": 250,
+        "friday_date_rows": 0,
+        "latest": {
+          "record_id": 3565,
+          "effective_date": "2026-11-06",
+          "observed_at": "2026-11-09 15:19:12.625546+00:00",
+          "close_usd": "610.150024",
+          "provider": "yfinance_personal",
+          "adjustment_state": "unadjusted"
+        }
+      },
+      "original_companyfacts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+      "selected_fiscal_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "missing_core_metrics_by_year": {
+        "2021": [
+          "debt"
+        ],
+        "2022": [
+          "debt"
+        ],
+        "2023": [
+          "debt"
+        ],
+        "2024": [
+          "debt"
+        ],
+        "2025": [
+          "debt"
+        ]
+      }
+    },
+    "GOOGL": {
+      "latest_original_at_friday_cutoff": {
+        "document_id": 32,
+        "retrieved_at": "2026-11-12T18:28:02.913759+00:00",
+        "ingested_at": "2026-11-12 18:28:02.167649+00:00",
+        "all_retained_native_originals": 1,
+        "retained_by_friday": 1,
+        "also_selected_by_latest_source_command_at_audit": true,
+        "retained_on_friday": 0,
+        "payload_sha256": "a2a32b65d22f488794d01a886600f19a0eafa50bc17c82aaacd90d5549ed2cc6"
+      },
+      "annual_extraction": {
+        "selected": 120,
+        "scratch_first_created": 120,
+        "scratch_repeat_created": 0,
+        "scratch_repeat_duplicates": 120,
+        "earliest_period_end": "2021-12-31",
+        "latest_period_end": "2025-12-31",
+        "earliest_selected_filing_date": "2022-02-02",
+        "latest_selected_filing_date": "2026-02-05",
+        "filed_on_friday": 0,
+        "periods_ending_friday": 0,
+        "selected_identities_already_stored_by_friday": 103,
+        "additional_identities_if_extracted": 17,
+        "other_existing_identities": 0
+      },
+      "annual_sec_filing_metadata": {
+        "eligible": 3,
+        "latest": {
+          "id": 30,
+          "original_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+          "filed": "2026-02-05",
+          "form": "10-K",
+          "period_end": "2025-12-31",
+          "ingested_at": "2026-11-12 18:28:00.326280+00:00"
+        }
+      },
+      "non_mock_retained_provider_daily_bars": {
+        "eligible_rows": 250,
+        "friday_date_rows": 0,
+        "latest": {
+          "record_id": 3816,
+          "effective_date": "2026-11-06",
+          "observed_at": "2026-11-09 15:19:16.814077+00:00",
+          "close_usd": "284.779999",
+          "provider": "yfinance_personal",
+          "adjustment_state": "unadjusted"
+        }
+      },
+      "original_companyfacts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+      "selected_fiscal_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "missing_core_metrics_by_year": {
+        "2021": [
+          "debt",
+          "diluted_shares"
+        ],
+        "2022": [
+          "debt"
+        ],
+        "2023": [
+          "debt"
+        ],
+        "2024": [
+          "debt"
+        ],
+        "2025": [
+          "debt"
+        ]
+      }
+    }
+  },
+  "shared_fred_series": {
+    "DGS10": {
+      "stored_observations_dated_through_cutoff": 115,
+      "dated_friday": 0,
+      "latest_stored_observation_date_by_cutoff": "2026-11-05",
+      "successful_ingestion_receipts_finished_by_cutoff": 2,
+      "latest_eligible_receipt": {
+        "id": 215,
+        "finished_at": "2026-11-09 15:20:25.987960+00:00"
+      },
+      "vintage": "Series-level storage only. Absence of per-observation retrieval timestamps prevents certifying Friday vintage or original release."
+    },
+    "NFCI": {
+      "stored_observations_dated_through_cutoff": 100,
+      "dated_friday": 0,
+      "latest_stored_observation_date_by_cutoff": "2026-10-02",
+      "successful_ingestion_receipts_finished_by_cutoff": 1,
+      "latest_eligible_receipt": {
+        "id": 22,
+        "finished_at": "2026-10-11 19:19:56.063072+00:00"
+      },
+      "vintage": "Series-level storage only. Absence of per-observation retrieval timestamps prevents certifying Friday vintage or original release."
+    }
+  },
+  "price_scope": "USD non-mock provider daily bars with exact issuer and provider symbol, created, last updated and observed before the cutoff. Undated or unknown-type quotes cannot substitute for effective market closes.",
+  "baseline": {
+    "prior_receipt": "data/reviews/financial-source-preflight-20261206.json",
+    "differences": {
+      "AAPL": {
+        "source_hash_matches_prior_december_6_replay": true,
+        "selection_count_delta": 0,
+        "installed_matches_delta": 0,
+        "additional_count_delta": 0
+      },
+      "NVDA": {
+        "source_hash_matches_prior_december_6_replay": true,
+        "selection_count_delta": 0,
+        "installed_matches_delta": 0,
+        "additional_count_delta": 0
+      },
+      "META": {
+        "source_hash_matches_prior_december_6_replay": true,
+        "selection_count_delta": 0,
+        "installed_matches_delta": 0,
+        "additional_count_delta": 0
+      },
+      "GOOGL": {
+        "source_hash_matches_prior_december_6_replay": true,
+        "selection_count_delta": 0,
+        "installed_matches_delta": 0,
+        "additional_count_delta": 0
+      }
+    }
+  },
+  "scheduled_checks": {
+    "2026-12-04": {
+      "date": "2026-12-04",
+      "due": "2026-12-04T07:00:00-05:00",
+      "expected_company_ids": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "expected_tickers": [
+        "AAPL",
+        "NVDA",
+        "META",
+        "GOOGL"
+      ],
+      "financial_evidence": {
+        "status": "not_assessed"
+      },
+      "scope": "current eligible issuers",
+      "status": "missing",
+      "steps": [],
+      "checker_exit_code": 1
+    },
+    "2026-12-07": {
+      "date": "2026-12-07",
+      "due": "2026-12-07T07:00:00-05:00",
+      "expected_company_ids": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "expected_tickers": [
+        "AAPL",
+        "NVDA",
+        "META",
+        "GOOGL"
+      ],
+      "financial_evidence": {
+        "status": "not_assessed"
+      },
+      "scope": "current eligible issuers",
+      "status": "pending",
+      "steps": [],
+      "checker_exit_code": 2
+    }
+  },
+  "worker_at_check": "/market_intel_source_scheduler sha256:39ffce4ad5385c6f4680ca46d1aa02b90e9dbdee7490b0778f146ef9adff6f67 running unless-stopped",
+  "live_refresh_started": false,
+  "operations": "Friday predates the December 6 financial worker release. Monday's due time is 07:00 New York on December 7. The scheduled run requires its own provider, filing guidance, quote/history and draft receipts.",
+  "reproduction": {
+    "from": "repository root, with the local Docker installation running",
+    "asof_cutoff_command": "node -e \"process.stdout.write(require('./data/reviews/financial-weekend-replay-20261206.json').reproduction.asof_program)\" | docker exec -i market_intel_backend python -B -",
+    "latest_retained_originals_command": "docker exec market_intel_backend python -B backend/scripts/replay_financial_companyfacts.py --ticker AAPL --ticker NVDA --ticker META --ticker GOOGL",
+    "friday_status_command": "docker exec market_intel_backend python -B backend/scripts/check_financial_refresh_acceptance.py --date 2026-12-04 --ticker AAPL --ticker NVDA --ticker META --ticker GOOGL",
+    "monday_status_command": "docker exec market_intel_backend python -B backend/scripts/check_financial_refresh_acceptance.py --date 2026-12-07 --ticker AAPL --ticker NVDA --ticker META --ticker GOOGL",
+    "installed_replay_source_sha256": "86538fcd67ab82cc3f3b612496f41cb6d380bb31ba3a9ab7bfbb20e9a9965969",
+    "asof_program": "\"\"\"Audit only stored public issuer source fields in a repeatable-read, read-only transaction.\"\"\"\nimport json\nfrom datetime import UTC, date, datetime\nfrom zoneinfo import ZoneInfo\nfrom sqlalchemy import create_engine, select, text\nfrom sqlalchemy.orm import Session\nfrom app.db.base import Base\nfrom runpy import run_path\nStoredResponse = run_path('backend/scripts/replay_financial_companyfacts.py')['StoredResponse']\nfrom app.db.session import SessionLocal\nfrom app.models import Company, FinancialExtractionCandidate as Candidate, RawDocument as Doc\nfrom app.models.market_price import MarketPrice as Price\nfrom app.models.macro import MacroSeries, MacroObservation\nfrom app.models.processing_run import ProcessingRun\nfrom app.services.filing_guidance_passages import SEC_ORIGINAL\nfrom app.services.sec_ingestion import build_sec_content_hash, SecFilingMetadata\nfrom app.services.sec_xbrl_extractor import (select_annual_facts, SEC_COMPANY_FACTS_URL, company_sec_cik,\n    EXTRACTION_METHOD, COMPONENT_EXTRACTION_METHOD, companyfacts_payload_sha256, extract_xbrl_candidates)\n\nday = date(2026,12,4)\nzone = ZoneInfo('America/New_York')\nstop = datetime(2026,12,5,tzinfo=zone).astimezone(UTC)\nstart = datetime(2026,12,4,tzinfo=zone).astimezone(UTC)\ndef ident(metric, year, val, unit, loc):\n    override=loc.get(\"value_override\")\n    if isinstance(override,dict) and override.get(\"original_recorded\"):\n        val,unit=override[\"original_value\"],override[\"original_unit\"]\n    return (metric,year,val,unit,*(loc.get(k) for k in (\"concept\",\"start\",\"end\",\"filed\",\"accession\")))\n\nreport={\"issuers\":{}, \"macro\":{}}\nwith SessionLocal() as db:\n    db.execute(text(\"SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY\"))\n    assert db.scalar(text(\"SHOW transaction_read_only\"))==\"on\"\n    for ticker in (\"AAPL\",\"NVDA\",\"META\",\"GOOGL\"):\n        company = db.execute(select(Company.id,Company.ticker,Company.cik,Company.currency,Company.market,\n                             Company.regulatory_id_type,Company.regulatory_id).where(Company.ticker==ticker,\n                             Company.market==\"US\",Company.active.is_(True))).one()\n        cik=company_sec_cik(company).zfill(10)\n        url=SEC_COMPANY_FACTS_URL.format(cik=cik)\n        documents=db.execute(select(Doc.id,Doc.ingested_at,Doc.created_at,Doc.raw_payload_json[\"retrieved_at\"].as_string())\n            .where(Doc.company_id==company.id,Doc.document_type==\"xbrl_facts\",Doc.url==url,\n            Doc.raw_payload_json[\"provider\"].as_string()==\"SEC EDGAR\").order_by(Doc.id)).all()\n        eligible=[d for d in documents if d[3] and max(d.ingested_at,d.created_at,datetime.fromisoformat(d[3]))<stop]\n        latest=eligible[-1]\n        payload,content_hash=db.execute(select(Doc.raw_payload_json,Doc.content_hash).where(Doc.id==latest.id)).one()\n        body=payload[\"companyfacts\"]\n        digest=companyfacts_payload_sha256(body)\n        assert payload[\"payload_sha256\"]==digest and content_hash in {f\"sec-companyfacts:{digest}\",f\"sec-companyfacts:{company.id}:{digest}\"}\n        engine=create_engine(\"sqlite://\")\n        try:\n            Base.metadata.create_all(engine)\n            with Session(engine) as scratch:\n                issuer=Company(ticker=ticker,name=ticker,market=\"US\",currency=company.currency,cik=cik)\n                scratch.add(issuer)\n                scratch.commit()\n                local={\"http_get\":StoredResponse(url,body).get,\"user_agent\":\"Retained source replay review@invalid.test\"}\n                first=extract_xbrl_candidates(scratch,issuer.id,**local)\n                again=extract_xbrl_candidates(scratch,issuer.id,**local)\n        finally:\n            engine.dispose()\n        selected=select_annual_facts(body[\"facts\"][\"us-gaap\"],company.currency)\n        filed=[]; ends=[]; ids=set()\n        for (metric,yr),item in selected.items():\n            obs=item[\"observation\"]\n            filed.append(obs[\"filed\"]); ends.append(obs[\"end\"])\n            assert date.fromisoformat(obs[\"filed\"]) <= day and date.fromisoformat(obs[\"end\"]) <= day\n            assert obs[\"accn\"]\n            ids.add(ident(metric,yr,float(obs[\"val\"]),item[\"unit\"],{\"concept\":item[\"concept\"],\"accession\":obs[\"accn\"],**obs}))\n        assert len(ids)==len(selected)==first[\"created_count\"]==again[\"skipped_existing_count\"] and again[\"created_count\"]==0\n        rows=db.execute(select(Candidate.metric_code,Candidate.fiscal_year,Candidate.value,Candidate.unit,Candidate.source_locator_json)\n            .where(Candidate.company_id==company.id,Candidate.extraction_method.in_((\"sec_xbrl_v1\",\"sec_xbrl_v2\",EXTRACTION_METHOD,COMPONENT_EXTRACTION_METHOD)),\n                Candidate.created_at < stop.astimezone(UTC).replace(tzinfo=None),\n                Candidate.updated_at < stop.astimezone(UTC).replace(tzinfo=None))).all()\n        installed={ident(*row) for row in rows}\n        filings=db.execute(select(Doc.id,Doc.url,Doc.content_hash,Doc.ingested_at,\n            Doc.raw_payload_json[\"filing_date\"].as_string(),Doc.raw_payload_json[\"accession_number\"].as_string(),\n            Doc.raw_payload_json[\"form_type\"].as_string(),Doc.raw_payload_json[\"report_date\"].as_string()).where(\n            Doc.company_id==company.id,Doc.document_type==\"sec_filing_metadata\",Doc.raw_payload_json[\"source_kind\"].as_string()==\"sec_edgar\",\n            Doc.raw_payload_json[\"form_type\"].as_string().in_((\"10-K\",\"10-K/A\")),Doc.created_at<stop,Doc.ingested_at<stop)).all()\n        annual=[]\n        for rid,filing_url,ch,ingested,filing_date,acc,form,period in filings:\n            if not filing_url or not SEC_ORIGINAL.fullmatch(filing_url) or not filing_date or date.fromisoformat(filing_date)>day:\n                continue\n            if filing_url.split(\"/\")[-3].lstrip(\"0\")!=cik.lstrip(\"0\") or filing_url.split(\"/\")[-2].replace(\"-\",\"\")!=acc.replace(\"-\",\"\"):\n                continue\n            if build_sec_content_hash(SecFilingMetadata(acc,form,date.fromisoformat(filing_date)))!=ch:\n                continue\n            annual.append(dict(id=rid,original_url=filing_url,filed=filing_date,form=form,period_end=period,ingested_at=ingested))\n        price_scope=(Price.company_id==company.id,Price.ticker==ticker,Price.currency==\"USD\",Price.provider_symbol==ticker,\n          Price.provider_name.in_((\"alpha_vantage\",\"fmp\",\"massive\",\"yfinance_personal\")),Price.claim_type==\"Fact\",\n          Price.price_type==\"end_of_day\",Price.as_of_date<=day)\n        prices=db.execute(select(Price.id,Price.as_of_date,Price.observed_at,Price.price,Price.provider_name,Price.adjustment_state)\n            .where(*price_scope,Price.created_at<stop,Price.updated_at<stop,Price.observed_at<stop)\n            .order_by(Price.as_of_date.desc(),Price.observed_at.desc(),Price.id.desc())).all()\n        p=prices[0] if prices else None\n        report[\"issuers\"][ticker]={\n          \"latest_original_at_friday_cutoff\":{\"document_id\":latest.id,\"retrieved_at\":latest[3],\"ingested_at\":latest.ingested_at,\n            \"all_retained_native_originals\":len(documents),\"retained_by_friday\":len(eligible),\"also_selected_by_latest_source_command_at_audit\":latest.id==documents[-1].id,\n            \"retained_on_friday\":sum(start<=max(d.ingested_at,d.created_at,datetime.fromisoformat(d[3]))<stop for d in eligible),\n            \"payload_sha256\":digest},\n          \"annual_extraction\":{\"selected\":len(ids),\"scratch_first_created\":first[\"created_count\"],\"scratch_repeat_created\":again[\"created_count\"],\"scratch_repeat_duplicates\":again[\"skipped_existing_count\"],\"earliest_period_end\":min(ends),\"latest_period_end\":max(ends),\n            \"earliest_selected_filing_date\":min(filed),\"latest_selected_filing_date\":max(filed),\n            \"filed_on_friday\":filed.count(day.isoformat()),\"periods_ending_friday\":ends.count(day.isoformat()),\n            \"selected_identities_already_stored_by_friday\":len(installed&ids),\n            \"additional_identities_if_extracted\":len(ids-installed),\"other_existing_identities\":len(installed-ids)},\n          \"annual_sec_filing_metadata\":{\"eligible\":len(annual),\"latest\":max(annual,key=lambda a:(a[\"filed\"],a[\"id\"])) if annual else None},\n          \"non_mock_retained_provider_daily_bars\":{\"eligible_rows\":len(prices),\"friday_date_rows\":sum(x.as_of_date==day for x in prices),\n            \"latest\":{\"record_id\":p.id,\"effective_date\":p.as_of_date,\"observed_at\":p.observed_at,\"close_usd\":str(p.price),\"provider\":p.provider_name,\n            \"adjustment_state\":p.adjustment_state} if p else None}}\n    for name in (\"DGS10\",\"NFCI\"):\n        url=f\"https://fred.stlouisfed.org/series/{name}\"\n        rows=db.execute(select(MacroObservation.date_recorded).join(MacroSeries,MacroSeries.id==MacroObservation.series_id)\n            .where(MacroSeries.name==name,MacroSeries.provider_name==\"FRED\",MacroSeries.source_url==url,\n            MacroObservation.date_recorded<=day).order_by(MacroObservation.date_recorded.desc())).scalars().all()\n        runs=db.execute(select(ProcessingRun.id,ProcessingRun.finished_at).where(ProcessingRun.run_type==\"fred_ingestion\",\n             ProcessingRun.source_type==\"macro\",ProcessingRun.metadata_json[\"source_url\"].as_string()==url,ProcessingRun.status==\"success\",ProcessingRun.finished_at<stop,\n             ProcessingRun.metadata_json[\"series_id\"].as_string()==name).order_by(ProcessingRun.finished_at.desc())).all()\n        report[\"macro\"][name]={\"stored_observations_dated_through_cutoff\":len(rows),\"dated_friday\":rows.count(day),\n           \"latest_stored_observation_date_by_cutoff\":rows[0] if rows else None,\"successful_ingestion_receipts_finished_by_cutoff\":len(runs),\n           \"latest_eligible_receipt\":{\"id\":runs[0].id,\"finished_at\":runs[0].finished_at} if runs else None,\n           \"vintage\":\"Series-level storage only. Absence of per-observation retrieval timestamps prevents certifying Friday vintage or original release.\"}\nprint(json.dumps(report,indent=2,default=str))\n",
+    "companyfacts_only_cutoff_command": "docker exec -i market_intel_backend python -B - --as-of 2026-12-04 --ticker AAPL --ticker NVDA --ticker META --ticker GOOGL < backend/scripts/replay_financial_companyfacts.py",
+    "companyfacts_only_command_verified": "Qualified on the December 6 M08 checkout for the original hashes and both extraction passes. The embedded historical audit also checks candidate identity dates, annual filing metadata, price and macro coverage."
+  },
+  "repeatable_as_of_command": {
+    "script": "backend/scripts/replay_financial_companyfacts.py",
+    "as_of": "2026-12-04",
+    "cutoff_zone": "America/New_York",
+    "checked_at": "2026-12-06T22:42:36.039466+00:00",
+    "scope": "Read-only installed database using the checkout command. Only the selected originals entered the scratch extractor. Both filing and period-end dates were checked.",
+    "issuers": [
+      {
+        "ticker": "AAPL",
+        "document_id": 21,
+        "payload_sha256": "318ec41504bbfc17c05a974991cb9c56e3f5958c11b8ad083a2f6085d324f45f",
+        "created_in_scratch": 145,
+        "duplicates_on_repeat": 145,
+        "new_on_repeat": 0
+      },
+      {
+        "ticker": "NVDA",
+        "document_id": 26,
+        "payload_sha256": "c8d2deb79257bf637db44c1166c78aa5f344a138d9e9071ba49c532054ee6e6f",
+        "created_in_scratch": 142,
+        "duplicates_on_repeat": 142,
+        "new_on_repeat": 0
+      },
+      {
+        "ticker": "META",
+        "document_id": 29,
+        "payload_sha256": "bf3e14729040f61769bf8bd0961e990ee916030b8bae23265d5df37c2d87d808",
+        "created_in_scratch": 121,
+        "duplicates_on_repeat": 121,
+        "new_on_repeat": 0
+      },
+      {
+        "ticker": "GOOGL",
+        "document_id": 32,
+        "payload_sha256": "a2a32b65d22f488794d01a886600f19a0eafa50bc17c82aaacd90d5549ed2cc6",
+        "created_in_scratch": 120,
+        "duplicates_on_repeat": 120,
+        "new_on_repeat": 0
+      }
+    ],
+    "earlier_cutoff_regression": {
+      "as_of": "2026-11-09",
+      "checked_at": "2026-12-06T22:44:38.509757+00:00",
+      "verified_issuers": [
+        "AAPL"
+      ],
+      "issuers_without_retained_original": [
+        "NVDA",
+        "META",
+        "GOOGL"
+      ],
+      "exit_code": 1,
+      "evidence": "Only the Apple original existed by November 9. The three November 12 originals were withheld."
+    }
+  }
+}

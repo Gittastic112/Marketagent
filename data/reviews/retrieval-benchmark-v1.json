@@ -1,0 +1,937 @@
+{
+  "version": "public-filings-passage-judgments-v1",
+  "selection": "Deliberately selected small corpus of genuine stored excerpts. A single author assigned sentence-level relevance before measuring either method. Private owner sentinels are identified as Mock Data. Held-out query wording and judgments are never fitted to the models.",
+  "method": "Dollar amounts, entity references and paraphrases refer to the specific passage indicated, rather than topical similarity alone. All accessible passages listed for a multi-answer question are included in its denominator. Date bounds refer to the UTC source publication date. known_at additionally tests the time of local observation.",
+  "sources": {
+    "AAPL": {
+      "issuer": "AAPL",
+      "source_kind": "document",
+      "document_type": "10-K",
+      "owner": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+      "source_version": "45a0dd6e8ee4bf4bf47dc48d0c66d74d053adef8f8b9c5a62926d97d0c740e6c",
+      "observed_at": "2026-10-13T20:07:45.369932+00:00",
+      "published_at": "2025-10-31T14:01:26.000Z",
+      "text_version": "8ecac81c38a79153e5151fe15995dc30bb4ad4a8a1bc13eaba832b9b70ecfca5",
+      "offset_basis": "UTF-8 extracted original text, zero-based Unicode character offsets",
+      "extracted_file": "output/milestones/m05/review-batches-20261013/extracted/AAPL-2025-sec.txt",
+      "original_file": "output/milestones/m05/review-batches-20261013/originals/AAPL-2025-sec.html"
+    },
+    "AMZN": {
+      "issuer": "AMZN",
+      "source_kind": "document",
+      "document_type": "10-K",
+      "owner": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+      "source_version": "a1732adb7f13ec1cc50a6534ef42b549f208670cb769dbbd41cbd0386518471a",
+      "observed_at": "2026-10-13T20:07:47.987611+00:00",
+      "published_at": "2026-02-06T04:44:31.000Z",
+      "text_version": "9024befaf0465102972cd970288898ffc621da90d62ddd1e63c0d0a94e493a62",
+      "offset_basis": "UTF-8 extracted original text, zero-based Unicode character offsets",
+      "extracted_file": "output/milestones/m05/review-batches-20261013/extracted/AMZN-2025-sec.txt",
+      "original_file": "output/milestones/m05/review-batches-20261013/originals/AMZN-2025-sec.html"
+    },
+    "GOOGL": {
+      "issuer": "GOOGL",
+      "source_kind": "document",
+      "document_type": "10-K",
+      "owner": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+      "source_version": "5c59c9cd49235938e049a1c74d6d84376db9cdfec23c44183fc888e38f896e82",
+      "observed_at": "2026-10-13T20:07:47.024256+00:00",
+      "published_at": "2026-02-05T02:56:03.000Z",
+      "text_version": "db1cf16d3819a4eab763565b373907b8397debd6da5f3d9faa796159b15d6e34",
+      "offset_basis": "UTF-8 extracted original text, zero-based Unicode character offsets",
+      "extracted_file": "output/milestones/m05/review-batches-20261013/extracted/GOOG-2025-sec.txt",
+      "original_file": "output/milestones/m05/review-batches-20261013/originals/GOOG-2025-sec.html"
+    },
+    "NVDA": {
+      "issuer": "NVDA",
+      "source_kind": "document",
+      "document_type": "10-K",
+      "owner": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "source_version": "761ccaba47a10622eaca3585fa30b7857b1d4e83fd352c6a390367407dc3c912",
+      "observed_at": "2026-10-13T20:08:29.678918+00:00",
+      "published_at": "2026-02-26T02:42:19.000Z",
+      "text_version": "431def263741ceb7b9e8389f0c5fce4bb765ddb06141a653faee4300be845ed2",
+      "offset_basis": "UTF-8 extracted original text, zero-based Unicode character offsets",
+      "extracted_file": "output/milestones/m05/review-batches-20261013/extracted/NVDA-2026-sec.txt",
+      "original_file": "output/milestones/m05/review-batches-20261013/originals/NVDA-2026-sec.html"
+    },
+    "BALLY": {
+      "issuer": "BALLY",
+      "source_kind": "document",
+      "document_type": "8-K/A prepared remarks",
+      "owner": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/770944/000095013707003964/c13365a1exv99w1.htm",
+      "source_version": "89532b6f55a673b6ef2297a4efe7a7f27642b063ccfd97d20ee03f569f77fccb",
+      "published_at": "2007-03-16T19:17:11+00:00",
+      "observed_at": "2026-12-08T01:17:46.143790+00:00",
+      "offset_basis": "issuer transcript adapter normalized original exhibit, zero-based Unicode character offsets",
+      "origin_receipt": "data/reviews/issuer-transcript-corrections-20261207.json"
+    },
+    "OWN": {
+      "issuer": "AAPL",
+      "source_kind": "brief_source",
+      "document_type": "Mock Data access-control sentinel",
+      "owner": "bench-owner",
+      "published_at": "2026-11-02T15:00:00Z",
+      "observed_at": "2026-11-02T15:01:00Z",
+      "source_version": "0e6449ca6d8521ec45f81bf0b11920f868e4726208d95552574908262e8354aa",
+      "offset_basis": "Mock Data exact stored note"
+    },
+    "OTHER": {
+      "issuer": "AAPL",
+      "source_kind": "brief_source",
+      "document_type": "Mock Data access-control sentinel",
+      "owner": "other-owner",
+      "published_at": "2026-11-02T15:00:00Z",
+      "observed_at": "2026-11-02T15:01:00Z",
+      "source_version": "9d6a12b3d29c20a4af91493a09e8c0e459ad82390f4cd45c0d6d0687b83ed6c1",
+      "offset_basis": "Mock Data exact stored note"
+    }
+  },
+  "passages": [
+    {
+      "id": "aapl-advertising",
+      "source": "AAPL",
+      "text": "The Company’s advertising services include third-party licensing arrangements and the Company’s own advertising platforms.",
+      "start_char": 23233,
+      "end_char": 23355,
+      "text_sha256": "1fc0b9e3e413a991ff244606aacd4dddef21b6ea8c302535fd6706a44878eb4b",
+      "locator": "Extracted line 983"
+    },
+    {
+      "id": "aapl-outsourcing",
+      "source": "AAPL",
+      "text": "The Company depends on component and product manufacturing and logistical services provided by outsourcing partners, many of which are located outside of the U.S.",
+      "start_char": 54416,
+      "end_char": 54578,
+      "text_sha256": "4b8c064dc2329868735cb87375944469324279688ce80b049f23aa1896b3e812",
+      "locator": "Extracted line 1071"
+    },
+    {
+      "id": "aapl-calendar",
+      "source": "AAPL",
+      "text": "The Company’s fiscal year is the 52- or 53-week period that ends on the last Saturday of September.",
+      "start_char": 118464,
+      "end_char": 118563,
+      "text_sha256": "70b6bd69051136430c2d4988df3141f1e6471c1e16cc9901d9676ddda326caca",
+      "locator": "Extracted line 1330"
+    },
+    {
+      "id": "aapl-tariffs",
+      "source": "AAPL",
+      "text": "Products gross margin increased during 2025 compared to 2024 primarily due to favorable costs and a different mix of products, partially offset by tariff costs.",
+      "start_char": 124093,
+      "end_char": 124253,
+      "text_sha256": "c979f35f1d66aaff9ae658f0641b633f7d76f480ffa40e14e85d9ac10e7cade2",
+      "locator": "Extracted line 1530"
+    },
+    {
+      "id": "aapl-buyback",
+      "source": "AAPL",
+      "text": "In May 2025, the Company announced a new share repurchase program of up to $100 billion and raised its quarterly dividend from $0.25 to $0.26 per share beginning in May 2025.",
+      "start_char": 129959,
+      "end_char": 130133,
+      "text_sha256": "c99bfbed374dedabbee3ee19ac3c2bc5e40fb45e6d80256ecef51f52248027a0",
+      "locator": "Extracted line 1647"
+    },
+    {
+      "id": "aapl-awards",
+      "source": "AAPL",
+      "text": "The Company recognizes share-based compensation expense on a straight-line basis for its estimate of equity awards that will ultimately vest.",
+      "start_char": 148983,
+      "end_char": 149124,
+      "text_sha256": "164ac769f299ebbf0d7551b8cbe0422755037fef8f07717ff914f10a35ce666c",
+      "locator": "Extracted line 2419"
+    },
+    {
+      "id": "aapl-hedges",
+      "source": "AAPL",
+      "text": "To protect the Company’s foreign currency–denominated term debt or marketable securities from fluctuations in foreign exchange rates, the Company may use forwards, cross-currency swaps or other instruments.",
+      "start_char": 162907,
+      "end_char": 163113,
+      "text_sha256": "72de47409cd8be6e2412e28573c9bcc5bcab7abc0febba690e5e69664477fd08",
+      "locator": "Extracted line 2930"
+    },
+    {
+      "id": "aapl-paper",
+      "source": "AAPL",
+      "text": "The Company issues unsecured short-term promissory notes pursuant to a commercial paper program.",
+      "start_char": 175919,
+      "end_char": 176015,
+      "text_sha256": "151ddf0d999e46b41c1e12b6225fe86d279b673b1e6c1b8f0a90f4cf37ffa2e2",
+      "locator": "Extracted line 3500"
+    },
+    {
+      "id": "amzn-segments",
+      "source": "AMZN",
+      "text": "We have organized our operations into three segments: North America, International, and Amazon Web Services (“AWS”). These segments reflect the way the Company evaluates its business performance and manages its operations.",
+      "start_char": 34464,
+      "end_char": 34686,
+      "text_sha256": "c2edfb11337b24477df4f10aff879eebc25d73a7ad0493b2f8391f179dfc982d",
+      "locator": "Extracted line 1654"
+    },
+    {
+      "id": "amzn-season",
+      "source": "AMZN",
+      "text": "Our business is affected by seasonality, which historically has resulted in higher sales volume during our fourth quarter, which ends December 31.",
+      "start_char": 41126,
+      "end_char": 41272,
+      "text_sha256": "b6ff539a1e1620c6c0f8843a87e779a661a3d2f43f1e2732383b000adbf4b531",
+      "locator": "Extracted line 1673"
+    },
+    {
+      "id": "amzn-china",
+      "source": "AMZN",
+      "text": "In addition, because China-based sellers account for significant portions of our third-party seller services and advertising revenues, and China-based suppliers provide significant portions of our components and finished goods, regulatory and trade restrictions, tariff policy changes and trade disputes, data protection and cybersecurity laws, economic factors, geopolitical events, security issues, or other factors negatively impacting China-based sellers and suppliers could adversely affect our operating results.",
+      "start_char": 57645,
+      "end_char": 58163,
+      "text_sha256": "8b14aaccb3d10c65ac3cc9d94244d038af9732993a1d55fa7362a18c4b9f0f53",
+      "locator": "Extracted line 1816"
+    },
+    {
+      "id": "amzn-servers",
+      "source": "AMZN",
+      "text": "The shorter useful lives are due to the increased pace of technology development, particularly in the area of artificial intelligence and machine learning.",
+      "start_char": 183752,
+      "end_char": 183907,
+      "text_sha256": "3a22f5ddafb699b62139bf452e88cb8b70545f14b41d558f9014f8ee0edbaf4e",
+      "locator": "Extracted line 3451"
+    },
+    {
+      "id": "amzn-advertising",
+      "source": "AMZN",
+      "text": "We provide advertising services to sellers, vendors, publishers, authors, and others, through programs such as sponsored ads, display, and video advertising. Revenue is recognized as ads are delivered based on the number of clicks or impressions.",
+      "start_char": 188886,
+      "end_char": 189132,
+      "text_sha256": "f29cb00025fcc170cc7d779ddd5e0c737625fac1c393c862ddca65381700f2b1",
+      "locator": "Extracted line 3554"
+    },
+    {
+      "id": "amzn-ownership",
+      "source": "AMZN",
+      "text": "We provide Fulfillment by Amazon services in connection with certain of our sellers’ programs. Third-party sellers maintain ownership of their inventory, regardless of whether fulfillment is provided by us or the third-party sellers, and therefore these products are not included in our inventories.",
+      "start_char": 205994,
+      "end_char": 206293,
+      "text_sha256": "47e08031ade4539652400268bc8aff79990e4396c08c6cf2a3057a3f03719a3a",
+      "locator": "Extracted line 3734"
+    },
+    {
+      "id": "amzn-advance",
+      "source": "AMZN",
+      "text": "Unearned revenue is recorded when payments are received or due in advance of performing our service obligations and is recognized over the service period. Unearned revenue primarily relates to prepayments of AWS services and Amazon Prime memberships.",
+      "start_char": 228564,
+      "end_char": 228814,
+      "text_sha256": "69b58f198df6f9e88f779c47a12750f10bca6191d78a1777b23bebee276536aa",
+      "locator": "Extracted line 3933"
+    },
+    {
+      "id": "googl-segments",
+      "source": "GOOGL",
+      "text": "Alphabet is a collection of businesses — the largest of which is Google. We report Google in two segments, Google Services and Google Cloud, and all non-Google businesses collectively as Other Bets.",
+      "start_char": 50166,
+      "end_char": 50364,
+      "text_sha256": "e68c7be5ec78adc62ae2c62fd4e4455d5a90340dca27375b7e7ae30c83bdd72e",
+      "locator": "Extracted line 2117"
+    },
+    {
+      "id": "googl-advertising",
+      "source": "GOOGL",
+      "text": "creates and delivers relevant ads that users will click on leading to direct engagement with advertisers. Performance advertising lets our advertisers connect with users while driving measurable results.",
+      "start_char": 59864,
+      "end_char": 60067,
+      "text_sha256": "c58896ec05cfc9ab2ce8a8e457ab6f7f0aa894750989dadc44a85cf1962f57fd",
+      "locator": "Extracted line 2152"
+    },
+    {
+      "id": "googl-clicks",
+      "source": "GOOGL",
+      "text": "We use certain metrics to track how well traffic across various properties is monetized as it relates to our advertising revenues: paid clicks and cost-per-click pertain to traffic on Google Search & other properties, while impressions and cost-per-impression pertain to traffic on our Google Network properties.",
+      "start_char": 177206,
+      "end_char": 177518,
+      "text_sha256": "55822c9ce6c7df26f7ba5eba5008ffeefa9baa76eaf89737dbb577e80254342e",
+      "locator": "Extracted line 2711"
+    },
+    {
+      "id": "googl-subscriptions",
+      "source": "GOOGL",
+      "text": "consumer subscriptions, which primarily include revenues from YouTube services, such as YouTube TV, YouTube Music and Premium, and NFL Sunday Ticket, as well as Google One, which offers access to our most capable Gemini models;",
+      "start_char": 179444,
+      "end_char": 179671,
+      "text_sha256": "8ad3bf077d4b7f7d6a1728c835a7022ce188e55969588d8a126e83de88ed9484",
+      "locator": "Extracted line 2729"
+    },
+    {
+      "id": "googl-search",
+      "source": "GOOGL",
+      "text": "Google Search & other revenues increased $26.4 billion from 2024 to 2025. The overall growth was driven by interrelated factors including increases in search queries resulting from growth in user adoption and usage on mobile devices; growth in advertiser spending; and improvements we have made in ad formats and delivery.",
+      "start_char": 190411,
+      "end_char": 190733,
+      "text_sha256": "ec7f6c3962408395a51220d1b52012b44ba8494e6982e45ed08e1c127c8cf9ef",
+      "locator": "Extracted line 2964"
+    },
+    {
+      "id": "googl-intersect",
+      "source": "GOOGL",
+      "text": "In December 2025, we entered into a definitive agreement to acquire Intersect, which provides data center and energy infrastructure solutions, for $4.8 billion in cash, plus the assumption of debt.",
+      "start_char": 213918,
+      "end_char": 214115,
+      "text_sha256": "f59923bb0f288cc1c02b20a156b8b8027c590e709eac20e4d30e3f5c2e321e9d",
+      "locator": "Extracted line 3330"
+    },
+    {
+      "id": "googl-cloud",
+      "source": "GOOGL",
+      "text": "Google Cloud Platform primarily generates consumption-based fees and subscriptions for infrastructure, platform, and other services.",
+      "start_char": 250950,
+      "end_char": 251082,
+      "text_sha256": "34848999b548c0f1870bcb7b5ed046bc0e8e8d865e8f3313dbbdbe5b7cb7f2fa",
+      "locator": "Extracted line 4370"
+    },
+    {
+      "id": "googl-depreciation",
+      "source": "GOOGL",
+      "text": "Property and equipment are stated at cost less accumulated depreciation.",
+      "start_char": 268794,
+      "end_char": 268866,
+      "text_sha256": "c59318bec4699e3364b244837e15d864ab8f7dfc30eed34b4ef6b4d55e7d57e8",
+      "locator": "Extracted line 4474"
+    },
+    {
+      "id": "googl-leases",
+      "source": "GOOGL",
+      "text": "We have entered into operating and finance lease agreements primarily for data centers, land, and offices throughout the world with varying lease terms.",
+      "start_char": 300947,
+      "end_char": 301099,
+      "text_sha256": "3688a8613dc0e68686d906d0f253710f26e10d80398e6e916dafeffcd43e3bec",
+      "locator": "Extracted line 5632"
+    },
+    {
+      "id": "nvda-segments",
+      "source": "NVDA",
+      "text": "The Compute & Networking segment includes our Data Center accelerated computing and networking platforms and AI solutions and software, and Automotive platforms and autonomous and electric vehicle solutions including software.",
+      "start_char": 38848,
+      "end_char": 39074,
+      "text_sha256": "e004d455fbb86d742e065362f9b8a2dd55d1077dda65cec203e6a4dd31ea01a3",
+      "locator": "Extracted line 1286"
+    },
+    {
+      "id": "nvda-neural",
+      "source": "NVDA",
+      "text": "At the foundation of the NVIDIA accelerated computing platform are our GPUs, which excel at parallel workloads such as the training and inferencing of neural networks.",
+      "start_char": 41843,
+      "end_char": 42010,
+      "text_sha256": "dafa4273d275b3d3636b7a111e32a040b278bb71b4c831988324eb1d0cf54e5f",
+      "locator": "Extracted line 1298"
+    },
+    {
+      "id": "nvda-gaming",
+      "source": "NVDA",
+      "text": "Our gaming platforms leverage our GPUs and sophisticated software to enhance the gaming experience with smoother, higher quality graphics. NVIDIA RTX features ray tracing technology for real-time, cinematic-quality rendering, and deep learning super sampling, or NVIDIA DLSS, our AI technology that boosts frame rates while generating high-quality images for games.",
+      "start_char": 44407,
+      "end_char": 44772,
+      "text_sha256": "bdd6eb9388d46022d74a7cdf66fb70e3080bcbdbded38492554687ee86197634",
+      "locator": "Extracted line 1306"
+    },
+    {
+      "id": "nvda-export",
+      "source": "NVDA",
+      "text": "In February 2026, the USG granted a license that would allow us to ship small amounts of H200 products to specific China-based customers. To date, we have not generated any revenue under the H200 licensing program, and do not yet know whether any imports will be allowed into China.",
+      "start_char": 65691,
+      "end_char": 65973,
+      "text_sha256": "8b2e2fbff389ea6bfe56be80e0106fc9d8b5508f5337ff9584bb42046dcd802f",
+      "locator": "Extracted line 1378"
+    },
+    {
+      "id": "nvda-foundries",
+      "source": "NVDA",
+      "text": "failure by our foundries to develop, obtain, or successfully implement high quality process technologies, including transitions to smaller geometry process technologies such as advanced process node technologies and memory designs needed to manufacture our products;",
+      "start_char": 102773,
+      "end_char": 103039,
+      "text_sha256": "84cf5ad850afc4b3633229d7a65e387060e0499f6661c60be173dcc37a53f29b",
+      "locator": "Extracted line 1584"
+    },
+    {
+      "id": "nvda-blackwell",
+      "source": "NVDA",
+      "text": "Revenue growth in fiscal year 2026 was driven by data center compute and networking platforms for accelerated computing and AI solutions. Our Blackwell architectures represented the majority of our Data Center revenue.",
+      "start_char": 205562,
+      "end_char": 205780,
+      "text_sha256": "7c2cc4d00da5e6ebef150ec1bf213758a3f74cc722104128232ddb4b35931c94",
+      "locator": "Extracted line 1935"
+    },
+    {
+      "id": "nvda-growth",
+      "source": "NVDA",
+      "text": "Data Center revenue for fiscal year 2026 was up 68% from a year ago.",
+      "start_char": 211757,
+      "end_char": 211825,
+      "text_sha256": "2b5fc82437237a2a30d0ead1bd7851b54f884ce26a2ed721ec6ba270cb4ae40e",
+      "locator": "Extracted line 1996"
+    },
+    {
+      "id": "nvda-inventory",
+      "source": "NVDA",
+      "text": "Gross margin decreased in fiscal year 2026 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions. The gross margin decrease was also impacted by a $4.5 billion charge associated with H20 excess inventory and purchase obligations.",
+      "start_char": 212431,
+      "end_char": 212719,
+      "text_sha256": "ba6e3dc6fe687c0c6f400896db3d8fa3234a72801c77025135653218ac7e2024",
+      "locator": "Extracted line 2000"
+    },
+    {
+      "id": "bally-collections",
+      "source": "BALLY",
+      "text": "As we reported in our filing, cash collections of total membership revenues in 2006 are expected to be approximately 3% or more than $25 million lower than cash collections in ‘05.",
+      "start_char": 7220,
+      "end_char": 7400,
+      "text_sha256": "3db91e5d331bdd820965296aa39b1f3e3c69584d166d20e335d2f46174020634",
+      "locator": "Barry Elson; prepared remarks"
+    },
+    {
+      "id": "bally-upgrades",
+      "source": "BALLY",
+      "text": "We expect that these new club upgrades will help us in both new member acquisition and retention.",
+      "start_char": 9228,
+      "end_char": 9325,
+      "text_sha256": "91939850e1f1f0a83a5432ce44a301638e05bd126803b77a8f5bad7f97d94c17",
+      "locator": "Barry Elson; prepared remarks"
+    },
+    {
+      "id": "bally-debt",
+      "source": "BALLY",
+      "text": "In fact, since 1996 the Company’s total debt has more than doubled to its current level of $827 million which includes $19 million of letters of credit, while the cash flow generated to fund it has been relatively flat.",
+      "start_char": 10767,
+      "end_char": 10986,
+      "text_sha256": "50b65cfdc4697d3213f858fbf7bbbc2b082d49fbab440c5ca0af8ee7391e9079",
+      "locator": "Don Kornstein; prepared remarks"
+    },
+    {
+      "id": "bally-capex",
+      "source": "BALLY",
+      "text": "In addition, Bally has deferred important capital expenditures over recent years, both at the club level and in systems.",
+      "start_char": 10987,
+      "end_char": 11107,
+      "text_sha256": "9445a5f7ab43d27d3cf9b7baa135ba496d37abc3721e7949220f5324ad46cd66",
+      "locator": "Don Kornstein; prepared remarks"
+    },
+    {
+      "id": "bally-liquidity",
+      "source": "BALLY",
+      "text": "In order to preserve and enhance the Company’s liquidity, we have undertaken steps to streamline operations and begun to divest selected assets.",
+      "start_char": 12406,
+      "end_char": 12550,
+      "text_sha256": "958da48a0f895aaef82f2c2cc19302b6eefc3847fa412ea64933e799361ecbdb",
+      "locator": "Don Kornstein; prepared remarks"
+    },
+    {
+      "id": "bally-closures",
+      "source": "BALLY",
+      "text": "This includes $10—$12 million of accomplished cost savings, $15 million underway, and the effects of closing two underperforming clubs.",
+      "start_char": 12964,
+      "end_char": 13099,
+      "text_sha256": "6e19ca48244df19796f383e42139ba6e1a3a797af74b8238cccdc190a2ddd348",
+      "locator": "Don Kornstein; prepared remarks"
+    },
+    {
+      "id": "own-note",
+      "source": "OWN",
+      "text": "Mock Data. Marble anvil is the local research bookmark for the open review.",
+      "start_char": 0,
+      "end_char": 75,
+      "text_sha256": "0e6449ca6d8521ec45f81bf0b11920f868e4726208d95552574908262e8354aa",
+      "locator": "Mock Data private bookmark"
+    },
+    {
+      "id": "other-note",
+      "source": "OTHER",
+      "text": "Mock Data. Violet lantern identifies a confidential research bookmark.",
+      "start_char": 0,
+      "end_char": 70,
+      "text_sha256": "9d6a12b3d29c20a4af91493a09e8c0e459ad82390f4cd45c0d6d0687b83ed6c1",
+      "locator": "Mock Data private bookmark"
+    }
+  ],
+  "queries": [
+    {
+      "id": "D01",
+      "split": "development",
+      "kind": "literal",
+      "q": "commercial paper program",
+      "relevant": [
+        "aapl-paper"
+      ],
+      "filters": {}
+    },
+    {
+      "id": "D02",
+      "split": "development",
+      "kind": "paraphrase",
+      "q": "Why are gaming frame rates higher?",
+      "relevant": [
+        "nvda-gaming"
+      ],
+      "filters": {}
+    },
+    {
+      "id": "D03",
+      "split": "development",
+      "kind": "literal",
+      "q": "optimizing the hospital pharmacy",
+      "relevant": [],
+      "filters": {}
+    },
+    {
+      "id": "D04",
+      "split": "development",
+      "kind": "paraphrase",
+      "q": "Which service charges before the customer uses it?",
+      "relevant": [
+        "amzn-advance"
+      ],
+      "filters": {}
+    },
+    {
+      "id": "D05",
+      "split": "development",
+      "kind": "literal",
+      "q": "share repurchase program",
+      "relevant": [
+        "aapl-buyback"
+      ],
+      "filters": {}
+    },
+    {
+      "id": "D06",
+      "split": "development",
+      "kind": "literal",
+      "q": "two underperforming clubs",
+      "relevant": [
+        "bally-closures"
+      ],
+      "filters": {}
+    },
+    {
+      "id": "D07",
+      "split": "development",
+      "kind": "boundary",
+      "q": "violet lantern",
+      "relevant": [],
+      "filters": {
+        "source_kind": "brief_source"
+      }
+    },
+    {
+      "id": "D08",
+      "split": "development",
+      "kind": "paraphrase",
+      "q": "spending pushed back at fitness centers",
+      "relevant": [
+        "bally-capex"
+      ],
+      "filters": {
+        "issuer": "BALLY"
+      }
+    },
+    {
+      "id": "H01",
+      "split": "held_out",
+      "kind": "literal",
+      "q": "cross-currency swaps",
+      "relevant": [
+        "aapl-hedges"
+      ],
+      "filters": {}
+    },
+    {
+      "id": "H02",
+      "split": "held_out",
+      "kind": "literal",
+      "q": "third-party licensing arrangements",
+      "relevant": [
+        "aapl-advertising"
+      ],
+      "filters": {}
+    },
+    {
+      "id": "H03",
+      "split": "held_out",
+      "kind": "literal",
+      "q": "fourth quarter",
+      "relevant": [
+        "amzn-season"
+      ],
+      "filters": {
+        "issuer": "AMZN"
+      }
+    },
+    {
+      "id": "H04",
+      "split": "held_out",
+      "kind": "literal",
+      "q": "Intersect",
+      "relevant": [
+        "googl-intersect"
+      ],
+      "filters": {}
+    },
+    {
+      "id": "H05",
+      "split": "held_out",
+      "kind": "literal",
+      "q": "Google Network properties",
+      "relevant": [
+        "googl-clicks"
+      ],
+      "filters": {}
+    },
+    {
+      "id": "H06",
+      "split": "held_out",
+      "kind": "literal",
+      "q": "H200",
+      "relevant": [
+        "nvda-export"
+      ],
+      "filters": {}
+    },
+    {
+      "id": "H07",
+      "split": "held_out",
+      "kind": "literal",
+      "q": "cash collections",
+      "relevant": [
+        "bally-collections"
+      ],
+      "filters": {}
+    },
+    {
+      "id": "H08",
+      "split": "held_out",
+      "kind": "literal",
+      "q": "fiscal year",
+      "relevant": [
+        "aapl-calendar"
+      ],
+      "filters": {
+        "issuer": "AAPL"
+      }
+    },
+    {
+      "id": "H09",
+      "split": "held_out",
+      "kind": "paraphrase",
+      "q": "Why did duties hold down product profitability?",
+      "relevant": [
+        "aapl-tariffs"
+      ],
+      "filters": {
+        "issuer": "AAPL"
+      }
+    },
+    {
+      "id": "H10",
+      "split": "held_out",
+      "kind": "paraphrase",
+      "q": "Who builds and ships the devices overseas?",
+      "relevant": [
+        "aapl-outsourcing"
+      ],
+      "filters": {
+        "issuer": "AAPL"
+      }
+    },
+    {
+      "id": "H11",
+      "split": "held_out",
+      "kind": "paraphrase",
+      "q": "How does the company spread employee equity award costs over time?",
+      "relevant": [
+        "aapl-awards"
+      ],
+      "filters": {
+        "issuer": "AAPL"
+      }
+    },
+    {
+      "id": "H12",
+      "split": "held_out",
+      "kind": "paraphrase",
+      "q": "Who owns merchandise stored on behalf of marketplace merchants?",
+      "relevant": [
+        "amzn-ownership"
+      ],
+      "filters": {
+        "issuer": "AMZN"
+      }
+    },
+    {
+      "id": "H13",
+      "split": "held_out",
+      "kind": "paraphrase",
+      "q": "When do fees for sponsored ads become revenue?",
+      "relevant": [
+        "amzn-advertising"
+      ],
+      "filters": {
+        "issuer": "AMZN"
+      }
+    },
+    {
+      "id": "H14",
+      "split": "held_out",
+      "kind": "paraphrase",
+      "q": "Which holiday sales period sees the most demand?",
+      "relevant": [
+        "amzn-season"
+      ],
+      "filters": {
+        "issuer": "AMZN"
+      }
+    },
+    {
+      "id": "H15",
+      "split": "held_out",
+      "kind": "paraphrase",
+      "q": "Which paid video and music memberships are grouped together?",
+      "relevant": [
+        "googl-subscriptions"
+      ],
+      "filters": {
+        "issuer": "GOOGL"
+      }
+    },
+    {
+      "id": "H16",
+      "split": "held_out",
+      "kind": "paraphrase",
+      "q": "What explains higher search ad revenue on phones?",
+      "relevant": [
+        "googl-search"
+      ],
+      "filters": {
+        "issuer": "GOOGL"
+      }
+    },
+    {
+      "id": "H17",
+      "split": "held_out",
+      "kind": "paraphrase",
+      "q": "How is the computing infrastructure division paid for usage?",
+      "relevant": [
+        "googl-cloud"
+      ],
+      "filters": {
+        "issuer": "GOOGL"
+      }
+    },
+    {
+      "id": "H18",
+      "split": "held_out",
+      "kind": "paraphrase",
+      "q": "How much did surplus H20 commitments cost the company?",
+      "relevant": [
+        "nvda-inventory"
+      ],
+      "filters": {
+        "issuer": "NVDA"
+      }
+    },
+    {
+      "id": "H19",
+      "split": "held_out",
+      "kind": "paraphrase",
+      "q": "Which architecture accounted for most data center sales?",
+      "relevant": [
+        "nvda-blackwell"
+      ],
+      "filters": {
+        "issuer": "NVDA"
+      }
+    },
+    {
+      "id": "H20",
+      "split": "held_out",
+      "kind": "paraphrase",
+      "q": "Which equipment improvements are supposed to keep gym members from leaving?",
+      "relevant": [
+        "bally-upgrades"
+      ],
+      "filters": {
+        "issuer": "BALLY"
+      }
+    },
+    {
+      "id": "H21",
+      "split": "held_out",
+      "kind": "paraphrase",
+      "q": "How did the company raise liquidity by selling assets?",
+      "relevant": [
+        "bally-liquidity"
+      ],
+      "filters": {
+        "issuer": "BALLY"
+      }
+    },
+    {
+      "id": "H22",
+      "split": "held_out",
+      "kind": "paraphrase",
+      "q": "Which companies describe Chinese trade restrictions affecting their customers or sellers?",
+      "relevant": [
+        "amzn-china",
+        "nvda-export"
+      ],
+      "filters": {}
+    },
+    {
+      "id": "H23",
+      "split": "held_out",
+      "kind": "no_match",
+      "q": "clinical efficacy of the malaria vaccine",
+      "relevant": [],
+      "filters": {}
+    },
+    {
+      "id": "H24",
+      "split": "held_out",
+      "kind": "no_match",
+      "q": "median wages for hotel concierges",
+      "relevant": [],
+      "filters": {}
+    },
+    {
+      "id": "H25",
+      "split": "held_out",
+      "kind": "no_match",
+      "q": "2028 dividend growth rate forecast",
+      "relevant": [],
+      "filters": {
+        "issuer": "AAPL"
+      }
+    },
+    {
+      "id": "H26",
+      "split": "held_out",
+      "kind": "no_match",
+      "q": "carbon removal cost per metric ton",
+      "relevant": [],
+      "filters": {
+        "issuer": "GOOGL"
+      }
+    },
+    {
+      "id": "H27",
+      "split": "held_out",
+      "kind": "boundary",
+      "q": "H200",
+      "relevant": [],
+      "filters": {
+        "issuer": "AAPL"
+      }
+    },
+    {
+      "id": "H28",
+      "split": "held_out",
+      "kind": "boundary",
+      "q": "H200",
+      "relevant": [],
+      "filters": {
+        "known_at": "2026-10-12T23:59:59Z"
+      }
+    },
+    {
+      "id": "H29",
+      "split": "held_out",
+      "kind": "boundary",
+      "q": "H200",
+      "relevant": [],
+      "filters": {
+        "date_to": "2026-02-25"
+      }
+    },
+    {
+      "id": "H30",
+      "split": "held_out",
+      "kind": "boundary",
+      "q": "cash collections",
+      "relevant": [],
+      "filters": {
+        "source": "GOOGL"
+      }
+    },
+    {
+      "id": "H31",
+      "split": "held_out",
+      "kind": "boundary",
+      "q": "two underperforming clubs",
+      "relevant": [],
+      "filters": {
+        "source": "BALLY",
+        "source_version": "intentionally-wrong-source-version"
+      }
+    },
+    {
+      "id": "H32",
+      "split": "held_out",
+      "kind": "boundary",
+      "q": "violet lantern",
+      "relevant": [],
+      "filters": {
+        "source_kind": "brief_source"
+      }
+    },
+    {
+      "id": "H33",
+      "split": "held_out",
+      "kind": "boundary",
+      "q": "violet lantern",
+      "relevant": [
+        "other-note"
+      ],
+      "filters": {
+        "user_id": "other-owner",
+        "source_kind": "brief_source"
+      }
+    },
+    {
+      "id": "H34",
+      "split": "held_out",
+      "kind": "boundary",
+      "q": "marble anvil",
+      "relevant": [
+        "own-note"
+      ],
+      "filters": {
+        "source_kind": "brief_source"
+      }
+    },
+    {
+      "id": "H35",
+      "split": "held_out",
+      "kind": "boundary",
+      "q": "marble anvil",
+      "relevant": [],
+      "filters": {
+        "user_id": "other-owner",
+        "source_kind": "brief_source"
+      }
+    },
+    {
+      "id": "H36",
+      "split": "held_out",
+      "kind": "boundary",
+      "q": "H200",
+      "relevant": [
+        "nvda-export"
+      ],
+      "filters": {
+        "source": "NVDA",
+        "date_from": "2026-02-26",
+        "known_at": "2026-10-14T01:00:00Z"
+      }
+    }
+  ]
+}

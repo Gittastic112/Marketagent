@@ -131,13 +131,15 @@ def test_alfred_revisions_and_missingness(monkeypatch):
             return {"seriess": [{"id": "MOCK", "units": "Billions of Dollars", "frequency": "Quarterly",
                 "seasonal_adjustment": "Seasonally Adjusted Annual Rate", "realtime_start": params["realtime_start"],
                 "realtime_end": params["realtime_end"]}]}
-        return {"count": len(rows), "observations": rows}
+        selected = [rows[0], rows[2]] if params["output_type"] == 4 else rows
+        return {"count": len(selected), "observations": selected}
     monkeypatch.setattr(provider, "_request", get)
     kwargs = dict(as_of=date(2024, 4, 1), observation_start=date(2024, 1, 1), observation_end=date(2024, 2, 1))
     result = provider.fetch_vintage_observations("mock", **kwargs)
     assert [row["value"] for row in result["observations"]] == [2, None]
     assert calls[0]["realtime_end"] == "2024-04-01" and calls[0]["output_type"] == 1
     result = provider.fetch_vintage_observations("mock", mode="initial_release", **kwargs)
+    assert result["output_type"] == 4
     assert result["observations"][0]["value"] == 1
     assert set(result["series_basis"]) == {"2024-02-01", "2024-03-02"}
     assert result["observations"][0]["series_basis"]["seasonal_adjustment"] == "Seasonally Adjusted Annual Rate"
@@ -483,8 +485,8 @@ def test_selected_interpreter_dependency_probe_is_real_and_bounded():
 
 @pytest.mark.parametrize("versions", [
     {"marker-pdf": "2.2.0", "surya-ocr": "0.23.0", "Pillow": "10.4.0", "filelock": "3.32.0"},
-    {"marker-pdf": "2.2.0", "surya-ocr": "0.23.0", "Pillow": "13.0.0", "filelock": "4.2.12"},
-    {"marker-pdf": "2.2.0", "surya-ocr": None, "Pillow": "13.0.0", "filelock": "4.2.12"},
+    {"marker-pdf": "2.2.0", "surya-ocr": "0.23.0", "Pillow": "13.0.0", "filelock": "4.3.1"},
+    {"marker-pdf": "2.2.0", "surya-ocr": None, "Pillow": "13.0.0", "filelock": "4.3.1"},
 ])
 def test_marker_dependency_conflict_blocks_before_worker(monkeypatch, versions):
     from app.providers.extraction import jobs
@@ -494,6 +496,19 @@ def test_marker_dependency_conflict_blocks_before_worker(monkeypatch, versions):
     with pytest.raises(SourceAdapterError) as error:
         run_extraction("marker", b"%PDF-Mock Data", pages=[1])
     assert error.value.code == "EXTRACTION_DEPENDENCY_CONFLICT" and error.value.status_code == 503
+
+
+@pytest.mark.parametrize(("filelock_version", "blocked"), [("4.2.12", True), ("4.3.1", False)])
+def test_marker_enforces_reviewed_filelock_floor(monkeypatch, filelock_version, blocked):
+    from app.providers.extraction import jobs
+
+    versions = {"marker-pdf": "2.3.0", "surya-ocr": "0.24.0", "Pillow": "13.0.0", "filelock": filelock_version}
+    monkeypatch.setattr(jobs, "_marker_versions", lambda *args: versions)
+    conflict = jobs.extraction_dependency_conflict("marker")
+    if blocked:
+        assert conflict is not None and "filelock 4.3.1" in conflict
+    else:
+        assert conflict is None
 
 
 def test_marker_capability_exposes_dependency_conflict(source_client, monkeypatch):

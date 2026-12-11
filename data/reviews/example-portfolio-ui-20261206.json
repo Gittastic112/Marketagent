@@ -1,0 +1,744 @@
+{
+  "verified_on": "2026-12-06",
+  "product": "M07 hypothetical USD example portfolio",
+  "portfolio": {
+    "id": 2,
+    "name": "Technology Portfolio | Sample",
+    "scope": "Mock Data: hypothetical $45,800 portfolio; $11,450 allocated equally to AAPL, NVDA, META and Alphabet Class A (GOOGL). Fractional quantities use the November 6, 2026 unadjusted daily bars supplied by yfinance_personal, rounded to cents. Six-decimal share precision leaves a small cash residual. Zero fees, taxes and slippage assumed. No broker transactions occurred. Created November 9, 2026 at the user's request. Sample"
+  },
+  "environment": {
+    "mode": "Signed-in production Next.js build, real FastAPI and disposable PostgreSQL on an internal network. The installed database was read in a read-only transaction scoped to the labeled sample, four issuers, price projections and the named source-based Apple DCF quality gate. No installed portfolio, research or account records were written. No provider requests.",
+    "frontend_image": "sha256:39a4bf06c1d067489d4c96dc89eb4a5a2c30ad48292205c590e87c219fe3d8fe",
+    "engine": "Firefox via Playwright",
+    "local_input_counts": {
+      "portfolios": 1,
+      "portfolio_holdings": 4,
+      "portfolio_cash_balances": 1,
+      "portfolio_transactions": 5,
+      "portfolio_snapshots": 2,
+      "market_prices": 1011,
+      "valuation_models": 1,
+      "dcf_assumption_sets": 1,
+      "dcf_outputs": 1,
+      "companies": 4
+    },
+    "baseline_input_projection_sha256": "0b57e7021761453e97534bd404ba101cc82cd53043020c376a160d8d339bc07a",
+    "baseline_frontend_image": "sha256:6230028adff67f24856e49a886b56fccdf233114d01f9e441311e07a17dce772",
+    "packaged_backend_image": "sha256:8eef1799ef4babd6e1405bc7c8a18868fb44649ac0232cce585335bea3b4cee5",
+    "final_pair_verification": "Repeated the read-only browser checks on both desktop and mobile on the exact packaged frontend/backend pair. Results matched the preceding run, including the current price-date warning, Friday capture, recorded cash and dated returns."
+  },
+  "changes": [
+    "Added a read-only end-date comparison next to the period performance: original captured NAV and price observations versus reconstructed recorded holdings, cash and eligible daily prices. Each side retains its own price dates, provider names and row IDs. Dates with no snapshot continue to withhold period returns.",
+    "The portfolio evidence importer accepts a pasted CSV or file upload through the same scoped, hash-confirmed preview and apply. Editing a paste invalidates the old preview.",
+    "The current holdings table marks dates that have neither a daily observation basis nor a provider market timestamp as stored dates only."
+  ],
+  "historical_snapshots": [
+    {
+      "id": 23,
+      "date": "2026-11-06",
+      "nav": 45800.000183,
+      "market_value": 45799.999589,
+      "cash": 0.000594,
+      "status": "complete",
+      "priced_holdings": 4,
+      "prices": [
+        {
+          "ticker": "META",
+          "id": 3565,
+          "date": "2026-11-06",
+          "price": 610.150024
+        },
+        {
+          "ticker": "GOOGL",
+          "id": 3816,
+          "date": "2026-11-06",
+          "price": 284.779999
+        },
+        {
+          "ticker": "NVDA",
+          "id": 3314,
+          "date": "2026-11-06",
+          "price": 186.639999
+        },
+        {
+          "ticker": "AAPL",
+          "id": 3063,
+          "date": "2026-11-06",
+          "price": 342.369995
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "date": "2026-11-09",
+      "nav": 46531.966088,
+      "market_value": 46531.965494,
+      "cash": 0.000594,
+      "status": "complete",
+      "priced_holdings": 4,
+      "prices": [
+        {
+          "ticker": "META",
+          "id": 3315,
+          "date": "2026-11-09",
+          "price": 640.929993
+        },
+        {
+          "ticker": "GOOGL",
+          "id": 3566,
+          "date": "2026-11-09",
+          "price": 294.160004
+        },
+        {
+          "ticker": "AAPL",
+          "id": 2813,
+          "date": "2026-11-09",
+          "price": 350.200104
+        },
+        {
+          "ticker": "NVDA",
+          "id": 3064,
+          "date": "2026-11-09",
+          "price": 178.740005
+        }
+      ]
+    }
+  ],
+  "baseline": {
+    "mode": "baseline",
+    "screens": {
+      "desktop": {
+        "overview": [
+          1440,
+          1440
+        ],
+        "2026-11-09": [
+          1440,
+          1440
+        ],
+        "2026-12-04": [
+          1440,
+          1440
+        ],
+        "2026-12-06": [
+          1440,
+          1440
+        ],
+        "setup": [
+          1440,
+          1440
+        ],
+        "activity": [
+          1440,
+          1440
+        ]
+      },
+      "mobile": {
+        "overview": [
+          390,
+          390
+        ],
+        "2026-11-09": [
+          390,
+          390
+        ],
+        "2026-12-04": [
+          390,
+          390
+        ],
+        "2026-12-06": [
+          390,
+          390
+        ],
+        "setup": [
+          390,
+          390
+        ],
+        "activity": [
+          390,
+          390
+        ]
+      }
+    },
+    "current": {
+      "as_of": "2026-12-06",
+      "total": 43122.82268197996,
+      "cash": 0.000594,
+      "prices": [
+        {
+          "ticker": "META",
+          "date": "2026-11-09",
+          "id": 3315,
+          "price": 640.929993
+        },
+        {
+          "ticker": "GOOGL",
+          "date": "2026-11-09",
+          "id": 3566,
+          "price": 294.160004
+        },
+        {
+          "ticker": "AAPL",
+          "date": "2026-12-06",
+          "id": 3822,
+          "price": 345.869995
+        },
+        {
+          "ticker": "NVDA",
+          "date": "2026-11-22",
+          "id": 3821,
+          "price": 125.529999
+        }
+      ]
+    },
+    "periods": {
+      "2026-11-09": {
+        "replay": 45800.000182519776,
+        "prices": [
+          {
+            "ticker": "META",
+            "date": "2026-11-06",
+            "id": 3565,
+            "price": 610.150024
+          },
+          {
+            "ticker": "GOOGL",
+            "date": "2026-11-06",
+            "id": 3816,
+            "price": 284.779999
+          },
+          {
+            "ticker": "NVDA",
+            "date": "2026-11-06",
+            "id": 3314,
+            "price": 186.639999
+          },
+          {
+            "ticker": "AAPL",
+            "date": "2026-11-06",
+            "id": 3063,
+            "price": 342.369995
+          }
+        ],
+        "twr": 0.015981788254920026,
+        "mwr": 5.8922553247529255,
+        "attribution": 731.965905,
+        "benchmark": "not_configured",
+        "risk_status": "complete",
+        "annualized_volatility": 0.22128918098044623,
+        "aligned_returns": [
+          {
+            "ticker": "AAPL",
+            "count": 249
+          },
+          {
+            "ticker": "NVDA",
+            "count": 249
+          },
+          {
+            "ticker": "META",
+            "count": 249
+          },
+          {
+            "ticker": "GOOGL",
+            "count": 249
+          }
+        ],
+        "source_dcf_output_ids": [
+          14
+        ],
+        "weighted_dcf_gap": null
+      },
+      "2026-12-04": {
+        "replay": 45800.000182519776,
+        "prices": [
+          {
+            "ticker": "META",
+            "date": "2026-11-06",
+            "id": 3565,
+            "price": 610.150024
+          },
+          {
+            "ticker": "GOOGL",
+            "date": "2026-11-06",
+            "id": 3816,
+            "price": 284.779999
+          },
+          {
+            "ticker": "NVDA",
+            "date": "2026-11-06",
+            "id": 3314,
+            "price": 186.639999
+          },
+          {
+            "ticker": "AAPL",
+            "date": "2026-11-06",
+            "id": 3063,
+            "price": 342.369995
+          }
+        ],
+        "twr": null,
+        "mwr": null,
+        "attribution": null,
+        "benchmark": "not_configured",
+        "risk_status": "partial",
+        "annualized_volatility": 0.22323033200340087,
+        "aligned_returns": [
+          {
+            "ticker": "AAPL",
+            "count": 232
+          },
+          {
+            "ticker": "NVDA",
+            "count": 232
+          },
+          {
+            "ticker": "META",
+            "count": 232
+          },
+          {
+            "ticker": "GOOGL",
+            "count": 232
+          }
+        ],
+        "source_dcf_output_ids": [
+          14
+        ],
+        "weighted_dcf_gap": null
+      },
+      "2026-12-06": {
+        "replay": 45800.000182519776,
+        "prices": [
+          {
+            "ticker": "META",
+            "date": "2026-11-06",
+            "id": 3565,
+            "price": 610.150024
+          },
+          {
+            "ticker": "GOOGL",
+            "date": "2026-11-06",
+            "id": 3816,
+            "price": 284.779999
+          },
+          {
+            "ticker": "NVDA",
+            "date": "2026-11-06",
+            "id": 3314,
+            "price": 186.639999
+          },
+          {
+            "ticker": "AAPL",
+            "date": "2026-11-06",
+            "id": 3063,
+            "price": 342.369995
+          }
+        ],
+        "twr": null,
+        "mwr": null,
+        "attribution": null,
+        "benchmark": "not_configured",
+        "risk_status": "partial",
+        "annualized_volatility": 0.2237159048057386,
+        "aligned_returns": [
+          {
+            "ticker": "AAPL",
+            "count": 230
+          },
+          {
+            "ticker": "NVDA",
+            "count": 230
+          },
+          {
+            "ticker": "META",
+            "count": 230
+          },
+          {
+            "ticker": "GOOGL",
+            "count": 230
+          }
+        ],
+        "source_dcf_output_ids": [
+          14
+        ],
+        "weighted_dcf_gap": null
+      }
+    }
+  },
+  "desktop_and_mobile_checks": [
+    "Sample name and hypothetical disclosure, portfolio NAV and current holding price/date/source IDs",
+    "November 6/9 saved values, priced holdings and recorded activity; time-weighted selected-period return, annualized money-weighted return, holding attribution and unavailable benchmark/weighted DCF gap",
+    "November 9 saved and replay values and the four input dates/IDs for each. December 4/6 date selections show no saved snapshot, the available replay and unavailable period return",
+    "Overview, performance, setup and activity pages fit 1440x1024 and 390x844 without horizontal page overflow; no browser page errors",
+    "Checked the displayed annualized volatility and six-decimal residual cash. Expanded source records showed identity FX and Apple output #14, and Apple’s holding card reported unresolved diagnostic warnings."
+  ],
+  "screenshots": {
+    "directory": "output/milestones/example-portfolio-browser-20261206",
+    "sha256": {
+      "baseline-desktop-2026-11-09.png": "490c54b8f138632809677d4267becc8483cf62fd492ee9d6c4ba68445ffa91fc",
+      "baseline-mobile-2026-11-09.png": "d8bb67a17ddbda86b0e3184649008cbb64ac414284c11acae4c9af736ba5c3bd",
+      "baseline-desktop-overview.png": "7bd64de14b4fbe10ae2daedfbe1d71b844b873f631706452344edf6ea1d0d3c4",
+      "baseline-mobile-overview.png": "552b6434619bc989b554580409c096aebb110786630495df94420e9a609ef936",
+      "after_friday-desktop-2026-12-04.png": "e6a1c11c9db0cda1961407ad89ab2c4567bd37efd538a34b9aa56b8f38c36675",
+      "after_friday-mobile-2026-12-04.png": "1e9d0fa8e228bf82046ff201a42b196a70baf49063cc717c5b706692cae5ae09",
+      "after_friday-desktop-overview.png": "52bc6fba14c65fbc315e2e2c3c7429ba410875b20b74d312909625490ab92862",
+      "after_friday-mobile-overview.png": "552b6434619bc989b554580409c096aebb110786630495df94420e9a609ef936"
+    }
+  },
+  "frontend_tests": {
+    "focused_passed": 7,
+    "failed": 0,
+    "files": [
+      "frontend/lib/portfolio-replay.test.ts",
+      "frontend/lib/portfolio-period.test.ts",
+      "frontend/lib/frontend-navigation.test.ts"
+    ],
+    "full_suite_passed": 432
+  },
+  "friday_input": {
+    "source_file": "output/milestones/example-portfolio-20261206/friday-closes-2026-12-04.csv",
+    "sha256": "282c353d45b03877bab64edb3ad7a9c62e5626cbe90fd13a94f1094c2b30f798",
+    "bytes": 831,
+    "file_preview_creates": 4,
+    "paste_preview_creates": 4,
+    "paste_preview_hash": "282c353d45b03877bab64edb3ad7a9c62e5626cbe90fd13a94f1094c2b30f798",
+    "previous_review_invalidated_on_input_switch": true,
+    "apply_processing_run_id_in_disposable_database": 1,
+    "market_price_rows_created": 4,
+    "fx_rows_created": 0,
+    "duplicate_skips": 4,
+    "duplicate_creates": 0,
+    "duplicate_can_apply": false,
+    "source_dates_and_facts": "Four Stock Analysis USD closes dated 2026-12-04 at 21:00 UTC. Historical provider facts price the hypothetical holdings."
+  },
+  "friday_capture": {
+    "snapshot_id": 1,
+    "date": "2026-12-04",
+    "nav": 43299.109879,
+    "status": "complete",
+    "price_ids": [
+      [
+        "META",
+        3
+      ],
+      [
+        "AAPL",
+        1
+      ],
+      [
+        "GOOGL",
+        4
+      ],
+      [
+        "NVDA",
+        2
+      ]
+    ],
+    "historical_snapshots_equal": true,
+    "returns": [
+      {
+        "start": "2026-11-06",
+        "end": "2026-12-04",
+        "nav_start": 45800.000183,
+        "nav_end": 43299.109879,
+        "twr": -0.05460459157221298,
+        "annual_mwr": -0.5192860865617814,
+        "change": -2500.890304
+      },
+      {
+        "start": "2026-11-09",
+        "end": "2026-12-04",
+        "nav_start": 46531.966088,
+        "nav_end": 43299.109879,
+        "twr": -0.06947602864848024,
+        "annual_mwr": -0.5192860865617814,
+        "change": -3232.856209
+      }
+    ],
+    "database_scope": "Disposable runtime only. The screenshot and IDs identify this reproduction; the installed acceptance uses its own IDs."
+  },
+  "after_friday": {
+    "mode": "after_friday",
+    "screens": {
+      "desktop": {
+        "overview": [
+          1440,
+          1440
+        ],
+        "2026-11-09": [
+          1440,
+          1440
+        ],
+        "2026-12-04": [
+          1440,
+          1440
+        ],
+        "2026-12-06": [
+          1440,
+          1440
+        ],
+        "setup": [
+          1440,
+          1440
+        ],
+        "activity": [
+          1440,
+          1440
+        ]
+      },
+      "mobile": {
+        "overview": [
+          390,
+          390
+        ],
+        "2026-11-09": [
+          390,
+          390
+        ],
+        "2026-12-04": [
+          390,
+          390
+        ],
+        "2026-12-06": [
+          390,
+          390
+        ],
+        "setup": [
+          390,
+          390
+        ],
+        "activity": [
+          390,
+          390
+        ]
+      }
+    },
+    "current": {
+      "as_of": "2026-12-06",
+      "total": 43299.109712123245,
+      "cash": 0.000594,
+      "prices": [
+        {
+          "ticker": "META",
+          "date": "2026-12-04",
+          "id": 3,
+          "price": 625.7
+        },
+        {
+          "ticker": "AAPL",
+          "date": "2026-12-06",
+          "id": 3822,
+          "price": 345.869995
+        },
+        {
+          "ticker": "GOOGL",
+          "date": "2026-12-04",
+          "id": 4,
+          "price": 285.39
+        },
+        {
+          "ticker": "NVDA",
+          "date": "2026-12-04",
+          "id": 2,
+          "price": 138.81
+        }
+      ]
+    },
+    "periods": {
+      "2026-11-09": {
+        "replay": 45800.000182519776,
+        "prices": [
+          {
+            "ticker": "META",
+            "date": "2026-11-06",
+            "id": 3565,
+            "price": 610.150024,
+            "date_basis": "daily_observation"
+          },
+          {
+            "ticker": "GOOGL",
+            "date": "2026-11-06",
+            "id": 3816,
+            "price": 284.779999,
+            "date_basis": "daily_observation"
+          },
+          {
+            "ticker": "NVDA",
+            "date": "2026-11-06",
+            "id": 3314,
+            "price": 186.639999,
+            "date_basis": "daily_observation"
+          },
+          {
+            "ticker": "AAPL",
+            "date": "2026-11-06",
+            "id": 3063,
+            "price": 342.369995,
+            "date_basis": "daily_observation"
+          }
+        ],
+        "twr": 0.015981788254920026,
+        "mwr": 5.8922553247529255,
+        "attribution": 731.965905,
+        "benchmark": "not_configured",
+        "risk_status": "complete",
+        "annualized_volatility": 0.22128918098044623,
+        "aligned_returns": [
+          {
+            "ticker": "AAPL",
+            "count": 249
+          },
+          {
+            "ticker": "NVDA",
+            "count": 249
+          },
+          {
+            "ticker": "META",
+            "count": 249
+          },
+          {
+            "ticker": "GOOGL",
+            "count": 249
+          }
+        ],
+        "source_dcf_output_ids": [
+          14
+        ],
+        "weighted_dcf_gap": null
+      },
+      "2026-12-04": {
+        "replay": 43299.10987934,
+        "prices": [
+          {
+            "ticker": "META",
+            "date": "2026-12-04",
+            "id": 3,
+            "price": 625.7,
+            "date_basis": "daily_observation"
+          },
+          {
+            "ticker": "AAPL",
+            "date": "2026-12-04",
+            "id": 1,
+            "price": 345.87,
+            "date_basis": "daily_observation"
+          },
+          {
+            "ticker": "GOOGL",
+            "date": "2026-12-04",
+            "id": 4,
+            "price": 285.39,
+            "date_basis": "daily_observation"
+          },
+          {
+            "ticker": "NVDA",
+            "date": "2026-12-04",
+            "id": 2,
+            "price": 138.81,
+            "date_basis": "daily_observation"
+          }
+        ],
+        "twr": -0.05460459157221298,
+        "mwr": -0.5192860865617814,
+        "attribution": -2500.890304,
+        "benchmark": "not_configured",
+        "risk_status": "partial",
+        "annualized_volatility": 0.22232569259216628,
+        "aligned_returns": [
+          {
+            "ticker": "AAPL",
+            "count": 232
+          },
+          {
+            "ticker": "NVDA",
+            "count": 232
+          },
+          {
+            "ticker": "META",
+            "count": 232
+          },
+          {
+            "ticker": "GOOGL",
+            "count": 232
+          }
+        ],
+        "source_dcf_output_ids": [
+          14
+        ],
+        "weighted_dcf_gap": null
+      },
+      "2026-12-06": {
+        "replay": 43299.10987934,
+        "prices": [
+          {
+            "ticker": "META",
+            "date": "2026-12-04",
+            "id": 3,
+            "price": 625.7,
+            "date_basis": "daily_observation"
+          },
+          {
+            "ticker": "AAPL",
+            "date": "2026-12-04",
+            "id": 1,
+            "price": 345.87,
+            "date_basis": "daily_observation"
+          },
+          {
+            "ticker": "GOOGL",
+            "date": "2026-12-04",
+            "id": 4,
+            "price": 285.39,
+            "date_basis": "daily_observation"
+          },
+          {
+            "ticker": "NVDA",
+            "date": "2026-12-04",
+            "id": 2,
+            "price": 138.81,
+            "date_basis": "daily_observation"
+          }
+        ],
+        "twr": null,
+        "mwr": null,
+        "attribution": null,
+        "benchmark": "not_configured",
+        "risk_status": "partial",
+        "annualized_volatility": 0.22312965979589253,
+        "aligned_returns": [
+          {
+            "ticker": "AAPL",
+            "count": 230
+          },
+          {
+            "ticker": "NVDA",
+            "count": 230
+          },
+          {
+            "ticker": "META",
+            "count": 230
+          },
+          {
+            "ticker": "GOOGL",
+            "count": 230
+          }
+        ],
+        "source_dcf_output_ids": [
+          14
+        ],
+        "weighted_dcf_gap": null
+      }
+    },
+    "stored_date_disclosure": {
+      "ticker": "AAPL",
+      "id": 3822,
+      "as_of": "2026-12-06",
+      "backend_basis": "stored_date_only",
+      "visible_message": "Stored date only. Market time unverified.",
+      "widths": [
+        1440,
+        390
+      ]
+    }
+  }
+}

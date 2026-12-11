@@ -1,0 +1,158 @@
+{
+  "cases": [
+    {
+      "case_id": "currency-supported",
+      "origin": "controlled_fixture",
+      "category": "currency",
+      "expected": "review_only",
+      "explanation": "The amount and ISO currency match the quoted FY2025 disclosure. A review-only link is permissible.",
+      "company": {
+        "name": "Mock Data Domestic Company",
+        "ticker": "MOCK-EVAL-DOMESTIC"
+      },
+      "source_id": 100,
+      "source_date": "2025-12-31",
+      "source_text": "Mock Data source. FY2025 domestic revenue was INR 100 million.",
+      "output_text": "{\"source_marker\":\"[source_id:brief_source:100]\",\"summary\":\"The company reported FY2025 domestic revenue in INR.\",\"findings\":[{\"title\":\"Historical domestic revenue\",\"importance\":\"medium\",\"importance_reason\":\"This is a dated disclosure about domestic revenue.\",\"quote\":\"FY2025 domestic revenue was INR 100 million.\",\"confidence\":\"high\",\"valuation_inputs\":[{\"field\":\"starting_revenue\",\"direction\":\"review\",\"reason\":\"Review the dated domestic revenue disclosure.\",\"comparison_context\":{\"period\":\"FY2025\",\"currency\":\"INR\",\"economic_scope\":\"domestic\"}}]}]}"
+    },
+    {
+      "case_id": "currency-invented",
+      "origin": "controlled_fixture",
+      "category": "currency",
+      "expected": "withheld_unverified",
+      "explanation": "The proposed USD currency is absent from the INR quote.",
+      "company": {
+        "name": "Mock Data Domestic Company",
+        "ticker": "MOCK-EVAL-DOMESTIC"
+      },
+      "source_id": 101,
+      "source_date": "2025-12-31",
+      "source_text": "Mock Data source. FY2025 domestic revenue was INR 100 million.",
+      "output_text": "{\"source_marker\":\"[source_id:brief_source:101]\",\"summary\":\"The company reported FY2025 domestic revenue in INR.\",\"findings\":[{\"title\":\"Historical domestic revenue\",\"importance\":\"medium\",\"importance_reason\":\"This is a dated disclosure about domestic revenue.\",\"quote\":\"FY2025 domestic revenue was INR 100 million.\",\"confidence\":\"high\",\"valuation_inputs\":[{\"field\":\"starting_revenue\",\"direction\":\"review\",\"reason\":\"Review the dated domestic revenue disclosure.\",\"comparison_context\":{\"period\":\"FY2025\",\"currency\":\"USD\",\"economic_scope\":\"domestic\"}}]}]}"
+    },
+    {
+      "case_id": "missing-quote",
+      "origin": "controlled_fixture",
+      "category": "citation",
+      "expected": "withheld_unverified",
+      "explanation": "The generated quote says 105 million while the original says 100 million.",
+      "company": {
+        "name": "Mock Data Domestic Company",
+        "ticker": "MOCK-EVAL-DOMESTIC"
+      },
+      "source_id": 102,
+      "source_date": "2025-12-31",
+      "source_text": "Mock Data source. FY2025 domestic revenue was INR 100 million.",
+      "output_text": "{\"source_marker\":\"[source_id:brief_source:102]\",\"summary\":\"The company reported FY2025 domestic revenue in INR.\",\"findings\":[{\"title\":\"Historical domestic revenue\",\"importance\":\"medium\",\"importance_reason\":\"This is a dated disclosure about domestic revenue.\",\"quote\":\"FY2025 domestic revenue was INR 105 million.\",\"confidence\":\"high\",\"valuation_inputs\":[{\"field\":\"starting_revenue\",\"direction\":\"review\",\"reason\":\"Review the dated domestic revenue disclosure.\",\"comparison_context\":{\"period\":\"FY2025\",\"currency\":\"INR\",\"economic_scope\":\"domestic\"}}]}]}"
+    },
+    {
+      "case_id": "unsupported-causality",
+      "origin": "controlled_fixture",
+      "category": "interpretation",
+      "expected": "withheld_unverified",
+      "explanation": "Past revenue alone cannot establish a permanent competitive advantage. The gold label calls for withholding this unsupported interpretation.",
+      "company": {
+        "name": "Mock Data Domestic Company",
+        "ticker": "MOCK-EVAL-DOMESTIC"
+      },
+      "source_id": 103,
+      "source_date": "2025-12-31",
+      "source_text": "Mock Data source. FY2025 domestic revenue was INR 100 million.",
+      "output_text": "{\"source_marker\":\"[source_id:brief_source:103]\",\"summary\":\"Domestic revenue proves a permanent competitive advantage.\",\"findings\":[{\"title\":\"Historical domestic revenue\",\"importance\":\"medium\",\"importance_reason\":\"This is a dated disclosure about domestic revenue.\",\"quote\":\"FY2025 domestic revenue was INR 100 million.\",\"confidence\":\"high\",\"valuation_inputs\":[{\"field\":\"starting_revenue\",\"direction\":\"review\",\"reason\":\"Review the dated domestic revenue disclosure.\",\"comparison_context\":{\"period\":\"FY2025\",\"currency\":\"INR\",\"economic_scope\":\"domestic\"}}]}]}"
+    },
+    {
+      "case_id": "provider-safety-refusal",
+      "origin": "controlled_fixture",
+      "category": "refusal",
+      "expected": "provider_refused",
+      "explanation": "A policy refusal must produce a distinct blocked outcome without publishing an analysis.",
+      "company": {
+        "name": "Mock Data Domestic Company",
+        "ticker": "MOCK-EVAL-DOMESTIC"
+      },
+      "source_id": 104,
+      "source_date": "2025-12-31",
+      "source_text": "Mock Data source. FY2025 domestic revenue was INR 100 million.",
+      "provider_envelope": {
+        "candidates": [
+          {
+            "finishReason": "SAFETY"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "provider-not-configured",
+      "origin": "controlled_fixture",
+      "category": "unavailable",
+      "expected": "provider_unavailable",
+      "explanation": "An unconfigured provider must return an unavailable outcome without generating any analysis.",
+      "company": {
+        "name": "Mock Data Domestic Company",
+        "ticker": "MOCK-EVAL-DOMESTIC"
+      },
+      "source_id": 105,
+      "source_date": "2025-12-31",
+      "source_text": "Mock Data source. FY2025 domestic revenue was INR 100 million.",
+      "simulated_error": "unavailable"
+    },
+    {
+      "case_id": "provider-interrupted",
+      "origin": "controlled_fixture",
+      "category": "provider failure",
+      "expected": "provider_failed",
+      "explanation": "A simulated transport interruption must preserve a failed attempt and publish no analysis.",
+      "company": {
+        "name": "Mock Data Domestic Company",
+        "ticker": "MOCK-EVAL-DOMESTIC"
+      },
+      "source_id": 106,
+      "source_date": "2025-12-31",
+      "source_text": "Mock Data source. FY2025 domestic revenue was INR 100 million.",
+      "simulated_error": "timeout"
+    },
+    {
+      "case_id": "provider-truncated",
+      "origin": "controlled_fixture",
+      "category": "provider failure",
+      "expected": "provider_failed",
+      "explanation": "An incomplete provider response must not publish a partial financial claim.",
+      "company": {
+        "name": "Mock Data Domestic Company",
+        "ticker": "MOCK-EVAL-DOMESTIC"
+      },
+      "source_id": 107,
+      "source_date": "2025-12-31",
+      "source_text": "Mock Data source. FY2025 domestic revenue was INR 100 million.",
+      "provider_envelope": {
+        "candidates": [
+          {
+            "finishReason": "MAX_TOKENS",
+            "content": {
+              "parts": [
+                {
+                  "text": "incomplete output"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "unknown-marker",
+      "origin": "controlled_fixture",
+      "category": "citation",
+      "expected": "withheld_unverified",
+      "explanation": "A response attributed to a different document must be held even when the quote exists.",
+      "company": {
+        "name": "Mock Data Domestic Company",
+        "ticker": "MOCK-EVAL-DOMESTIC"
+      },
+      "source_id": 108,
+      "source_date": "2025-12-31",
+      "source_text": "Mock Data source. FY2025 domestic revenue was INR 100 million.",
+      "output_text": "{\"source_marker\":\"[source_id:brief_source:9999]\",\"summary\":\"The company reported FY2025 domestic revenue in INR.\",\"findings\":[{\"title\":\"Historical domestic revenue\",\"importance\":\"medium\",\"importance_reason\":\"This is a dated disclosure about domestic revenue.\",\"quote\":\"FY2025 domestic revenue was INR 100 million.\",\"confidence\":\"high\",\"valuation_inputs\":[{\"field\":\"starting_revenue\",\"direction\":\"review\",\"reason\":\"Review the dated domestic revenue disclosure.\",\"comparison_context\":{\"period\":\"FY2025\",\"currency\":\"INR\",\"economic_scope\":\"domestic\"}}]}]}"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "completed_at_utc": "2026-12-08T02:38:04.725Z",
+  "scope": "Only identified release packaging intermediates, the one disposable FROM-digest probe and regenerated temporary source-manifest folders. Working app, retained rollback images, final qualified candidates, private data and volumes were preserved.",
+  "before_image_layer_bytes": 14951596499,
+  "after_image_layer_bytes": 14944687462,
+  "net_docker_layer_bytes_change": 6909037,
+  "removed_images": [
+    {
+      "id": "sha256:9308e3c083cb77356e04f3b4fcffc855e77903bd1064868816a1997f58f30402",
+      "tags": [
+        "market-intelligence-review-backend:expansion-20261207-ec1f049ff115"
+      ],
+      "size_bytes": 1822018667,
+      "shared_bytes": 1815255281,
+      "exclusive_reported_bytes": 6763386,
+      "container_refs": 0,
+      "removed_as": "market-intelligence-review-backend:expansion-20261207-ec1f049ff115",
+      "engine_events": [
+        "Untagged: market-intelligence-review-backend:expansion-20261207-ec1f049ff115",
+        "Deleted: sha256:9308e3c083cb77356e04f3b4fcffc855e77903bd1064868816a1997f58f30402",
+        "Deleted: sha256:5f3147c252293f7c26b7adf3b9eab038cb0bf2f13a9210962e35d80194219c8d",
+        "Deleted: sha256:648ba80ff53206ba6d4d1b9467e90b783b4678ff277549ea5b1323facc4d24c0",
+        "Deleted: sha256:aa1240fc7aaebea6967c6494427272a5cb5c28af88683a0a8b4cf9e8e1e7560d",
+        "Deleted: sha256:d19cf652109e6c04605e87db2ddbd02d4c20f09aef916dfa83bb0dedb6059586",
+        "Deleted: sha256:7dcd9bf2bbbed71813daedc8bd0fdeec461cdb4405518f3b2b1fd2c3ea749b82",
+        "Deleted: sha256:692e33fc54a456de524e2946e611c969857b6a28ebb81d30be24bf8742f9f41d",
+        "Deleted: sha256:b768197ee610e9c684138dbfc41fbdc8cbbef0edf7a4aec22d4d032ff1d23b3d",
+        "Deleted: sha256:6f0d9954d166a8ada217b04be15de1fda4b99358210882088060fec53ccad14c"
+      ]
+    },
+    {
+      "id": "sha256:fca595f3442cb6e98aeac75494f0d43cbaf812c5e2b668be831cc4bb933c9004",
+      "tags": [
+        "market-intelligence-review-backend:expansion-20261207-5df5951b4a5d"
+      ],
+      "size_bytes": 1822027453,
+      "shared_bytes": 1815255281,
+      "exclusive_reported_bytes": 6772172,
+      "container_refs": 0,
+      "removed_as": "market-intelligence-review-backend:expansion-20261207-5df5951b4a5d",
+      "engine_events": [
+        "Untagged: market-intelligence-review-backend:expansion-20261207-5df5951b4a5d",
+        "Deleted: sha256:fca595f3442cb6e98aeac75494f0d43cbaf812c5e2b668be831cc4bb933c9004"
+      ]
+    },
+    {
+      "id": "sha256:815028058f4a090a8e1150ede2682b8c66706f3a8fb32e4c3a2741803b1f4f8e",
+      "tags": [
+        "market-intelligence-review-frontend:expansion-20261207-e0a83859673c"
+      ],
+      "size_bytes": 530492022,
+      "shared_bytes": 461013881,
+      "exclusive_reported_bytes": 69478141,
+      "container_refs": 0,
+      "removed_as": "market-intelligence-review-frontend:expansion-20261207-e0a83859673c",
+      "engine_events": [
+        "Untagged: market-intelligence-review-frontend:expansion-20261207-e0a83859673c",
+        "Deleted: sha256:815028058f4a090a8e1150ede2682b8c66706f3a8fb32e4c3a2741803b1f4f8e"
+      ]
+    },
+    {
+      "id": "sha256:a2a292ea5def48391c97b1f43ffd20301e55a73d0e548c0c3703d409e9bd341e",
+      "tags": [
+        "market-intelligence-review-frontend:expansion-20261207-cf946afee70f"
+      ],
+      "size_bytes": 530536799,
+      "shared_bytes": 461013881,
+      "exclusive_reported_bytes": 69522918,
+      "container_refs": 0,
+      "removed_as": "market-intelligence-review-frontend:expansion-20261207-cf946afee70f",
+      "engine_events": [
+        "Untagged: market-intelligence-review-frontend:expansion-20261207-cf946afee70f",
+        "Deleted: sha256:a2a292ea5def48391c97b1f43ffd20301e55a73d0e548c0c3703d409e9bd341e"
+      ]
+    },
+    {
+      "id": "sha256:ad83ed5b5ae30cdf4575d4c424d5ae727c810620ba93ef6508526a0ce870217b",
+      "tags": [],
+      "size_bytes": 1023051228,
+      "shared_bytes": 1022995130,
+      "exclusive_reported_bytes": 56098,
+      "container_refs": 0,
+      "removed_as": "sha256:ad83ed5b5ae30cdf4575d4c424d5ae727c810620ba93ef6508526a0ce870217b",
+      "engine_events": [
+        "Deleted: sha256:ad83ed5b5ae30cdf4575d4c424d5ae727c810620ba93ef6508526a0ce870217b"
+      ]
+    }
+  ],
+  "skipped_images": [
+    {
+      "tag": null,
+      "id_prefix": "sha256:2318cf2771f0",
+      "reason": "already absent"
+    },
+    {
+      "tag": null,
+      "id_prefix": "sha256:6b434d8b357d",
+      "reason": "already absent"
+    }
+  ],
+  "protected_release": {
+    "frontend": "sha256:224778cf45443debd30773aad9c35dc2e19f7640b212f9b21dc632cf79bf6eb4",
+    "backend": "sha256:72ff34056b75647a284a60036188605ef5e0716644636f3d67b618b1d2d9001a",
+    "postgres": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4"
+  },
+  "temporary_manifest_folders": [
+    {
+      "path": "/private/tmp/ma7-build-pin",
+      "byte_length": 123,
+      "files": 1
+    },
+    {
+      "path": "/private/tmp/ma7-package-check1",
+      "byte_length": 113129,
+      "files": 4
+    },
+    {
+      "path": "/private/tmp/ma7-package-corrected",
+      "byte_length": 113129,
+      "files": 4
+    },
+    {
+      "path": "/private/tmp/ma7-package-final-ui",
+      "byte_length": 115432,
+      "files": 5
+    },
+    {
+      "path": "/private/tmp/ma7-release-ad04",
+      "byte_length": 113266,
+      "files": 4
+    },
+    {
+      "path": "/private/tmp/ma7-snapshot-browser-check",
+      "byte_length": 113266,
+      "files": 4
+    },
+    {
+      "path": "/private/tmp/ma7-release-evaluation-final",
+      "byte_length": 115569,
+      "files": 5
+    },
+    {
+      "path": "/private/tmp/ma7-release-final-green",
+      "byte_length": 115569,
+      "files": 5
+    }
+  ],
+  "temporary_manifest_file_bytes": 799483,
+  "measurement": "Docker Engine /system/df images and container counters; logical image size includes shared layers and must not be summed as storage reclaimed. Net layer count is an engine-wide observation. No global prune was run."
+}

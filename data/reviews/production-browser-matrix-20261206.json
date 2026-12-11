@@ -1,0 +1,702 @@
+{
+  "local_date": "2026-12-06",
+  "status": "Local production browser qualification passed. The detailed 115-case workflow record retains its original image IDs. The subsequent dropdown repair passed the affected workflows and responsive route and contrast checks on its own image.",
+  "scope": "Signed-in, local-only production frontend and API, PostgreSQL with explicit Mock Data. This receipt covers interface behavior and measured route readiness. Genuine public issuer, valuation and sample-portfolio qualifications have separate receipts.",
+  "runner": {
+    "browser": "Firefox",
+    "test_engine": "Playwright",
+    "accessibility_engine": "axe-core",
+    "ordinary_external_network": false,
+    "workers": 1,
+    "per_page_ready_budget_ms": 15000,
+    "route_inventory_count": 52,
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "dataset": "scripts/seed_e2e_reference_data.py; retained synthetic PDF with a cell locator for detail routes"
+  },
+  "initial": {
+    "backend": "sha256:bd4f44c89f6186c3ee91100b2bf57026d4203b3c577cadea30ac33d00d4bed13",
+    "frontend": "sha256:b5ee606ffed45d19dde049a8bdab42a0ba64b304661e11bc59303042656e27d2",
+    "unbatched": {
+      "desktop_dashboard_ready_ms": 35654,
+      "desktop_route_successes_before_timeout": 10,
+      "mobile_route_successes": 30,
+      "mobile_route_violations": 0,
+      "both_aggregate_tests": "Exceeded 180 seconds; mobile had completed all 30 page audits. The suite was stopped after preserving the two results.",
+      "evidence": "output/milestones/production-browser-20261206/initial-unbatched"
+    },
+    "batched": {
+      "passing_views": 109,
+      "planned_views": 110,
+      "passing_groups": 21,
+      "planned_groups": 22,
+      "failed_route": "/companies/[id]/fundamentals",
+      "viewport_width": 1440,
+      "axe_violation": "target-size",
+      "actual_height_px": 17,
+      "required_minimum_px": 24,
+      "related_inconclusive_rule": "aria-prohibited-attr on the focusable financial review checklist wrapper with an aria-label and no region role.",
+      "evidence": "output/milestones/production-browser-20261206/initial-batched"
+    }
+  },
+  "corrections": [
+    "Included the Advanced page in the route inventory audit. Grouped the independent routes into five or six per test so a group cutoff does not consume other routes' evidence. The original per-route limit remains 15 seconds.",
+    "Raised the financial checklist evidence link hit areas to at least 24 pixels and gave its focusable scroll container a named region role."
+  ],
+  "final": {
+    "frontend": "sha256:116bcd6b83a943b5d8b5f48fbd55c1b0edba5efae3f2d6d801f5a1c20887f1ff",
+    "backend": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee",
+    "postgres": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4",
+    "reopen_attempts": [
+      {
+        "result": "Independent probe used 5-second sign-in expectation and timed out. Replaced it with the repository’s 15-second sign-in wait."
+      },
+      {
+        "result": "Signed-in probe observed HTTP 504 on an application read under overlapping host jobs. Backend /dashboard/overview logged 122354 and 125038 ms. VM is being profiled with other workers quiesced before retry."
+      },
+      {
+        "result": "Passed on quiet final three-image stack: portfolio, two captured snapshots, saved thesis, dated document and downloaded original PDF match the retained fixture."
+      }
+    ]
+  },
+  "interim": {
+    "frontend": "sha256:b5934f040a6dfadf9f98bd3ae9b85e0e21818da6344d85b3d2f8cd38353e3035",
+    "backend": "sha256:bd4f44c89f6186c3ee91100b2bf57026d4203b3c577cadea30ac33d00d4bed13",
+    "status": "Superseded by dependency review",
+    "ordinary": {
+      "passed": 24,
+      "interrupted": 1,
+      "not_run": 89,
+      "failed": 1,
+      "failed_group": "Desktop group starting with social: all five page gates passed; group teardown exceeded 180 seconds.",
+      "evidence": "output/milestones/production-browser-20261206/pre-dependency-workflows"
+    },
+    "financial_check": {
+      "desktop_ready_ms": 2791,
+      "mobile_ready_ms": 6967,
+      "zero_axe_violations_both_widths": true,
+      "target_size_passed_both": true,
+      "named_region_warning_cleared_both": true,
+      "remaining_inconclusive_rule": "color-contrast: select background icon prevents automated background calculation",
+      "adjacent_mobile_evidence_ready_ms": 17631,
+      "adjacent_mobile_evidence_budget_ms": 15000,
+      "fixture_warmup": "Initial synthetic PDF parser timed out; no document was retained. The same upload passed under unchanged limits during a quiet interval.",
+      "evidence": "output/milestones/production-browser-20261206/pre-dependency-finance-quiet"
+    }
+  },
+  "postgresql_preservation": {
+    "source_storage": "Runbook tmpfs with already populated synthetic workflow data",
+    "retained_volume": "ma-m09-preserved-fixture-iz4pwi",
+    "postgreSQL_version": "16.15 (Debian 16.15-1.pgdg13+2)",
+    "system_identifier": "7716336718900400172",
+    "schema_revision": "x6x6x6x6x6x6",
+    "schema_sha256": "c78d78117192031d0ac269aeed8040d6f008e95a14c94c2338a4d775e7504e5d",
+    "public_tables": 111,
+    "public_rows": 200,
+    "table_content_sha256": "6fb9fda6db1c83c1058156f8510c53611c01820f5b129d7f210ecd029469e95b",
+    "sequence_count": 106,
+    "sequence_sha256": "34f3ac040e20fa6d3e5812579854596f42f48f85a2f4b158dddedba45e3a6505",
+    "asset_stores": [
+      {
+        "kind": "assets",
+        "bytes": 0,
+        "count": 0,
+        "store": "brief_sources",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "kind": "assets",
+        "bytes": 1934,
+        "count": 1,
+        "store": "document_assets",
+        "sha256": "013ce04874c8cbc9f260007ee010abd050a37ee14066a9f0cbe9c1f08ced8ed6"
+      }
+    ],
+    "retained_pdf_bytes": 1934,
+    "retained_pdf_byte_sha256": "ec7a7c394deead593fc00c4b797d2cee5b2fd3ad45729429794c8bcbc925e4ef",
+    "physical_backup_manifest": "SHA256",
+    "physical_backup_manifest_sha256": "8a1d4c6142427d04aee08b8dbdb7f62f1720fdb464487d4038da17dfdb62f491",
+    "pg_verifybackup_passed": true,
+    "source_image": "sha256:ba023b77f84f85def321997ce68bf869bb0674e1bc71c674db2b0b0035dbfc8e",
+    "replacement_image": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4",
+    "binary_sha256": {
+      "postgres": "a3b0418538ae54f287fe31f3a5ca78a0b506e897617cd55731cd4e036dce4915",
+      "pg_dump": "cf40fbfecf9dcbaf8fddd47289b9729146b33c7f6b46ee5e409649da271cddc0",
+      "pg_restore": "7831a506282d19fa0a89e020c8a522aa493692e6738fe022e114809b3c0abce2"
+    },
+    "switches": [
+      {
+        "phase": "original-tmpfs",
+        "image": "sha256:ba023b77f84f85def321997ce68bf869bb0674e1bc71c674db2b0b0035dbfc8e",
+        "storage": "tmpfs",
+        "container_id": "22224de206c8fe923c293f9a9304dfd09680066156c1ad93d43f821424ed9358",
+        "identical_business_and_cluster_fingerprints": true
+      },
+      {
+        "phase": "original-volume",
+        "image": "sha256:ba023b77f84f85def321997ce68bf869bb0674e1bc71c674db2b0b0035dbfc8e",
+        "storage": "ma-m09-preserved-fixture-iz4pwi",
+        "container_id": "32a00e4bab638f612a7630a9956052051cf4adbbea581e8eed81a568b796e35e",
+        "identical_business_and_cluster_fingerprints": true
+      },
+      {
+        "phase": "patched-volume",
+        "image": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4",
+        "storage": "ma-m09-preserved-fixture-iz4pwi",
+        "container_id": "543c0a8c2eb291c8eb6ecb5dff675fded56ed0ed00e058a1f84bd5147558181b",
+        "identical_business_and_cluster_fingerprints": true
+      },
+      {
+        "phase": "rollback-volume",
+        "image": "sha256:ba023b77f84f85def321997ce68bf869bb0674e1bc71c674db2b0b0035dbfc8e",
+        "storage": "ma-m09-preserved-fixture-iz4pwi",
+        "container_id": "54b2ce654cdd9df440939f549780dd42ae17154ae98ef3984640065616e31963",
+        "identical_business_and_cluster_fingerprints": true
+      },
+      {
+        "phase": "final-volume",
+        "image": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4",
+        "storage": "ma-m09-preserved-fixture-iz4pwi",
+        "container_id": "7e280671b0296ebc87c5cf96c79cc5186cac61a7ccabe9a20eae59c07b0e6d2c",
+        "identical_business_and_cluster_fingerprints": true
+      }
+    ],
+    "excluded": "Container IDs change on recreation. Timestamps of inspection, WAL/checkpoint state, PostgreSQL internal statistics and physical database size are outside the logical row, asset, sequence and schema comparison. pg_verifybackup validated the copied physical file set and required WAL before its first restart.",
+    "application_reopen": {
+      "portfolio_id": 1,
+      "portfolio": "Mock Data Multi-Currency Portfolio",
+      "snapshot_ids": [
+        1,
+        2
+      ],
+      "thesis_id": 1,
+      "thesis": "Mock Data route audit thesis",
+      "document_id": 4,
+      "document": "Mock Data route audit PDF",
+      "original_pdf_bytes": 1934,
+      "original_pdf_sha256": "ec7a7c394deead593fc00c4b797d2cee5b2fd3ad45729429794c8bcbc925e4ef"
+    },
+    "evidence": "output/milestones/production-browser-20261206/preserved-postgres"
+  },
+  "interrupted_ordinary_run": {
+    "container_id": "a337f788946d1ebf61b6386af66b5d8625033e69ed03782245e60055c8872381",
+    "container_exit_code": 137,
+    "docker_reported_oom_killed": false,
+    "planned": 115,
+    "passed_before_interruption": 36,
+    "failed_before_interruption": 0,
+    "ordinary_suite_remaining": 79,
+    "ordinary_suite_complete": false,
+    "tar_headers_checked": 5668,
+    "case_list": "output/milestones/production-browser-20261206/interrupted-20261207/completed-cases.txt",
+    "temporary_capture_sha256": "7f302e899fbe5d4f17e03615294dec9ce5fe7603cf26b193b1c31f38cdefb7f5",
+    "retained_artifacts": {
+      "route_evidence": "output/milestones/production-browser-20261206/interrupted-20261207/route-evidence.json.gz",
+      "sha256": "a37ce0c8c599399eef937b5867c0e99f0141772e908503ed2e76a076c48c0f64",
+      "measurement_groups": 14,
+      "accessibility_reports": 62,
+      "desktop_mobile_screenshots": [
+        "output/milestones/production-browser-20261206/interrupted-20261207/dashboard-1440.png",
+        "output/milestones/production-browser-20261206/interrupted-20261207/dashboard-390.png"
+      ]
+    }
+  },
+  "browser_qualification_20261207": {
+    "completed_at_utc": "2026-12-07T06:11:21.290Z",
+    "fixtures": "Continued on the same isolated synthetic PostgreSQL cluster. The installed application and genuine financial, valuation and sample-portfolio records were outside the test.",
+    "frontend_image": "sha256:116bcd6b83a943b5d8b5f48fbd55c1b0edba5efae3f2d6d801f5a1c20887f1ff",
+    "backend_image": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee",
+    "postgresql_image": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4",
+    "test_seed_sha256": "aa1030e9249059e0698a9900dd7ffdc8fa7778492ac8c0fd1cbdd282d80346b6",
+    "fixture_pdf_sha256": "ec7a7c394deead593fc00c4b797d2cee5b2fd3ad45729429794c8bcbc925e4ef",
+    "delayed_app_fixture_sha256": "87a496931a4450b6908a8fea1e2eceed4594eb51c87f04638f6c469c05fe715c",
+    "scenario_test_sha256": "599432081a476d1357b8257b971d5a30e49d00d0b650fc6d0f98f31fa33fff87",
+    "suite_recovery": "Excluded 36 recorded passing cases by exact title. Playwright collected the 79 complementary ordinary cases. Ran the three explicitly gated research cases against the delayed Mock Data provider.",
+    "delayed_fixture_startup": "The temporary server initially exited at startup because its synthetic SEC user agent was omitted. Reused the ordinary test fixture identity on the same internal network. No request to the SEC or a live AI service was used.",
+    "ordinary_unique_passed": 112,
+    "gated_unique_passed": 3,
+    "total_unique_passed": 115,
+    "remaining": 0,
+    "collector_sha256": "9f114439197eb8b459b912feb7fcd26669e6b5a676317dabb54b377de9e12261",
+    "original_passing_log_sha256": "c582c12b58e9495d240f3d0a5989ea06477a792500d1aff246e42c6df4069815",
+    "runs": [
+      {
+        "run": "workflows-dec07-resume",
+        "startTime": "2026-12-07T06:01:00.940Z",
+        "duration": 461333.315,
+        "expected": 75,
+        "skipped": 3,
+        "unexpected": 1,
+        "flaky": 0,
+        "unique_cases_added": 79
+      },
+      {
+        "run": "workflows-dec07-scenario",
+        "startTime": "2026-12-07T06:08:43.679Z",
+        "duration": 5428.296,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0,
+        "unique_cases_added": 0
+      },
+      {
+        "run": "delayed-release",
+        "startTime": "2026-12-07T06:10:19.584Z",
+        "duration": 24978.981,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0,
+        "unique_cases_added": 0
+      }
+    ],
+    "first_attempt_failures": [
+      {
+        "file": "financial-review-recovery.spec.ts",
+        "title": "a dated financial scenario keeps the historical gap and leaves the company unchanged",
+        "attempts": [
+          {
+            "run": "workflows-dec07-resume",
+            "outcome": "failed",
+            "duration_ms": 1368
+          },
+          {
+            "run": "workflows-dec07-scenario",
+            "outcome": "passed",
+            "duration_ms": 3298
+          }
+        ]
+      }
+    ],
+    "original_fix": "The dated financial scenario locator initially matched both the visible panel and a temporary hidden React stream replacement. The browser action now targets the panel inside the main landmark.",
+    "original_fix_evidence": {
+      "first_trace_sha256": "13d8e688bf8b7ad638a2c9a44743a6b49a943ee7b2b241eefefc2a2b13325fc8",
+      "selector": "#financial-scenario summary",
+      "initial_frame": [
+        "MAIN#main-content … DETAILS#financial-scenario",
+        "BODY > DIV#S:0[hidden] … DETAILS#financial-scenario"
+      ],
+      "settled_frame": [
+        "MAIN#main-content … DETAILS#financial-scenario"
+      ]
+    },
+    "page_ready_budget_ms": 15000,
+    "measured_views": 110,
+    "widths": [
+      {
+        "width": 1440,
+        "height": 900,
+        "measured_views": 55,
+        "routes": 52,
+        "median_ms": 456,
+        "p95_ms": 1116,
+        "maximum_ms": 1315,
+        "slowest_route": "/documents/[id]/event-evidence"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "measured_views": 55,
+        "routes": 52,
+        "median_ms": 494,
+        "p95_ms": 896,
+        "maximum_ms": 1824,
+        "slowest_route": "/documents/[id]/event-evidence"
+      }
+    ],
+    "automated_accessibility_violations": 0,
+    "horizontal_overflows": 0,
+    "incomplete_accessibility_rules": [
+      "color-contrast"
+    ],
+    "archived_outputs": {
+      "cases": {
+        "path": "output/milestones/production-browser-20261206/qualified-20261207/cases.json",
+        "sha256": "4b128a22d5c88691f0e8a9bbfe995482b559f518eeab3e0c101b9f6d93d768e4"
+      },
+      "measurements": {
+        "path": "output/milestones/production-browser-20261206/qualified-20261207/routes.json.gz",
+        "sha256": "4328bc020ff9c0ed12ea218987b69b916825571b633af9e69776e07b0b41ca4c"
+      },
+      "screenshots": {
+        "output/milestones/production-browser-20261206/qualified-20261207/company-evidence-1440.png": "c3eb72cd4911574035d8f390b9309ad07e9e9904608e0824d50137af1a1f963a",
+        "output/milestones/production-browser-20261206/qualified-20261207/company-fundamentals-1440.png": "f5f30cfb3130d2c7b2800c45e85efc9a61e2c5b520263b1e3c87f39fa143c0bb",
+        "output/milestones/production-browser-20261206/qualified-20261207/company-evidence-390.png": "1ca1e7a0b4fdb75487853edeafc38d2c5b4c19fb6310446021204ab98810940b",
+        "output/milestones/production-browser-20261206/qualified-20261207/company-fundamentals-390.png": "ebc9dfdb11fbe1071eb70da3bcce0b5537145b8e088591054e9c193cfbaf49c7"
+      }
+    },
+    "qa_container_cleanup": {
+      "path": "output/milestones/production-browser-20261206/qualified-20261207/qa-container-cleanup.json",
+      "sha256": "52cb6a4ecd8ba37f2eab542b1ec8a969007b62e933ea36fdb5938d0e59cae316",
+      "containers_removed": 9,
+      "writable_layer_bytes_removed": 30523392,
+      "host_available_change_bytes": 37384192,
+      "retained_volume": "ma-m09-preserved-fixture-iz4pwi",
+      "same_installed_running_ids": true
+    },
+    "contrast_followup": {
+      "image_id": "sha256:116bcd6b83a943b5d8b5f48fbd55c1b0edba5efae3f2d6d801f5a1c20887f1ff",
+      "checked_axe_targets": 90,
+      "checked_selects": 88,
+      "checked_back_buttons": 2,
+      "normal_and_focused_samples": 180,
+      "selected_value_contrast": 17.93,
+      "minimum_label_contrast": 5.33,
+      "unfocused_select_glyph_ratio": 2.56,
+      "unfocused_select_border_ratio": 1.26,
+      "focused_selects_with_missing_glyph": 88,
+      "back_button_contrast": 17.93,
+      "reason": "The 88 selected values and the Back control met their measured contrast thresholds. The custom arrow indicated dropdown functionality. Its normal contrast fell below 3:1, and focusing the control removed the arrow.",
+      "criterion": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html#dropdown-indicator",
+      "measurements": {
+        "path": "output/milestones/production-browser-20261206/select-contrast-20261207/before.json.gz",
+        "sha256": "062c11cce53acab9bb666b2c3b6c146d5d21c3f70f74cf482f1999d350cba62b"
+      },
+      "screenshots": [
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/before-documents-1440-select-focused.png",
+          "sha256": "56ef4ea31db48f6fb35bb0b345f405180efb48256101edc653f5e5d15121e79d"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/before-documents-1440-select-normal.png",
+          "sha256": "6d15c34ce07373953b14dd892c7dc26f42af8e45891913e029d020b7e74fc3cc"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/before-documents-390-select-focused.png",
+          "sha256": "99ca81dda72a7325758ba6ef67c4103fe196eb25605b87382f6828f5e62eae57"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/before-documents-390-select-normal.png",
+          "sha256": "d6c2082d22f82b33c04dd5dfbef846a6134679c4bda2c4e2482779ed876c06c3"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/before-research-session-1440-button-light-focused.png",
+          "sha256": "4d08af61cb49f767677ddc1f0ae8ce2ab2c5bf5222d744ed8e4cbc7669698df4"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/before-research-session-1440-button-light-normal.png",
+          "sha256": "4d08af61cb49f767677ddc1f0ae8ce2ab2c5bf5222d744ed8e4cbc7669698df4"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/before-research-session-390-button-light-focused.png",
+          "sha256": "4da2b475e67cd5abc5b55181f982c2a5df4a82fc4b75d8da099f97e39263c29f"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/before-research-session-390-button-light-normal.png",
+          "sha256": "4da2b475e67cd5abc5b55181f982c2a5df4a82fc4b75d8da099f97e39263c29f"
+        }
+      ]
+    }
+  },
+  "contrast_repaired_browser_qualification_20261207": {
+    "completed_at_utc": "2026-12-07T06:57:42.860Z",
+    "frontend": "sha256:a0e33a948c21421e37a3d817be7555a566361f32556e034ecd3fe37ae976d319",
+    "frontend_tag": "market-intelligence-review-frontend:20261207-integrated-contrast-c6b0afb251fc",
+    "backend": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee",
+    "postgres": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4",
+    "source_manifest": {
+      "path": "output/milestones/production-browser-20261206/qualified-20261207/contrast-frontend-source.sha256",
+      "sha256": "c6b0afb251fc0c3424fc13bd22300cf9488894b944526034ba94a9e9e658eff3"
+    },
+    "base_reference": "node:24-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6",
+    "runtime_change": "The select arrow stroke changed to #64748b, and focusing the control keeps its background image. The remaining two changed build inputs are browser specifications.",
+    "regression": {
+      "prior_frontend": "sha256:116bcd6b83a943b5d8b5f48fbd55c1b0edba5efae3f2d6d801f5a1c20887f1ff",
+      "original_failure_ratio": 2.5640413904962034,
+      "candidate_passed": true
+    },
+    "suite_scope": "Every checked-in browser specification using selectOption or a combobox role, together with the static and detail route inventories at both widths. The separate 115-case suite above belongs to the preceding frontend.",
+    "distinct_passing_workflows": 65,
+    "runs": [
+      {
+        "run": "workflows-dec07-contrast-qualification",
+        "startTime": "2026-12-07T06:26:29.620Z",
+        "duration": 514758.141,
+        "expected": 3,
+        "skipped": 61,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      {
+        "run": "workflows-dec07-contrast-probe",
+        "startTime": "2026-12-07T06:35:18.643Z",
+        "duration": 41851.095,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      {
+        "run": "workflows-dec07-contrast-complement",
+        "startTime": "2026-12-07T06:36:03.726Z",
+        "duration": 704469.026,
+        "expected": 56,
+        "skipped": 0,
+        "unexpected": 5,
+        "flaky": 0
+      },
+      {
+        "run": "workflows-dec07-contrast-clean-retries",
+        "startTime": "2026-12-07T06:52:08.900Z",
+        "duration": 204218.706,
+        "expected": 4,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      {
+        "run": "workflows-dec07-contrast-clean-last",
+        "startTime": "2026-12-07T06:57:09.029Z",
+        "duration": 23595.196,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    ],
+    "route_ready_budget_ms": 15000,
+    "widths": [
+      {
+        "width": 1440,
+        "height": 900,
+        "views": 55,
+        "routes": 52,
+        "median_ms": 753,
+        "p95_ms": 8677,
+        "maximum_ms": 14458,
+        "slowest": "/research-lab"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "views": 55,
+        "routes": 52,
+        "median_ms": 614,
+        "p95_ms": 3621,
+        "maximum_ms": 9789,
+        "slowest": "/documents/[id]/event-evidence"
+      }
+    ],
+    "automated_axe_violations": 0,
+    "horizontal_overflow_failures": 0,
+    "axe_inconclusive_rules": [
+      "color-contrast"
+    ],
+    "manual_contrast": {
+      "source": "Original 90 axe targets, queried by their recorded selectors and paths in the retained synthetic database. Computed foreground against composited backgrounds and verified SVG source stroke for normal and focused controls in both application themes. The option text measurements use computed CSS. OS popup rendering is platform-specific.",
+      "views": 43,
+      "desktop_mobile": true,
+      "themes": {
+        "light": {
+          "node_instances": 90,
+          "normal_and_focused_samples": 180,
+          "minimum_select_arrow_ratio": 4.76,
+          "minimum_select_text_ratio": 17.93,
+          "minimum_select_option_text_ratio": 17.93,
+          "minimum_select_label_ratio": 5.33,
+          "minimum_back_arrow_ratio": 17.93
+        },
+        "dark": {
+          "node_instances": 90,
+          "normal_and_focused_samples": 180,
+          "minimum_select_arrow_ratio": 3.77,
+          "minimum_select_text_ratio": 15.31,
+          "minimum_select_option_text_ratio": 16.13,
+          "minimum_select_label_ratio": 7.31,
+          "minimum_back_arrow_ratio": 15.31
+        }
+      },
+      "samples": 360,
+      "screenshots": [
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/after-documents-1440-select-dark-focused.png",
+          "sha256": "0fbbbec4c3877eff23cfde166b5e794f7982be8ee8b735abef5d4ab040e7639c"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/after-documents-1440-select-dark-normal.png",
+          "sha256": "c286fd9f05cd0a9296d50e8b3e2e5c7e1a5fbe84e946a528902851063bdf5e7b"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/after-documents-1440-select-light-focused.png",
+          "sha256": "0e2d7b2ffcf253fa2bb69f02d365b48d8b95be90d48a5902b40dae0be799ce76"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/after-documents-1440-select-light-normal.png",
+          "sha256": "8b8e2e60e937aa41aad63e110dec8b8749e9cc6ce690b26579b581d0434fe740"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/after-documents-390-select-dark-focused.png",
+          "sha256": "be972062057ec4ec00f345694aea79f0b9effac3ad8ef4423794525d61c4ebce"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/after-documents-390-select-dark-normal.png",
+          "sha256": "f52f5b50c21939d5d740e711680bba18f51cdac6d8ba39d7dd66dca57597750c"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/after-documents-390-select-light-focused.png",
+          "sha256": "982ff33dc732b67e29f061bf1b8389c906ee2b2fe9bffb0ec1e36d15ac3f38d8"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/after-documents-390-select-light-normal.png",
+          "sha256": "f5cb8fe7ba7d849c3d70d20a51fcd3f5357df90ead0059d7d35b9f638a36ce9a"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/after-research-session-1440-button-dark-focused.png",
+          "sha256": "30bb1e19ef856378e06f1452289a88a31906ae5ca94344d2936b8c5202ab6696"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/after-research-session-1440-button-dark-normal.png",
+          "sha256": "30bb1e19ef856378e06f1452289a88a31906ae5ca94344d2936b8c5202ab6696"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/after-research-session-1440-button-light-focused.png",
+          "sha256": "4d08af61cb49f767677ddc1f0ae8ce2ab2c5bf5222d744ed8e4cbc7669698df4"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/after-research-session-1440-button-light-normal.png",
+          "sha256": "4d08af61cb49f767677ddc1f0ae8ce2ab2c5bf5222d744ed8e4cbc7669698df4"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/after-research-session-390-button-dark-focused.png",
+          "sha256": "7eda812eabdfc30efa6fb73870c98a91a3f7d74bbc1a87499d557763b5616993"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/after-research-session-390-button-dark-normal.png",
+          "sha256": "7eda812eabdfc30efa6fb73870c98a91a3f7d74bbc1a87499d557763b5616993"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/after-research-session-390-button-light-focused.png",
+          "sha256": "4da2b475e67cd5abc5b55181f982c2a5df4a82fc4b75d8da099f97e39263c29f"
+        },
+        {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/after-research-session-390-button-light-normal.png",
+          "sha256": "4da2b475e67cd5abc5b55181f982c2a5df4a82fc4b75d8da099f97e39263c29f"
+        }
+      ],
+      "measurements": {
+        "path": "output/milestones/production-browser-20261206/select-contrast-20261207/after.json.gz",
+        "sha256": "cf9b121447b9bd65b65124e65bb3ab8558c28bc658fbf5264e357d80d5c80562"
+      }
+    },
+    "archived_outputs": {
+      "cases": {
+        "path": "output/milestones/production-browser-20261206/select-contrast-20261207/candidate-cases.json",
+        "sha256": "5ca019636f49391ff4219a9f6a02fdf625b0f6135acafb79594c647994d2accf"
+      },
+      "routes": {
+        "path": "output/milestones/production-browser-20261206/select-contrast-20261207/candidate-routes.json.gz",
+        "sha256": "c3f3c65c0b3c438894b3e0ed1fd4dede5bcfb12eb7ff3332a9c5a30cab6b108a"
+      }
+    },
+    "route_timing_recovery": {
+      "first_attempt": {
+        "path": "output/milestones/production-browser-20261206/select-contrast-20261207/first-route-batch.json",
+        "sha256": "46909102ec207a84cf9ab1cb61ccd463876d72b97f35bd205fa03f768035485d"
+      },
+      "first_trace": {
+        "path": "output/milestones/production-browser-20261206/select-contrast-20261207/first-alerts-trace.zip",
+        "sha256": "c0ddee0a4039ed0b40ea906b22dd722fbffabfa1f3f5321028ce58dc3b390a1a"
+      },
+      "first_alerts_ready_ms": 24767,
+      "first_alerts_http_status": 200,
+      "first_alerts_response_bytes": 24417,
+      "first_alerts_http_wait_ms": 2141,
+      "first_alerts_body_receive_ms": 8762,
+      "first_browser_navigation_ms": 15490,
+      "first_main_visibility_ms": 2103,
+      "representative_vm_readiness_probe_ms": [
+        14117,
+        554,
+        698
+      ],
+      "browser_cpu_throttle_events": 0,
+      "browser_oom_events": 0,
+      "host_vm_clocks_aligned_utc": "2026-12-07T06:30:56Z",
+      "observed_host_load_1min_range": [
+        10.78,
+        23.74
+      ],
+      "next_checkpoint": "Three completed passing cases retained. An in-progress Documents batch was interrupted and later rerun. The filtering retained the successful five-page replay and collected exactly 61 complementary cases.",
+      "timing_probe": {
+        "path": "output/milestones/production-browser-20261206/select-contrast-20261207/same-group-timing-replay.json",
+        "sha256": "6b58eb12ae5a5e9050506dc4d2be4b979a96a427c05267f8c852cd360917faa8"
+      },
+      "replay_alerts_ready_ms": 789,
+      "tracing": "Original run recorded continuous Playwright traces; the subsequent comparison retained the same Firefox engine, image pins, fixture, one worker, 15,000ms page budget, screenshots, axe and measurements, with tracing off. Host load and warmed pages also differed. A single cause was not established."
+    },
+    "clean_fixture_replays": {
+      "cause": "The reused test database already contained earlier fixed identifiers and evidence created by the preceding workflows.",
+      "initial_diagnostics": [
+        {
+          "title": "private research finds older sources, preserves filters after saves, and opens evidence",
+          "diagnostic": "Company identity US/NASDAQ/LIBRARY already exists"
+        },
+        {
+          "title": "mobile source retrieval remains usable when the company catalog fails",
+          "diagnostic": "Company identity US/NASDAQ/LIBMOBILE already exists"
+        },
+        {
+          "title": "daily brief links evidence and never infers a zero portfolio move",
+          "diagnostic": "Company identity US/NASDAQ/BRIEF already exists"
+        },
+        {
+          "title": "inspect a marked close, pin to a private thesis and reopen its chart",
+          "diagnostic": "Error: strict mode violation: getByRole('region', { name: 'Preceding close coverage' }).getByRole('link', { name: 'Mock Data earnings filing' }) resolved to 2 elements:"
+        },
+        {
+          "title": "recorded official evidence remains dated and linked through a morning review with separate Mock Data assumptions",
+          "diagnostic": "Error: Backend POST /sources failed: {\"data\":null,\"meta\":{\"status\":\"error\",\"last_updated\":null,\"source\":\"internal\",\"is_stale\":false,\"is_mock\":false,\"warnings\":[],\"confidence\":\"medium\",\"processing_time_ms\":null,\"request_id\":\"4640956f-dfdc-4a9b-b5c0-ed"
+        }
+      ],
+      "method": "After preserving the original measurements and stopping that isolated stack, seeded the checked-in Mock Data in a fresh memory-backed PostgreSQL cluster and reran only the affected cases. Kept the original QA volume.",
+      "seed_script_sha256": "aa1030e9249059e0698a9900dd7ffdc8fa7778492ac8c0fd1cbdd282d80346b6",
+      "cluster_identifier": "7716450975410790445",
+      "baseline_portfolios": 1,
+      "baseline_companies": 7,
+      "baseline_fixed_tickers_present": 0,
+      "replayed_cases": [
+        "private research finds older sources, preserves filters after saves, and opens evidence",
+        "mobile source retrieval remains usable when the company catalog fails",
+        "daily brief links evidence and never infers a zero portfolio move",
+        "inspect a marked close, pin to a private thesis and reopen its chart",
+        "recorded official evidence remains dated and linked through a morning review with separate Mock Data assumptions"
+      ],
+      "first_clean_profile_passes": 4,
+      "first_clean_profile_timeout": {
+        "endpoint": "POST /companies",
+        "browser_error": "BACKEND_TIMEOUT",
+        "backend_status": 201,
+        "observed_in_disposable_database": "Mock company LIBRARY was created despite the setup timeout.",
+        "full_trace": {
+          "path": "output/milestones/production-browser-20261206/select-contrast-20261207/first-clean-setup-timeout.zip",
+          "sha256": "6d6d8dcb97139075d488c196e60d68141c2d9caef117485d52c7890f063c0a0a"
+        }
+      },
+      "last_profile": {
+        "cluster_identifier": "7716452460123914285",
+        "warmup": "Read-only sign-in, companies and Daily Brief before the exact replay. Standard application deadlines remained in effect.",
+        "passes": 1
+      },
+      "passing_cases": 5
+    },
+    "qa_container_cleanup": {
+      "path": "output/milestones/production-browser-20261206/select-contrast-20261207/container-cleanup.json",
+      "sha256": "cfe4cd731a7262640c15599d92fb30df13a3c7ec3882107715dbdab9225c7f8f",
+      "containers_removed": 21,
+      "removed_empty_network": "ma-m09-matrix-check-net",
+      "writable_layer_bytes_removed": 137342976,
+      "host_available_change_bytes": 119115776,
+      "retained_volume": "ma-m09-preserved-fixture-iz4pwi",
+      "same_installed_running_ids": true
+    }
+  }
+}

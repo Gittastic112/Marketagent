@@ -15,6 +15,7 @@ from app.models.company import Company
 from app.schemas.brief_sources import BriefAnalysis, FIELD_LABELS
 from app.schemas.brief_triage import BriefTriageFinding, BriefTriageGroup, BriefTriageRead, BriefTriageSource
 from app.services.ai_citations import evaluate_ai_output
+from app.services.brief_interpretation_review import VERSION as SCOPE_VERSION, review_brief_interpretation
 
 SOURCE_LIMIT = 50
 IMPORTANCE = {"high": 0, "medium": 1, "low": 2}
@@ -36,6 +37,13 @@ def _checked_findings(source: BriefSource, output: AiOutput | None) -> list[Brie
         if not evaluate_ai_output(output)["passed"]:
             return None
         analysis = BriefAnalysis.model_validate_json(output.output_text)
+        scope_review = (output.evaluation_json or {}).get("brief_scope_review")
+        if scope_review:
+            if not isinstance(scope_review, dict) or scope_review.get("version") != SCOPE_VERSION:
+                return None
+            analysis, checked = review_brief_interpretation(analysis)
+            if checked != scope_review or checked["withheld"]:
+                return None
         if analysis.source_marker != f"[source_id:{marker}]":
             return None
         citations = output.citations_json or []

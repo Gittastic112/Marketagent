@@ -40,6 +40,8 @@ def preview_nfci_macro_input(
     warnings: list[str] = []
     observation = None
 
+    if target_date is not None and target_date != date.today():
+        blockers.append("Stored current FRED rows have no release vintage. A dated ALFRED observation is required for a historical regime calculation.")
     if series is None:
         blockers.append("Import the FRED NFCI series before applying provider-backed macro data.")
     else:
@@ -47,6 +49,8 @@ def preview_nfci_macro_input(
             blockers.append(
                 "The stored NFCI series lacks verified FRED provenance; refresh it through FRED ingestion."
             )
+        if (series.units or "").strip().casefold() != "index" or (series.frequency or "").strip().casefold() not in {"w", "weekly", "weekly, ending friday"}:
+            blockers.append("The NFCI macro normalization requires a weekly index in its original units.")
         observation = db.scalar(
             select(MacroObservation)
             .where(
@@ -92,7 +96,7 @@ def preview_nfci_macro_input(
         "observed_value": observation.value if observation is not None else None,
         "normalized_value": (
             normalize_nfci(observation.value)
-            if observation is not None and math.isfinite(observation.value)
+            if observation is not None and not blockers and math.isfinite(observation.value)
             else None
         ),
         "as_of_date": observation.date_recorded if observation is not None else None,

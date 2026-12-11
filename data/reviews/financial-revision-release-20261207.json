@@ -1,0 +1,133 @@
+{
+  "qualified_at_utc": "2026-12-07T20:57:06.288Z",
+  "status": "Qualified backend and worker successor, awaiting operator activation. The December 7 integrated release was still running at verification.",
+  "scope": "Forward-only revision evidence on held FRED observations from both ingestion paths, plus explicit review-required diagnostics for a pure revision hold. Original observations, historical job receipts and saved valuation inputs are retained.",
+  "backend": {
+    "id": "sha256:16c87fd6d06e8131a47fbf113f0bfac45e392f04115d414206e477ac122f9121",
+    "tag": "market-intelligence-review-backend:20261207-financial-revision-628716405d8a",
+    "source_manifest_sha256": "628716405d8a3fc1a664185d7cc289af8289d98af36f8954b78bee9d4817c807",
+    "rollback_id": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee",
+    "rollback_tag": "market-intelligence-review-backend:20261206-integrated-repaired-445fd98e9977",
+    "rollback_source_manifest_sha256": "445fd98e9977777d52a4f9513351658ffa3c982e088d34d987d7f36a473d1bad"
+  },
+  "unchanged_images": {
+    "frontend": "sha256:a0e33a948c21421e37a3d817be7555a566361f32556e034ecd3fe37ae976d319",
+    "postgres": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4"
+  },
+  "base_source_verification": {
+    "prior_manifest_entries": 545,
+    "prior_manifest": "output/milestones/integrated-local-contrast-20261207/backend-source.sha256",
+    "matching_parent_image_layers": 19,
+    "additional_copy_layers": 3,
+    "changed_runtime_paths": {
+      "backend/app/api/routers/ingestion.py": {
+        "before": "2bb574f80e098c15c93518d4c963df8bd4147ff192adb10cf17d069e565ffd72",
+        "after": "20a60719033065037c7ba236cac8196595894bc07060c6d362f807362497b07c"
+      },
+      "backend/app/services/macro_ingestion.py": {
+        "before": "5b415608628e2f671137789d3c22d381ebee03be769251481cd3f6c6eb4358df",
+        "after": "45de447a2c2bcaf5fe5ae4220f1b3015a4bd691a4785c5b752aff7be418b47f3"
+      },
+      "backend/scripts/check_financial_refresh_acceptance.py": {
+        "before": "bd7be4d60d827cac6903436da7f126af67fc2244a098edab2ae0d74bd5c0b709",
+        "after": "c55f4d83d540763c14025e231dd895a12408b45ec34e18d4e5a6c668d022fd0b"
+      }
+    },
+    "validation": "The candidate extends the installed image. The 545 historical release input paths were compared to the checkout; exactly these three files changed. Their old and new SHA-256 values were independently read from the corresponding images. Image configuration matched outside the new release labels. No new dependencies, database migration or frontend change."
+  },
+  "checked_checkout_files": {
+    "backend/tests/test_financial_refresh_acceptance.py": "d1c6313b42ffe49c4dd4384a61079dc674f10337ec8aa1dcf2cb6f59b4a44c51",
+    "backend/tests/test_fred_ingestion.py": "ed211c76fd94c1429894a52a118c9c09e33b9becb8ec4274b4e4bd7ae9b4957a",
+    "backend/tests/test_valuation_refresh_cycle_evidence.py": "242f85de63eedecf10ac44e328b95b53d80c431d265bed84b04c30c6343a159f",
+    "backend/tests/test_valuation_source_refresh.py": "209e1c6301920cb599463b3e24198305b9cec97c40379e29d786e80a30dca8bf",
+    "backend/tests/test_processing_run_visibility.py": "df9043d270b04260cdd6b7579e55dd2f973495e39c674703e89001ae75fb7623",
+    "backend/app/api/routers/ingestion.py": "20a60719033065037c7ba236cac8196595894bc07060c6d362f807362497b07c",
+    "backend/app/services/macro_ingestion.py": "45de447a2c2bcaf5fe5ae4220f1b3015a4bd691a4785c5b752aff7be418b47f3",
+    "backend/scripts/check_financial_refresh_acceptance.py": "c55f4d83d540763c14025e231dd895a12408b45ec34e18d4e5a6c668d022fd0b"
+  },
+  "qualification": {
+    "source_suite": {
+      "passed": 82,
+      "isolated_tools_seconds": 4.37
+    },
+    "baked_candidate_suite": {
+      "passed": 82,
+      "seconds": 4.66,
+      "files": [
+        "test_financial_refresh_acceptance.py",
+        "test_fred_ingestion.py",
+        "test_valuation_refresh_cycle_evidence.py",
+        "test_valuation_source_refresh.py",
+        "test_processing_run_visibility.py"
+      ],
+      "output_sha256": "3d72568cda953cfbed748f98cb03d81a837f3a1c0e9632f21c0284e0bf42b49f",
+      "environment": "Exact candidate image; read-only root, no network, SQLite fixtures. Only tests and the missing pytest runner packages were mounted. No application or checker source was mounted.",
+      "harness_controls": "The initial fixture mount omitted a test provider helper. Those cases could not import it. The frozen rerun restored only the helper and passed all 82 cases."
+    },
+    "genuine_input_fred_replay": {
+      "receipt": "data/reviews/nfci-candidate-replay-20261207.json",
+      "source_sha256": "45de447a2c2bcaf5fe5ae4220f1b3015a4bd691a4785c5b752aff7be418b47f3",
+      "first_pass": {
+        "fetched": 100,
+        "created": 8,
+        "duplicates": 3,
+        "held_for_review": 89
+      },
+      "second_pass": {
+        "created": 0,
+        "duplicates": 11,
+        "held_for_review": 89
+      },
+      "scope": "Archived ALFRED vintages against the reviewed processing source. Historical live child 300 retains its original metadata."
+    },
+    "checker_live_source_smoke": {
+      "run": 298,
+      "classification": "review_required",
+      "held_values": 89,
+      "issuer_count": 4,
+      "scope": "Read-only execution of the patched checker on the installed December 7 backend; live job run 298 was retained as partial_success."
+    },
+    "release_guard": {
+      "read_only_current_preflight": "passed",
+      "read_only_rollback_preflight": "passed",
+      "mock_cases": [
+        "normal preflight",
+        "rollback preflight on installed predecessor",
+        "candidate tag drift refused",
+        "wrong database volume refused",
+        "active work refused",
+        "changed public source manifest refused",
+        "changed selector refused",
+        "busy worker lock blocked change",
+        "mock guarded three-role apply",
+        "mock healthy repeat apply",
+        "rollback preflight on simulated successor",
+        "mock guarded rollback"
+      ],
+      "local_guard_scope": "Mocked CLI exercised apply, repeat, rollback and rejection paths in a temporary independent fixture. Both read-only preflights were also run against the actual predecessor. No live switch or rollback was performed."
+    }
+  },
+  "selector_sha256": "981eaa678fd7fc2e78dc481a96c9e74374b37745deda90f7dc1db51604c105b4",
+  "rollback_selector_sha256": "87a91ba659d53fb5a7e87ea6a5170eea2cd256e350db499a76810b146f243e61",
+  "release_files_sha256": {
+    "activate.command": "017a81d0205864bfe58bb4c7c7f57347b1680d663c7a36660eb6e5fdc7cccad8",
+    "build.mjs": "55dbffa638a1a6cfe73f8a4ff3dc357d0ee96d812ff7a150937a1c67edbedae6",
+    "runtime-images.candidate.yml": "981eaa678fd7fc2e78dc481a96c9e74374b37745deda90f7dc1db51604c105b4",
+    "runtime-images.previous.yml": "87a91ba659d53fb5a7e87ea6a5170eea2cd256e350db499a76810b146f243e61",
+    "sources.json": "d7764a10fa3c1c59bdb894dfdb83321d23ca0b1a550923f8611e1902febf6718"
+  },
+  "observed_running_role_images": {
+    "backend": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee",
+    "scheduler": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee",
+    "source_scheduler": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee",
+    "postgres": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4",
+    "frontend": "sha256:a0e33a948c21421e37a3d817be7555a566361f32556e034ecd3fe37ae976d319"
+  },
+  "operator_command": "bash docker/releases/financial-revision-20261207/activate.command --apply",
+  "rollback_command": "bash docker/releases/financial-revision-20261207/activate.command --rollback",
+  "preflights": [
+    "bash docker/releases/financial-revision-20261207/activate.command --check",
+    "bash docker/releases/financial-revision-20261207/activate.command --check-rollback"
+  ],
+  "post_install": "Verify the backend and both worker image IDs against backend.id, the original frontend/database IDs and volume, both loopback readiness responses and scheduler status. Rerun the checker on the saved Monday run without provider refresh. A new receipt from a later genuine collection establishes forward capture in the installed workflow."
+}

@@ -1,0 +1,99 @@
+{
+  "local_date": "2026-12-10",
+  "status": "installed_and_verified",
+  "scope": "Read-only post-install check in the installed backend and signed-in local application.",
+  "roles": {
+    "backend": {
+      "container_id": "31cfd622ddeafb504af8afebc4642f61b82de8274a27438be7b0602e5b3f5657",
+      "image_id": "sha256:ae9156e9afd2bb9640efcb3ec6c7ae1324f03a5afcbe0d3acccb60cfe030a215",
+      "tag": "market-intelligence-review-backend:expansion-20261207-67386bf88299",
+      "status": "running"
+    },
+    "frontend": {
+      "container_id": "a008685a63b027652b599f178ae42ef5ba499d8db13ded0761b87855b0932c7e",
+      "image_id": "sha256:529bcd3fc72851597d30b5671c3746f57058e5f799e32d1bfd46bac8d03f3510",
+      "tag": "market-intelligence-review-frontend:expansion-20261207-f57b1abf2ff5",
+      "status": "running"
+    },
+    "scheduler": {
+      "container_id": "f3180b3f4700f8d1ef0fcaffb63dec0a1cf714120a241fb19d55a5bfd0e4e991",
+      "image_id": "sha256:ae9156e9afd2bb9640efcb3ec6c7ae1324f03a5afcbe0d3acccb60cfe030a215",
+      "tag": "market-intelligence-review-backend:expansion-20261207-67386bf88299",
+      "status": "running"
+    },
+    "source_scheduler": {
+      "container_id": "59070202477cbc4cbd1aad61e7a1ba1abacde46edb2568784c7cc9a61e002dce",
+      "image_id": "sha256:ae9156e9afd2bb9640efcb3ec6c7ae1324f03a5afcbe0d3acccb60cfe030a215",
+      "tag": "market-intelligence-review-backend:expansion-20261207-67386bf88299",
+      "status": "running"
+    },
+    "postgres": {
+      "container_id": "d579812d2d7409632d8b271663f6dbe1c452778914b3700b2e83159369e122ae",
+      "image_id": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4",
+      "tag": "market-intelligence-review-postgres:20261206-integrated-repaired-0f9612659940",
+      "status": "running"
+    }
+  },
+  "active_selector_sha256": "5da9769a83b183cbb07b3fed9e451ed9745c4ee074bf93639d3f831d8c5a2258",
+  "guard_read_only_check": "Verified image pins, processes, loopback ports, database identity, readiness and idle window.",
+  "postgres_container_same_as_predecessor": true,
+  "installed_data": {
+    "checked_at_utc": "2026-12-11T00:52:36.700815+00:00",
+    "runs": {
+      "300": {
+        "recorded_status": "partial_success",
+        "recorded_errors": 89,
+        "reviewed": 0,
+        "pending": 89
+      },
+      "316": {
+        "recorded_status": "partial_success",
+        "recorded_errors": 92,
+        "reviewed": 92,
+        "pending": 0
+      },
+      "331": {
+        "recorded_status": "partial_success",
+        "recorded_errors": 92,
+        "reviewed": 92,
+        "pending": 0
+      },
+      "348": {
+        "recorded_status": "partial_success",
+        "recorded_errors": 92,
+        "reviewed": 92,
+        "pending": 0
+      }
+    },
+    "waiting_for_source_run_ids": [
+      300
+    ],
+    "observation_count": 109,
+    "id_date_value_sha256": "0442393ebdfb4985028b1ef7c202e2a31f5ab25dbdda9f9769677147ef1039ff",
+    "original_run_sha256": {
+      "298": "fc73f97cb6ad47880f817ae03202e11dbdbe47981692f9cde6a5e2fefd9d496c",
+      "300": "40c809b11f8bb873e084d92aa3413f376179b5b437e987d658bb80614dc96d8e",
+      "314": "4fc9e952c9d96b1481f08b73600d47e26f0fb074889b5e81c59ae08a7de0349e",
+      "316": "15515bbc1017b39019ff5733304c9bafb8194a664a185a686766da40a503f77b",
+      "329": "527fb73916e169886a26fe55cb99475749e1d1ac1c1b3b464252cf7c02d1e945",
+      "331": "e5a4acbfd4fc1a2b7dbbb54d2c797bd3e81e41c52488c1d7273e27b5ae6de12c",
+      "346": "6f73563d6e237f791e065ff11c26963c69ecd048d5c9a028a0e69317d00e9a5e",
+      "348": "2e692399492f2e596a44e1adfd7fda7679463284ad6b187acad6aced6b915a3a"
+    }
+  },
+  "compared_with": "data/reviews/nfci-reviewed-run-replay-20261210.json",
+  "signed_in_browser": {
+    "path": "/data-health",
+    "visible_runs": [
+      348,
+      331
+    ],
+    "per_visible_run": {
+      "recorded_status": "partial_success",
+      "recorded_errors": 92,
+      "reviewed": 92,
+      "pending": 0
+    },
+    "provider_action": "All 92 NFCI revisions in this run have been reviewed."
+  }
+}

@@ -384,7 +384,7 @@ export function AutofillDraftReviewView({ company, draft, draftId, initialResear
           </div>
         </section>
       </fieldset>
-      <FirstModelReview companyId={company.id} draftId={draftId} modelType={modelType} formEpoch={epoch}
+      <FirstModelReview companyId={company.id} currency={company.currency} draftId={draftId} modelType={modelType} formEpoch={epoch}
         busy={pipelineBusy || saveState === "saving"} setBusy={setPipelineBusy} persist={persistDraft}
         accept={acceptSaved} initialDay={initialResearchDate} proposal={sourceMetadata.dated_source_proposal} />
     </form>

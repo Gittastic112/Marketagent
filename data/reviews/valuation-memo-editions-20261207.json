@@ -1,0 +1,57 @@
+{
+  "checked_at_utc": "2026-12-08T02:01:33Z",
+  "artifact": {
+    "provider": "mock",
+    "is_mock": true,
+    "current_model_id": 10,
+    "historical_model_id": 9,
+    "selected_memo_id": 1,
+    "later_same_version_memo_id": 2,
+    "selected_assumption_id": 11,
+    "selected_calculation_id": 11,
+    "newer_assumption_id": 13,
+    "memo_text_sha256": "8c179b4a06b637d4d36715a733e49ab1476ab31edafb0800aa57823dc386c6e0",
+    "assumptions_sha256": "d7ccbaef98233853b75a8d073b02950496bb6e021f249d6e8254577ea898b87d",
+    "calculation_sha256": "40a57aab59693d6200246d9dc4d682064c2d9e0fd0cb31a8af6824c423378fb1",
+    "file_sha256": "1247a8e7d6c0ada0531a0a9dd66f91536b63344ede037d271680e17d9123bca0",
+    "selected_historical_basis": "matched",
+    "switched_model_received_old_output": false
+  },
+  "environment": "Disposable PostgreSQL, signed-in Firefox, actual local MockAIProvider; no external inference, private data, provider key, or permission grant.",
+  "browser": {
+    "file": "frontend/e2e/valuation-explanation.spec.ts",
+    "passed": 5,
+    "desktop_px": 1440,
+    "mobile_px": 390,
+    "gfm_table_data_rows": 48,
+    "gfm_table_columns": 12,
+    "checks": [
+      "Loading, provider failure, retry, revision and read-only historical page",
+      "Source anchor resolves only to its registered input. Invalid, undeclared and broken citations render as unavailable.",
+      "Keyboard-scrollable long table and no horizontal page overflow",
+      "Downloaded body verified byte-for-byte against the local generated edition. Model, original assumption, calculation and AI edition matched.",
+      "Newer assumptions and another generation under the original assumptions preserved separately",
+      "Delayed prior-model generation could not populate the newly selected model."
+    ]
+  },
+  "backend_tests_passed": 97,
+  "ci": {
+    "ordinary_backend_demo_mode": false,
+    "ordinary_provider_unconfigured_firefox_cases_passed": 3,
+    "ordinary_cases": [
+      "brief-recovery.spec.ts",
+      "event-ai-workflow.spec.ts",
+      "product-integrity.spec.ts"
+    ],
+    "dedicated_backend_demo_mode": true,
+    "gate": "scripts/run_browser_workflows.sh",
+    "compose": "docker-compose.e2e.yml",
+    "enabled_in_full_ci": true,
+    "scoped_repeat_flag": "E2E_VERIFY_MEMO_HISTORY=1",
+    "verification": "Both compose configurations rendered; shell syntax checked; ordinary provider-unconfigured cases and local-provider saved artifact ran successfully on disposable backends. The full clean CI project was not run here."
+  },
+  "limitations": [
+    "The local provider emits deterministic Mock Data. Financial reasoning quality and live external inference are untested by this receipt.",
+    "Old stored memos lacking generation-time fingerprints remain identified as legacy."
+  ]
+}

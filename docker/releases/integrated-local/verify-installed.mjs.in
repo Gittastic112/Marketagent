@@ -1,0 +1,99 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+/* @POSTCHECK_IMPORTS@ */
+import { join, resolve } from "node:path";
+import { latestJournal, publishProof, roles, sha, verifyEvidence } from "./preservation-journal.mjs";
+
+const historicalSha = "ad10a5b63938478651a1a9c1ac8e581b78454bd5b51aa318d100846fe93437e3";
+const clusterSql = "SELECT concat_ws('|', (pg_control_system()).system_identifier, current_setting('server_version_num'), current_setting('data_directory'), (SELECT string_agg(version_num, ',' ORDER BY version_num) FROM alembic_version), pg_is_in_recovery());";
+const workerProbe = [
+  "import pathlib, sys",
+  "def found(p):",
+  "    try: args = p.read_bytes().split(b'\\0')",
+  "    except (FileNotFoundError, PermissionError, ProcessLookupError): return False",
+  "    return len(args) >= 3 and args[0].split(b'/')[-1] in {b'python', b'python3'} and args[1:3] == [b'-m', sys.argv[1].encode()]",
+  "sys.exit(0 if any(found(p) for p in pathlib.Path('/proc').glob('[0-9]*/cmdline')) else 1)",
+].join("\n");
+
+const runLocal = (command, args) => execFileSync(command, args, {encoding:"utf8",timeout:20000}).trim();
+
+export function currentPool(base, run = runLocal) {
+  const bundled = "/Applications/Docker.app/Contents/Resources/bin/docker";
+  const docker = existsSync(bundled) ? bundled : "docker";
+  const d = (...args) => run(docker, args);
+  const inspect = (name, format) => d("container","inspect","-f",format,name);
+  const probe = url => JSON.parse(run("curl",["--noproxy","*","-fsS","--max-time","10",url]));
+  const byRole = {};
+  const labels = '{{index .Config.Labels "com.docker.compose.project"}}|{{index .Config.Labels "com.docker.compose.service"}}';
+  const state = '{{.Id}}|{{.Image}}|{{.State.Status}}|{{.State.Restarting}}|{{.HostConfig.RestartPolicy.Name}}|@DOCKER_HEALTH@|{{.RestartCount}}';
+  const ports = '{{range $p, $bindings := .HostConfig.PortBindings}}{{range $bindings}}{{printf "%s=%s:%s " $p .HostIp .HostPort}}{{end}}{{end}}';
+  for (const role of roles) {
+    const name = "market_intel_" + role;
+    const [project,service,id,image,stateName,restarting,restart_policy,health,restarts] = inspect(name,labels+"|"+state).split("|");
+    const r = {project,service,id,image,state:stateName,restarting:restarting==="true",restart_policy,health,restarts:Number(restarts),binding:inspect(id,ports)};
+    if (role === "scheduler" || role === "source_scheduler") {
+      const module = role === "scheduler" ? "app.workers.daily_brief_scheduler" : "app.workers.valuation_source_scheduler";
+      d("exec",id,"python","-c",workerProbe,module);
+      r.worker_present = true;
+    }
+    byRole[role] = r;
+  }
+  const db = byRole.postgres.id;
+  const sql = query => d("exec","-e","PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=10000",db,"psql","-XwqAt","-v","ON_ERROR_STOP=1","-U","marketintel","-d","marketintel","-c",query);
+  const mount = inspect(db,'{{range .Mounts}}{{if eq .Destination "/var/lib/postgresql/data"}}{{.Type}}|{{.Name}}|{{.RW}}{{end}}{{end}}').split("|");
+  assert.equal(mount[0],"volume"); assert.equal(mount[2],"true");
+  const readonly = inspect(byRole.backend.id,'{{range .Mounts}}{{if eq .Destination "/workspace/data"}}{{.Type}} {{.RW}}{{end}}{{end}}') === "bind false";
+  const api = probe("http://127.0.0.1:8000/api/readiness").data;
+  const auth = probe("http://127.0.0.1:3000/api/auth/readiness");
+  const binaries = d("exec",db,"sha256sum",...["postgres","pg_dump","pg_restore"].map(s=>"/usr/lib/postgresql/16/bin/"+s));
+  const volumeStats = d("exec",db,"df","-Pk","/var/lib/postgresql/data").split("\n").at(-1).trim().split(/\s+/);
+  const hostStats = statfsSync(base);
+  const databaseBytes = Number(sql("SELECT pg_database_size(current_database());"));
+  const cluster = sql(clusterSql);
+  assert.ok(Number.isSafeInteger(databaseBytes) && databaseBytes > 0);
+  const observation = {at_utc:new Date().toISOString(),database_bytes:databaseBytes,
+    postgres_filesystem:{total_bytes:Number(volumeStats[1])*1024,used_bytes:Number(volumeStats[2])*1024,available_bytes:Number(volumeStats[3])*1024},
+    host_checkout_filesystem:{total_bytes:hostStats.blocks*hostStats.bsize,used_bytes:(hostStats.blocks-hostStats.bfree)*hostStats.bsize,available_bytes:hostStats.bavail*hostStats.bsize},
+    restart_counts:Object.fromEntries(roles.map(role=>[role,byRole[role].restarts])),
+    backend_database_and_schema_ready:api?.status==="ready" && api.database_status==="ready" && api.schema_status==="ready",
+    frontend_local_authentication_configured:auth.configured===true && auth.mode==="local_single_user",both_worker_processes_running:true};
+  for (const role of roles) {
+    assert.equal(inspect("market_intel_" + role,"{{.Id}}"),byRole[role].id,"A service was recreated during the live postcheck. Retry after it stabilizes.");
+  }
+  return {roles:byRole,volume:mount[1],readonly_data_mount:readonly,cluster,binaries,backend_ready:observation.backend_database_and_schema_ready,
+    frontend_ready:observation.frontend_local_authentication_configured,observation};
+}
+
+export function verifyInstalled(dir, observe = currentPool) {
+  const base = resolve(dir,"../../..");
+  const reviews = join(base,"data/reviews");
+  const read = file => readFileSync(file);
+  const historical = read(join(reviews,"integrated-installed-preservation-20261206.json"));
+  assert.equal(sha(historical),historicalSha,"The original December 6 public observation changed.");
+  const releaseFile = read(join(reviews,"@PUBLIC_RELEASE@"));
+  assert.ok(read(join(dir,"verification.json")).equals(releaseFile),"The staged and published release records differ.");
+  const release = JSON.parse(releaseFile);
+  for (const [file,digest] of [["activate.command",release.guard_sha256],["postgres-maintenance.sh",release.helper_sha256],
+    ["runtime-images.previous.yml",release.rollback_selector_sha256],["runtime-images.candidate.yml",release.selector_sha256]]) {
+    assert.equal(sha(read(join(dir,file))),digest,"The published release hash differs for "+file);
+  }
+  for (const [file,digest] of Object.entries(release.installation.postcheck_file_sha256)) {
+    assert.ok(["check-preservation.mjs","preservation-journal.mjs","verify-installed.mjs"/* @EXTRA_POSTCHECK_FILE@ */].includes(file));
+    assert.equal(sha(read(join(dir,file))),digest,"The released postcheck changed: "+file);
+  }
+  assert.equal(Object.keys(release.installation.postcheck_file_sha256).length,/* @POSTCHECK_FILE_COUNT@ */);
+  latestJournal(dir);
+  const lock = join(base,"output/milestones/financial-automation-20261206/activation.lock");
+/* @ACQUIRE_POSTCHECK_LOCK@ */  const interrupted = () => process.exit(130);
+  process.once("exit",unlock);
+  process.once("SIGINT",interrupted);
+  process.once("SIGTERM",interrupted);
+  try {
+    const live = observe(base);
+    const proof = verifyEvidence(dir,release,JSON.parse(historical).baseline,live);
+/* @CHECK_LOCK_OWNER@ */    const name = publishProof(reviews,proof,live.observation,historicalSha);
+    return {receipt:"data/reviews/"+name,quiesced_contents_match:true,current_pool_ready:true};
+  } finally {
+    process.off("exit",unlock); process.off("SIGINT",interrupted); process.off("SIGTERM",interrupted); unlock();
+  }
+}

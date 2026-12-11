@@ -35,6 +35,7 @@ const UNIT_INTERVAL_FIELDS = new Set([
   "terminal_roic",
   "probability_of_failure",
 ]);
+const EQUITY_CASH_FLOW_FIELDS = new Set(["net_income", "capex", "depreciation", "change_in_nwc", "new_debt_issued", "debt_repaid", "dividends", "buybacks", "stock_issuances"]);
 const MARGIN_FIELDS = new Set(["current_operating_margin", "target_operating_margin", "target_roe"]);
 export const DISCOUNT_COMPONENT_FIELDS = new Set([
   "risk_free_rate", "beta", "equity_risk_premium", "cost_of_equity",
@@ -86,7 +87,9 @@ export function reviewFieldValueIsValid(field: string, value: unknown, values: R
 
 export function reviewFieldsForModel(metadata: AutofillSourceMetadata, modelType = "fcff_dcf", values: Record<string, unknown> = {}): string[] {
   const fields = modelType === "fcff_dcf" ? metadata.review_fields : metadata.review_fields_by_model?.[modelType] ?? metadata.review_fields;
-  return [...new Set([...fields, ...[...DISCOUNT_COMPONENT_FIELDS].filter(field =>
+  const applicable = fields.filter(field => !(["fcff_dcf", "distressed"].includes(modelType)
+    && EQUITY_CASH_FLOW_FIELDS.has(field) && values[field] == null));
+  return [...new Set([...applicable, ...[...DISCOUNT_COMPONENT_FIELDS].filter(field =>
     unavailableDiscountComponent(field, values[field], values, modelType))])];
 }
 

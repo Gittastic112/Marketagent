@@ -5,6 +5,7 @@ import { loadPortfolioValuations } from "@/lib/server-portfolio";
 import { PartialDataNotice, DataFreshnessIndicator } from "@/components/ui/data-states";
 import type { Company, Portfolio, PortfolioHolding } from "@/lib/api";
 import { formatCurrency, formatNumber } from "@/lib/formatting";
+import { portfolioPriceDateLabel } from "@/lib/market-price-provenance";
 
 export default async function PortfolioPage() {
   function numberText(value: number): string {
@@ -189,7 +190,7 @@ export default async function PortfolioPage() {
                     <th>Thesis</th>
                     <th>Alerts</th>
                     <th>Valuation</th>
-                    <th>Price as of</th>
+                    <th>Price date and basis</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -258,7 +259,10 @@ export default async function PortfolioPage() {
                           <span className="badge" title={val?.valuation_status_reason || "No completed Base DCF output"}>Unavailable</span>
                         )}
                       </td>
-                      <td>{val?.market_price_as_of || "Not available"}</td>
+                      <td>{val?.market_price_as_of ? <>
+                        {val.market_price_as_of}
+                        <span className="cell-secondary">{portfolioPriceDateLabel(val.market_price_date_basis)}</span>
+                      </> : "Not available"}</td>
                       </tr>
                     );
                   })}

@@ -1,0 +1,90 @@
+{
+  "verified_at_utc": "2026-12-10T23:05:49.305Z",
+  "scope": "Read-only recheck of retained before-and-after captures from the December 7 isolated upgrade of a populated personal installation. The December 10 check compared the original fingerprints without replaying database mutations.",
+  "fresh_install_evidence": [
+    "docs/archive/checkpoints/2026/architecture-and-completion-2026-10-10.md",
+    "data/reviews/production-browser-matrix-20261206.json"
+  ],
+  "populated_upgrade": {
+    "original_rehearsal": "data/reviews/research-expansion-upgrade-rehearsal-20261207.json",
+    "original_rehearsal_sha256": "340201f54255cccd7b6757f96016db7cfccfcb10c026650447cb338f75f89555",
+    "from_revision": "x6x6x6x6x6x6",
+    "to_revision": "ad04jobcount",
+    "migrations": [
+      "y7y7y7y7y7y7",
+      "z8z8z8z8z8z8",
+      "aa01periodv2",
+      "ab02transcript",
+      "ac03lists",
+      "ad04jobcount"
+    ],
+    "source_backup": "20261208T021203Z-5015-market-intelligence",
+    "pre_upgrade_inventory_sha256": "12ee2a8acca3e31cbba7c9c7321b90879f999f966a10a72705cdd819d6176ce0",
+    "post_upgrade_inventory_sha256": "1ccb0074fd1cf7c203bc830177335aa4bf7ea1ef3b2e2af201453af9428f535e",
+    "canonical_preserved_inventory_sha256": "012284d31f2c201c71939b50e20c8a589303d23e368285b7d577062a24fecaee",
+    "comparison": "Applied verifiedRecovery and compareAfter from docker/releases/research-expansion-20261207/preservation.mjs to the retained recovery set and the two original rehearsal captures. Independently compared the canonical inventory of original tables, individual assets and both asset stores.",
+    "unchanged_business_tables": 110,
+    "unchanged_original_rows": 6681,
+    "original_asset_stores": [
+      {
+        "name": "brief_sources",
+        "assets": 0,
+        "bytes": 0
+      },
+      {
+        "name": "document_assets",
+        "assets": 1,
+        "bytes": 1858048
+      }
+    ],
+    "new_tables_verified_empty": [
+      "company_research_list_members",
+      "company_research_lists",
+      "research_preset_revisions",
+      "research_replay_requests",
+      "reviewed_financial_period_revisions",
+      "source_jobs",
+      "source_worker_heartbeats",
+      "transcript_passage_reviews",
+      "transcript_poll_schedules"
+    ],
+    "previous_signed_in_restore_result": true,
+    "installed_receipt": "data/reviews/research-expansion-installed-20261207.json"
+  },
+  "existing_recovery_set_integrity": [
+    {
+      "backup": "20261122T003331Z-18841-market-intelligence",
+      "revision": "w5w5w5w5w5w5",
+      "manifest_sha256": "0669fdcef14dd1137270290d2286ea83b6ddd3a4b032194225bf5d120bdd17f5",
+      "payload_checksums_matched": 4
+    },
+    {
+      "backup": "20261207T071928Z-26665-market-intelligence",
+      "revision": "x6x6x6x6x6x6",
+      "manifest_sha256": "1d742b275e2a55e26a4b3cd9c0b26e1c662df5b2604a79f65ef845e2a15275fa",
+      "payload_checksums_matched": 4
+    },
+    {
+      "backup": "20261208T021203Z-5015-market-intelligence",
+      "revision": "x6x6x6x6x6x6",
+      "manifest_sha256": "ccdca1e15c1eabf0f748a086d4a409cad81906b36e7bd75fd53498ea4ed61406",
+      "payload_checksums_matched": 4
+    }
+  ],
+  "historical_boundaries": {
+    "guarded_migration_revisions": [
+      "2167b87f7054",
+      "8550649236ca",
+      "a1a1a1a1a1a1",
+      "b8b8b8b8b8b8"
+    ],
+    "all_retained_sets_postdate_guarded_revisions": true,
+    "controlled_regressions": {
+      "suite": "backend/tests/test_legacy_migration_safety.py",
+      "environment": "Isolated in-memory SQLite fixtures in the network-disabled repository tools container",
+      "passed": 13
+    },
+    "preserving_conversion_through_guarded_revision": "Unverified. A representative populated backup that predates the affected revision and a reviewed data or ownership mapping are needed to test the conversion.",
+    "off_device_recovery": "Outside this exercise."
+  }
+}

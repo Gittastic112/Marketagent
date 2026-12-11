@@ -1,0 +1,21 @@
+{
+  "observed_date_new_york": "2026-12-07",
+  "installation": "financial-revision-installed-20261207.json",
+  "scope": "Signed-in Codex in-app browser, installed localhost frontend after the backend and both workers switched to the qualified image. Read-only.",
+  "portfolio": {
+    "id": 2,
+    "basis": "Sample portfolio with hypothetical USD holdings",
+    "period_start": "2026-11-09",
+    "period_end": "2026-12-04",
+    "interface_period_status": "complete",
+    "period_time_weighted_return_display": "-6.95%",
+    "saved_snapshot_value_usd_display": "43,299.11",
+    "dated_replay_value_usd_display": "43,299.11"
+  },
+  "research_note": {
+    "id": 20,
+    "subject": "Apple financial input review as of November 12, 2026",
+    "saved_note_heading_visible": true,
+    "thesis_section_visible": true
+  }
+}

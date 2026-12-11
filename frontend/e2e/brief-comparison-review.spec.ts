@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { backendData, signIn } from "./helpers";
+import type { BriefTriage } from "../lib/api/brief-triage";
 
 test("incompatible source periods retain review receipts and Mock Data stays outside brief context", async ({ page }, testInfo) => {
   await signIn(page);
@@ -15,14 +16,16 @@ test("incompatible source periods retain review receipts and Mock Data stays out
   await expect(content.getByText(/Comparison basis: incompatible/)).toBeVisible();
   await expect(content.getByText("incompatible: FY2025; FY2026", { exact: true })).toBeVisible();
   await expect(content.getByText("same: USD", { exact: true })).toBeVisible();
+  const before = await backendData<BriefTriage>(page, `/brief-sources/triage?company_id=${company!.id}&include_mock=true`);
+  const nextVersion = (before.reviews.find(row => row.field === "starting_revenue")?.version ?? 0) + 1;
   const review = content.getByRole("region", { name: "Base-year revenue analyst review" });
   await review.getByLabel("Rationale for Base-year revenue").fill("Mock Data: Different fiscal periods require investigation before any input changes.");
   await review.getByLabel(/I reviewed the displayed passages/).check();
   await review.getByRole("button", { name: "Save analyst review" }).click();
   await expect(content.getByText(/Analyst review recorded/)).toBeVisible();
   await review.getByRole("button", { name: "Show review history" }).click();
-  await expect(review.getByRole("link", { name: "Version 1 · Investigate further" })).toBeVisible();
-  const receipt = await review.getByRole("link", { name: "Open saved evidence receipt · version 1" }).getAttribute("href");
+  await expect(review.getByRole("link", { name: `Version ${nextVersion} · Investigate further`, exact: true })).toBeVisible();
+  const receipt = await review.getByRole("link", { name: `Open saved evidence receipt · version ${nextVersion}`, exact: true }).getAttribute("href");
   expect(receipt).toBeTruthy();
 
   await page.setViewportSize({ width: 390, height: 844 });

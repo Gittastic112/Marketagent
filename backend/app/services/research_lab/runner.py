@@ -15,6 +15,7 @@ from app.services.research_lab.errors import ResearchAdapterError
 
 _slots = threading.BoundedSemaphore(2)
 MAX_OUTPUT = 8 * 1024**2
+WORKER_TIMEOUT_SECONDS = 40
 
 
 def run_bounded(kind: str, data: dict, *, context: dict | None = None) -> dict:
@@ -60,7 +61,7 @@ def run_bounded(kind: str, data: dict, *, context: dict | None = None) -> dict:
                     start_new_session=True,
                 )
                 try:
-                    process.communicate(raw, timeout=40)
+                    process.communicate(raw, timeout=WORKER_TIMEOUT_SECONDS)
                 except subprocess.TimeoutExpired as exc:
                     os.killpg(process.pid, signal.SIGKILL)
                     process.communicate()

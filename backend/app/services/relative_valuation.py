@@ -1,4 +1,6 @@
 from dataclasses import dataclass
+from datetime import date
+import re
 from math import fsum, isfinite
 from typing import Any, Literal, Optional
 
@@ -98,6 +100,8 @@ class PricingSource:
             "datasetVersionId": self.version.id,
             "sourceSha256": self.version.source_sha256,
             "sourceAsOf": self.version.source_as_of,
+            "publicationDate": self.version.publication_date,
+            "publicationSource": self.version.publication_source,
             "dateConfidence": self.version.date_confidence,
             "canonicalSourcePath": self.version.canonical_source_path,
             "claimType": "Fact",
@@ -255,28 +259,34 @@ class RelativeValuationBenchmarkService:
         db: Session,
         country: str,
         industry: str,
+        *,
+        valuation_date: date | None = None,
     ) -> IndustryPricingBenchmark | None:
-        matches = (
-            db.query(DamodaranPricingBenchmark, DamodaranDatasetFile)
-            .join(
-                DamodaranDatasetFile,
-                DamodaranDatasetFile.id == DamodaranPricingBenchmark.dataset_file_id,
-            )
-            .filter(
-                DamodaranPricingBenchmark.country == country,
-                DamodaranPricingBenchmark.industry_name == industry,
-                DamodaranDatasetFile.is_active.is_(True),
-                DamodaranDatasetFile.dataset_code.in_(PRICING_SOURCE_CODES),
-            )
-            .order_by(DamodaranDatasetFile.id.desc())
-            .all()
-        )
+        query = (db.query(DamodaranPricingBenchmark, DamodaranDatasetFile)
+            .join(DamodaranDatasetFile, DamodaranDatasetFile.id == DamodaranPricingBenchmark.dataset_file_id)
+            .filter(DamodaranPricingBenchmark.country == country,
+                    DamodaranPricingBenchmark.industry_name == industry,
+                    DamodaranDatasetFile.dataset_code.in_(PRICING_SOURCE_CODES)))
+        if valuation_date is None:
+            query = query.filter(DamodaranDatasetFile.is_active.is_(True))
+        else:
+            query = query.filter(DamodaranDatasetFile.publication_date <= valuation_date,
+                                 DamodaranDatasetFile.publication_source.is_not(None))
+            query = query.order_by(DamodaranDatasetFile.publication_date.desc())
         sources: dict[str, PricingSource] = {}
-        for row, version in matches:
-            sources.setdefault(
-                version.dataset_code,
-                PricingSource(code=version.dataset_code, row=row, version=version),
-            )
+        ambiguous = set()
+        for row, version in query.order_by(DamodaranDatasetFile.id.desc()):
+            code = version.dataset_code
+            if valuation_date is not None:
+                if not version.publication_source.strip() or not re.fullmatch("[0-9a-fA-F]{64}", version.source_sha256 or ""):
+                    continue
+                previous = sources.get(code)
+                if (previous and previous.version.publication_date == version.publication_date
+                        and previous.version.source_sha256.lower() != version.source_sha256.lower()):
+                    ambiguous.add(code)
+            sources.setdefault(code, PricingSource(code=code, row=row, version=version))
+        for code in ambiguous:
+            del sources[code]
         if not sources:
             return None
         return IndustryPricingBenchmark(
@@ -313,6 +323,7 @@ class RelativeValuationRunService:
         req: RelativeValuationRequest,
         *,
         user_id: str | None = None,
+        valuation_date: date | None = None,
     ) -> dict[str, Any]:
         peer_set = None
         peer_aggregates = None
@@ -353,12 +364,25 @@ class RelativeValuationRunService:
             for blocker in eligibility["blockers"]:
                 if blocker in blocking_messages:
                     return {"error": blocking_messages[blocker]}
+            if valuation_date is not None:
+                used = [member for member in peer_members if member.get("included", True)]
+                if target_context:
+                    used.append(target_context)
+                for item in used:
+                    try:
+                        source_day = date.fromisoformat(item["sourceAsOf"])
+                    except (KeyError, ValueError, TypeError):
+                        return {"error": "The reviewed peer evidence has an unverifiable source date."}
+                    if source_day > valuation_date:
+                        return {"error": f"Reviewed peer evidence postdates the saved valuation date {valuation_date}."}
             # Sparse methods retain the existing per-method unavailable response below.
         else:
             benchmark = RelativeValuationBenchmarkService.get_industry_benchmark(
-                db, req.country or "", req.industryName or ""
+                db, req.country or "", req.industryName or "", valuation_date=valuation_date
             )
             if not benchmark:
+                if valuation_date is not None:
+                    return {"error": f"No unambiguous pricing workbook has verified publication by {valuation_date} for this industry."}
                 return {"error": "Benchmark not found for the given country and industry"}
 
         results: list[dict[str, Any]] = []

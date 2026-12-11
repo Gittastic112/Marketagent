@@ -1,0 +1,316 @@
+{
+  "verified_at": "2026-12-08T00:57:38.969678+00:00",
+  "scope": "Explicit consolidated USD filing-period extraction. Six original filings, four registrants, eight source intervals. Source verification used public SEC EDGAR originals and CompanyFacts acquired by the installed SEC clients. Tests reproduced the extracted source inputs offline on a separate migrated PostgreSQL database. Candidate extraction does not promote observations.",
+  "database_scope": "ma_expansion_stage3_e2e",
+  "migration_revision": "aa01periodv2",
+  "sources_acquired_from": [
+    "https://data.sec.gov/submissions/",
+    "https://data.sec.gov/api/xbrl/companyfacts/",
+    "https://www.sec.gov/Archives/edgar/data/"
+  ],
+  "checks": [
+    {
+      "cik": "0000320193",
+      "company_id": 2,
+      "companyfacts_sha256": "318ec41504bbfc17c05a974991cb9c56e3f5958c11b8ad083a2f6085d324f45f",
+      "created": 6,
+      "filed": "2024-08-02",
+      "filing_text_sha256": "888108f83020b89c283d69f9e134e586773861837f3a21c2e8f858b17568779f",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000081/aapl-20240629.htm",
+      "form": "10-Q",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000081/0000320193-24-000081-index.htm",
+      "issuer": "AAPL",
+      "matched_metric_count": 6,
+      "metrics": {
+        "net_income": {
+          "candidate_id": 3,
+          "concept": "NetIncomeLoss",
+          "usd": 21448000000
+        },
+        "revenue": {
+          "candidate_id": 1,
+          "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "usd": 85777000000
+        }
+      },
+      "raw_document_ids": [
+        1,
+        2,
+        3
+      ],
+      "replay_duplicate_count": 6,
+      "replay_run_id": 6,
+      "run_id": 5,
+      "selection": {
+        "accession": "0000320193-24-000081",
+        "end": "2024-06-29",
+        "period_type": "quarterly",
+        "replay_document_id": 3,
+        "start": "2024-03-31"
+      }
+    },
+    {
+      "cik": "0000320193",
+      "company_id": 2,
+      "companyfacts_sha256": "318ec41504bbfc17c05a974991cb9c56e3f5958c11b8ad083a2f6085d324f45f",
+      "created": 13,
+      "filed": "2024-08-02",
+      "filing_text_sha256": "888108f83020b89c283d69f9e134e586773861837f3a21c2e8f858b17568779f",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000081/aapl-20240629.htm",
+      "form": "10-Q",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000081/0000320193-24-000081-index.htm",
+      "issuer": "AAPL",
+      "matched_metric_count": 13,
+      "metrics": {
+        "net_income": {
+          "candidate_id": 9,
+          "concept": "NetIncomeLoss",
+          "usd": 79000000000
+        },
+        "revenue": {
+          "candidate_id": 7,
+          "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "usd": 296105000000
+        }
+      },
+      "raw_document_ids": [
+        1,
+        2,
+        3
+      ],
+      "replay_duplicate_count": 13,
+      "replay_run_id": 8,
+      "run_id": 7,
+      "selection": {
+        "accession": "0000320193-24-000081",
+        "end": "2024-06-29",
+        "period_type": "ytd",
+        "replay_document_id": 3,
+        "start": "2023-10-01"
+      }
+    },
+    {
+      "cik": "0000320193",
+      "company_id": 2,
+      "companyfacts_sha256": "318ec41504bbfc17c05a974991cb9c56e3f5958c11b8ad083a2f6085d324f45f",
+      "created": 13,
+      "filed": "2024-08-02",
+      "filing_text_sha256": "888108f83020b89c283d69f9e134e586773861837f3a21c2e8f858b17568779f",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000081/aapl-20240629.htm",
+      "form": "10-Q",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000081/0000320193-24-000081-index.htm",
+      "issuer": "AAPL",
+      "matched_metric_count": 13,
+      "metrics": {
+        "cash": {
+          "candidate_id": 20,
+          "concept": "CashAndCashEquivalentsAtCarryingValue",
+          "usd": 25565000000
+        },
+        "total_assets": {
+          "candidate_id": 31,
+          "concept": "Assets",
+          "usd": 331612000000
+        }
+      },
+      "raw_document_ids": [
+        1,
+        2,
+        3
+      ],
+      "replay_duplicate_count": 13,
+      "replay_run_id": 10,
+      "run_id": 9,
+      "selection": {
+        "accession": "0000320193-24-000081",
+        "end": "2024-06-29",
+        "period_type": "instant",
+        "replay_document_id": 3,
+        "start": null
+      }
+    },
+    {
+      "cik": "0001058811",
+      "company_id": 3,
+      "companyfacts_sha256": "1c0dafc827036831c891adc0b6021ef7e5beed6eac232af4f4c6c5eac65a1e11",
+      "created": 8,
+      "filed": "2024-11-08",
+      "filing_text_sha256": "ae8427a02fc3fd8a2bad9c82fe8489597aa4e9184a90c10d7234b8fba9226955",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1058811/000121390024095967/immr-20240430.htm",
+      "form": "10-QT",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/1058811/000121390024095967/0001213900-24-095967-index.htm",
+      "issuer": "IMMR",
+      "matched_metric_count": 8,
+      "metrics": {
+        "net_income": {
+          "candidate_id": 35,
+          "concept": "NetIncomeLoss",
+          "usd": 17777000
+        },
+        "revenue": {
+          "candidate_id": 33,
+          "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "usd": 45782000
+        }
+      },
+      "raw_document_ids": [
+        4,
+        5,
+        6
+      ],
+      "replay_duplicate_count": 8,
+      "replay_run_id": 12,
+      "run_id": 11,
+      "selection": {
+        "accession": "0001213900-24-095967",
+        "end": "2024-04-30",
+        "period_type": "transition",
+        "replay_document_id": 6,
+        "start": "2024-01-01"
+      }
+    },
+    {
+      "cik": "0001578348",
+      "company_id": 4,
+      "companyfacts_sha256": "80d9290e101725e6f83361d5540e34d1fda4e16424a1a487a2d0e61f32da95ed",
+      "created": 4,
+      "filed": "2025-03-26",
+      "filing_text_sha256": "d1738e2ffc32db4ab6672a08a49eecf4e7139b97ebe7c2e2adb70264b83ddaa0",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1578348/000095017025044673/icmb-20241231.htm",
+      "form": "10-KT",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/1578348/000095017025044673/0000950170-25-044673-index.htm",
+      "issuer": "ICMB",
+      "matched_metric_count": 4,
+      "metrics": {
+        "net_income": {
+          "candidate_id": 41,
+          "concept": "NetIncomeLoss",
+          "usd": 6042089
+        }
+      },
+      "raw_document_ids": [
+        7,
+        8,
+        9
+      ],
+      "replay_duplicate_count": 4,
+      "replay_run_id": 14,
+      "run_id": 13,
+      "selection": {
+        "accession": "0000950170-25-044673",
+        "end": "2024-12-31",
+        "period_type": "transition",
+        "replay_document_id": 9,
+        "start": "2024-07-01"
+      }
+    },
+    {
+      "cik": "0001527728",
+      "company_id": 5,
+      "companyfacts_sha256": "61dd33321d1225e3a9f0c39feb015b9ba31b7230687b295cb8ed828cd3bd79a0",
+      "created": 7,
+      "filed": "2024-05-15",
+      "filing_text_sha256": "034e444ac4789eb19316a6cf866731a48a89fca96e6db645495825470a1cb8ff",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1527728/000173112224000807/e5659_10q.htm",
+      "form": "10-Q",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/1527728/000173112224000807/0001731122-24-000807-index.htm",
+      "issuer": "RENB",
+      "matched_metric_count": 7,
+      "metrics": {
+        "net_income": {
+          "candidate_id": 46,
+          "concept": "NetIncomeLoss",
+          "usd": -17024414
+        }
+      },
+      "raw_document_ids": [
+        10,
+        11,
+        12
+      ],
+      "replay_duplicate_count": 7,
+      "replay_run_id": 16,
+      "run_id": 15,
+      "selection": {
+        "accession": "0001731122-24-000807",
+        "end": "2024-03-31",
+        "period_type": "quarterly",
+        "replay_document_id": 12,
+        "start": "2024-01-01"
+      }
+    },
+    {
+      "cik": "0001527728",
+      "company_id": 5,
+      "companyfacts_sha256": "61dd33321d1225e3a9f0c39feb015b9ba31b7230687b295cb8ed828cd3bd79a0",
+      "created": 6,
+      "filed": "2024-08-20",
+      "filing_text_sha256": "4e885c16e004377c616bf0c1c99f07c5395ca46b71616120c3a8323c170bf469",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1527728/000173112224001290/e5858_10qa.htm",
+      "form": "10-Q/A",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/1527728/000173112224001290/0001731122-24-001290-index.htm",
+      "issuer": "RENB",
+      "matched_metric_count": 6,
+      "metrics": {
+        "net_income": {
+          "candidate_id": 53,
+          "concept": "NetIncomeLoss",
+          "usd": -51214414
+        }
+      },
+      "raw_document_ids": [
+        10,
+        13,
+        14
+      ],
+      "replay_duplicate_count": 6,
+      "replay_run_id": 18,
+      "run_id": 17,
+      "selection": {
+        "accession": "0001731122-24-001290",
+        "end": "2024-03-31",
+        "period_type": "quarterly",
+        "replay_document_id": 14,
+        "start": "2024-01-01"
+      }
+    },
+    {
+      "cik": "0001527728",
+      "company_id": 5,
+      "companyfacts_sha256": "61dd33321d1225e3a9f0c39feb015b9ba31b7230687b295cb8ed828cd3bd79a0",
+      "created": 6,
+      "filed": "2025-02-19",
+      "filing_text_sha256": "e3cd67d5ef2e1af513d66cdb3749bdf6d7d6cf2a5242541cf5d4893f7c617cf1",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1527728/000173112225000250/e6367_10qa2.htm",
+      "form": "10-Q/A",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/1527728/000173112225000250/0001731122-25-000250-index.htm",
+      "issuer": "RENB",
+      "matched_metric_count": 6,
+      "metrics": {
+        "net_income": {
+          "candidate_id": 59,
+          "concept": "NetIncomeLoss",
+          "usd": -58990070
+        }
+      },
+      "raw_document_ids": [
+        10,
+        15,
+        16
+      ],
+      "replay_duplicate_count": 6,
+      "replay_run_id": 20,
+      "run_id": 19,
+      "selection": {
+        "accession": "0001731122-25-000250",
+        "end": "2024-03-31",
+        "period_type": "quarterly",
+        "replay_document_id": 16,
+        "start": "2024-01-01"
+      }
+    }
+  ],
+  "total_original_values_checked": 63,
+  "repeat_candidates_created": 0,
+  "scope_limits": "The reported count includes every extracted metric verified against its exact original accession, start, end and USD row. Only representative values are listed. Source checks depend on inline filing contexts. Other currencies, dimension-specific results and historical quarters inferred from comparisons are excluded."
+}

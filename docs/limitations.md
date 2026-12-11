@@ -1,7 +1,6 @@
 # Capabilities and limitations
 
-The financial dispositions below include the November 19 source review and the November 21 issuer workflow check. [Current state](current-state.md#dated-validation) records verification by environment. The [feature register](roadmaps/feature-register.md) owns capability status.
-Historical operational narratives and review exceptions remain in the [prior ledger](archive/assessments/limitations-before-2026-11-10.md).
+The financial dispositions below include the December scenario decision and four-company check. [Current state](current-state.md#dated-validation) records verification by environment, the [feature register](roadmaps/feature-register.md) owns capability status and the [previous ledger](archive/assessments/limitations-before-2026-11-10.md) retains historical operational limits.
 
 <a id="geist-ui-installation"></a>
 
@@ -11,10 +10,11 @@ The combined Geist UI and PR 20 adapters are installed locally. The [release rec
 
 | Held case | Exact prerequisite |
 |---|---|
-| US corporate actions, run 281 | Privately configured `MASSIVE_API_KEY` with corporate-action entitlement. No subscription was purchased and no holding adjustment was applied. |
-| Transcript and correction, runs 284/285 | Privately configured FMP or EarningsCall credentials with transcript access, followed by an actual corrected-call example. Retrieval and correction acceptance remain unproved. |
-| Docling/Marker OCR, runs 290/291 | A compatible isolated interpreter, approved local model files and a genuine scanned-page example. Both reported missing dependencies. Marker 2.2.0 also conflicts with the approved Pillow/filelock profile; do not install it into the main runtime. No model downloads were started. |
+| Massive corporate-action feed, run 281 | Live provider certification needs the account entitlement. The separate issuer-source workflow verified NVIDIA’s split and dividend, Infosys’s ordinary-share dividend and an exchange interruption. [Source scope](../data/reviews/market-source-qualification-20261207.json) |
+| Commercial transcript feeds, runs 284/285 | Live FMP and EarningsCall coverage needs an entitled account. The public issuer workflow qualified two Bally prepared-remarks calls and two corrected exhibits; Q&A, other issuers and privately licensed feeds require separate source cases. [Actual correction and reviewed passages](../data/reviews/issuer-transcript-corrections-20261207.json) |
+| Docling/Marker OCR, runs 290/291 | Both original runs reported missing dependencies. On December 6, the separate Linux ARM64 install resolved all 122 packages, but its required NVIDIA wheel failed the interpreter platform check. Marker also conflicts with the approved Pillow/filelock versions. Model files and genuine scanned-page verification remain outstanding. [OCR verification](../data/reviews/integrated-security-20261206.json) |
 | PDF completeness | The Apple FY2025 page check preserves the original bytes and six Camelot cells; currency remains unresolved in those candidates. The standard parser's share-denominator/EPS confusion is repaired in v8; the six erroneous new v7 candidates are retained as rejected. Neither extractor proves complete statements or scanned-page OCR. |
+| Broader filing periods and continued statements | Qualified SEC periods cover supported USD US-GAAP facts. Native ICICI statement links require consecutive physical pages with consistent headings, dates, units and scope. Headerless continuations remain unresolved. Explicit standalone, parent-only or ambiguous scopes are held from group annual promotion. The verification covered new review decisions. [Measured coverage](../data/reviews/filing-period-workflows-20261207.json) |
 
 Provider keys stay outside chat and repository files. Broader provider edge cases remain in the [adapter worklist](roadmaps/ui-adapter-worklist.md); current reference peers do not establish historical membership or economic comparability.
 
@@ -24,8 +24,7 @@ The approved release is local personal US/India research/demo with USD portfolio
 
 The historical universe and eleven scenarios were removed November 5; their source/review evidence remains. Sixty named old database archives were deleted with approval November 9. Remaining recovery/evidence material follows the [essential retention policy](operations.md#essential-retention-policy).
 
-Do not restore historical companies, expand the portfolio, fabricate activity, create local disposable datasets, or grant external-AI permissions as a setup or cleanup side effect.
-Delegated review authorizes supported, recorded judgments; it does not supply missing facts or independent human certification. The [decision log](roadmaps/review-decisions.md) retains that distinction.
+Do not restore historical companies, expand the portfolio, fabricate activity, create local disposable datasets, or grant external-AI permissions as a setup or cleanup side effect. Delegated review authorizes supported, recorded judgments; it does not supply missing facts or independent human certification. The [decision log](roadmaps/review-decisions.md) retains that distinction.
 
 The [October 17 scope revision](roadmaps/completion-tracker.md#scope-revision-approved-october-17-2026) defers Mac/off-device protection and excludes genuine portfolio validation from v1.
 These requirements are deferred or outside scope, not passed.
@@ -34,11 +33,11 @@ These requirements are deferred or outside scope, not passed.
 
 ## Acceptance prerequisites
 
-The [handoff](HANDOFF.md#next-work) gives the next action. The [milestone board](roadmaps/completion-tracker.md#milestone-board) owns gate order and acceptance.
+The [handoff](HANDOFF.md#next-work) gives the next action. The [roadmap](roadmaps/product-roadmap.md#immediate-delivery-order) owns the section order and the [milestone board](roadmaps/completion-tracker.md#milestone-board) records acceptance.
 
 - **Company evidence and valuation.** Reconcile the [missing disclosures](#selected-company-review-follow-up), forecast inputs, financing, diluted shares and equity bridge. Keep disclosed amounts, carrying-value estimates and analyst assumptions identifiable.
 - **Portfolio and interpretation.** Genuine activity and multi-currency validation require separately scoped real records. Broader interpretation quality requires independently reviewed examples. The [portfolio](#portfolio-boundary) and [AI](#ai-boundary) sections detail the limits.
-- **Use and recovery.** Personal acceptance requires recorded business days of actual research and observed failures. Deferred off-device recovery would need an encrypted destination, a privately retained recovery method and a separate rehearsal. [Recovery policy](operations.md#essential-retention-policy)
+- **Use and recovery.** The integrated candidate recorded worker interruption, a provider timeout and an explicit successful retry. The installed release verified the five services, saved example portfolios and original data. The user accepted this local scope on December 7. [Recovery checks](../data/reviews/backend-integration-20261206.json) Five days of personal research are a [post-build study](roadmaps/product-roadmap.md#after-the-full-product-is-built). Deferred off-device recovery would need an encrypted destination, a privately retained recovery method and a separate rehearsal. [Recovery policy](operations.md#essential-retention-policy)
 
 ## Selected-company review follow-up
 
@@ -51,9 +50,13 @@ Five of twenty company/input combinations are supported on their stated basis. F
 | Meta, FY2023-2025 | Additional scoped evidence | Debt, working-capital change, noncontrolling claim, preferred claim, employee-award value | 8/13 |
 | Alphabet, FY2023-2025 | Noncontrolling interests on the reviewed book-value basis (Estimate) | Debt, full D&A, working-capital change, employee-award value | 8/13 |
 
-The valuation date is **November 12, 2026**. The dated review records the filings, quotes, exchange rates, calculations and outstanding differences. No financial policy decision is pending. [Dated-input receipt](../data/reviews/valuation-inputs-asof-20261112.json)
+The valuation date is **November 12, 2026**. The dated review records filings, quotes, exchange rates and calculations. The December read-only API check matched reviewed annual revenue for all four companies, withheld complete debt and showed the explicitly supplied financing subtotals as conditional. Original filings also supported 27 annual liability component changes. The 12 complete working-capital changes and three Alphabet combined D&A figures remain held. [Dated inputs](../data/reviews/valuation-inputs-asof-20261112.json) · [Four-company scenarios](../data/reviews/financial-scenario-verification-20261206.json) · [Component calculations](../data/reviews/financial-working-capital-components-20261206.json)
 
-The November 21 review verified eight annual revenue and net-income inputs. It also matched the twelve active benchmark files to their recorded checksums and spot-checked six US industry tables against the publisher. The publisher's February article links the US and India beta and cost-of-capital files, but those links can serve later versions. A dated release record for each exact workbook and evidence for company industry weights remain open. [Workbook identities, original tables and issuer previews](../data/reviews/issuer-workflow-verification-20261121.json)
+The December 6 decision permits a conditional scenario for an unresolved number. The count above measures original company/input support. A scenario has its own amount, units, period, evidence date, calculation and rationale. Exact benchmark publication and issuer weights retain their independent holds. [Approved scenario treatment](roadmaps/review-decisions.md#review-authority)
+
+**Apple illustrates the difference.** September 26 commercial paper, current and noncurrent term debt, and finance lease liabilities sum to USD 81.567bn. The November 6 prospectus shows September noncurrent term debt adjusted from USD 68.208bn to USD 75.708bn. Holding the other September balances fixed and adding the gross issuance gives a **conditional USD 89.067bn**. This assumes no other movement or issuance-cost adjustment. The prospectus does not establish November 12 cash, use of proceeds or debt retirement. A November equity bridge still requires a consistent cash balance and lease treatment. [Apple annual report, balance sheet and notes 9–10](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm) · [Apple prospectus, S-11 and S-12](https://www.sec.gov/Archives/edgar/data/320193/000114036126042505/ny20084621x2_424b2.htm)
+
+All twelve active benchmark files match recorded hashes. The publisher’s dated links can serve later versions. Exact historical publication and all four weighted industry mappings remain unresolved. In isolated first-model drafts, explicitly replacing or omitting the prior inputs removed every benchmark blocker for all four companies. Refresh preserved those choices. Other unresolved inputs still withheld the valuations. The 10% USD discount rate in this verification was an explicit test assumption. [Workbook inventory](../data/reviews/issuer-workflow-verification-20261121.json) · [Per-company exclusions and remaining inputs](../data/reviews/financial-scenario-verification-20261206.json)
 
 Alphabet reported approximately USD 3.4bn, 4.2bn and 3.4bn at the three year ends. The November 12 estimate uses the September 30 balance of USD 6.9bn and includes the USD 825m redeemable portion once. These are accounting observations and a reviewed valuation estimate. The stored financial checklist counts above still describe the earlier application review. [Annual and interim filing locators](../data/reviews/release-completion-evidence-20261119.json)
 
@@ -75,10 +78,10 @@ Alphabet reported approximately USD 3.4bn, 4.2bn and 3.4bn at the three year end
 | Financial extraction | Selected layouts and standard SEC tags are supported; complete statements, custom disclosures, charts, OCR, and issuer-specific accounting are not universally covered |
 | Financial review plans | Read-only three-year tracks expose gaps and conflicts, bounded to 2,000 rows per evidence class. Source linkage does not prove the statement is correct or applicable |
 | SEC units and component scope | Reviewed million-scale bases cannot be filled with mismatched full-currency/share candidates. Legacy long-term-only debt is insufficient for total debt. Lease, current/noncurrent, and share-class scope require review |
-| Issuer versus security | A shared-issuer fallback supports separate GOOG/GOOGL securities, but Company.cik remains unique. Dedicated issuer/security identity and class-share reconciliation remain open |
+| Issuer versus security | The reviewed identity catalog distinguishes issuer, security, share class and venue on evidenced dates. Company.cik remains unique in saved company records. Coverage outside the catalog and complete class-share economic reconciliation remain open. [Identity sources and dated cases](../data/reviews/security-identity-sources-20261207.json) |
 | Normalization and history | New calculations require compatible explicit inputs and current promoted provenance. Historical outputs are not automatically repaired; ambiguous current-revision linkage stays unavailable |
 | Benchmark priors | Versioned industry workbooks are priors, not company facts. Unsupported adjusted-margin columns, small samples, invalid ratio blends, and Global-labeled India inputs cannot become company-specific assumptions |
-| FRED revisions | The explicit ALFRED adapter retains original as-of snapshots and revision intervals; a GDP revision pair is verified. Ordinary macro ingestion still treats changes to stored dates as review work and does not automatically build a complete vintage history. DGS10 is a reviewed USD proxy, not a universal discount rate |
+| FRED revisions | The installed NFCI release recognizes the 92 reviewed date, observation ID and value pairs backed by the December 9 vintage. December 7 run 300 has evidence for its aggregate result but lacks the row details needed to apply this disposition. A different value, an unlisted pair or conflicts omitted from a truncated receipt still require review. Ingestion retains the earlier observations and up to 100 conflict details per run. ALFRED originals remain separately available. [December 7 evidence](../data/reviews/nfci-vintage-reconciliation-20261207.json) · [December 10 review by observation](../data/reviews/nfci-observation-review-20261210.json) · [Review procedure](operations.md#verify-an-unattended-financial-run) |
 | Source scheduling | One attempt per local weekday after 07:00, without automatic failure retry or missed-date backfill. Explicit retry/cancel retains audit history; no dedicated heartbeat or notification transport |
 | Historical financial exceptions | HDFC comparability/EPS, Alphabet lease and overlap, Microsoft preferred balance, Reliance net external-revenue weights, Airtel put/NCI scope, current awards, and parent/child claim bridges remain source-specific open questions in retained receipts. Historical scenarios do not resolve them |
 | Data rights | Personal-use Yahoo access is explicitly selected; it is not a licensed professional or redistribution feed. No Google Sheets bridge or licensed comparable-company feed is implemented |
@@ -87,13 +90,13 @@ Alphabet reported approximately USD 3.4bn, 4.2bn and 3.4bn at the three year end
 
 The [adapter worklist](roadmaps/ui-adapter-worklist.md) tracks wider NSE transport/calendar coverage, research inputs and the remaining company, search and portfolio work. Supplied returns and current peer snapshots have limited historical provenance.
 
-P1 closes WS01/WS02; [P2.1/P2.2](../data/reviews/research-workspace-p2-20261113.json) closes WS04's page-load writes. The [November 14 slices](../data/reviews/research-workspace-ten-sets-20261114.json) close WS06's missing thesis chooser and add dated evidence, saved-model previews and a bounded queue. The [workspace plan](roadmaps/research-workspace-plan.md) owns packages; remaining gaps follow.
+P1 closes WS01/WS02; [P2.1/P2.2](../data/reviews/research-workspace-p2-20261113.json) closes WS04's page-load writes. The [November 14 slices](../data/reviews/research-workspace-ten-sets-20261114.json) close WS06's missing thesis chooser and add dated evidence, saved-model previews and a bounded queue. The [workspace plan](roadmaps/research-workspace-plan.md) describes the designs. The [ordered roadmap](roadmaps/product-roadmap.md#immediate-delivery-order) assigns the scoped work to its consuming section.
 
 | ID | Observed gap | Resolution boundary |
 |---|---|---|
 | WS03 | First-model proposals accept eligible consolidated annual revenue and net income in model currency. A revision with incomplete scope, conflicting evidence or unknown publication stays held. The saved-model date does not recreate a full historical market dataset. | Extend automatic mapping only with original evidence for the complete input and matching period. [User workflow](user-guide.md#review-a-filing-and-valuation) |
-| WS05 | New annual promotions snapshot exact available period/basis fields in candidate metadata. Quarterly/YTD, transition durations outside 300-400 days, missing years and conflicting stored identities remain held; legacy unknown basis remains unknown | P2.3: design full period identity before expanding ingestion, with an additive migration only if needed. Existing annual end confirmations remain separate User Assumptions with retained source notes/history; no historical rows were rewritten |
-| WS07 | Today and holdings queues cover selected existing workflows, not every missing input or stale model. Old failed runs can remain after a later success; source links do not preserve every originating filter/date or provide a complete resumable task | Thesis impacts now support preserving no-change/blocker decisions. P4-P6 still need broader source-attempt reconciliation, context-preserving returns and measured query latency. Current owner scope, counts, limits and holdings basis remain enforced |
+| WS05 | New annual promotions snapshot exact available period/basis fields in candidate metadata. The qualified expansion stores reviewed quarter, year-to-date and instant revisions separately, keyed to the source and period. Legacy missing or conflicting bases remain held | Broader statement and issuer coverage requires original disclosures with matching period and scope. [Verified period coverage](../data/reviews/filing-period-workflows-20261207.json) |
+| WS07 | Today and holdings cover selected source failures and research actions. Ambiguous legacy retries stay actionable. A later successful request clears its action when owner, issuer, source, request and timing match. Both receipts remain in history. | The candidate verified 55 backend cases and repeated each scoped queue read five times. The signed-in M08 candidate reopened the exact pin and restored the originating filter and portfolio. Wider queue coverage remains a workspace extension. [Queue and retry checks](../data/reviews/research-queue-recovery-20261206.json) |
 | WS08 | Existing backup pruning is count-based, defaults off and cannot protect semantic recovery roles or active pre-change pins | Apply the [essential retention policy](operations.md#essential-retention-policy) through reviewed targets; automation remains off until role-safe behavior is implemented and tested |
 
 ## Returned code review
@@ -156,7 +159,7 @@ not that the facts, accounting, periods, or comparability are correct.
   normalization, accounting normalization, peer weighting, or calibrated score.
 - Saved DCF inputs preserve explicit zeros and disclose their basis. EBITDA
   remains unavailable without complete D&A evidence. Currency/share scales and
-  the simplified bridge still require confirmation.
+  the simplified bridge still require confirmation. A dated saved comparison withholds future peer observations and requires exact-version publication evidence for an industry workbook.
 - Stale browser requests cannot restore obsolete results, but cancellation is
   logical rather than transport abortion. Remote edits still require refresh.
   Backend calculation checks remain independent.
@@ -174,9 +177,7 @@ v4 inspects at most 100 markers/100,000 characters; flagged or truncated reviews
 require rationale. Literal number/period/instruction cues are aids, not a truth
 score. Citation edits reset approval and preserve the prior receipt.
 
-The selected delegated review of six actual responses and four adversarial
-fixtures is limited evidence, not a statistical accuracy or injection-resistance
-claim. Original human verdicts remain unchanged. AI cannot silently approve
+The source-review replay covers six retained provider responses and nine controlled cases. Its delegated labels and narrow source set limit broader accuracy claims. [Replay evidence](../data/reviews/brief-source-offline-evaluation-20261207.json) AI cannot silently approve
 financial facts, overwrite assumptions, or send undisclosed private app data.
 The operator-only connectivity probe uses fixed non-private text.
 
@@ -187,7 +188,7 @@ The operator-only connectivity probe uses fixed non-private text.
 | Public brief | New snapshots disclose eligible/included/excluded stored inputs and caps. Generated briefs select at most 50 events, ten failed runs, and twenty actions; dashboard limits differ. Historical unknown coverage stays unknown. Counts do not certify complete ingestion |
 | Private brief | At most ten companies, twenty distinct contents, and thirty decisions, with exclusions. Reviewed and pending/stale/incompatible inputs remain separate; saved briefs remain as generated |
 | Private PDF intake | 12 MB, twenty selected pages, and 60,000 extracted characters per source. No OCR, chart interpretation, malware disarm, or visual table certification |
-| Retrieval | Owner-scoped literal phrase search over stored text and titles, not semantic search or a large-corpus performance claim. Only extracted PDF pages are searchable |
+| Retrieval | Private-library search uses literal text. Dated passage search ranks eligible stored text and extracted PDF pages. Its lexical ranker missed relevant passages on the small benchmark. Hybrid search returned three false answers on eleven unanswerable questions. Broader retrieval and AI accuracy need independent labels. [Measurements](../data/reviews/passage-retrieval-qualification-20261207.json) |
 | Comparison | At most 50 active sources. Quoted same/unknown/incompatible period/currency/scope labels do not establish semantic contradiction or independent corroboration |
 | Source lifecycle | Archive/restore is reversible and version-checked. No original-body editor, bulk permanent deletion, organization-wide event history, or storage reclamation |
 | Business descriptions | Bounded annual-filing excerpts with source dates, not live curated profiles |
@@ -203,11 +204,11 @@ Financial corrections require a complete reconciled ledger; notes-only edits lea
 corrections remain provisional without rewriting old snapshots. TWR uses the
 selected period; annualized MWR uses the first cash flow. Fixed-weight price risk
 is not realized total return. Alignment must match interval endpoints and cannot
-bridge missing interior FX. Annualization assumes 252 periods without exchange
-calendar certification. Prices older than five days withhold current DCF gaps.
+bridge missing interior FX or gaps across multiple exchange sessions. Risk uses 252 periods per year
+and the supported venue calendar. Older untimestamped quotes can establish only their stored date.
 
-Existing examples and arithmetic checks do not establish genuine activity,
-complete DCF/benchmark coverage, or independent financial-model review.
+Portfolio research qualified on a USD Sample with twelve public closes. Dated activity and FX edge cases use controlled records.
+Personal-account verification is deferred. A historical opening weight recorded later requires explicit retrospective use. Missing benchmark returns and short-window annualized statistics remain unavailable.
 
 ## Security boundary
 
@@ -219,7 +220,7 @@ complete DCF/benchmark coverage, or independent financial-model review.
 | Parser isolation | Bounded Linux child processes limit CPU/memory/time/output/concurrency; they are not an arbitrary-code/filesystem sandbox or malware scanner |
 | Outbound clients | Bounded transport and DNS controls are adapter-specific. In-flight reads do not guarantee strict elapsed cancellation; SDK endpoints and native-code/filesystem behavior are not fully sandboxed |
 | Browser and throttles | Basic headers/CSP are not a strict nonce policy. Login limits are per-process; proxy requests share backend IP-based limits |
-| Dependency/container scans | Results are dated and retain unfixed/applicability findings. Optional stopped services and the host require separate assessment; scans do not certify exploitability or completeness |
+| Dependency/container scans | The December 6 application and database candidate images passed the repository threshold for available high/critical fixes. PostgreSQL's Debian 13 libxml2 still has an affected XML-parser version without a stable fix. Keep local bindings, monitor Debian and rescan before broader exposure. Optional stopped services and the host have separate scope. [Candidate scans](../data/reviews/integrated-security-20261206.json) · [Debian advisory](https://security-tracker.debian.org/tracker/CVE-2026-6653) |
 | Secret scan | Heuristic working-tree checks are not full-history analysis or credential revocation. Protected settings are not read by a documentation cleanup |
 | Backup formats | Format 3 verifies completion marker, dump content, fingerprints, and both PDF stores; format 2 stays readable. Opt-in format 1 is weaker. Flushes are not a full power-loss guarantee; incomplete backups remain unavailable |
 

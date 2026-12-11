@@ -1,0 +1,207 @@
+{
+  "installed_public_data_mount": "bind /workspace/data rw=false",
+  "verified_at": "2026-12-06T22:05:33.212Z",
+  "scope": "Local candidate packaging and verification before operator installation.",
+  "status_at_verification": "staged_and_verified",
+  "operator_activation_performed_by_verifier": false,
+  "observed_roles_at_verification": [
+    "/market_intel_backend sha256:276e6315d5001ac7dc0e8436d8bc71541810d8969fbeb919ccbd0027d96afb00 running",
+    "/market_intel_scheduler sha256:276e6315d5001ac7dc0e8436d8bc71541810d8969fbeb919ccbd0027d96afb00 running",
+    "/market_intel_source_scheduler sha256:276e6315d5001ac7dc0e8436d8bc71541810d8969fbeb919ccbd0027d96afb00 running",
+    "/market_intel_frontend sha256:3977b10c32a4b4ecce02f491d5a80f3f87bc5a426865d7c5e5e91bed41a4da57 running",
+    "/market_intel_postgres sha256:ba023b77f84f85def321997ce68bf869bb0674e1bc71c674db2b0b0035dbfc8e running"
+  ],
+  "backend": {
+    "tag": "market-intelligence-review-backend:20261206-valuation-scenarios-aebfc8f316ab",
+    "id": "sha256:39ffce4ad5385c6f4680ca46d1aa02b90e9dbdee7490b0778f146ef9adff6f67",
+    "rollback_tag": "market-intelligence-review-backend:20261206-financial-source-lineage-ac1213eb5a6f",
+    "rollback_id": "sha256:276e6315d5001ac7dc0e8436d8bc71541810d8969fbeb919ccbd0027d96afb00",
+    "source_manifest_sha256": "aebfc8f316ab0d0c0efa70776bf819de3e3e050acb226a1f736660fca862120a",
+    "backend_id": "sha256:39ffce4ad5385c6f4680ca46d1aa02b90e9dbdee7490b0778f146ef9adff6f67",
+    "base_id": "sha256:276e6315d5001ac7dc0e8436d8bc71541810d8969fbeb919ccbd0027d96afb00",
+    "baked_files_sha256": {
+      "backend/app/api/routers/relative_valuation.py": "b15b8d33af3c2d6fb436fb8a0188c00a06ea8f51698052a5bfff71a34f47dfbb",
+      "backend/app/schemas/first_valuation.py": "d2b170299a9675b91f75e9e1f4252e216bfa678a984a66f1ef7b274853a9b6b8",
+      "backend/app/schemas/valuation.py": "55d3ef51fefc644bbeb72635bf5e108780f480505f410ff8aaf24ad794a0af1c",
+      "backend/app/schemas/valuation_inputs.py": "bcc9e2cb16eb8e2baaab73fb1b67d2036502cc227b0ac87f8e931a372ef59a07",
+      "backend/app/schemas/valuation_preview.py": "46bdb01afa846e9b85199f181ed40823ad0816693b7670e71f2436653d1404f3",
+      "backend/app/services/assumption_versions.py": "4b636b5abcedb965f369fe5d4c1fb0360b97b2e8862ea8e8908c70717da22ab5",
+      "backend/app/services/filing_guidance_passages.py": "fd481d3d46d800e83a0e4a2a788fa1c3bf3382b624c4690d45347c81f171ad26",
+      "backend/app/services/first_valuation.py": "96eb524bab0ba443b717bbb8925acd88e379dc6ebdd1fdc0efe156f0e75060fb",
+      "backend/app/services/memo_writer.py": "a45835e5742af5f172b529523df55af844afedcb05952f05e315d88e0d1a88a9",
+      "backend/app/services/peer_valuation_sets.py": "aba3cb4b3de6119f5ffdf8491215fee0c072319610f690c443ff2147517ebad8",
+      "backend/app/services/portfolio_risk_return.py": "5e6c15b43cee647a57b6c38ced82b560eaf2eac98a1ccc6759c40e8df6350d50",
+      "backend/app/services/portfolio_valuation.py": "4d46c36c7bff3cebfb8ab07db72496c9eb9cf86d5bb021aa9ec0ab0d689cac40",
+      "backend/app/services/relative_valuation.py": "8b9708f061046d63573f05f46928a55d8712c46d30b6d6416ed930c7a8b54ca3",
+      "backend/app/services/saved_relative_inputs.py": "dfa6f03ab17a320e229c080e4f4b4340732e7a48fbe35c9cd02ba67748c23807",
+      "backend/app/services/valuation_review.py": "09b15bf650b9d1f371df64750166551b476ec4b662e699dc86ca67fad1cdfecf",
+      "backend/app/services/valuation_setup_draft.py": "4ed7c895a2401787df11e3b9c2effa8bdf20a4b4ba3f572cc7984bc73ec0e186",
+      "backend/scripts/verify_issuer_scenario_valuations.py": "4be1ae08d69f4aa458593f3124e15d0d5eec4716465d7e04de7572260c7ecd89",
+      "data/reviews/financial-five-input-review-20261112.json": "1d2a4fb5d6d01910b919534f2917841c7ba07c392615a7d56ac820469e950bbe",
+      "data/reviews/issuer-valuation-scenarios-20261206.json": "4c836f66eb17c4ba0d6a6d7588aa72af8002fe8a27df274463899fcee671cfa6"
+    },
+    "compared_asset_and_python_files": 411,
+    "changed_package_paths": [
+      "backend/app/api/routers/relative_valuation.py",
+      "backend/app/schemas/first_valuation.py",
+      "backend/app/schemas/valuation.py",
+      "backend/app/schemas/valuation_inputs.py",
+      "backend/app/schemas/valuation_preview.py",
+      "backend/app/services/assumption_versions.py",
+      "backend/app/services/filing_guidance_passages.py",
+      "backend/app/services/first_valuation.py",
+      "backend/app/services/memo_writer.py",
+      "backend/app/services/peer_valuation_sets.py",
+      "backend/app/services/portfolio_risk_return.py",
+      "backend/app/services/portfolio_valuation.py",
+      "backend/app/services/relative_valuation.py",
+      "backend/app/services/saved_relative_inputs.py",
+      "backend/app/services/valuation_review.py",
+      "backend/app/services/valuation_setup_draft.py",
+      "backend/scripts/verify_issuer_scenario_valuations.py",
+      "data/reviews/financial-five-input-review-20261112.json",
+      "data/reviews/issuer-valuation-scenarios-20261206.json"
+    ],
+    "base_layers": 19,
+    "image_layers": 21,
+    "operator_replay_verified_with_no_network_mounts_or_installed_database": true,
+    "issuer_count": 4
+  },
+  "frontend": {
+    "tag": "market-intelligence-review-frontend:20261206-valuation-scenarios-205c99830067",
+    "id": "sha256:c745cc4b27d5f2bc12c760e7f03bf54d73ac9175dfe323ce63c9d25e38c2ccb0",
+    "rollback_tag": "market-intelligence-review-frontend:20261206-m05-financial-evidence-yngu8qrh",
+    "rollback_id": "sha256:3977b10c32a4b4ecce02f491d5a80f3f87bc5a426865d7c5e5e91bed41a4da57",
+    "public_context_files": 413,
+    "source_manifest_sha256": "205c99830067c09176aece8d7e2105c056e6ddc8845fc19db9fc49c11d88f57e",
+    "verified": "All files in the explicit build context matched the checkout. Booted the tested immutable production image."
+  },
+  "checks": {
+    "combined_runtime": "API and schema ready at x6x6x6x6x6x6, sign-in rendered, auth readiness configured, first-model and version receipt contracts present.",
+    "disposable_runtime": "Separate internal Docker network, tmpfs PostgreSQL, no host ports published. All temporary containers and network removed after boot check.",
+    "operator_preflight": "Running backend and both worker roles, frontend, original database and volume, readiness, loopback-only port bindings, source manifests, eligible owner and four issuers, idle window and known rollback/candidate images verified.",
+    "negative_control": "Tampering with a disposable copy of the proposed selector stopped the guard before any Compose action.",
+    "isolated_valuation_workflow": "The packaged replay on an empty in-memory database reproduced all four issuer results and eight saved versions without mounts, network or an installed database connection.",
+    "frontend_tests": {
+      "passed": 431,
+      "failed": 0
+    },
+    "portfolio_handoff_tests": {
+      "passed": 45,
+      "failed": 0,
+      "coverage": [
+        "Transitions between trusted, conditional and strict valuation bases",
+        "Private model scope",
+        "Database query budgets",
+        "Price-only portfolio NAV"
+      ]
+    },
+    "production_browser": {
+      "image_id": "sha256:c745cc4b27d5f2bc12c760e7f03bf54d73ac9175dfe323ce63c9d25e38c2ccb0",
+      "issuers_reopened_and_exported": [
+        "AAPL",
+        "NVDA",
+        "META",
+        "GOOGL"
+      ],
+      "unchanged_original_export_after_apple_scenario_edit": true
+    }
+  },
+  "selector_sha256": "14e3712980e077224f73277ca9c42c5926077262946e235d347df3dbc46eeb3f",
+  "rollback_selector_sha256": "808a17c893061fc97925ad58b82ac079b2566cd2885a1ab8eae17913d8119f27",
+  "guard_sha256": "dc795ee81fbf1f943fbb1d3a8be71ef2338e991daa7fdcfea270e4418615ae62",
+  "operator_command": "bash output/milestones/valuation-scenarios-20261206/activate.command --apply",
+  "rollback_command": "bash output/milestones/valuation-scenarios-20261206/activate.command --rollback",
+  "installation": {
+    "verified_at": "2026-12-06T22:08:23.303Z",
+    "status": "installed_and_verified",
+    "services": {
+      "backend": {
+        "container_id": "8fae3198293f29daa6772ab77c72ff5e25ac56148e56b5dc64822dfa5596542f",
+        "image": "sha256:39ffce4ad5385c6f4680ca46d1aa02b90e9dbdee7490b0778f146ef9adff6f67",
+        "status": "running",
+        "health": "healthy",
+        "restarts": 0,
+        "restart_policy": "unless-stopped"
+      },
+      "frontend": {
+        "container_id": "6f63801d9c3bff9ae2e2960f8d4ab2e24336c8a959b21a26298323053f4c911a",
+        "image": "sha256:c745cc4b27d5f2bc12c760e7f03bf54d73ac9175dfe323ce63c9d25e38c2ccb0",
+        "status": "running",
+        "health": "healthy",
+        "restarts": 0,
+        "restart_policy": "unless-stopped"
+      },
+      "scheduler": {
+        "container_id": "20508c1d890e6736c1ab558b33840d3098eec3f021654bd8ade00cc22d8275b9",
+        "image": "sha256:39ffce4ad5385c6f4680ca46d1aa02b90e9dbdee7490b0778f146ef9adff6f67",
+        "status": "running",
+        "health": "expected worker process verified",
+        "restarts": 0,
+        "restart_policy": "unless-stopped"
+      },
+      "source_scheduler": {
+        "container_id": "2bac2137f98455ca104cac13df19b2b697ccaea7a1880b486f4483ac3615f337",
+        "image": "sha256:39ffce4ad5385c6f4680ca46d1aa02b90e9dbdee7490b0778f146ef9adff6f67",
+        "status": "running",
+        "health": "expected worker process verified",
+        "restarts": 0,
+        "restart_policy": "unless-stopped"
+      },
+      "postgres": {
+        "container_id": "2e7314405f4e7c7b2d551e5e30c3db9d8239a8a5cee89cbdb76bc6f828cbbdc5",
+        "image": "sha256:ba023b77f84f85def321997ce68bf869bb0674e1bc71c674db2b0b0035dbfc8e",
+        "status": "running",
+        "health": "healthy",
+        "restarts": 0,
+        "restart_policy": "unless-stopped"
+      }
+    },
+    "published_ports": {
+      "frontend": "127.0.0.1:3000->3000/tcp",
+      "source_scheduler": null,
+      "scheduler": null,
+      "backend": "127.0.0.1:8000->8000/tcp",
+      "postgres": "127.0.0.1:5432->5432/tcp"
+    },
+    "original_postgres_container_preserved": true,
+    "backend_readiness": {
+      "http_status": 200,
+      "status": "ready",
+      "database": "ready",
+      "schema": "ready",
+      "migration": "x6x6x6x6x6x6"
+    },
+    "frontend_auth_readiness": {
+      "http_status": 200,
+      "mode": "local_single_user",
+      "configured": true
+    },
+    "post_activation_guard": "passed, including both worker processes and eligible issuer identities",
+    "installed_issuer_replay": {
+      "matched_exactly": [
+        "AAPL",
+        "NVDA",
+        "META",
+        "GOOGL"
+      ],
+      "saved_test_versions": 8,
+      "forecast_years_checked": 40,
+      "sensitivity_cells_checked": 100,
+      "reference": "data/reviews/issuer-valuation-scenarios-20261206.json",
+      "scope": "Used an independent in-memory database in the installed application image. No personal valuation record was created or changed by the verification."
+    },
+    "first_unattended_refresh": {
+      "checked_for": "2026-12-07",
+      "due": "2026-12-07T07:00:00-05:00",
+      "expected_tickers": [
+        "AAPL",
+        "NVDA",
+        "META",
+        "GOOGL"
+      ],
+      "status_at_verification": "pending",
+      "checker_exit": 2
+    }
+  }
+}

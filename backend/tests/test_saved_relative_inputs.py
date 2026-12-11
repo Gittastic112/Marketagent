@@ -196,3 +196,86 @@ def test_input_hash_changes_with_currency_zero_and_stale_state():
         current = build_saved_relative_inputs(row, company_id=2)["inputBasisSha256"]
         assert current != previous
         previous = current
+
+
+def record_research_date(db, model, row, day, key="cutoff-test"):
+    import json
+    from app.models.dcf import DcfDecisionLog
+    db.add(DcfDecisionLog(valuation_model_id=model.id, assumption_set_id=row.id,
+                          decision_type=f"version_save:{key}", user_note=json.dumps({"valuation_date": day})))
+    db.commit()
+
+
+def run_dated_comparison(client, row, **selection):
+    url = f"/api/valuation/relative/assumptions/{row.id}"
+    basis = client.get(f"{url}/inputs").json()["data"]
+    return client.post(f"{url}/run", json={**selection, "methods": ["pe"],
+        "confirmInputBasis": True, "inputBasisSha256": basis["inputBasisSha256"]})
+
+
+def test_dated_saved_comparison_uses_exact_published_workbook(client, db_session):
+    from datetime import date
+    from test_relative_valuation_benchmarks import _add_source
+    _, model, row = seed(db_session)
+    record_research_date(db_session, model, row, "2026-01-31")
+    earlier = _add_source(db_session, "pe", active=False, pe_current=12)
+    later = _add_source(db_session, "pe", pe_current=28)
+    for dataset, day in ((earlier, 30), (later, 31)):
+        dataset.publication_date = date(2026, 1, day)
+        dataset.source_sha256 = str(day % 10) * 64
+    earlier.publication_source = "https://example.org/january-v1"
+    db_session.commit()
+    def compare():
+        return run_dated_comparison(client, row, country="India", industryName="Advertising")
+    result = compare().json()["data"]
+    assert result["inputBasis"]["valuationDate"] == "2026-01-31"
+    assert result["relativeValues"][0]["benchmarkMultiple"] == 12
+    assert result["relativeValues"][0]["source"]["datasetVersionId"] == earlier.id
+    later.publication_source = "https://example.org/january-v2"
+    db_session.commit()
+    assert compare().json()["data"]["relativeValues"][0]["benchmarkMultiple"] == 28
+    later.publication_date = date(2026, 2, 1)
+    earlier.publication_date = None
+    db_session.commit()
+    refused = compare()
+    assert refused.status_code == 422
+    assert "2026-01-31" in refused.text
+    earlier.publication_date = later.publication_date = date(2026, 1, 31)
+    db_session.commit()
+    assert compare().status_code == 422
+
+
+@pytest.mark.parametrize("late", ["member", "target", None])
+def test_dated_saved_peer_comparison_checks_target_and_member_dates(client, db_session, late):
+    from test_peer_valuation_sets import _create_peer_set, _members, _review_payload, _target_context
+    company, model, row = seed(db_session)
+    record_research_date(db_session, model, row, "2026-01-31")
+    members, target = _members(), _target_context()
+    if late == "member":
+        members[0]["sourceAsOf"] = "2026-02-01"
+    if late == "target":
+        target["sourceAsOf"] = "2026-02-01"
+    peers = _create_peer_set(client, company.id, members=members, target_context=target)
+    assert client.post(f"/api/valuation/relative/peer-sets/{peers['id']}/review",
+                       json=_review_payload(peers)).status_code == 200
+    response = run_dated_comparison(client, row, peerSetId=peers["id"])
+    if late:
+        assert response.status_code == 422
+        assert "2026-01-31" in response.text
+    else:
+        assert response.status_code == 200, response.text
+        source = response.json()["data"]["relativeValues"][0]["source"]
+        assert len(source["memberSources"]) == 3
+        assert source["peerSetVersion"] == peers["version"] + 1
+
+
+
+def test_conflicting_or_damaged_version_receipt_cannot_drop_saved_cutoff(client, db_session):
+    from app.models.dcf import DcfDecisionLog
+    _, model, row = seed(db_session)
+    record_research_date(db_session, model, row, "invalid date")
+    url = f"/api/valuation/relative/assumptions/{row.id}/inputs"
+    assert client.get(url).status_code == 409
+    record_research_date(db_session, model, row, "2026-01-31", key="conflicting-test")
+    assert client.get(url).status_code == 409
+    assert db_session.query(DcfDecisionLog).count() == 2

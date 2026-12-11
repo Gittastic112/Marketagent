@@ -61,6 +61,22 @@ def test_fmp_history_split_basis_missing_optional_fields_and_sorting():
     assert client.calls[1][1]["params"]["from"] == "2025-01-02"
 
 
+def test_fmp_combined_refresh_validates_one_profile_per_ingestion(monkeypatch):
+    request = MarketDataRequest(**IDENTITY)
+    client = MockTransport([profile(), [{"symbol": "MOCK", "price": 10, "timestamp": 1767373200}],
+                            [{"symbol": "MOCK", "date": "2025-01-03", "close": 9}],
+                            [{"symbol": "MOCK", "currency": "EUR", "exchange": "NASDAQ"}]])
+    provider = FMPProvider("key", transport=client)
+    monkeypatch.setattr(provider, "_history_request", lambda request, days: history_request())
+    quote, history = asyncio.run(provider.get_quote_and_history(request, days=7))
+    assert quote.currency == history[0].currency == "USD"
+    assert [url.split("/stable/")[1] for url, _ in client.calls] == ["profile", "quote", "historical-price-eod/full"]
+    with pytest.raises(MarketDataProviderError) as failure:
+        asyncio.run(provider.get_quote_and_history(request, days=7))
+    assert failure.value.code == "PROVIDER_CURRENCY_MISMATCH"
+    assert len(client.calls) == 4 and client.calls[-1][0].endswith("/profile")
+
+
 @pytest.mark.parametrize("bad", [{"symbol":"OTHER","currency":"USD","exchange":"NASDAQ"},
     {"symbol":"MOCK","currency":"EUR","exchange":"NASDAQ"},
     {"symbol":"MOCK","exchange":"NASDAQ"},
@@ -134,3 +150,15 @@ def test_massive_action_rejects_contradictory_vendor_venue():
         **IDENTITY, start_date="2025-01-01", end_date="2025-01-05")))
     assert not result.actions and result.coverage == "partial"
     assert result.gaps[0].code == "PROVIDER_IDENTITY_MISMATCH"
+
+
+def test_massive_retains_entitlement_and_rate_limit_reasons_when_both_feeds_fail():
+    request = AdapterActionRequest(**IDENTITY, start_date="2025-01-01", end_date="2025-01-05")
+    for code, status, retryable in (("PROVIDER_ENTITLEMENT_REQUIRED", 403, False), ("PROVIDER_RATE_LIMITED", 429, True)):
+        failure = provider_error("massive", code, "Mock Data provider response", status=status, retryable=retryable)
+        with pytest.raises(MarketDataProviderError) as result:
+            asyncio.run(MassiveProvider("key", transport=MockTransport([failure, failure])).get_actions(request))
+        assert (result.value.code, result.value.status_code, result.value.retryable) == (code, status, retryable)
+        partial = asyncio.run(MassiveProvider("key", transport=MockTransport([failure, {"status": "OK", "results": []}])).get_actions(request))
+        assert partial.coverage == "partial" and not partial.actions
+        assert [(g.scope, g.code) for g in partial.gaps] == [("actions", code)]

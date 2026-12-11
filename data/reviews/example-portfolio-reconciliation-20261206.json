@@ -1,0 +1,1818 @@
+{
+  "review_date": "2026-12-06",
+  "scope": "Mock Data USD technology example. Four hypothetical purchases and one deposit.",
+  "status": "Installed Friday USD sample reconciled against the saved November and December snapshots",
+  "before_close_import": {
+    "calendar_convention": "365.25-day annualized MWR. Fixed-position covariance uses 252 trading periods.",
+    "checks": 698,
+    "current_declared_valuation": {
+      "as_of_date": "2026-12-06",
+      "basis": "current-declared-balances-v1",
+      "cash_usd": "0.000594",
+      "holding_value_usd": {
+        "AAPL": "11567.051297283250",
+        "GOOGL": "11827.136846825900",
+        "META": "12027.613414248861",
+        "NVDA": "7701.020529621951"
+      },
+      "market_value_usd": "43122.822087979962",
+      "nav_usd": "43122.822681979962",
+      "price_ids": {
+        "AAPL": 3822,
+        "GOOGL": 3566,
+        "META": 3315,
+        "NVDA": 3821
+      }
+    },
+    "effective_date_valuations": {
+      "2026-11-06": {
+        "cash_usd": "0.000594",
+        "holding_value_usd": {
+          "AAPL": "11449.999572283250",
+          "GOOGL": "11449.999910293525",
+          "META": "11450.000301931048",
+          "NVDA": "11449.999804011951"
+        },
+        "market_value_usd": "45799.999588519774",
+        "nav_usd": "45800.000182519774",
+        "price_ids": {
+          "AAPL": 3063,
+          "GOOGL": 3816,
+          "META": 3565,
+          "NVDA": 3314
+        },
+        "risk_and_valuation_gap": {
+          "aligned_intervals": 249,
+          "annualized_volatility": 0.22116221498669336,
+          "independent_annualized_volatility": 0.2211622149866934,
+          "intervals_longer_than_seven_calendar_days": [],
+          "market_inputs": {
+            "AAPL": {
+              "aligned_returns": 249,
+              "excluded_intervals": [],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "d7e6cc58c1bf93fb59b73af846f43335e9d4a8a72fc0b8149b9559daa44f5e08",
+              "historical_price_return": 0.27071968190267515,
+              "history_observations": 249,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-11-10",
+              "price_rows_first_observed_after_cutoff_date": 250,
+              "weight_price_date": "2026-11-06",
+              "weight_price_id": 3063,
+              "weight_price_observed_at": "2026-11-09 15:19:04.082483+00:00"
+            },
+            "GOOGL": {
+              "aligned_returns": 249,
+              "excluded_intervals": [],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "401226c9c68940d25b91dc33fc41c702a4caf3fead6b80018a87fd0e187664bf",
+              "historical_price_return": -0.018338527714473862,
+              "history_observations": 249,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-11-10",
+              "price_rows_first_observed_after_cutoff_date": 250,
+              "weight_price_date": "2026-11-06",
+              "weight_price_id": 3816,
+              "weight_price_observed_at": "2026-11-09 15:19:16.814077+00:00"
+            },
+            "META": {
+              "aligned_returns": 249,
+              "excluded_intervals": [],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "ebfa2c654dfef0fad7c2287df259624cf12564a181c9bfad902885733dd8edac",
+              "historical_price_return": -0.034206004903665765,
+              "history_observations": 249,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-11-10",
+              "price_rows_first_observed_after_cutoff_date": 250,
+              "weight_price_date": "2026-11-06",
+              "weight_price_id": 3565,
+              "weight_price_observed_at": "2026-11-09 15:19:12.625546+00:00"
+            },
+            "NVDA": {
+              "aligned_returns": 249,
+              "excluded_intervals": [],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "9697dbff5ab866922e2578f4cff46a9235054bf085d6bb1ed6772fd9225a93f9",
+              "historical_price_return": -0.062346163340675886,
+              "history_observations": 249,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-11-10",
+              "price_rows_first_observed_after_cutoff_date": 250,
+              "weight_price_date": "2026-11-06",
+              "weight_price_id": 3314,
+              "weight_price_observed_at": "2026-11-09 15:19:08.391510+00:00"
+            }
+          },
+          "risk_status": "complete",
+          "source_dcf_output_ids": [],
+          "valuation_gap_coverage_percent": 0
+        },
+        "snapshot_minus_dated_nav_usd": "4.80226E-7",
+        "stale_close_tickers": []
+      },
+      "2026-11-09": {
+        "cash_usd": "0.000594",
+        "holding_value_usd": {
+          "AAPL": "11449.999572283250",
+          "GOOGL": "11449.999910293525",
+          "META": "11450.000301931048",
+          "NVDA": "11449.999804011951"
+        },
+        "market_value_usd": "45799.999588519774",
+        "nav_usd": "45800.000182519774",
+        "price_ids": {
+          "AAPL": 3063,
+          "GOOGL": 3816,
+          "META": 3565,
+          "NVDA": 3314
+        },
+        "risk_and_valuation_gap": {
+          "aligned_intervals": 249,
+          "annualized_volatility": 0.22128918098044623,
+          "independent_annualized_volatility": 0.22128918098044628,
+          "intervals_longer_than_seven_calendar_days": [],
+          "market_inputs": {
+            "AAPL": {
+              "aligned_returns": 249,
+              "excluded_intervals": [],
+              "gap_output_id": 14,
+              "gap_status": "untrusted",
+              "historical_price_input_sha256": "d7e6cc58c1bf93fb59b73af846f43335e9d4a8a72fc0b8149b9559daa44f5e08",
+              "historical_price_return": 0.27071968190267515,
+              "history_observations": 249,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-11-10",
+              "price_rows_first_observed_after_cutoff_date": 0,
+              "weight_price_date": "2026-11-09",
+              "weight_price_id": 2813,
+              "weight_price_observed_at": "2026-11-09 15:19:01.878470+00:00"
+            },
+            "GOOGL": {
+              "aligned_returns": 249,
+              "excluded_intervals": [],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "401226c9c68940d25b91dc33fc41c702a4caf3fead6b80018a87fd0e187664bf",
+              "historical_price_return": -0.018338527714473862,
+              "history_observations": 249,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-11-10",
+              "price_rows_first_observed_after_cutoff_date": 0,
+              "weight_price_date": "2026-11-09",
+              "weight_price_id": 3566,
+              "weight_price_observed_at": "2026-11-09 15:19:14.866629+00:00"
+            },
+            "META": {
+              "aligned_returns": 249,
+              "excluded_intervals": [],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "ebfa2c654dfef0fad7c2287df259624cf12564a181c9bfad902885733dd8edac",
+              "historical_price_return": -0.034206004903665765,
+              "history_observations": 249,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-11-10",
+              "price_rows_first_observed_after_cutoff_date": 0,
+              "weight_price_date": "2026-11-09",
+              "weight_price_id": 3315,
+              "weight_price_observed_at": "2026-11-09 15:19:10.852775+00:00"
+            },
+            "NVDA": {
+              "aligned_returns": 249,
+              "excluded_intervals": [],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "9697dbff5ab866922e2578f4cff46a9235054bf085d6bb1ed6772fd9225a93f9",
+              "historical_price_return": -0.062346163340675886,
+              "history_observations": 249,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-11-10",
+              "price_rows_first_observed_after_cutoff_date": 0,
+              "weight_price_date": "2026-11-09",
+              "weight_price_id": 3064,
+              "weight_price_observed_at": "2026-11-09 15:19:06.279490+00:00"
+            }
+          },
+          "risk_status": "complete",
+          "source_dcf_output_ids": [
+            14
+          ],
+          "valuation_gap_coverage_percent": 0
+        },
+        "snapshot_minus_dated_nav_usd": "731.965905480226",
+        "stale_close_tickers": []
+      },
+      "2026-12-04": {
+        "cash_usd": "0.000594",
+        "holding_value_usd": {
+          "AAPL": "11449.999572283250",
+          "GOOGL": "11449.999910293525",
+          "META": "11450.000301931048",
+          "NVDA": "11449.999804011951"
+        },
+        "market_value_usd": "45799.999588519774",
+        "nav_usd": "45800.000182519774",
+        "price_ids": {
+          "AAPL": 3063,
+          "GOOGL": 3816,
+          "META": 3565,
+          "NVDA": 3314
+        },
+        "risk_and_valuation_gap": {
+          "aligned_intervals": 232,
+          "annualized_volatility": 0.22323033200340087,
+          "independent_annualized_volatility": 0.2232303320034009,
+          "intervals_longer_than_seven_calendar_days": [],
+          "market_inputs": {
+            "AAPL": {
+              "aligned_returns": 232,
+              "excluded_intervals": [],
+              "gap_output_id": 14,
+              "gap_status": "untrusted",
+              "historical_price_input_sha256": "fd7a0fa603db6993c8b151c9b0e59daff1b3ed286989d771ee251220a262af96",
+              "historical_price_return": 0.21970067817453454,
+              "history_observations": 232,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-12-04",
+              "price_rows_first_observed_after_cutoff_date": 0,
+              "weight_price_date": "2026-11-21",
+              "weight_price_id": 3820,
+              "weight_price_observed_at": "2026-11-21 21:32:21.500820+00:00"
+            },
+            "GOOGL": {
+              "aligned_returns": 232,
+              "excluded_intervals": [],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "903ce27c402be0742e6aff70f19aa2e5a69e590b81beedfde252ca53e23839f7",
+              "historical_price_return": -0.10339398185558202,
+              "history_observations": 232,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-12-04",
+              "price_rows_first_observed_after_cutoff_date": 0,
+              "weight_price_date": "2026-11-09",
+              "weight_price_id": 3566,
+              "weight_price_observed_at": "2026-11-09 15:19:14.866629+00:00"
+            },
+            "META": {
+              "aligned_returns": 232,
+              "excluded_intervals": [],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "4b5bf8ac1619276815a43fb94f63ff1adca7ed418d20cdff2ebae45c8b093ece",
+              "historical_price_return": -0.07766843944736479,
+              "history_observations": 232,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-12-04",
+              "price_rows_first_observed_after_cutoff_date": 0,
+              "weight_price_date": "2026-11-09",
+              "weight_price_id": 3315,
+              "weight_price_observed_at": "2026-11-09 15:19:10.852775+00:00"
+            },
+            "NVDA": {
+              "aligned_returns": 232,
+              "excluded_intervals": [],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "014c1c48d176313f344ff39bf09fedae33e16accce5cf4ce70b5355bbef3d3cf",
+              "historical_price_return": 0.01777725984902223,
+              "history_observations": 232,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-12-04",
+              "price_rows_first_observed_after_cutoff_date": 0,
+              "weight_price_date": "2026-11-22",
+              "weight_price_id": 3821,
+              "weight_price_observed_at": "2026-11-22 04:51:40.604113+00:00"
+            }
+          },
+          "risk_status": "partial",
+          "source_dcf_output_ids": [
+            14
+          ],
+          "valuation_gap_coverage_percent": 0
+        },
+        "snapshot_minus_dated_nav_usd": null,
+        "stale_close_tickers": [
+          "AAPL",
+          "GOOGL",
+          "META",
+          "NVDA"
+        ]
+      },
+      "2026-12-06": {
+        "cash_usd": "0.000594",
+        "holding_value_usd": {
+          "AAPL": "11449.999572283250",
+          "GOOGL": "11449.999910293525",
+          "META": "11450.000301931048",
+          "NVDA": "11449.999804011951"
+        },
+        "market_value_usd": "45799.999588519774",
+        "nav_usd": "45800.000182519774",
+        "price_ids": {
+          "AAPL": 3063,
+          "GOOGL": 3816,
+          "META": 3565,
+          "NVDA": 3314
+        },
+        "risk_and_valuation_gap": {
+          "aligned_intervals": 230,
+          "annualized_volatility": 0.2237159048057386,
+          "independent_annualized_volatility": 0.22371590480573864,
+          "intervals_longer_than_seven_calendar_days": [],
+          "market_inputs": {
+            "AAPL": {
+              "aligned_returns": 230,
+              "excluded_intervals": [],
+              "gap_output_id": 14,
+              "gap_status": "untrusted",
+              "historical_price_input_sha256": "bc2b6e3150c5a79b4a4a329dac9f124cd9da7886cd056da55ba36284615e6ab0",
+              "historical_price_return": 0.23203417366399437,
+              "history_observations": 230,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-12-08",
+              "price_rows_first_observed_after_cutoff_date": 0,
+              "weight_price_date": "2026-12-06",
+              "weight_price_id": 3822,
+              "weight_price_observed_at": "2026-12-06 18:44:56.240786+00:00"
+            },
+            "GOOGL": {
+              "aligned_returns": 230,
+              "excluded_intervals": [],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "3e4c461f71fa27fc19628f1d95f7264f20779b249e3c256a1c91edd1221da39b",
+              "historical_price_return": -0.09224787041869242,
+              "history_observations": 230,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-12-08",
+              "price_rows_first_observed_after_cutoff_date": 0,
+              "weight_price_date": "2026-11-09",
+              "weight_price_id": 3566,
+              "weight_price_observed_at": "2026-11-09 15:19:14.866629+00:00"
+            },
+            "META": {
+              "aligned_returns": 230,
+              "excluded_intervals": [],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "6a833b170bbb3f4a2814bf7c885a525392677c70f24f17d5dab2636c8bbd2515",
+              "historical_price_return": -0.08495795593805555,
+              "history_observations": 230,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-12-08",
+              "price_rows_first_observed_after_cutoff_date": 0,
+              "weight_price_date": "2026-11-09",
+              "weight_price_id": 3315,
+              "weight_price_observed_at": "2026-11-09 15:19:10.852775+00:00"
+            },
+            "NVDA": {
+              "aligned_returns": 230,
+              "excluded_intervals": [],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "550ca0d55cfc94c0c2dfe656035220bd0c6662f8861a06abcf77f9eb6b88252f",
+              "historical_price_return": 0.0058744057255553095,
+              "history_observations": 230,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-12-08",
+              "price_rows_first_observed_after_cutoff_date": 0,
+              "weight_price_date": "2026-11-22",
+              "weight_price_id": 3821,
+              "weight_price_observed_at": "2026-11-22 04:51:40.604113+00:00"
+            }
+          },
+          "risk_status": "partial",
+          "source_dcf_output_ids": [
+            14
+          ],
+          "valuation_gap_coverage_percent": 0
+        },
+        "snapshot_minus_dated_nav_usd": null,
+        "stale_close_tickers": [
+          "AAPL",
+          "GOOGL",
+          "META",
+          "NVDA"
+        ]
+      }
+    },
+    "failures": [],
+    "ledger": [
+      {
+        "effective_date": "2026-11-06",
+        "id": 8,
+        "price_usd": "0.000000",
+        "quantity": "45800.000000",
+        "recorded_at": "2026-11-09 15:26:08.749984+00:00",
+        "symbol": "CASH",
+        "type": "deposit"
+      },
+      {
+        "effective_date": "2026-11-06",
+        "id": 9,
+        "price_usd": "342.370000",
+        "quantity": "33.443350",
+        "recorded_at": "2026-11-09 15:26:08.874089+00:00",
+        "symbol": "AAPL",
+        "type": "buy"
+      },
+      {
+        "effective_date": "2026-11-06",
+        "id": 10,
+        "price_usd": "186.640000",
+        "quantity": "61.348049",
+        "recorded_at": "2026-11-09 15:26:08.912572+00:00",
+        "symbol": "NVDA",
+        "type": "buy"
+      },
+      {
+        "effective_date": "2026-11-06",
+        "id": 11,
+        "price_usd": "610.150000",
+        "quantity": "18.765877",
+        "recorded_at": "2026-11-09 15:26:08.936206+00:00",
+        "symbol": "META",
+        "type": "buy"
+      },
+      {
+        "effective_date": "2026-11-06",
+        "id": 12,
+        "price_usd": "284.780000",
+        "quantity": "40.206475",
+        "recorded_at": "2026-11-09 15:26:08.954710+00:00",
+        "symbol": "GOOGL",
+        "type": "buy"
+      }
+    ],
+    "limitations": [
+      "Snapshots retain their captured price IDs. A dated valuation uses eligible closes available in storage at verification time.",
+      "Observed and recorded timestamps establish database availability. A blank source timestamp does not establish intraday market time.",
+      "Same-currency conversions use USD/USD identity. This example contains no cross-currency trades or broker-verified activity.",
+      "Annualized MWR over the three-day November period is highly sensitive to its short length."
+    ],
+    "observed_at_utc": "2026-12-06 22:34:17.211556+00:00",
+    "passed": true,
+    "periods": [
+      {
+        "annualized_mwr": 5.8922553247529255,
+        "attribution_usd": 731.965905,
+        "benchmark_status": "not_configured",
+        "contributions_usd": {
+          "AAPL": 261.8650758251497,
+          "GOOGL": 377.13693653237715,
+          "META": 577.6131123178129,
+          "NVDA": -484.649219011706
+        },
+        "end": "2026-11-09",
+        "mwr_transaction_ids": [
+          8
+        ],
+        "opportunity_cost": null,
+        "price_movement_usd": 731.9659056636326,
+        "residual_usd": -6.636337275267579E-7,
+        "snapshot_ids": [
+          23,
+          24
+        ],
+        "start": "2026-11-06",
+        "twr": 0.015981788254920026
+      },
+      {
+        "annualized_mwr": null,
+        "attribution_usd": null,
+        "benchmark_status": "not_configured",
+        "contributions_usd": {},
+        "end": "2026-12-06",
+        "mwr_transaction_ids": [],
+        "opportunity_cost": null,
+        "price_movement_usd": null,
+        "residual_usd": null,
+        "snapshot_ids": [],
+        "start": "2026-12-04",
+        "twr": null
+      }
+    ],
+    "portfolio_id": 2,
+    "price_sources": {
+      "2813": {
+        "adjustment": "not_applicable",
+        "amount": "350.200104",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-11-09",
+        "id": 2813,
+        "observed_at": "2026-11-09 15:19:01.878470+00:00",
+        "price_type": "unknown",
+        "provider": "yfinance_personal",
+        "source_timestamp": null,
+        "symbol": "AAPL"
+      },
+      "3063": {
+        "adjustment": "unadjusted",
+        "amount": "342.369995",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-11-06",
+        "id": 3063,
+        "observed_at": "2026-11-09 15:19:04.082483+00:00",
+        "price_type": "end_of_day",
+        "provider": "yfinance_personal",
+        "source_timestamp": null,
+        "symbol": "AAPL"
+      },
+      "3064": {
+        "adjustment": "not_applicable",
+        "amount": "178.740005",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-11-09",
+        "id": 3064,
+        "observed_at": "2026-11-09 15:19:06.279490+00:00",
+        "price_type": "unknown",
+        "provider": "yfinance_personal",
+        "source_timestamp": null,
+        "symbol": "NVDA"
+      },
+      "3314": {
+        "adjustment": "unadjusted",
+        "amount": "186.639999",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-11-06",
+        "id": 3314,
+        "observed_at": "2026-11-09 15:19:08.391510+00:00",
+        "price_type": "end_of_day",
+        "provider": "yfinance_personal",
+        "source_timestamp": null,
+        "symbol": "NVDA"
+      },
+      "3315": {
+        "adjustment": "not_applicable",
+        "amount": "640.929993",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-11-09",
+        "id": 3315,
+        "observed_at": "2026-11-09 15:19:10.852775+00:00",
+        "price_type": "unknown",
+        "provider": "yfinance_personal",
+        "source_timestamp": null,
+        "symbol": "META"
+      },
+      "3565": {
+        "adjustment": "unadjusted",
+        "amount": "610.150024",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-11-06",
+        "id": 3565,
+        "observed_at": "2026-11-09 15:19:12.625546+00:00",
+        "price_type": "end_of_day",
+        "provider": "yfinance_personal",
+        "source_timestamp": null,
+        "symbol": "META"
+      },
+      "3566": {
+        "adjustment": "not_applicable",
+        "amount": "294.160004",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-11-09",
+        "id": 3566,
+        "observed_at": "2026-11-09 15:19:14.866629+00:00",
+        "price_type": "unknown",
+        "provider": "yfinance_personal",
+        "source_timestamp": null,
+        "symbol": "GOOGL"
+      },
+      "3816": {
+        "adjustment": "unadjusted",
+        "amount": "284.779999",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-11-06",
+        "id": 3816,
+        "observed_at": "2026-11-09 15:19:16.814077+00:00",
+        "price_type": "end_of_day",
+        "provider": "yfinance_personal",
+        "source_timestamp": null,
+        "symbol": "GOOGL"
+      },
+      "3820": {
+        "adjustment": "not_applicable",
+        "amount": "342.559998",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-11-21",
+        "id": 3820,
+        "observed_at": "2026-11-21 21:32:21.500820+00:00",
+        "price_type": "unknown",
+        "provider": "yfinance_personal",
+        "source_timestamp": null,
+        "symbol": "AAPL"
+      },
+      "3821": {
+        "adjustment": "not_applicable",
+        "amount": "125.529999",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-11-22",
+        "id": 3821,
+        "observed_at": "2026-11-22 04:51:40.604113+00:00",
+        "price_type": "unknown",
+        "provider": "yfinance_personal",
+        "source_timestamp": null,
+        "symbol": "NVDA"
+      },
+      "3822": {
+        "adjustment": "not_applicable",
+        "amount": "345.869995",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-12-06",
+        "id": 3822,
+        "observed_at": "2026-12-06 18:44:56.240786+00:00",
+        "price_type": "unknown",
+        "provider": "yfinance_personal",
+        "source_timestamp": null,
+        "symbol": "AAPL"
+      }
+    },
+    "saved_base_model_outputs": {
+      "14": {
+        "assumption_set_id": 14,
+        "model_id": 13,
+        "model_quality_score": 80,
+        "output_stored_at": "2026-11-09 15:34:31.600710",
+        "ticker": "AAPL",
+        "warning_count": 3
+      }
+    },
+    "schema_version": 1,
+    "scope": "Mock Data USD technology example. Four hypothetical purchases and one deposit.",
+    "snapshots": {
+      "2026-11-06": {
+        "captured_at": "2026-11-09 15:40:02.778254+00:00",
+        "cash_usd": "0.000594",
+        "holding_value_usd": {
+          "AAPL": "11449.999572283250",
+          "GOOGL": "11449.999910293525",
+          "META": "11450.000301931048",
+          "NVDA": "11449.999804011951"
+        },
+        "market_value_usd": "45799.999588519774",
+        "nav_usd": "45800.000182519774",
+        "price_ids": {
+          "AAPL": 3063,
+          "GOOGL": 3816,
+          "META": 3565,
+          "NVDA": 3314
+        },
+        "snapshot_id": 23,
+        "stored_cost_basis_usd": "45799.999407",
+        "stored_nav_usd": "45800.000183"
+      },
+      "2026-11-09": {
+        "captured_at": "2026-11-09 15:40:02.807252+00:00",
+        "cash_usd": "0.000594",
+        "holding_value_usd": {
+          "AAPL": "11711.864648108400",
+          "GOOGL": "11827.136846825900",
+          "META": "12027.613414248861",
+          "NVDA": "10965.350585000245"
+        },
+        "market_value_usd": "46531.965494183406",
+        "nav_usd": "46531.966088183406",
+        "price_ids": {
+          "AAPL": 2813,
+          "GOOGL": 3566,
+          "META": 3315,
+          "NVDA": 3064
+        },
+        "snapshot_id": 24,
+        "stored_cost_basis_usd": "45799.999407",
+        "stored_nav_usd": "46531.966088"
+      }
+    }
+  },
+  "findings": [
+    "The four hypothetical purchases and their deposit have a November 6 effective date and were entered November 9. The November 6 end-of-day price observations were first stored November 9. The November 6 snapshot is a retrospective reconstruction.",
+    "The November 9 capture used four provider price rows of unknown session type observed at approximately 15:19 UTC. The historical valuation route uses the last eligible closes as of that date, November 6. The $731.97 difference follows from these two price selections.",
+    "Friday snapshot 25 uses all four December 4 closes imported on December 6. Sunday has no saved snapshot, so December 4 to 6 TWR, MWR and attribution remain unavailable. The dated Sunday holdings valuation uses the four Friday closes."
+  ],
+  "packaged_friday_reconciliation": {
+    "environment": "Authenticated app wrote four public closing prices and one new snapshot to a disposable copy of the installed example. Independent checker subsequently read that copy in one read-only PostgreSQL transaction. IDs in this section are local to that copy.",
+    "checked_at_utc": "2026-12-06 22:45:26.017566+00:00",
+    "passed": true,
+    "checks": 787,
+    "failures": [],
+    "friday": {
+      "captured_at": "2026-12-06 22:35:36.279518+00:00",
+      "cash_usd": "0.000594",
+      "holding_value_usd": {
+        "AAPL": "11567.051464500000",
+        "GOOGL": "11474.525900250000",
+        "META": "11741.809238900000",
+        "NVDA": "8515.722681690000"
+      },
+      "market_value_usd": "43299.109285340000",
+      "nav_usd": "43299.109879340000",
+      "price_ids": {
+        "AAPL": 1,
+        "GOOGL": 4,
+        "META": 3,
+        "NVDA": 2
+      },
+      "snapshot_id": 1,
+      "stored_cost_basis_usd": "45799.999407",
+      "stored_nav_usd": "43299.109879"
+    },
+    "closing_price_evidence": {
+      "AAPL": {
+        "adjustment": "not_applicable",
+        "amount": "345.870000",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-12-04",
+        "id": 1,
+        "observed_at": "2026-12-06 22:35:32.865654+00:00",
+        "price_type": "close",
+        "provider": "Stock Analysis (S&P Global Market Intelligence)",
+        "source_timestamp": "2026-12-04 21:00:00+00:00",
+        "symbol": "AAPL",
+        "source_url": "https://stockanalysis.com/stocks/aapl/history/"
+      },
+      "GOOGL": {
+        "adjustment": "not_applicable",
+        "amount": "285.390000",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-12-04",
+        "id": 4,
+        "observed_at": "2026-12-06 22:35:32.865676+00:00",
+        "price_type": "close",
+        "provider": "Stock Analysis (S&P Global Market Intelligence)",
+        "source_timestamp": "2026-12-04 21:00:00+00:00",
+        "symbol": "GOOGL",
+        "source_url": "https://stockanalysis.com/stocks/googl/history/"
+      },
+      "META": {
+        "adjustment": "not_applicable",
+        "amount": "625.700000",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-12-04",
+        "id": 3,
+        "observed_at": "2026-12-06 22:35:32.865675+00:00",
+        "price_type": "close",
+        "provider": "Stock Analysis (S&P Global Market Intelligence)",
+        "source_timestamp": "2026-12-04 21:00:00+00:00",
+        "symbol": "META",
+        "source_url": "https://stockanalysis.com/stocks/meta/history/"
+      },
+      "NVDA": {
+        "adjustment": "not_applicable",
+        "amount": "138.810000",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-12-04",
+        "id": 2,
+        "observed_at": "2026-12-06 22:35:32.865673+00:00",
+        "price_type": "close",
+        "provider": "Stock Analysis (S&P Global Market Intelligence)",
+        "source_timestamp": "2026-12-04 21:00:00+00:00",
+        "symbol": "NVDA",
+        "source_url": "https://stockanalysis.com/stocks/nvda/history/"
+      }
+    },
+    "prior_nav_usd": {
+      "2026-11-06": "45800.000183",
+      "2026-11-09": "46531.966088"
+    },
+    "returns_and_attribution": [
+      {
+        "annualized_mwr": 5.8922553247529255,
+        "attribution_usd": 731.965905,
+        "benchmark_status": "not_configured",
+        "contributions_usd": {
+          "AAPL": 261.8650758251497,
+          "GOOGL": 377.13693653237715,
+          "META": 577.6131123178129,
+          "NVDA": -484.649219011706
+        },
+        "end": "2026-11-09",
+        "mwr_transaction_ids": [
+          8
+        ],
+        "opportunity_cost": null,
+        "price_movement_usd": 731.9659056636326,
+        "residual_usd": -6.636337275267579E-7,
+        "snapshot_ids": [
+          23,
+          24
+        ],
+        "start": "2026-11-06",
+        "twr": 0.015981788254920026
+      },
+      {
+        "annualized_mwr": -0.5192860865617814,
+        "attribution_usd": -3232.856209,
+        "benchmark_status": "not_configured",
+        "contributions_usd": {
+          "AAPL": -144.81318360840123,
+          "GOOGL": -352.61094657590183,
+          "META": -285.80417534885964,
+          "NVDA": -2449.6279033102455
+        },
+        "end": "2026-12-04",
+        "mwr_transaction_ids": [
+          8
+        ],
+        "opportunity_cost": null,
+        "price_movement_usd": -3232.8562088434055,
+        "residual_usd": -1.5659179553040303E-7,
+        "snapshot_ids": [
+          24,
+          1
+        ],
+        "start": "2026-11-09",
+        "twr": -0.06947602864848024
+      },
+      {
+        "annualized_mwr": null,
+        "attribution_usd": null,
+        "benchmark_status": "not_configured",
+        "contributions_usd": {},
+        "end": "2026-12-06",
+        "mwr_transaction_ids": [],
+        "opportunity_cost": null,
+        "price_movement_usd": null,
+        "residual_usd": null,
+        "snapshot_ids": [
+          1
+        ],
+        "start": "2026-12-04",
+        "twr": null
+      }
+    ],
+    "aligned_daily_return_intervals": 232
+  },
+  "installed_friday_reconciliation": {
+    "calendar_convention": "365.25-day annualized MWR. Fixed-position covariance uses 252 trading periods.",
+    "checks": 787,
+    "current_declared_valuation": {
+      "as_of_date": "2026-12-06",
+      "basis": "current-declared-balances-v1",
+      "cash_usd": "0.000594",
+      "holding_value_usd": {
+        "AAPL": "11567.051297283250",
+        "GOOGL": "11474.525900250000",
+        "META": "11741.809238900000",
+        "NVDA": "8515.722681690000"
+      },
+      "market_value_usd": "43299.109118123250",
+      "nav_usd": "43299.109712123250",
+      "price_ids": {
+        "AAPL": 3822,
+        "GOOGL": 3826,
+        "META": 3825,
+        "NVDA": 3824
+      }
+    },
+    "effective_date_valuations": {
+      "2026-11-06": {
+        "cash_usd": "0.000594",
+        "holding_value_usd": {
+          "AAPL": "11449.999572283250",
+          "GOOGL": "11449.999910293525",
+          "META": "11450.000301931048",
+          "NVDA": "11449.999804011951"
+        },
+        "market_value_usd": "45799.999588519774",
+        "nav_usd": "45800.000182519774",
+        "price_ids": {
+          "AAPL": 3063,
+          "GOOGL": 3816,
+          "META": 3565,
+          "NVDA": 3314
+        },
+        "risk_and_valuation_gap": {
+          "aligned_intervals": 249,
+          "annualized_volatility": 0.22116221498669336,
+          "independent_annualized_volatility": 0.2211622149866934,
+          "intervals_longer_than_seven_calendar_days": [],
+          "market_inputs": {
+            "AAPL": {
+              "aligned_returns": 249,
+              "excluded_intervals": [],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "d7e6cc58c1bf93fb59b73af846f43335e9d4a8a72fc0b8149b9559daa44f5e08",
+              "historical_price_return": 0.27071968190267515,
+              "history_observations": 249,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-11-10",
+              "price_rows_first_observed_after_cutoff_date": 250,
+              "weight_price_date": "2026-11-06",
+              "weight_price_id": 3063,
+              "weight_price_observed_at": "2026-11-09 15:19:04.082483+00:00"
+            },
+            "GOOGL": {
+              "aligned_returns": 249,
+              "excluded_intervals": [],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "401226c9c68940d25b91dc33fc41c702a4caf3fead6b80018a87fd0e187664bf",
+              "historical_price_return": -0.018338527714473862,
+              "history_observations": 249,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-11-10",
+              "price_rows_first_observed_after_cutoff_date": 250,
+              "weight_price_date": "2026-11-06",
+              "weight_price_id": 3816,
+              "weight_price_observed_at": "2026-11-09 15:19:16.814077+00:00"
+            },
+            "META": {
+              "aligned_returns": 249,
+              "excluded_intervals": [],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "ebfa2c654dfef0fad7c2287df259624cf12564a181c9bfad902885733dd8edac",
+              "historical_price_return": -0.034206004903665765,
+              "history_observations": 249,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-11-10",
+              "price_rows_first_observed_after_cutoff_date": 250,
+              "weight_price_date": "2026-11-06",
+              "weight_price_id": 3565,
+              "weight_price_observed_at": "2026-11-09 15:19:12.625546+00:00"
+            },
+            "NVDA": {
+              "aligned_returns": 249,
+              "excluded_intervals": [],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "9697dbff5ab866922e2578f4cff46a9235054bf085d6bb1ed6772fd9225a93f9",
+              "historical_price_return": -0.062346163340675886,
+              "history_observations": 249,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-11-10",
+              "price_rows_first_observed_after_cutoff_date": 250,
+              "weight_price_date": "2026-11-06",
+              "weight_price_id": 3314,
+              "weight_price_observed_at": "2026-11-09 15:19:08.391510+00:00"
+            }
+          },
+          "risk_status": "complete",
+          "source_dcf_output_ids": [],
+          "valuation_gap_coverage_percent": 0
+        },
+        "snapshot_minus_dated_nav_usd": "4.80226E-7",
+        "stale_close_tickers": []
+      },
+      "2026-11-09": {
+        "cash_usd": "0.000594",
+        "holding_value_usd": {
+          "AAPL": "11449.999572283250",
+          "GOOGL": "11449.999910293525",
+          "META": "11450.000301931048",
+          "NVDA": "11449.999804011951"
+        },
+        "market_value_usd": "45799.999588519774",
+        "nav_usd": "45800.000182519774",
+        "price_ids": {
+          "AAPL": 3063,
+          "GOOGL": 3816,
+          "META": 3565,
+          "NVDA": 3314
+        },
+        "risk_and_valuation_gap": {
+          "aligned_intervals": 249,
+          "annualized_volatility": 0.22128918098044623,
+          "independent_annualized_volatility": 0.22128918098044628,
+          "intervals_longer_than_seven_calendar_days": [],
+          "market_inputs": {
+            "AAPL": {
+              "aligned_returns": 249,
+              "excluded_intervals": [],
+              "gap_output_id": 14,
+              "gap_status": "untrusted",
+              "historical_price_input_sha256": "d7e6cc58c1bf93fb59b73af846f43335e9d4a8a72fc0b8149b9559daa44f5e08",
+              "historical_price_return": 0.27071968190267515,
+              "history_observations": 249,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-11-10",
+              "price_rows_first_observed_after_cutoff_date": 0,
+              "weight_price_date": "2026-11-09",
+              "weight_price_id": 2813,
+              "weight_price_observed_at": "2026-11-09 15:19:01.878470+00:00"
+            },
+            "GOOGL": {
+              "aligned_returns": 249,
+              "excluded_intervals": [],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "401226c9c68940d25b91dc33fc41c702a4caf3fead6b80018a87fd0e187664bf",
+              "historical_price_return": -0.018338527714473862,
+              "history_observations": 249,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-11-10",
+              "price_rows_first_observed_after_cutoff_date": 0,
+              "weight_price_date": "2026-11-09",
+              "weight_price_id": 3566,
+              "weight_price_observed_at": "2026-11-09 15:19:14.866629+00:00"
+            },
+            "META": {
+              "aligned_returns": 249,
+              "excluded_intervals": [],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "ebfa2c654dfef0fad7c2287df259624cf12564a181c9bfad902885733dd8edac",
+              "historical_price_return": -0.034206004903665765,
+              "history_observations": 249,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-11-10",
+              "price_rows_first_observed_after_cutoff_date": 0,
+              "weight_price_date": "2026-11-09",
+              "weight_price_id": 3315,
+              "weight_price_observed_at": "2026-11-09 15:19:10.852775+00:00"
+            },
+            "NVDA": {
+              "aligned_returns": 249,
+              "excluded_intervals": [],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "9697dbff5ab866922e2578f4cff46a9235054bf085d6bb1ed6772fd9225a93f9",
+              "historical_price_return": -0.062346163340675886,
+              "history_observations": 249,
+              "price_adjustment_bases": [
+                "unadjusted"
+              ],
+              "price_history_end": "2026-11-06",
+              "price_history_start": "2025-11-10",
+              "price_rows_first_observed_after_cutoff_date": 0,
+              "weight_price_date": "2026-11-09",
+              "weight_price_id": 3064,
+              "weight_price_observed_at": "2026-11-09 15:19:06.279490+00:00"
+            }
+          },
+          "risk_status": "complete",
+          "source_dcf_output_ids": [
+            14
+          ],
+          "valuation_gap_coverage_percent": 0
+        },
+        "snapshot_minus_dated_nav_usd": "731.965905480226",
+        "stale_close_tickers": []
+      },
+      "2026-12-04": {
+        "cash_usd": "0.000594",
+        "holding_value_usd": {
+          "AAPL": "11567.051464500000",
+          "GOOGL": "11474.525900250000",
+          "META": "11741.809238900000",
+          "NVDA": "8515.722681690000"
+        },
+        "market_value_usd": "43299.109285340000",
+        "nav_usd": "43299.109879340000",
+        "price_ids": {
+          "AAPL": 3823,
+          "GOOGL": 3826,
+          "META": 3825,
+          "NVDA": 3824
+        },
+        "risk_and_valuation_gap": {
+          "aligned_intervals": 232,
+          "annualized_volatility": 0.22232569259216628,
+          "independent_annualized_volatility": 0.22232569259216634,
+          "intervals_longer_than_seven_calendar_days": [
+            [
+              "2026-11-06",
+              "2026-12-04"
+            ]
+          ],
+          "market_inputs": {
+            "AAPL": {
+              "aligned_returns": 232,
+              "excluded_intervals": [
+                {
+                  "compatible_adjustment": false,
+                  "consecutive_trading_sessions": false,
+                  "end": "2026-12-04",
+                  "start": "2026-11-06"
+                }
+              ],
+              "gap_output_id": 14,
+              "gap_status": "untrusted",
+              "historical_price_input_sha256": "1f4fd5ae68062209fd599af2d7c7c9ccd643d513315427c8bf1213c9c2d0250f",
+              "historical_price_return": null,
+              "history_observations": 232,
+              "price_adjustment_bases": [
+                "not_applicable",
+                "unadjusted"
+              ],
+              "price_history_end": "2026-12-04",
+              "price_history_start": "2025-12-04",
+              "price_rows_first_observed_after_cutoff_date": 1,
+              "weight_price_date": "2026-12-04",
+              "weight_price_id": 3823,
+              "weight_price_observed_at": "2026-12-06 22:58:06.887923+00:00"
+            },
+            "GOOGL": {
+              "aligned_returns": 232,
+              "excluded_intervals": [
+                {
+                  "compatible_adjustment": false,
+                  "consecutive_trading_sessions": false,
+                  "end": "2026-12-04",
+                  "start": "2026-11-06"
+                }
+              ],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "3555d8e66faca20138ae15f8451a88397ef77db08bc3c9893a2650f65e8f74b8",
+              "historical_price_return": null,
+              "history_observations": 232,
+              "price_adjustment_bases": [
+                "not_applicable",
+                "unadjusted"
+              ],
+              "price_history_end": "2026-12-04",
+              "price_history_start": "2025-12-04",
+              "price_rows_first_observed_after_cutoff_date": 1,
+              "weight_price_date": "2026-12-04",
+              "weight_price_id": 3826,
+              "weight_price_observed_at": "2026-12-06 22:58:06.887929+00:00"
+            },
+            "META": {
+              "aligned_returns": 232,
+              "excluded_intervals": [
+                {
+                  "compatible_adjustment": false,
+                  "consecutive_trading_sessions": false,
+                  "end": "2026-12-04",
+                  "start": "2026-11-06"
+                }
+              ],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "a4a706de19fda3d71cd5040615857e9f2c29517f9773fd86b0a8db877786bf8e",
+              "historical_price_return": null,
+              "history_observations": 232,
+              "price_adjustment_bases": [
+                "not_applicable",
+                "unadjusted"
+              ],
+              "price_history_end": "2026-12-04",
+              "price_history_start": "2025-12-04",
+              "price_rows_first_observed_after_cutoff_date": 1,
+              "weight_price_date": "2026-12-04",
+              "weight_price_id": 3825,
+              "weight_price_observed_at": "2026-12-06 22:58:06.887928+00:00"
+            },
+            "NVDA": {
+              "aligned_returns": 232,
+              "excluded_intervals": [
+                {
+                  "compatible_adjustment": false,
+                  "consecutive_trading_sessions": false,
+                  "end": "2026-12-04",
+                  "start": "2026-11-06"
+                }
+              ],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "8db7b8e1a1e574f188fdd19b89cc8f431936e16a53ad0971913b947ef016a52b",
+              "historical_price_return": null,
+              "history_observations": 232,
+              "price_adjustment_bases": [
+                "not_applicable",
+                "unadjusted"
+              ],
+              "price_history_end": "2026-12-04",
+              "price_history_start": "2025-12-04",
+              "price_rows_first_observed_after_cutoff_date": 1,
+              "weight_price_date": "2026-12-04",
+              "weight_price_id": 3824,
+              "weight_price_observed_at": "2026-12-06 22:58:06.887927+00:00"
+            }
+          },
+          "risk_status": "partial",
+          "source_dcf_output_ids": [
+            14
+          ],
+          "valuation_gap_coverage_percent": 0
+        },
+        "snapshot_minus_dated_nav_usd": "-3.40000E-7",
+        "stale_close_tickers": []
+      },
+      "2026-12-06": {
+        "cash_usd": "0.000594",
+        "holding_value_usd": {
+          "AAPL": "11567.051464500000",
+          "GOOGL": "11474.525900250000",
+          "META": "11741.809238900000",
+          "NVDA": "8515.722681690000"
+        },
+        "market_value_usd": "43299.109285340000",
+        "nav_usd": "43299.109879340000",
+        "price_ids": {
+          "AAPL": 3823,
+          "GOOGL": 3826,
+          "META": 3825,
+          "NVDA": 3824
+        },
+        "risk_and_valuation_gap": {
+          "aligned_intervals": 230,
+          "annualized_volatility": 0.22312965979589253,
+          "independent_annualized_volatility": 0.22312965979589253,
+          "intervals_longer_than_seven_calendar_days": [
+            [
+              "2026-11-06",
+              "2026-12-04"
+            ]
+          ],
+          "market_inputs": {
+            "AAPL": {
+              "aligned_returns": 230,
+              "excluded_intervals": [
+                {
+                  "compatible_adjustment": false,
+                  "consecutive_trading_sessions": false,
+                  "end": "2026-12-04",
+                  "start": "2026-11-06"
+                }
+              ],
+              "gap_output_id": 14,
+              "gap_status": "untrusted",
+              "historical_price_input_sha256": "06db8605df260b27a5198f091d76ad9727bce92eb76334fdc74b2fbea95f7924",
+              "historical_price_return": null,
+              "history_observations": 230,
+              "price_adjustment_bases": [
+                "not_applicable",
+                "unadjusted"
+              ],
+              "price_history_end": "2026-12-04",
+              "price_history_start": "2025-12-08",
+              "price_rows_first_observed_after_cutoff_date": 0,
+              "weight_price_date": "2026-12-06",
+              "weight_price_id": 3822,
+              "weight_price_observed_at": "2026-12-06 18:44:56.240786+00:00"
+            },
+            "GOOGL": {
+              "aligned_returns": 230,
+              "excluded_intervals": [
+                {
+                  "compatible_adjustment": false,
+                  "consecutive_trading_sessions": false,
+                  "end": "2026-12-04",
+                  "start": "2026-11-06"
+                }
+              ],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "b8b43aafd7493365cdb701b1c0a8826e550f854608bc3c0213cbaa01d763c320",
+              "historical_price_return": null,
+              "history_observations": 230,
+              "price_adjustment_bases": [
+                "not_applicable",
+                "unadjusted"
+              ],
+              "price_history_end": "2026-12-04",
+              "price_history_start": "2025-12-08",
+              "price_rows_first_observed_after_cutoff_date": 0,
+              "weight_price_date": "2026-12-04",
+              "weight_price_id": 3826,
+              "weight_price_observed_at": "2026-12-06 22:58:06.887929+00:00"
+            },
+            "META": {
+              "aligned_returns": 230,
+              "excluded_intervals": [
+                {
+                  "compatible_adjustment": false,
+                  "consecutive_trading_sessions": false,
+                  "end": "2026-12-04",
+                  "start": "2026-11-06"
+                }
+              ],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "fc8882d5321409bdc179f290de0944a81282afc454953b5e1d4fde71d81d37ee",
+              "historical_price_return": null,
+              "history_observations": 230,
+              "price_adjustment_bases": [
+                "not_applicable",
+                "unadjusted"
+              ],
+              "price_history_end": "2026-12-04",
+              "price_history_start": "2025-12-08",
+              "price_rows_first_observed_after_cutoff_date": 0,
+              "weight_price_date": "2026-12-04",
+              "weight_price_id": 3825,
+              "weight_price_observed_at": "2026-12-06 22:58:06.887928+00:00"
+            },
+            "NVDA": {
+              "aligned_returns": 230,
+              "excluded_intervals": [
+                {
+                  "compatible_adjustment": false,
+                  "consecutive_trading_sessions": false,
+                  "end": "2026-12-04",
+                  "start": "2026-11-06"
+                }
+              ],
+              "gap_output_id": null,
+              "gap_status": "unavailable",
+              "historical_price_input_sha256": "20c37d3ebf5ccd5318b15a0502b55f3121d4d1ece73a162c7e21c78fc965d88d",
+              "historical_price_return": null,
+              "history_observations": 230,
+              "price_adjustment_bases": [
+                "not_applicable",
+                "unadjusted"
+              ],
+              "price_history_end": "2026-12-04",
+              "price_history_start": "2025-12-08",
+              "price_rows_first_observed_after_cutoff_date": 0,
+              "weight_price_date": "2026-12-04",
+              "weight_price_id": 3824,
+              "weight_price_observed_at": "2026-12-06 22:58:06.887927+00:00"
+            }
+          },
+          "risk_status": "partial",
+          "source_dcf_output_ids": [
+            14
+          ],
+          "valuation_gap_coverage_percent": 0
+        },
+        "snapshot_minus_dated_nav_usd": null,
+        "stale_close_tickers": []
+      }
+    },
+    "failures": [],
+    "ledger": [
+      {
+        "effective_date": "2026-11-06",
+        "id": 8,
+        "price_usd": "0.000000",
+        "quantity": "45800.000000",
+        "recorded_at": "2026-11-09 15:26:08.749984+00:00",
+        "symbol": "CASH",
+        "type": "deposit"
+      },
+      {
+        "effective_date": "2026-11-06",
+        "id": 9,
+        "price_usd": "342.370000",
+        "quantity": "33.443350",
+        "recorded_at": "2026-11-09 15:26:08.874089+00:00",
+        "symbol": "AAPL",
+        "type": "buy"
+      },
+      {
+        "effective_date": "2026-11-06",
+        "id": 10,
+        "price_usd": "186.640000",
+        "quantity": "61.348049",
+        "recorded_at": "2026-11-09 15:26:08.912572+00:00",
+        "symbol": "NVDA",
+        "type": "buy"
+      },
+      {
+        "effective_date": "2026-11-06",
+        "id": 11,
+        "price_usd": "610.150000",
+        "quantity": "18.765877",
+        "recorded_at": "2026-11-09 15:26:08.936206+00:00",
+        "symbol": "META",
+        "type": "buy"
+      },
+      {
+        "effective_date": "2026-11-06",
+        "id": 12,
+        "price_usd": "284.780000",
+        "quantity": "40.206475",
+        "recorded_at": "2026-11-09 15:26:08.954710+00:00",
+        "symbol": "GOOGL",
+        "type": "buy"
+      }
+    ],
+    "limitations": [
+      "Snapshots retain their captured price IDs. A dated valuation uses eligible closes available in storage at verification time.",
+      "Observed and recorded timestamps establish database availability. A blank source timestamp does not establish intraday market time.",
+      "Same-currency conversions use USD/USD identity. This example contains no cross-currency trades or broker-verified activity.",
+      "Annualized MWR over the three-day November period is highly sensitive to its short length."
+    ],
+    "observed_at_utc": "2026-12-06 22:59:02.683096+00:00",
+    "passed": true,
+    "periods": [
+      {
+        "annualized_mwr": 5.8922553247529255,
+        "attribution_usd": 731.965905,
+        "benchmark_status": "not_configured",
+        "contributions_usd": {
+          "AAPL": 261.8650758251497,
+          "GOOGL": 377.13693653237715,
+          "META": 577.6131123178129,
+          "NVDA": -484.649219011706
+        },
+        "end": "2026-11-09",
+        "mwr_transaction_ids": [
+          8
+        ],
+        "opportunity_cost": null,
+        "price_movement_usd": 731.9659056636326,
+        "residual_usd": -6.636337275267579E-7,
+        "snapshot_ids": [
+          23,
+          24
+        ],
+        "start": "2026-11-06",
+        "twr": 0.015981788254920026
+      },
+      {
+        "annualized_mwr": -0.5192860865617814,
+        "attribution_usd": -3232.856209,
+        "benchmark_status": "not_configured",
+        "contributions_usd": {
+          "AAPL": -144.81318360840123,
+          "GOOGL": -352.61094657590183,
+          "META": -285.80417534885964,
+          "NVDA": -2449.6279033102455
+        },
+        "end": "2026-12-04",
+        "mwr_transaction_ids": [
+          8
+        ],
+        "opportunity_cost": null,
+        "price_movement_usd": -3232.8562088434055,
+        "residual_usd": -1.5659179553040303E-7,
+        "snapshot_ids": [
+          24,
+          25
+        ],
+        "start": "2026-11-09",
+        "twr": -0.06947602864848024
+      },
+      {
+        "annualized_mwr": null,
+        "attribution_usd": null,
+        "benchmark_status": "not_configured",
+        "contributions_usd": {},
+        "end": "2026-12-06",
+        "mwr_transaction_ids": [],
+        "opportunity_cost": null,
+        "price_movement_usd": null,
+        "residual_usd": null,
+        "snapshot_ids": [
+          25
+        ],
+        "start": "2026-12-04",
+        "twr": null
+      }
+    ],
+    "portfolio_id": 2,
+    "price_sources": {
+      "2813": {
+        "adjustment": "not_applicable",
+        "amount": "350.200104",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-11-09",
+        "id": 2813,
+        "observed_at": "2026-11-09 15:19:01.878470+00:00",
+        "price_type": "unknown",
+        "provider": "yfinance_personal",
+        "source_timestamp": null,
+        "symbol": "AAPL"
+      },
+      "3063": {
+        "adjustment": "unadjusted",
+        "amount": "342.369995",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-11-06",
+        "id": 3063,
+        "observed_at": "2026-11-09 15:19:04.082483+00:00",
+        "price_type": "end_of_day",
+        "provider": "yfinance_personal",
+        "source_timestamp": null,
+        "symbol": "AAPL"
+      },
+      "3064": {
+        "adjustment": "not_applicable",
+        "amount": "178.740005",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-11-09",
+        "id": 3064,
+        "observed_at": "2026-11-09 15:19:06.279490+00:00",
+        "price_type": "unknown",
+        "provider": "yfinance_personal",
+        "source_timestamp": null,
+        "symbol": "NVDA"
+      },
+      "3314": {
+        "adjustment": "unadjusted",
+        "amount": "186.639999",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-11-06",
+        "id": 3314,
+        "observed_at": "2026-11-09 15:19:08.391510+00:00",
+        "price_type": "end_of_day",
+        "provider": "yfinance_personal",
+        "source_timestamp": null,
+        "symbol": "NVDA"
+      },
+      "3315": {
+        "adjustment": "not_applicable",
+        "amount": "640.929993",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-11-09",
+        "id": 3315,
+        "observed_at": "2026-11-09 15:19:10.852775+00:00",
+        "price_type": "unknown",
+        "provider": "yfinance_personal",
+        "source_timestamp": null,
+        "symbol": "META"
+      },
+      "3565": {
+        "adjustment": "unadjusted",
+        "amount": "610.150024",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-11-06",
+        "id": 3565,
+        "observed_at": "2026-11-09 15:19:12.625546+00:00",
+        "price_type": "end_of_day",
+        "provider": "yfinance_personal",
+        "source_timestamp": null,
+        "symbol": "META"
+      },
+      "3566": {
+        "adjustment": "not_applicable",
+        "amount": "294.160004",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-11-09",
+        "id": 3566,
+        "observed_at": "2026-11-09 15:19:14.866629+00:00",
+        "price_type": "unknown",
+        "provider": "yfinance_personal",
+        "source_timestamp": null,
+        "symbol": "GOOGL"
+      },
+      "3816": {
+        "adjustment": "unadjusted",
+        "amount": "284.779999",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-11-06",
+        "id": 3816,
+        "observed_at": "2026-11-09 15:19:16.814077+00:00",
+        "price_type": "end_of_day",
+        "provider": "yfinance_personal",
+        "source_timestamp": null,
+        "symbol": "GOOGL"
+      },
+      "3822": {
+        "adjustment": "not_applicable",
+        "amount": "345.869995",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-12-06",
+        "id": 3822,
+        "observed_at": "2026-12-06 18:44:56.240786+00:00",
+        "price_type": "unknown",
+        "provider": "yfinance_personal",
+        "source_timestamp": null,
+        "symbol": "AAPL"
+      },
+      "3823": {
+        "adjustment": "not_applicable",
+        "amount": "345.870000",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-12-04",
+        "id": 3823,
+        "observed_at": "2026-12-06 22:58:06.887923+00:00",
+        "price_type": "close",
+        "provider": "Stock Analysis (S&P Global Market Intelligence)",
+        "source_timestamp": "2026-12-04 21:00:00+00:00",
+        "symbol": "AAPL"
+      },
+      "3824": {
+        "adjustment": "not_applicable",
+        "amount": "138.810000",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-12-04",
+        "id": 3824,
+        "observed_at": "2026-12-06 22:58:06.887927+00:00",
+        "price_type": "close",
+        "provider": "Stock Analysis (S&P Global Market Intelligence)",
+        "source_timestamp": "2026-12-04 21:00:00+00:00",
+        "symbol": "NVDA"
+      },
+      "3825": {
+        "adjustment": "not_applicable",
+        "amount": "625.700000",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-12-04",
+        "id": 3825,
+        "observed_at": "2026-12-06 22:58:06.887928+00:00",
+        "price_type": "close",
+        "provider": "Stock Analysis (S&P Global Market Intelligence)",
+        "source_timestamp": "2026-12-04 21:00:00+00:00",
+        "symbol": "META"
+      },
+      "3826": {
+        "adjustment": "not_applicable",
+        "amount": "285.390000",
+        "claim_type": "Fact",
+        "currency": "USD",
+        "effective_date": "2026-12-04",
+        "id": 3826,
+        "observed_at": "2026-12-06 22:58:06.887929+00:00",
+        "price_type": "close",
+        "provider": "Stock Analysis (S&P Global Market Intelligence)",
+        "source_timestamp": "2026-12-04 21:00:00+00:00",
+        "symbol": "GOOGL"
+      }
+    },
+    "saved_base_model_outputs": {
+      "14": {
+        "assumption_set_id": 14,
+        "model_id": 13,
+        "model_quality_score": 80.0,
+        "output_stored_at": "2026-11-09 15:34:31.600710",
+        "ticker": "AAPL",
+        "warning_count": 3
+      }
+    },
+    "schema_version": 1,
+    "scope": "Mock Data USD technology example. Four hypothetical purchases and one deposit.",
+    "snapshots": {
+      "2026-11-06": {
+        "captured_at": "2026-11-09 15:40:02.778254+00:00",
+        "cash_usd": "0.000594",
+        "holding_value_usd": {
+          "AAPL": "11449.999572283250",
+          "GOOGL": "11449.999910293525",
+          "META": "11450.000301931048",
+          "NVDA": "11449.999804011951"
+        },
+        "market_value_usd": "45799.999588519774",
+        "nav_usd": "45800.000182519774",
+        "price_ids": {
+          "AAPL": 3063,
+          "GOOGL": 3816,
+          "META": 3565,
+          "NVDA": 3314
+        },
+        "snapshot_id": 23,
+        "stored_cost_basis_usd": "45799.999407",
+        "stored_nav_usd": "45800.000183"
+      },
+      "2026-11-09": {
+        "captured_at": "2026-11-09 15:40:02.807252+00:00",
+        "cash_usd": "0.000594",
+        "holding_value_usd": {
+          "AAPL": "11711.864648108400",
+          "GOOGL": "11827.136846825900",
+          "META": "12027.613414248861",
+          "NVDA": "10965.350585000245"
+        },
+        "market_value_usd": "46531.965494183406",
+        "nav_usd": "46531.966088183406",
+        "price_ids": {
+          "AAPL": 2813,
+          "GOOGL": 3566,
+          "META": 3315,
+          "NVDA": 3064
+        },
+        "snapshot_id": 24,
+        "stored_cost_basis_usd": "45799.999407",
+        "stored_nav_usd": "46531.966088"
+      },
+      "2026-12-04": {
+        "captured_at": "2026-12-06 22:58:17.549571+00:00",
+        "cash_usd": "0.000594",
+        "holding_value_usd": {
+          "AAPL": "11567.051464500000",
+          "GOOGL": "11474.525900250000",
+          "META": "11741.809238900000",
+          "NVDA": "8515.722681690000"
+        },
+        "market_value_usd": "43299.109285340000",
+        "nav_usd": "43299.109879340000",
+        "price_ids": {
+          "AAPL": 3823,
+          "GOOGL": 3826,
+          "META": 3825,
+          "NVDA": 3824
+        },
+        "snapshot_id": 25,
+        "stored_cost_basis_usd": "45799.999407",
+        "stored_nav_usd": "43299.109879"
+      }
+    },
+    "import_receipt": {
+      "processing_run_id": 297,
+      "run_type": "portfolio_evidence_import",
+      "status": "completed",
+      "created_count": 4,
+      "error_count": 0,
+      "price_ids": [
+        3823,
+        3824,
+        3825,
+        3826
+      ],
+      "public_source_urls": {
+        "AAPL": "https://stockanalysis.com/stocks/aapl/history/",
+        "GOOGL": "https://stockanalysis.com/stocks/googl/history/",
+        "META": "https://stockanalysis.com/stocks/meta/history/",
+        "NVDA": "https://stockanalysis.com/stocks/nvda/history/"
+      }
+    },
+    "reference_date_basis": "Friday source timestamps and market date are December 4. The four observations and Friday snapshot were recorded on Sunday December 6."
+  }
+}

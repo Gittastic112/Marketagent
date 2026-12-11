@@ -1,0 +1,56 @@
+{
+  "scope": "Local integrated release. PostgreSQL repeatable-read read-only transaction, stable SHA-256 per public table and a separate byte-content digest for each private PDF store. Only hashes, counts and byte sizes leave PostgreSQL. Host and PostgreSQL filesystem usage include unrelated workloads and can change. No database dump or asset copy was made.",
+  "baseline": {
+    "at_utc": "2026-12-06T23:39:45.596Z",
+    "tables": 111,
+    "rows": 6521,
+    "table_content_sha256": "ed38e1e5051b409bc63da692d8da0d0cbff78a7a54103154a9bff3ffe48d9545",
+    "database_bytes": 38329367,
+    "postgres_filesystem": {
+      "total_bytes": 240120725504,
+      "used_bytes": 16909574144,
+      "available_bytes": 210939092992
+    },
+    "host_checkout_filesystem": {
+      "total_bytes": 245107195904,
+      "used_bytes": 189611929600,
+      "available_bytes": 55495266304
+    },
+    "assets": [
+      {
+        "kind": "assets",
+        "bytes": 1858048,
+        "count": 1,
+        "store": "document_assets",
+        "sha256": "ca1d2d25b90604d2d9eb6afc9bc3d74e8ce0765438b21b81543e4288ce26afe2"
+      },
+      {
+        "kind": "assets",
+        "bytes": 0,
+        "count": 0,
+        "store": "brief_sources",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "snapshots": [
+      {
+        "kind": "table",
+        "name": "normalized_financial_snapshots",
+        "rows": 12,
+        "sha256": "6d9e22949caf0522e18060a25a001fc35d6677bd1f57c7175b26d88051db086d"
+      },
+      {
+        "kind": "table",
+        "name": "portfolio_snapshots",
+        "rows": 3,
+        "sha256": "e6640407a49700b375e40db883dd326b8478c7424af959ac6b23d689604f99ea"
+      }
+    ],
+    "database_id": "2e7314405f4e7c7b2d551e5e30c3db9d8239a8a5cee89cbdb76bc6f828cbbdc5",
+    "postgres_image": "sha256:ba023b77f84f85def321997ce68bf869bb0674e1bc71c674db2b0b0035dbfc8e",
+    "volume": "market-intelligence-md-filescopy_marketintel_postgres_data",
+    "schema": "x6x6x6x6x6x6"
+  },
+  "after_activation": null,
+  "operator_post_check": "node output/milestones/integrated-local-release-20261206/check-preservation.mjs --verify"
+}

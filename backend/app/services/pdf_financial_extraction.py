@@ -25,6 +25,7 @@ from app.models import (
 )
 from app.services.pdf_jobs import PdfJobError, run_pdf_job
 from app.services.financial_period_context import pdf_period_context
+from app.services.pdf_statement_scope import printed_entity_scope
 
 
 MAX_PDF_BYTES = 40 * 1024 * 1024
@@ -690,6 +691,7 @@ def _statement_line_candidates(
     if not years:
         return []
     header_text = _period_header_text(page_text, section, len(years))
+    entity_scope = printed_entity_scope(page_text)
     period_context = pdf_period_context(header_text, header_text, period_type)
     lines = _stitch_statement_lines(page_text.splitlines(), len(years))
     candidates: list[PdfTableCandidate] = []
@@ -814,6 +816,7 @@ def _statement_line_candidates(
                     source_cell_reference=cell_reference,
                     source_locator_json={
                         "type": "pdf_text_row",
+                        **({"reporting_entity_scope": entity_scope} if entity_scope else {}),
                         "period_context": period_context,
                         "page": page_number,
                         "line": line_number,
@@ -1180,6 +1183,15 @@ def _same_pdf_row(left: PdfTableCandidate, right: PdfTableCandidate) -> bool:
                 and max(aa["x0"], bb["x0"]) < min(aa["x1"], bb["x1"]))
 
 
+def adapter_cash_flow_total(label: str, section: str | None) -> tuple[str, str, str] | None:
+    if "cash flow" in (section or "").casefold():
+        total = re.fullmatch(r"net cash flow from/\(used in\) (operating|investing|financing) activities",
+                             " ".join(label.casefold().split()))
+        if total:
+            return total[1] + "_cash_flow", total[1].capitalize() + " cash flow", label
+    return None
+
+
 def _table_candidates(
     *,
     matrix: list[list[str | None]],
@@ -1196,11 +1208,13 @@ def _table_candidates(
     page_text: str = "",
     region_number: int | None = None,
     unit_evidence: dict | None = None,
+    adapter_cash_flow_totals: bool = False,
 ) -> list[PdfTableCandidate]:
     header_index = _header_row_index(matrix)
     if header_index is None:
         return []
     headers = matrix[header_index]
+    entity_scope = printed_entity_scope(page_text)
     header_text = "\n".join(filter(None, [
         _period_header_text(page_text, section, len(_statement_years(page_text))),
         "\n".join(" | ".join(cell or "" for cell in row) for row in matrix[:header_index + 1])]))
@@ -1213,12 +1227,19 @@ def _table_candidates(
             continue
         source_label = (row[0] or "").strip()
         metric = _metric_for_statement_line(source_label, section)
+        if metric is None and adapter_cash_flow_totals:
+            metric = adapter_cash_flow_total(source_label, section)
         if metric is None:
             continue
         metric_code, reported_label, _ = metric
         # Text rows retain context for attribution and current/noncurrent headings.
         # Table cells alone cannot safely infer that context from merged headings.
-        if metric_code in {"borrowings", "lease_liabilities", "investments", "net_income_parent", "net_income_nci", "minority_interests", "cash_flow_cash_opening", "cash_flow_cash_closing"} or (metric_code == "net_income" and source_label.lower() == "profit after tax"):
+        if metric_code in {"cash_flow_cash_opening", "cash_flow_cash_closing"}:
+            exact_balance_label = re.fullmatch(r"cash and cash equivalents at (?:beginning|end) of the year",
+                                               " ".join(source_label.casefold().split()))
+            if not (adapter_cash_flow_totals and entity_scope and exact_balance_label):
+                continue
+        if metric_code in {"borrowings", "lease_liabilities", "investments", "net_income_parent", "net_income_nci", "minority_interests"} or (metric_code == "net_income" and source_label.lower() == "profit after tax"):
             continue
 
         for column_index in range(1, min(len(row), len(headers))):
@@ -1259,6 +1280,7 @@ def _table_candidates(
                     source_cell_reference=cell_reference,
                     source_locator_json={
                         "type": "pdf_table_cell",
+                        **({"reporting_entity_scope": entity_scope} if entity_scope else {}),
                         "period_context": period_context,
                         "page": page_number,
                         "table": table_number,

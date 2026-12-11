@@ -1,0 +1,64 @@
+{
+  "qualified_at": "2026-12-08T02:11:48.904617+00:00",
+  "environment": "Isolated PostgreSQL, signed-in normal FastAPI route. Public SEC originals only.",
+  "query": "cash contribution",
+  "company_id": 6,
+  "date_from": "2006-06-28",
+  "date_to": "2006-06-29",
+  "ranking": "postgres_english_lexical_v1",
+  "passages_returned": 10,
+  "reopened_exact_passages": 10,
+  "markup_only_query_hits": 0,
+  "published_before_first_acceptance_inclusive_record_ids": [
+    19
+  ],
+  "historic_application_known_at_hits": 0,
+  "observed_locally": "December 8, 2026 UTC",
+  "selected_originals": [
+    {
+      "record_id": 19,
+      "source_kind": "document",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/770944/000095013706007366/c06397exv99w1.htm",
+      "source_version": "source-adapter:sec_issuer_transcript:6:340c82e10c7b6df864c39eae8259a4afd675c9d9c4e74c3d85d4979a60e8e44a",
+      "source_text_sha256": "66a86a4941dc5b46847198d834cd85c93848b15626181267545955e9f80ee10b",
+      "text_basis": "html_visible_text_v1",
+      "text_sha256": "3abe300df0f4b9362c823d040636d71072146b477a1bf998170315105b00ce07",
+      "source_date": "2006-06-28",
+      "published_at": "2006-06-28T21:18:15Z",
+      "observed_at": "2026-12-08T01:17:46.135743Z",
+      "start_char": 21082,
+      "end_char": 21621,
+      "original_start_char": 29758,
+      "original_end_char": 30297,
+      "original_span_sha256": "01e18e5ca113f1014f5845a242899dac9090b9b96801ceba7c1b0d94a5783e64",
+      "passage_id": "document.19.6094e938334423f62ac63878f9084534e1319eb55dc34cc56d7bd60479e14128.3abe300df0f4b9362c823d040636d71072146b477a1bf998170315105b00ce07.21082.21621"
+    },
+    {
+      "record_id": 20,
+      "source_kind": "document",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/770944/000095013706007463/c06452exv99w1.htm",
+      "source_version": "source-adapter:sec_issuer_transcript:6:d0d1d489efe3d2458f7d0b9f3e3d9461fb0b76363a1e7f4e8612677556b5628b",
+      "source_text_sha256": "96317eed52b630b99174005e1dff0b787b2919805ae8f1d8f5e53ef0fc09c828",
+      "text_basis": "html_visible_text_v1",
+      "text_sha256": "6b0166d45fb89c8805346218b9b8b01fe5a16e7ccd2bf007bb798ea8ef4f1c71",
+      "source_date": "2006-06-29",
+      "published_at": "2006-06-29T21:03:28Z",
+      "observed_at": "2026-12-08T01:17:46.135743Z",
+      "start_char": 20517,
+      "end_char": 21056,
+      "original_start_char": 25483,
+      "original_end_char": 26022,
+      "original_span_sha256": "01e18e5ca113f1014f5845a242899dac9090b9b96801ceba7c1b0d94a5783e64",
+      "passage_id": "document.20.61594bd744bc0c65b4f7f3f8bd7697267a3415f1f219099182e6c134b6bb5ccd.6b0166d45fb89c8805346218b9b8b01fe5a16e7ccd2bf007bb798ea8ef4f1c71.20517.21056"
+    }
+  ],
+  "warm_local_ms": [
+    33,
+    26,
+    26,
+    24,
+    24
+  ],
+  "warm_local_median_ms": 26,
+  "performance_scope": "Two selected small original SEC exhibits. Larger-corpus latency is unqualified."
+}

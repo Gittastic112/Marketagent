@@ -14,7 +14,7 @@ router = APIRouter(tags=["valuation source refresh"])
 @router.post("/companies/{company_id}/valuation-source-refresh", status_code=202,
     response_model=ApiResponse[ValuationSourceRefreshRead])
 def queue_refresh(company_id: int, db: Session = Depends(get_db), user: dict = Depends(get_current_user)):
-    return ApiResponse(data=run_response(enqueue_company_refresh(db, company_id, user["id"])))
+    return ApiResponse(data=run_response(enqueue_company_refresh(db, company_id, user["id"]), db))
 
 
 @router.get("/companies/{company_id}/valuation-source-refresh",
@@ -30,9 +30,9 @@ def get_refresh(run_id: int, db: Session = Depends(get_db), user: dict = Depends
     run = db.get(ProcessingRun, run_id)
     if run is None or run.run_type != RUN_TYPE or (run.metadata_json or {}).get("user_id") != user["id"]:
         raise HTTPException(status_code=404, detail="Source refresh not found")
-    return ApiResponse(data=run_response(run))
+    return ApiResponse(data=run_response(run, db))
 
 
 @router.post("/valuation-source-refresh/{run_id}/cancel", response_model=ApiResponse[ValuationSourceRefreshRead])
 def cancel_refresh(run_id: int, db: Session = Depends(get_db), user: dict = Depends(get_current_user)):
-    return ApiResponse(data=run_response(cancel_queued_refresh(db, run_id, user["id"])))
+    return ApiResponse(data=run_response(cancel_queued_refresh(db, run_id, user["id"]), db))

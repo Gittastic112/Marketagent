@@ -21,6 +21,27 @@ from app.models import Alert, Company, DcfAssumptionSet, DcfOutput, MarketPrice,
 from app.services.portfolio_valuation import calculate_portfolio_valuation
 
 
+@pytest.mark.parametrize(("price_type", "timestamp", "basis"), [
+    ("unknown", None, "stored_date_only"),
+    ("quote", datetime(2020, 12, 4, 20, 0, tzinfo=UTC), "provider_timestamp"),
+    ("close", datetime(2020, 12, 4, 21, 0, tzinfo=UTC), "daily_observation"),
+    ("end_of_day", None, "daily_observation"),
+])
+def test_price_date_basis_distinguishes_legacy_quotes_from_closes(db, price_type, timestamp, basis):
+    day = date(2020, 12, 4)
+    p = Portfolio(name="Mock Data date basis", base_currency="USD")
+    db.add(p)
+    db.flush()
+    db.add(PortfolioHolding(portfolio_id=p.id, ticker="EXAMPLE", quantity=1,
+                            average_cost=100, currency="USD", as_of_date=day))
+    db.add(MarketPrice(ticker="EXAMPLE", price=101, currency="USD", as_of_date=day,
+                       price_type=price_type, source_timestamp=timestamp, claim_type="Mock Data"))
+    db.commit()
+    row = calculate_portfolio_valuation(db, p.id)["holdings"][0]
+    assert row["market_price_date_basis"] == basis
+    assert row["market_price_as_of"] == day
+
+
 def test_calculate_portfolio_valuation(db: Session) -> None:
     # Setup test data
     portfolio = Portfolio(name="Test Portfolio", base_currency="USD")

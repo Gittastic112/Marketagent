@@ -1,0 +1,54 @@
+{
+  "classification": "Network-disabled candidate replay using official ALFRED observations",
+  "checked_at_utc": "2026-12-07T20:53:54.895602+00:00",
+  "source_check": "data/reviews/nfci-vintage-reconciliation-20261207.json",
+  "source_check_sha256": "0fc5a018a7136fa0a93e33b6949d762a83721efb87dd89165cac1d4f36136b64",
+  "retained_raw_source": "output/milestones/nfci-vintage-20261207/official-public-nfci-vintage-20261202.json.gz",
+  "retained_raw_canonical_sha256": "7d7e8e39781ca1dc4ac2c829ce9ada0694079aca3690adf596654f500376f3f8",
+  "environment": "The candidate source checkout ran in an ephemeral, read-only Docker container with networking disabled. The SQLite database existed solely in memory; a SQLAlchemy connection guard rejected other engines. Only the public source file and independent reconciliation were mounted alongside the read-only backend.",
+  "test_image_id": "sha256:68c98ecd57186b0a5ec07af2a2901513b0ed494273dae7967c076c703728c993",
+  "files_sha256": {
+    "backend/app/services/macro_ingestion.py": "45de447a2c2bcaf5fe5ae4220f1b3015a4bd691a4785c5b752aff7be418b47f3",
+    "backend/app/services/valuation_source_refresh.py": "12b7370aa3ea80800f4872d9aad5fff556938789a1704cb1a040eb12f463cb12",
+    "backend/app/services/processing_runs.py": "50da3ac778d6c35b1f6eeb7448fb106ee1c25328cd71a4fbd9c6ebb7cb0dabad",
+    "backend/app/providers/fred_provider.py": "2da3beaa88f5f4eb3f6b60a9c8314deae73231b56740d3a9263bd74f28bbdd54"
+  },
+  "method": "Selected the 92 unique October 11 and 100 unique December 2 real-time observations from the hash-verified official historical pages; sorted the observations newest first, matching the ordinary adapter order. Seeded the 92 observations using the actual ingest_fred_series service. For each December replay, the production scheduled _source_step ran that same service and wrote a new processing child before the session was expired and the receipt was read back. Only the provider fetch calls were replaced with the retained official responses. Each pair was compared to the independent supplement by observation date, stored and published number, and reported interval. The isolated stored observation ID was required to match the original seeded row ID.",
+  "passes": [
+    {
+      "pass_number": 1,
+      "status": "partial_success",
+      "source_observations": 100,
+      "new_dates": 8,
+      "duplicate_values": 3,
+      "revision_pairs": 89,
+      "values_held": 89,
+      "unchanged_seed_id_and_value_rows": 92,
+      "total_stored_dates": 100,
+      "complete_pairs_matched_to_independent_source": 89,
+      "truncated": false,
+      "reported_interval_start_and_end_matched": 89,
+      "processing_run_timestamps_present": true
+    },
+    {
+      "pass_number": 2,
+      "status": "partial_success",
+      "source_observations": 100,
+      "new_dates": 0,
+      "duplicate_values": 11,
+      "revision_pairs": 89,
+      "values_held": 89,
+      "unchanged_seed_id_and_value_rows": 92,
+      "total_stored_dates": 100,
+      "complete_pairs_matched_to_independent_source": 89,
+      "truncated": false,
+      "reported_interval_start_and_end_matched": 89,
+      "processing_run_timestamps_present": true
+    }
+  ],
+  "review_code": "FRED_OBSERVATION_REVISION_REQUIRES_REVIEW",
+  "all_repeat_payloads_and_observation_rows_equal": true,
+  "evidence_sha256": "317c6acba7302434a371694f327f3121da205b2018a41f70ebc0744b1f2463bc",
+  "evidence_digest_basis": "SHA-256 of compact sorted ASCII JSON, containing the 89 observations sorted by date as [observation date, retained numeric value, incoming numeric value, reported real-time start, reported real-time end]. Excludes disposable database IDs.",
+  "limits": "This replay checks the selected 100-date window and the future candidate code. The intervals came from the December 2 ALFRED response; Monday ordinary run 300 did not retain its full response, so its actual response interval strings cannot be recovered by replay. Isolated child timestamps record the replay time. No installed records or frozen receipts changed."
+}

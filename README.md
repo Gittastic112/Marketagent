@@ -7,7 +7,7 @@ Marketagent is a local equity research workspace. Follow a filing to a reviewed 
 | Use the installed app | [Open Today](http://127.0.0.1:3000) · [Research guide](docs/user-guide.md) |
 | Set up a new installation | [Local configuration and sign-in](docs/local-development.md#first-time-configuration) |
 | Maintain an existing installation | [Select the installed stack](docs/operations.md#select-the-installed-local-stack) |
-| Continue development or review | [Agent instructions](AGENTS.md) · [Current handoff](docs/HANDOFF.md) |
+| Continue development or review | [Current handoff](docs/HANDOFF.md#next-work) · [Ordered build and finish criteria](docs/roadmaps/product-roadmap.md#immediate-delivery-order) · [Agent instructions](AGENTS.md) |
 | Check the release or find a guide | [Dated verification](docs/current-state.md#dated-validation) · [Documentation index](docs/README.md) |
 
 ## Research workflows
@@ -15,6 +15,7 @@ Marketagent is a local equity research workspace. Follow a filing to a reviewed 
 - Start on Today with the portfolio snapshot, Daily Brief and active alerts. Inspect a source's publication date, coverage and review state before using it.
 - Select a marked stock move to see the close, the previous comparable close and nearby filings. You can pin an observation to a private thesis and record a decision about an assumption. [Chart walkthrough](docs/user-guide.md#inspect-a-price-move-and-pin-a-thesis-note)
 - Apply a dated financial revision to a valuation draft. Review the remaining inputs, preview the calculation, then confirm the version with its sources and your reason. [Valuation walkthrough](docs/user-guide.md#review-a-filing-and-valuation)
+- The local valuation source worker collects annual SEC filings and source candidates for review. The four-company installation is configured for weekday updates at 07:00 New York. The December changes surface competing evidence and compare explicit assumptions with the historical view. [Operating the worker](docs/operations.md#valuation-source-refresh) · [Current installation](docs/current-state.md#dated-validation)
 - Review holdings, activity, dated returns, attribution and risk. Research Lab can run allocations, simulations and reports on supplied returns. Sample holdings are hypothetical. [Portfolio guide](docs/user-guide.md#review-portfolio-and-macro-results) · [Research Lab](docs/adapters/README.md)
 
 Coverage varies by company and provider. Estimates, user assumptions, AI interpretations and Mock Data carry explicit labels. Financial review and private AI consent are separate actions. [Capabilities](docs/roadmaps/feature-register.md) · [Known limits](docs/limitations.md)

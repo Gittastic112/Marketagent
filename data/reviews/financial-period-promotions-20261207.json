@@ -1,0 +1,261 @@
+{
+  "checked_at": "2026-12-08T01:00:57.498308+00:00",
+  "environment": "Isolated PostgreSQL Stage 3, signed-in FastAPI application with retained public filing sources.",
+  "result": "passed",
+  "qualification": "Actual SEC filing and issuer CompanyFacts observations independently checked. Each review and promotion used the application HTTP routes. The test selected one disclosed metric per filing.",
+  "records": [
+    {
+      "id": 1,
+      "company_id": 3,
+      "candidate_id": 33,
+      "raw_document_id": 6,
+      "filing_document_id": 5,
+      "companyfacts_document_id": 4,
+      "cik": "0001058811",
+      "metric_code": "revenue",
+      "value": 45782000,
+      "unit": "USD",
+      "period_type": "transition",
+      "fiscal_year": 2024,
+      "fiscal_quarter": 1,
+      "start": "2024-01-01",
+      "end": "2024-04-30",
+      "duration_days": 121,
+      "accounting_basis": "us-gaap",
+      "consolidation_scope": "entity-wide",
+      "currency": "USD",
+      "accession": "0001213900-24-095967",
+      "form": "10-QT",
+      "published_on": "2024-11-08",
+      "recorded_at": "2026-12-08T01:00:28.569948Z",
+      "revision_number": 1,
+      "claim_type": "Fact",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1058811/000121390024095967/immr-20240430.htm",
+      "filing_text_sha256": "ae8427a02fc3fd8a2bad9c82fe8489597aa4e9184a90c10d7234b8fba9226955",
+      "excerpt_sha256": "752a652cce08f280fb82d22f14da2f6e70ee4691fbed8dae389948f90cdadfb9",
+      "source_context_id": "D20240430",
+      "us_gaap_concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "public_companyfacts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001058811.json",
+      "companyfacts_capture_sha256": "1c0dafc827036831c891adc0b6021ef7e5beed6eac232af4f4c6c5eac65a1e11"
+    },
+    {
+      "id": 2,
+      "company_id": 4,
+      "candidate_id": 41,
+      "raw_document_id": 9,
+      "filing_document_id": 8,
+      "companyfacts_document_id": 7,
+      "cik": "0001578348",
+      "metric_code": "net_income",
+      "value": 6042089,
+      "unit": "USD",
+      "period_type": "transition",
+      "fiscal_year": 2024,
+      "fiscal_quarter": null,
+      "start": "2024-07-01",
+      "end": "2024-12-31",
+      "duration_days": 184,
+      "accounting_basis": "us-gaap",
+      "consolidation_scope": "entity-wide",
+      "currency": "USD",
+      "accession": "0000950170-25-044673",
+      "form": "10-KT",
+      "published_on": "2025-03-26",
+      "recorded_at": "2026-12-08T01:00:29.357614Z",
+      "revision_number": 1,
+      "claim_type": "Fact",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1578348/000095017025044673/icmb-20241231.htm",
+      "filing_text_sha256": "d1738e2ffc32db4ab6672a08a49eecf4e7139b97ebe7c2e2adb70264b83ddaa0",
+      "excerpt_sha256": "274899b67ccfefcf773bbf94389d24bf5cc27e9d37bb867012b940f499f20ed3",
+      "source_context_id": "C_e157fd6f-f303-4690-b713-856ba2162c01",
+      "us_gaap_concept": "NetIncomeLoss",
+      "public_companyfacts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001578348.json",
+      "companyfacts_capture_sha256": "80d9290e101725e6f83361d5540e34d1fda4e16424a1a487a2d0e61f32da95ed"
+    },
+    {
+      "id": 5,
+      "company_id": 5,
+      "candidate_id": 59,
+      "raw_document_id": 16,
+      "filing_document_id": 15,
+      "companyfacts_document_id": 10,
+      "cik": "0001527728",
+      "metric_code": "net_income",
+      "value": -58990070,
+      "unit": "USD",
+      "period_type": "quarterly",
+      "fiscal_year": 2024,
+      "fiscal_quarter": 3,
+      "start": "2024-01-01",
+      "end": "2024-03-31",
+      "duration_days": 91,
+      "accounting_basis": "us-gaap",
+      "consolidation_scope": "entity-wide",
+      "currency": "USD",
+      "accession": "0001731122-25-000250",
+      "form": "10-Q/A",
+      "published_on": "2025-02-19",
+      "recorded_at": "2026-12-08T01:00:30.854955Z",
+      "revision_number": 3,
+      "claim_type": "Fact",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1527728/000173112225000250/e6367_10qa2.htm",
+      "filing_text_sha256": "e3cd67d5ef2e1af513d66cdb3749bdf6d7d6cf2a5242541cf5d4893f7c617cf1",
+      "excerpt_sha256": "8698cf03dccaf8f5740ba85647b16180fbc403dc2c1bf60a8ed84dfd1c1cba62",
+      "source_context_id": "From2023-07-01to2024-03-31",
+      "us_gaap_concept": "NetIncomeLoss",
+      "public_companyfacts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001527728.json",
+      "companyfacts_capture_sha256": "61dd33321d1225e3a9f0c39feb015b9ba31b7230687b295cb8ed828cd3bd79a0"
+    },
+    {
+      "id": 4,
+      "company_id": 5,
+      "candidate_id": 53,
+      "raw_document_id": 14,
+      "filing_document_id": 13,
+      "companyfacts_document_id": 10,
+      "cik": "0001527728",
+      "metric_code": "net_income",
+      "value": -51214414,
+      "unit": "USD",
+      "period_type": "quarterly",
+      "fiscal_year": 2024,
+      "fiscal_quarter": 3,
+      "start": "2024-01-01",
+      "end": "2024-03-31",
+      "duration_days": 91,
+      "accounting_basis": "us-gaap",
+      "consolidation_scope": "entity-wide",
+      "currency": "USD",
+      "accession": "0001731122-24-001290",
+      "form": "10-Q/A",
+      "published_on": "2024-08-20",
+      "recorded_at": "2026-12-08T01:00:30.289470Z",
+      "revision_number": 2,
+      "claim_type": "Fact",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1527728/000173112224001290/e5858_10qa.htm",
+      "filing_text_sha256": "4e885c16e004377c616bf0c1c99f07c5395ca46b71616120c3a8323c170bf469",
+      "excerpt_sha256": "ce43af33b3f7f5b7c709bbcdc0910db01d36ff9a607a30b0c65594d29ddc431b",
+      "source_context_id": "From2023-07-01to2024-03-31",
+      "us_gaap_concept": "NetIncomeLoss",
+      "public_companyfacts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001527728.json",
+      "companyfacts_capture_sha256": "61dd33321d1225e3a9f0c39feb015b9ba31b7230687b295cb8ed828cd3bd79a0"
+    },
+    {
+      "id": 3,
+      "company_id": 5,
+      "candidate_id": 46,
+      "raw_document_id": 12,
+      "filing_document_id": 11,
+      "companyfacts_document_id": 10,
+      "cik": "0001527728",
+      "metric_code": "net_income",
+      "value": -17024414,
+      "unit": "USD",
+      "period_type": "quarterly",
+      "fiscal_year": 2024,
+      "fiscal_quarter": 3,
+      "start": "2024-01-01",
+      "end": "2024-03-31",
+      "duration_days": 91,
+      "accounting_basis": "us-gaap",
+      "consolidation_scope": "entity-wide",
+      "currency": "USD",
+      "accession": "0001731122-24-000807",
+      "form": "10-Q",
+      "published_on": "2024-05-15",
+      "recorded_at": "2026-12-08T01:00:29.925722Z",
+      "revision_number": 1,
+      "claim_type": "Fact",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1527728/000173112224000807/e5659_10q.htm",
+      "filing_text_sha256": "034e444ac4789eb19316a6cf866731a48a89fca96e6db645495825470a1cb8ff",
+      "excerpt_sha256": "9d3aa5ee940311b6581cfe916f784ec1db3a2311c61eb9ee51383d8212c7023c",
+      "source_context_id": "From2023-07-01to2024-03-31",
+      "us_gaap_concept": "NetIncomeLoss",
+      "public_companyfacts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001527728.json",
+      "companyfacts_capture_sha256": "61dd33321d1225e3a9f0c39feb015b9ba31b7230687b295cb8ed828cd3bd79a0"
+    }
+  ],
+  "renovaro_publication_cutoffs": [
+    {
+      "published_by_end_of_day": "2024-05-14",
+      "eligible_accessions": [],
+      "eligible_values": {}
+    },
+    {
+      "published_by_end_of_day": "2024-05-15",
+      "eligible_accessions": [
+        "0001731122-24-000807"
+      ],
+      "eligible_values": {
+        "0001731122-24-000807": -17024414
+      }
+    },
+    {
+      "published_by_end_of_day": "2024-08-19",
+      "eligible_accessions": [
+        "0001731122-24-000807"
+      ],
+      "eligible_values": {
+        "0001731122-24-000807": -17024414
+      }
+    },
+    {
+      "published_by_end_of_day": "2024-08-20",
+      "eligible_accessions": [
+        "0001731122-24-000807",
+        "0001731122-24-001290"
+      ],
+      "eligible_values": {
+        "0001731122-24-001290": -51214414,
+        "0001731122-24-000807": -17024414
+      }
+    },
+    {
+      "published_by_end_of_day": "2025-02-18",
+      "eligible_accessions": [
+        "0001731122-24-000807",
+        "0001731122-24-001290"
+      ],
+      "eligible_values": {
+        "0001731122-24-001290": -51214414,
+        "0001731122-24-000807": -17024414
+      }
+    },
+    {
+      "published_by_end_of_day": "2025-02-19",
+      "eligible_accessions": [
+        "0001731122-24-000807",
+        "0001731122-24-001290",
+        "0001731122-25-000250"
+      ],
+      "eligible_values": {
+        "0001731122-25-000250": -58990070,
+        "0001731122-24-001290": -51214414,
+        "0001731122-24-000807": -17024414
+      }
+    }
+  ],
+  "renovaro_recording_cutoffs": [
+    {
+      "recorded_as_of": "2026-12-08T01:00:29.925722Z",
+      "eligible_candidate_ids": [
+        46
+      ]
+    },
+    {
+      "recorded_as_of": "2026-12-08T01:00:30.289470Z",
+      "eligible_candidate_ids": [
+        46,
+        53
+      ]
+    },
+    {
+      "recorded_as_of": "2026-12-08T01:00:30.854955Z",
+      "eligible_candidate_ids": [
+        46,
+        53,
+        59
+      ]
+    }
+  ]
+}

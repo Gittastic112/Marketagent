@@ -21,6 +21,7 @@ from app.services.processing_runs import (
     start_processing_run,
 )
 from app.services.rss_ingestion import RssIngestionResult, ingest_rss_feed_url, ingest_rss_xml
+from app.services.source_retry_scope import retry_scope
 from app.services.sec_ingestion import (
     SecFilingMetadata,
     SecIngestionResult,
@@ -75,6 +76,7 @@ def ingest_rss(
         company_id=payload.company_id,
         result=result,
         started_at=started_at,
+        metadata={"retry_scope_sha256": retry_scope("rss_xml", payload.rss_xml)},
     )
     return ApiResponse(
         data=rss_ingestion_response(
@@ -93,7 +95,8 @@ def ingest_rss_feed(
     require_reference(db, Source, payload.source_id, "Source")
     require_reference(db, Company, payload.company_id, "Company")
     started_at = datetime.now(UTC)
-    result = ingest_rss_feed_url(db, source_id=payload.source_id, feed_url=payload.feed_url, company_id=payload.company_id)
+    feed_url = payload.feed_url or db.get(Source, payload.source_id).base_url
+    result = ingest_rss_feed_url(db, source_id=payload.source_id, feed_url=feed_url, company_id=payload.company_id)
     record_ingestion_run_for_result(
         db,
         run_type="rss_ingestion",
@@ -101,6 +104,7 @@ def ingest_rss_feed(
         company_id=payload.company_id,
         result=result,
         started_at=started_at,
+        metadata={"retry_scope_sha256": retry_scope("rss_feed", feed_url)},
     )
     return ApiResponse(
         data=rss_ingestion_response(
@@ -134,7 +138,7 @@ def ingest_active_rss_feeds(
             company_id=None,
             result=result,
             started_at=started_at,
-            metadata={"mode": "active_rss_feed_batch"},
+            metadata={"mode": "active_rss_feed_batch", "retry_scope_sha256": retry_scope("rss_feed", source.base_url)},
         )
         pipeline = run_pipeline_if_needed(
             db,
@@ -197,7 +201,11 @@ def ingest_sec_filings(
         company_id=payload.company_id,
         result=result,
         started_at=started_at,
-        metadata={"form_types": list(payload.form_types), "download_text": payload.download_text},
+        metadata={"form_types": list(payload.form_types), "download_text": payload.download_text,
+                  "retry_scope_sha256": retry_scope("submitted_sec_filings", {
+                      "filings": [filing.model_dump(mode="json") for filing in payload.filings],
+                      "download_text": payload.download_text,
+                  })},
     )
     return ApiResponse(
         data=sec_ingestion_response(
@@ -300,10 +308,14 @@ def ingest_fred(
             skipped_duplicate_count=result.skipped_duplicate_count,
             error_count=result.error_count,
             errors=result.errors,
+            usable_count=result.created_count + result.skipped_duplicate_count + result.reviewed_revision_count
+            if result.reviewed_revision_count else None,
             metadata_patch={
                 "macro_series_id": result.macro_series_id,
                 "source_url": result.source_url,
                 "skipped_missing_count": result.skipped_missing_count,
+                "revision_evidence": result.revision_evidence,
+                "reviewed_revision_count": result.reviewed_revision_count,
             },
         )
         return ApiResponse(
@@ -317,6 +329,7 @@ def ingest_fred(
                 "observations_skipped_duplicate": result.skipped_duplicate_count,
                 "observations_skipped_missing": result.skipped_missing_count,
                 "observations_rejected": result.error_count,
+                "observations_reviewed": result.reviewed_revision_count,
             },
             meta={
                 "source": "FRED",

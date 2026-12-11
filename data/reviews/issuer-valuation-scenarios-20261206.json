@@ -1,0 +1,1864 @@
+{
+  "verified_on": "2026-12-06",
+  "valuation_date": "2026-11-12",
+  "classification": "Calculation from a retrospective, explicitly conditional research scenario",
+  "environment": "Application FastAPI routes in a network-disabled container, a new SQLite in-memory database with foreign keys, and a disposable owner. The replay rejects SQLAlchemy connections to other engines. All model and version IDs in this receipt belong to the isolated database.",
+  "method": "The installed PostgreSQL provided only the retained public SEC data through read-only transactions. Each of four native CompanyFacts originals matched the earlier canonical SHA-256, issuer, annual earnings accession and recorded revenue. Cash uses the same reporting date as the financing subtotal. Matching annual and interim source observations are carried here so the qualification can run offline. The separate SEC original and source receipt references preserve the scope and publication dates.",
+  "outcome": {
+    "companies": 4,
+    "strict_previews_withheld": 4,
+    "conditional_models_confirmed": 4,
+    "saved_assumption_versions": 8,
+    "forecast_years_checked": 40,
+    "independent_wacc_growth_cells": 100,
+    "statement": "Each initial confirmation and each later margin-only version replayed to its original ID. Reopening and exporting preserved the dated input classifications. An unaccompanied change to the conditional debt failed for all four."
+  },
+  "limits": [
+    "These are deliberately chosen conditional outputs, not historical fair values, issuer guidance or current forecasts. Financial records, drafts and models in the installation were not changed by the verifier.",
+    "The scenario excludes marketable securities and separate nonoperating investments, leaves operating leases expensed, uses weighted annual diluted shares and makes no additional deduction for employee awards. An incomplete financing subtotal and missing minority claims remain material. The cash and debt snapshots can predate the valuation cutoff. Each claim uses its submitted period and evidence date.",
+    "Forecast parameters are analyst what-if choices. No trained model, validated guidance normalization, independently certified financing claim, live quote or portfolio was used.",
+    "The normal JSON export was reopened from a fresh request. Browser rendering, installed readiness and PostgreSQL concurrency have separate receipts."
+  ],
+  "sources": [
+    "data/reviews/financial-source-preflight-20261206.json",
+    "data/reviews/issuer-workflow-verification-20261121.json",
+    "data/reviews/financial-scenario-verification-20261206.json",
+    "data/reviews/valuation-inputs-asof-20261112.json",
+    "data/reviews/financial-source-followup-20261112.json"
+  ],
+  "offline_replay": {
+    "command": "python backend/scripts/verify_issuer_scenario_valuations.py",
+    "script_sha256": "4be1ae08d69f4aa458593f3124e15d0d5eec4716465d7e04de7572260c7ecd89",
+    "rejected_unrelated_engine": true
+  },
+  "results": {
+    "AAPL": {
+      "reviewed_second_version": {
+        "version": 2,
+        "margin_change_percentage_points": 1,
+        "unchanged_conditional_inputs": 8,
+        "saved_retry_replayed": true,
+        "unexplained_debt_edit_rejected": true,
+        "prior_version_preserved": true,
+        "reconciled_enterprise_value_usd": 1792685692714.9553
+      },
+      "strict_status": "withheld",
+      "strict_blockers": [
+        "cash",
+        "debt",
+        "diluted_shares",
+        "employee_options_value",
+        "minority_interests",
+        "preferred_stock"
+      ],
+      "eligible_revenue_revision": 1123,
+      "historical_debt_status": "withheld",
+      "conditional_input_count": 8,
+      "saved_model": 1,
+      "saved_assumption_version": 1,
+      "retry_replayed": true,
+      "saved_reopened_exported": true,
+      "independently_checked_projection_years": 10,
+      "independently_checked_sensitivity_cells": 25,
+      "conditional_outputs_usd": {
+        "sum_pv_fcff": 918689622644.5199,
+        "terminal_value": 2159185167637.8318,
+        "pv_terminal_value": 832459352018.5447,
+        "enterprise_value": 1751148974663.0645,
+        "equity_value": 1705886974663.0645,
+        "intrinsic_value_per_share": 115.88665172198624
+      }
+    },
+    "NVDA": {
+      "reviewed_second_version": {
+        "version": 4,
+        "margin_change_percentage_points": 1,
+        "unchanged_conditional_inputs": 8,
+        "saved_retry_replayed": true,
+        "unexplained_debt_edit_rejected": true,
+        "prior_version_preserved": true,
+        "reconciled_enterprise_value_usd": 1509461342535.6719
+      },
+      "strict_status": "withheld",
+      "strict_blockers": [
+        "cash",
+        "debt",
+        "diluted_shares",
+        "employee_options_value",
+        "minority_interests",
+        "preferred_stock"
+      ],
+      "eligible_revenue_revision": 1185,
+      "historical_debt_status": "withheld",
+      "conditional_input_count": 8,
+      "saved_model": 2,
+      "saved_assumption_version": 3,
+      "retry_replayed": true,
+      "saved_reopened_exported": true,
+      "independently_checked_projection_years": 10,
+      "independently_checked_sensitivity_cells": 25,
+      "conditional_outputs_usd": {
+        "sum_pv_fcff": 804029584617.2596,
+        "terminal_value": 1781123200576.947,
+        "pv_terminal_value": 686700097629.6918,
+        "enterprise_value": 1490729682246.9514,
+        "equity_value": 1478820682246.9514,
+        "intrinsic_value_per_share": 60.32555610047122
+      }
+    },
+    "META": {
+      "reviewed_second_version": {
+        "version": 6,
+        "margin_change_percentage_points": 1,
+        "unchanged_conditional_inputs": 8,
+        "saved_retry_replayed": true,
+        "unexplained_debt_edit_rejected": true,
+        "prior_version_preserved": true,
+        "reconciled_enterprise_value_usd": 953269609606.782
+      },
+      "strict_status": "withheld",
+      "strict_blockers": [
+        "cash",
+        "debt",
+        "diluted_shares",
+        "employee_options_value",
+        "minority_interests",
+        "preferred_stock"
+      ],
+      "eligible_revenue_revision": 1246,
+      "historical_debt_status": "withheld",
+      "conditional_input_count": 8,
+      "saved_model": 3,
+      "saved_assumption_version": 5,
+      "retry_replayed": true,
+      "saved_reopened_exported": true,
+      "independently_checked_projection_years": 10,
+      "independently_checked_sensitivity_cells": 25,
+      "conditional_outputs_usd": {
+        "sum_pv_fcff": 497252816243.71014,
+        "terminal_value": 1137573651140.4192,
+        "pv_terminal_value": 438583887429.03986,
+        "enterprise_value": 935836703672.75,
+        "equity_value": 849014703672.75,
+        "intrinsic_value_per_share": 329.8425422194056
+      }
+    },
+    "GOOGL": {
+      "reviewed_second_version": {
+        "version": 8,
+        "margin_change_percentage_points": 1,
+        "unchanged_conditional_inputs": 8,
+        "saved_retry_replayed": true,
+        "unexplained_debt_edit_rejected": true,
+        "prior_version_preserved": true,
+        "reconciled_enterprise_value_usd": 1461464748746.4026
+      },
+      "strict_status": "withheld",
+      "strict_blockers": [
+        "cash",
+        "debt",
+        "diluted_shares",
+        "employee_options_value",
+        "minority_interests",
+        "preferred_stock"
+      ],
+      "eligible_revenue_revision": 1304,
+      "historical_debt_status": "withheld",
+      "conditional_input_count": 8,
+      "saved_model": 4,
+      "saved_assumption_version": 7,
+      "retry_replayed": true,
+      "saved_reopened_exported": true,
+      "independently_checked_projection_years": 10,
+      "independently_checked_sensitivity_cells": 25,
+      "conditional_outputs_usd": {
+        "sum_pv_fcff": 746919838634.8462,
+        "terminal_value": 1762709140322.6448,
+        "pv_terminal_value": 679600680267.4945,
+        "enterprise_value": 1426520518902.3406,
+        "equity_value": 1326881518902.3406,
+        "intrinsic_value_per_share": 108.49399173363375
+      }
+    }
+  },
+  "source_bundle": {
+    "cutoff": "2026-11-12",
+    "design": "Illustrative USD FCFF scenario for a saved-workflow check, constructed on 2026-12-06 using source information dated through 2026-11-12. Forecast parameters are analyst choices for a retrospective what-if. No claim is made that a forecast was issued in November.",
+    "source_rows": {
+      "companies": [
+        {
+          "id": 13,
+          "ticker": "AAPL",
+          "currency": "USD",
+          "name": "Apple Inc.",
+          "cik": "0000320193",
+          "regulatory_id": "0000320193",
+          "regulatory_id_type": "CIK"
+        },
+        {
+          "id": 14,
+          "ticker": "NVDA",
+          "currency": "USD",
+          "name": "NVIDIA Corporation",
+          "cik": "0001045810",
+          "regulatory_id": "0001045810",
+          "regulatory_id_type": "CIK"
+        },
+        {
+          "id": 15,
+          "ticker": "META",
+          "currency": "USD",
+          "name": "Meta Platforms, Inc.",
+          "cik": "0001326801",
+          "regulatory_id": "0001326801",
+          "regulatory_id_type": "CIK"
+        },
+        {
+          "id": 16,
+          "ticker": "GOOGL",
+          "currency": "USD",
+          "name": "Alphabet Inc. Class A",
+          "cik": "0001652044",
+          "regulatory_id": "0001652044",
+          "regulatory_id_type": "CIK"
+        }
+      ],
+      "raw_documents": [
+        {
+          "id": 20,
+          "company_id": 13,
+          "source_id": 2,
+          "document_type": "sec_filing_metadata",
+          "title": "AAPL 10-K filed 2026-11-03",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "published_at": "2026-11-03T00:00:00+00:00",
+          "ingested_at": "2026-11-09T15:20:22.669017+00:00",
+          "content_hash": "ab05d2dae58a06167d84e547a18e35e5b1a321bbac9e3c87503b475f5634d112",
+          "raw_payload_json": {
+            "source_kind": "sec_edgar"
+          }
+        },
+        {
+          "id": 21,
+          "company_id": 13,
+          "source_id": 2,
+          "document_type": "xbrl_facts",
+          "title": "AAPL SEC XBRL Company Facts",
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+          "published_at": null,
+          "ingested_at": "2026-11-09T15:20:23.705721+00:00",
+          "content_hash": "sec-companyfacts:13:318ec41504bbfc17c05a974991cb9c56e3f5958c11b8ad083a2f6085d324f45f",
+          "raw_payload_json": {
+            "provider": "SEC EDGAR",
+            "payload_sha256": "318ec41504bbfc17c05a974991cb9c56e3f5958c11b8ad083a2f6085d324f45f"
+          }
+        },
+        {
+          "id": 24,
+          "company_id": 14,
+          "source_id": 2,
+          "document_type": "sec_filing_metadata",
+          "title": "NVDA 10-K filed 2026-02-25",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "published_at": "2026-02-25T00:00:00+00:00",
+          "ingested_at": "2026-11-12T18:27:54.684007+00:00",
+          "content_hash": "0a51742b03775ad5a85a54477dbbc512764eddf71c21bf071aa407b296ae67c6",
+          "raw_payload_json": {
+            "source_kind": "sec_edgar"
+          }
+        },
+        {
+          "id": 26,
+          "company_id": 14,
+          "source_id": 2,
+          "document_type": "xbrl_facts",
+          "title": "NVDA SEC XBRL Company Facts",
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+          "published_at": null,
+          "ingested_at": "2026-11-12T18:27:56.638716+00:00",
+          "content_hash": "sec-companyfacts:14:c8d2deb79257bf637db44c1166c78aa5f344a138d9e9071ba49c532054ee6e6f",
+          "raw_payload_json": {
+            "provider": "SEC EDGAR",
+            "payload_sha256": "c8d2deb79257bf637db44c1166c78aa5f344a138d9e9071ba49c532054ee6e6f"
+          }
+        },
+        {
+          "id": 29,
+          "company_id": 15,
+          "source_id": 2,
+          "document_type": "xbrl_facts",
+          "title": "META SEC XBRL Company Facts",
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+          "published_at": null,
+          "ingested_at": "2026-11-12T18:27:59.638697+00:00",
+          "content_hash": "sec-companyfacts:15:bf3e14729040f61769bf8bd0961e990ee916030b8bae23265d5df37c2d87d808",
+          "raw_payload_json": {
+            "provider": "SEC EDGAR",
+            "payload_sha256": "bf3e14729040f61769bf8bd0961e990ee916030b8bae23265d5df37c2d87d808"
+          }
+        },
+        {
+          "id": 30,
+          "company_id": 16,
+          "source_id": 2,
+          "document_type": "sec_filing_metadata",
+          "title": "GOOGL 10-K filed 2026-02-05",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+          "published_at": "2026-02-05T00:00:00+00:00",
+          "ingested_at": "2026-11-12T18:28:00.32628+00:00",
+          "content_hash": "e72e6d5af5008aea776199deed20ab39363b9cbd4280f98fa7d2bd45be4c2ba0",
+          "raw_payload_json": {
+            "source_kind": "sec_edgar"
+          }
+        },
+        {
+          "id": 32,
+          "company_id": 16,
+          "source_id": 2,
+          "document_type": "xbrl_facts",
+          "title": "GOOGL SEC XBRL Company Facts",
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+          "published_at": null,
+          "ingested_at": "2026-11-12T18:28:02.167649+00:00",
+          "content_hash": "sec-companyfacts:16:a2a32b65d22f488794d01a886600f19a0eafa50bc17c82aaacd90d5549ed2cc6",
+          "raw_payload_json": {
+            "provider": "SEC EDGAR",
+            "payload_sha256": "a2a32b65d22f488794d01a886600f19a0eafa50bc17c82aaacd90d5549ed2cc6"
+          }
+        },
+        {
+          "id": 37,
+          "company_id": 13,
+          "source_id": 2,
+          "document_type": "sec_filing_metadata",
+          "title": "AAPL EX-3.1 filed 2020-08-07",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000119312520213158/d49399dex31.htm",
+          "published_at": "2020-08-07T00:00:00+00:00",
+          "ingested_at": "2026-11-13T01:36:17.049662+00:00",
+          "content_hash": "27adfda84a8a603ea9c36bbd687a3754f1bee0bca1d07f512287715ff9180ddf",
+          "raw_payload_json": {
+            "source_kind": "sec_edgar"
+          }
+        }
+      ],
+      "financial_extraction_candidates": [
+        {
+          "id": 1556,
+          "company_id": 13,
+          "raw_document_id": 21,
+          "metric_code": "capex",
+          "reported_label": "Payments to Acquire Property, Plant, and Equipment",
+          "value": 9041000000,
+          "unit": "USD",
+          "fiscal_year": 2026,
+          "period_type": "annual",
+          "source_text": "XBRL us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "source_locator_json": {
+            "type": "xbrl_fact",
+            "namespace": "us-gaap",
+            "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+            "unit": "USD",
+            "fiscal_year": 2026,
+            "reported_fy": 2026,
+            "form": "10-K",
+            "start": "2025-09-28",
+            "end": "2026-09-26",
+            "filed": "2026-11-03",
+            "accession": "0000320193-26-000026",
+            "frame": "CY2026",
+            "fact_value": 9041000000,
+            "payload_sha256": "318ec41504bbfc17c05a974991cb9c56e3f5958c11b8ad083a2f6085d324f45f",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "selection_policy": "period_end_year_latest_filing_concept_priority"
+          },
+          "extraction_method": "sec_xbrl_v3",
+          "review_status": "promoted"
+        },
+        {
+          "id": 1575,
+          "company_id": 13,
+          "raw_document_id": 21,
+          "metric_code": "revenue",
+          "reported_label": "Revenue from Contract with Customer, Excluding Assessed Tax",
+          "value": 478834000000,
+          "unit": "USD",
+          "fiscal_year": 2026,
+          "period_type": "annual",
+          "source_text": "XBRL us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "source_locator_json": {
+            "type": "xbrl_fact",
+            "namespace": "us-gaap",
+            "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "unit": "USD",
+            "fiscal_year": 2026,
+            "reported_fy": 2026,
+            "form": "10-K",
+            "start": "2025-09-28",
+            "end": "2026-09-26",
+            "filed": "2026-11-03",
+            "accession": "0000320193-26-000026",
+            "frame": "CY2026",
+            "fact_value": 478834000000,
+            "payload_sha256": "318ec41504bbfc17c05a974991cb9c56e3f5958c11b8ad083a2f6085d324f45f",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "selection_policy": "period_end_year_latest_filing_concept_priority"
+          },
+          "extraction_method": "sec_xbrl_v3",
+          "review_status": "promoted"
+        },
+        {
+          "id": 1692,
+          "company_id": 14,
+          "raw_document_id": 26,
+          "metric_code": "revenue",
+          "reported_label": "Revenues",
+          "value": 215938000000,
+          "unit": "USD",
+          "fiscal_year": 2026,
+          "period_type": "annual",
+          "source_text": "XBRL us-gaap:Revenues",
+          "source_locator_json": {
+            "type": "xbrl_fact",
+            "namespace": "us-gaap",
+            "concept": "Revenues",
+            "unit": "USD",
+            "fiscal_year": 2026,
+            "reported_fy": 2026,
+            "form": "10-K",
+            "start": "2025-01-27",
+            "end": "2026-01-25",
+            "filed": "2026-02-25",
+            "accession": "0001045810-26-000021",
+            "frame": "CY2025",
+            "fact_value": 215938000000,
+            "payload_sha256": "c8d2deb79257bf637db44c1166c78aa5f344a138d9e9071ba49c532054ee6e6f",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+            "selection_policy": "period_end_year_latest_filing_concept_priority",
+            "reviewer_type": "agent_review_under_user_delegation",
+            "review_decision_id": "M05-FOUR-COMPANY-20261112",
+            "reviewed_basis": "Original consolidated statement/note row, exact inline cell, reporting period, USD/share scale and saved SEC snapshot agree. Reviewed under delegation.",
+            "reviewed_limitations": [
+              "Historical annual reported amount; not a valuation-date estimate or certification of complete disclosure."
+            ],
+            "review_reference_document_id": 24,
+            "review_reference_html_sha256": "e73d877b9beb873f8fd733e3eca68b5bacc3f3b0595db6627958f26e119b82aa"
+          },
+          "extraction_method": "sec_xbrl_v3",
+          "review_status": "promoted"
+        },
+        {
+          "id": 1782,
+          "company_id": 15,
+          "raw_document_id": 29,
+          "metric_code": "capex",
+          "reported_label": "Payments to Acquire Property, Plant, and Equipment",
+          "value": 69691000000,
+          "unit": "USD",
+          "fiscal_year": 2025,
+          "period_type": "annual",
+          "source_text": "XBRL us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "source_locator_json": {
+            "type": "xbrl_fact",
+            "namespace": "us-gaap",
+            "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "reported_fy": 2025,
+            "form": "10-K",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-01-29",
+            "accession": "0001628280-26-003942",
+            "frame": "CY2025",
+            "fact_value": 69691000000,
+            "payload_sha256": "bf3e14729040f61769bf8bd0961e990ee916030b8bae23265d5df37c2d87d808",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+            "selection_policy": "period_end_year_latest_filing_concept_priority",
+            "reviewer_type": "agent_review_under_user_delegation",
+            "review_decision_id": "M05-FOUR-COMPANY-20261112",
+            "reviewed_basis": "Original consolidated statement/note row, exact inline cell, reporting period, USD/share scale and saved SEC snapshot agree. Reviewed under delegation.",
+            "reviewed_limitations": [
+              "Historical annual reported amount; not a valuation-date estimate or certification of complete disclosure."
+            ],
+            "review_reference_document_id": 27,
+            "review_reference_html_sha256": "d1ac32b2a731fe3fcd07e91b24b5670028477fa8bdbdeb896c2559cba704c11d"
+          },
+          "extraction_method": "sec_xbrl_v3",
+          "review_status": "promoted"
+        },
+        {
+          "id": 1798,
+          "company_id": 15,
+          "raw_document_id": 29,
+          "metric_code": "revenue",
+          "reported_label": "Revenue from Contract with Customer, Excluding Assessed Tax",
+          "value": 200966000000,
+          "unit": "USD",
+          "fiscal_year": 2025,
+          "period_type": "annual",
+          "source_text": "XBRL us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "source_locator_json": {
+            "type": "xbrl_fact",
+            "namespace": "us-gaap",
+            "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "reported_fy": 2025,
+            "form": "10-K",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-01-29",
+            "accession": "0001628280-26-003942",
+            "frame": "CY2025",
+            "fact_value": 200966000000,
+            "payload_sha256": "bf3e14729040f61769bf8bd0961e990ee916030b8bae23265d5df37c2d87d808",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+            "selection_policy": "period_end_year_latest_filing_concept_priority",
+            "reviewer_type": "agent_review_under_user_delegation",
+            "review_decision_id": "M05-FOUR-COMPANY-20261112",
+            "reviewed_basis": "Original consolidated statement/note row, exact inline cell, reporting period, USD/share scale and saved SEC snapshot agree. Reviewed under delegation.",
+            "reviewed_limitations": [
+              "Historical annual reported amount; not a valuation-date estimate or certification of complete disclosure."
+            ],
+            "review_reference_document_id": 27,
+            "review_reference_html_sha256": "d1ac32b2a731fe3fcd07e91b24b5670028477fa8bdbdeb896c2559cba704c11d"
+          },
+          "extraction_method": "sec_xbrl_v3",
+          "review_status": "promoted"
+        },
+        {
+          "id": 1885,
+          "company_id": 16,
+          "raw_document_id": 32,
+          "metric_code": "capex",
+          "reported_label": "Payments to Acquire Property, Plant, and Equipment",
+          "value": 91447000000,
+          "unit": "USD",
+          "fiscal_year": 2025,
+          "period_type": "annual",
+          "source_text": "XBRL us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "source_locator_json": {
+            "type": "xbrl_fact",
+            "namespace": "us-gaap",
+            "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "reported_fy": 2025,
+            "form": "10-K",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-02-05",
+            "accession": "0001652044-26-000018",
+            "frame": "CY2025",
+            "fact_value": 91447000000,
+            "payload_sha256": "a2a32b65d22f488794d01a886600f19a0eafa50bc17c82aaacd90d5549ed2cc6",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+            "selection_policy": "period_end_year_latest_filing_concept_priority",
+            "reviewer_type": "agent_review_under_user_delegation",
+            "review_decision_id": "M05-FOUR-COMPANY-20261112",
+            "reviewed_basis": "Original consolidated statement/note row, exact inline cell, reporting period, USD/share scale and saved SEC snapshot agree. Reviewed under delegation.",
+            "reviewed_limitations": [
+              "Historical annual reported amount; not a valuation-date estimate or certification of complete disclosure."
+            ],
+            "review_reference_document_id": 30,
+            "review_reference_html_sha256": "cc684e02ec4e8edd2e25637a14348ca780633670631db86f58004ed7050444f3"
+          },
+          "extraction_method": "sec_xbrl_v3",
+          "review_status": "promoted"
+        },
+        {
+          "id": 1901,
+          "company_id": 16,
+          "raw_document_id": 32,
+          "metric_code": "revenue",
+          "reported_label": "Revenues",
+          "value": 402836000000,
+          "unit": "USD",
+          "fiscal_year": 2025,
+          "period_type": "annual",
+          "source_text": "XBRL us-gaap:Revenues",
+          "source_locator_json": {
+            "type": "xbrl_fact",
+            "namespace": "us-gaap",
+            "concept": "Revenues",
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "reported_fy": 2025,
+            "form": "10-K",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-02-05",
+            "accession": "0001652044-26-000018",
+            "frame": "CY2025",
+            "fact_value": 402836000000,
+            "payload_sha256": "a2a32b65d22f488794d01a886600f19a0eafa50bc17c82aaacd90d5549ed2cc6",
+            "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+            "selection_policy": "period_end_year_latest_filing_concept_priority",
+            "reviewer_type": "agent_review_under_user_delegation",
+            "review_decision_id": "M05-FOUR-COMPANY-20261112",
+            "reviewed_basis": "Original consolidated statement/note row, exact inline cell, reporting period, USD/share scale and saved SEC snapshot agree. Reviewed under delegation.",
+            "reviewed_limitations": [
+              "Historical annual reported amount; not a valuation-date estimate or certification of complete disclosure."
+            ],
+            "review_reference_document_id": 30,
+            "review_reference_html_sha256": "cc684e02ec4e8edd2e25637a14348ca780633670631db86f58004ed7050444f3"
+          },
+          "extraction_method": "sec_xbrl_v3",
+          "review_status": "promoted"
+        },
+        {
+          "id": 1940,
+          "company_id": 14,
+          "raw_document_id": 24,
+          "metric_code": "preferred_stock",
+          "reported_label": "Preferred stock outstanding",
+          "value": 0,
+          "unit": "USD",
+          "fiscal_year": 2026,
+          "period_type": "annual",
+          "source_text": "Preferred stock, $ 0.001 par value; 2 shares authorized; none issued — — Review scope: Historical filing scope and date only; not a current valuation input.",
+          "source_locator_json": {
+            "type": "xbrl_fact",
+            "namespace": "us-gaap",
+            "concept": "PreferredStockValueOutstanding",
+            "accession": "0001045810-26-000021",
+            "start": null,
+            "end": "2026-01-25",
+            "claim_type": "Fact",
+            "dimensions": [],
+            "original_cell_ids": [
+              "f-193"
+            ],
+            "reviewed_basis": "Preferred stock outstanding",
+            "reviewed_limitations": [
+              "Historical filing scope and date only; not a current valuation input."
+            ],
+            "formula": null,
+            "components": [
+              {
+                "document_id": 24,
+                "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+                "id": "f-193",
+                "concept": "us-gaap:PreferredStockValueOutstanding",
+                "context": {
+                  "start": null,
+                  "end": "2026-01-25",
+                  "dimensions": []
+                },
+                "value": 0,
+                "unit": "iso4217:USD",
+                "coefficient": 1,
+                "html_sha256": "e73d877b9beb873f8fd733e3eca68b5bacc3f3b0595db6627958f26e119b82aa"
+              }
+            ],
+            "reviewer_type": "agent_review_under_explicit_user_delegation",
+            "review_decision_id": "M05-FINANCIAL-COMPONENTS-20261112",
+            "reviewed_at": "2026-11-13T00:51:10.088626+00:00"
+          },
+          "extraction_method": "original_filing_review_v1",
+          "review_status": "promoted"
+        },
+        {
+          "id": 2014,
+          "company_id": 16,
+          "raw_document_id": 30,
+          "metric_code": "preferred_stock",
+          "reported_label": "Parent preferred stock outstanding",
+          "value": 0,
+          "unit": "USD",
+          "fiscal_year": 2025,
+          "period_type": "annual",
+          "source_text": "Preferred stock, $ 0.001 par value per share, 100 shares authorized; no shares issued and outstanding 0 0 Review scope: Historical filing scope and date only; not a current valuation input. Parent issued/outstanding preferred stock is explicitly zero. Does not set subsidiary preferred or noncontrolling interests to zero.",
+          "source_locator_json": {
+            "type": "xbrl_fact",
+            "namespace": "us-gaap",
+            "concept": "ConvertiblePreferredStockNonredeemableOrRedeemableIssuerOptionValue",
+            "accession": "0001652044-26-000018",
+            "start": null,
+            "end": "2025-12-31",
+            "claim_type": "Fact",
+            "dimensions": [],
+            "original_cell_ids": [
+              "f-151"
+            ],
+            "reviewed_basis": "Parent preferred stock outstanding",
+            "reviewed_limitations": [
+              "Historical filing scope and date only; not a current valuation input.",
+              "Parent issued/outstanding preferred stock is explicitly zero. Does not set subsidiary preferred or noncontrolling interests to zero."
+            ],
+            "formula": null,
+            "components": [
+              {
+                "document_id": 30,
+                "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+                "id": "f-151",
+                "concept": "us-gaap:ConvertiblePreferredStockNonredeemableOrRedeemableIssuerOptionValue",
+                "context": {
+                  "start": null,
+                  "end": "2025-12-31",
+                  "dimensions": []
+                },
+                "value": 0,
+                "unit": "iso4217:USD",
+                "coefficient": 1,
+                "html_sha256": "cc684e02ec4e8edd2e25637a14348ca780633670631db86f58004ed7050444f3"
+              }
+            ],
+            "reviewer_type": "agent_review_under_explicit_user_delegation",
+            "review_decision_id": "M05-FINANCIAL-COMPONENTS-20261112",
+            "reviewed_at": "2026-11-13T00:51:10.551849+00:00"
+          },
+          "extraction_method": "original_filing_review_v1",
+          "review_status": "promoted"
+        },
+        {
+          "id": 2048,
+          "company_id": 13,
+          "raw_document_id": 20,
+          "metric_code": "minority_interests",
+          "reported_label": "Noncontrolling claim in the explicitly wholly-owned consolidated group",
+          "value": 0,
+          "unit": "USD",
+          "fiscal_year": 2026,
+          "period_type": "annual",
+          "source_text": "Explicit wholly-owned consolidated subsidiaries imply no outside subsidiary equity ownership and a zero noncontrolling claim for this reported group => 0.0 USD. Original evidence: The consolidated financial statements include the accounts of Apple Inc. and its wholly owned subsidiaries.",
+          "source_locator_json": {
+            "type": "reviewed_source_calculation",
+            "claim_type": "Calculation",
+            "start": null,
+            "end": "2026-09-26",
+            "reviewed_basis": "Noncontrolling claim in the explicitly wholly-owned consolidated group",
+            "formula": "Explicit wholly-owned consolidated subsidiaries imply no outside subsidiary equity ownership and a zero noncontrolling claim for this reported group",
+            "reviewed_limitations": [
+              "Historical source and fiscal date only; saved valuation inputs are unchanged.",
+              "Source-derived zero from the explicit consolidation scope; not an inferred zero from an absent line item.",
+              "Nonconsolidated investments and subsequent ownership changes are separate. This does not set investment values to zero."
+            ],
+            "namespace": "",
+            "concept": "",
+            "components": [
+              {
+                "document_id": 20,
+                "document_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+                "document_content_hash": "ab05d2dae58a06167d84e547a18e35e5b1a321bbac9e3c87503b475f5634d112",
+                "document_html_sha256": "26f653329048525930ff2f4983ece2e2ec57a69b36b377dd1f0abcb61f331402",
+                "kind": "quote",
+                "exact_quote": "The consolidated financial statements include the accounts of Apple Inc. and its wholly owned subsidiaries.",
+                "quote_sha256": "a478587ca2266e84cc17b555c07f640d12ff571689731368efeb169f4373f907"
+              }
+            ],
+            "review_decision_id": "M05-FIVE-INPUTS-20261112",
+            "reviewer_type": "agent_review_under_explicit_user_delegation",
+            "reviewed_at": "2026-11-13T02:17:12.691551+00:00"
+          },
+          "extraction_method": "original_filing_review_v1",
+          "review_status": "promoted"
+        },
+        {
+          "id": 2051,
+          "company_id": 13,
+          "raw_document_id": 37,
+          "metric_code": "preferred_stock",
+          "reported_label": "Parent preferred-stock claim under the incorporated common-only charter",
+          "value": 0,
+          "unit": "USD",
+          "fiscal_year": 2026,
+          "period_type": "annual",
+          "source_text": "The incorporated charter authorizes only common stock; no parent preferred shares are authorized or can be outstanding under this charter, so the parent preferred claim is zero => 0.0 USD. Original evidence: This corporation is authorized to issue one class of shares designated “Common Stock,” par value $0.00001 per share. | Restated Articles of Incorporation of the Registrant filed on August 3, 2020.",
+          "source_locator_json": {
+            "type": "reviewed_source_calculation",
+            "claim_type": "Calculation",
+            "start": null,
+            "end": "2026-09-26",
+            "reviewed_basis": "Parent preferred-stock claim under the incorporated common-only charter",
+            "formula": "The incorporated charter authorizes only common stock; no parent preferred shares are authorized or can be outstanding under this charter, so the parent preferred claim is zero",
+            "reviewed_limitations": [
+              "Historical source and fiscal date only; saved valuation inputs are unchanged.",
+              "Source-derived zero from the charter incorporated by this specific annual report, not an assumed balance-sheet omission.",
+              "Historical parent-stock scope only; use the applicable charter and ownership scope for any later valuation date."
+            ],
+            "namespace": "",
+            "concept": "",
+            "components": [
+              {
+                "document_id": 37,
+                "document_url": "https://www.sec.gov/Archives/edgar/data/320193/000119312520213158/d49399dex31.htm",
+                "document_content_hash": "27adfda84a8a603ea9c36bbd687a3754f1bee0bca1d07f512287715ff9180ddf",
+                "document_html_sha256": "2957463edaf098e2296d3c44ecf91e69b7db90d41c4604c10ae04e29a3af34e1",
+                "kind": "quote",
+                "exact_quote": "This corporation is authorized to issue one class of shares designated “Common Stock,” par value $0.00001 per share.",
+                "quote_sha256": "84434ae50172aae2a209cf02c9442935fb6a2fbb3c16ae420fc07b200053212c"
+              },
+              {
+                "document_id": 20,
+                "document_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+                "document_content_hash": "ab05d2dae58a06167d84e547a18e35e5b1a321bbac9e3c87503b475f5634d112",
+                "document_html_sha256": "26f653329048525930ff2f4983ece2e2ec57a69b36b377dd1f0abcb61f331402",
+                "kind": "quote",
+                "exact_quote": "Restated Articles of Incorporation of the Registrant filed on August 3, 2020.",
+                "quote_sha256": "5a45eb57144acc936a75ccb4a3d319005d760e3a4f21370d65949962c0687a56",
+                "incorporated_exhibit_href": "https://www.sec.gov/Archives/edgar/data/320193/000119312520213158/d49399dex31.htm",
+                "incorporated_exhibit_document_id": 37
+              }
+            ],
+            "review_decision_id": "M05-FIVE-INPUTS-20261112",
+            "reviewer_type": "agent_review_under_explicit_user_delegation",
+            "reviewed_at": "2026-11-13T02:17:12.691706+00:00"
+          },
+          "extraction_method": "original_filing_review_v1",
+          "review_status": "promoted"
+        },
+        {
+          "id": 2063,
+          "company_id": 14,
+          "raw_document_id": 24,
+          "metric_code": "minority_interests",
+          "reported_label": "Noncontrolling claim in the explicitly wholly-owned consolidated group",
+          "value": 0,
+          "unit": "USD",
+          "fiscal_year": 2026,
+          "period_type": "annual",
+          "source_text": "Explicit wholly-owned consolidated subsidiaries imply no outside subsidiary equity ownership and a zero noncontrolling claim for this reported group => 0.0 USD. Original evidence: Our consolidated financial statements include the accounts of NVIDIA Corporation and our wholly-owned subsidiaries.",
+          "source_locator_json": {
+            "type": "reviewed_source_calculation",
+            "claim_type": "Calculation",
+            "start": null,
+            "end": "2026-01-25",
+            "reviewed_basis": "Noncontrolling claim in the explicitly wholly-owned consolidated group",
+            "formula": "Explicit wholly-owned consolidated subsidiaries imply no outside subsidiary equity ownership and a zero noncontrolling claim for this reported group",
+            "reviewed_limitations": [
+              "Historical source and fiscal date only; saved valuation inputs are unchanged.",
+              "Source-derived zero from the explicit consolidation scope; not an inferred zero from an absent line item.",
+              "Nonconsolidated investments and subsequent ownership changes are separate. This does not set investment values to zero."
+            ],
+            "namespace": "",
+            "concept": "",
+            "components": [
+              {
+                "document_id": 24,
+                "document_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+                "document_content_hash": "0a51742b03775ad5a85a54477dbbc512764eddf71c21bf071aa407b296ae67c6",
+                "document_html_sha256": "e73d877b9beb873f8fd733e3eca68b5bacc3f3b0595db6627958f26e119b82aa",
+                "kind": "quote",
+                "exact_quote": "Our consolidated financial statements include the accounts of NVIDIA Corporation and our wholly-owned subsidiaries.",
+                "quote_sha256": "7cac6d71a739d390f33f20cb96ee73424471b1be4fd78c1499949cbbd7dc475c"
+              }
+            ],
+            "review_decision_id": "M05-FIVE-INPUTS-20261112",
+            "reviewer_type": "agent_review_under_explicit_user_delegation",
+            "reviewed_at": "2026-11-13T02:17:12.961903+00:00"
+          },
+          "extraction_method": "original_filing_review_v1",
+          "review_status": "promoted"
+        },
+        {
+          "id": 2066,
+          "company_id": 14,
+          "raw_document_id": 24,
+          "metric_code": "capex",
+          "reported_label": "Cash capital purchases of property/equipment and intangible assets",
+          "value": 6042000000,
+          "unit": "USD",
+          "fiscal_year": 2026,
+          "period_type": "annual",
+          "source_text": "Purchases related to property and equipment and intangible assets ( 6,042 ) ( 3,236 ) ( 1,069 )",
+          "source_locator_json": {
+            "type": "xbrl_fact",
+            "claim_type": "Fact",
+            "start": "2025-01-27",
+            "end": "2026-01-25",
+            "reviewed_basis": "Cash capital purchases of property/equipment and intangible assets",
+            "formula": "(1 * 6042000000.0)",
+            "reviewed_limitations": [
+              "Historical source and fiscal date only; saved valuation inputs are unchanged.",
+              "Capital spending includes the intangible purchases in the original cash-flow line. This is not a PP&E-only split.",
+              "Separately reported business acquisitions, the Groq license transaction payment, noncash additions and financed-asset principal payments are excluded. Include any separate reinvestment only once.",
+              "This reported capital-spending scope is compatible with keeping separately reported acquisitions outside capex; no forecast treatment or current valuation is approved."
+            ],
+            "namespace": "us-gaap",
+            "concept": "PaymentsToAcquireProductiveAssets",
+            "components": [
+              {
+                "document_id": 24,
+                "document_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+                "document_content_hash": "0a51742b03775ad5a85a54477dbbc512764eddf71c21bf071aa407b296ae67c6",
+                "document_html_sha256": "e73d877b9beb873f8fd733e3eca68b5bacc3f3b0595db6627958f26e119b82aa",
+                "kind": "numeric",
+                "id": "f-356",
+                "name": "us-gaap:PaymentsToAcquireProductiveAssets",
+                "context": {
+                  "start": "2025-01-27",
+                  "end": "2026-01-25",
+                  "dimensions": []
+                },
+                "text": "6,042",
+                "scale": "6",
+                "sign": null,
+                "format": "ixt:num-dot-decimal",
+                "unit": "iso4217:USD",
+                "value": 6042000000,
+                "row": "Purchases related to property and equipment and intangible assets ( 6,042 ) ( 3,236 ) ( 1,069 )"
+              }
+            ],
+            "review_decision_id": "M05-FIVE-INPUTS-20261112",
+            "reviewer_type": "agent_review_under_explicit_user_delegation",
+            "reviewed_at": "2026-11-13T02:17:12.962045+00:00"
+          },
+          "extraction_method": "original_filing_review_v1",
+          "review_status": "promoted"
+        }
+      ],
+      "source_fact_revisions": [
+        {
+          "id": 1104,
+          "company_id": 13,
+          "raw_document_id": 21,
+          "financial_candidate_id": 1556,
+          "fact_key": "capex",
+          "value": 9041000000,
+          "unit": "USD",
+          "period_type": "annual",
+          "effective_at": "2026-09-26",
+          "observed_at": "2026-11-09T15:27:02.381605+00:00",
+          "superseded_at": null,
+          "revision_number": 1,
+          "claim_type": "Fact"
+        },
+        {
+          "id": 1123,
+          "company_id": 13,
+          "raw_document_id": 21,
+          "financial_candidate_id": 1575,
+          "fact_key": "revenue",
+          "value": 478834000000,
+          "unit": "USD",
+          "period_type": "annual",
+          "effective_at": "2026-09-26",
+          "observed_at": "2026-11-09T15:27:02.425426+00:00",
+          "superseded_at": null,
+          "revision_number": 1,
+          "claim_type": "Fact"
+        },
+        {
+          "id": 1185,
+          "company_id": 14,
+          "raw_document_id": 26,
+          "financial_candidate_id": 1692,
+          "fact_key": "revenue",
+          "value": 215938000000,
+          "unit": "USD",
+          "period_type": "annual",
+          "effective_at": "2026-01-25",
+          "observed_at": "2026-11-12T18:33:18.359579+00:00",
+          "superseded_at": null,
+          "revision_number": 1,
+          "claim_type": "Fact"
+        },
+        {
+          "id": 1230,
+          "company_id": 15,
+          "raw_document_id": 29,
+          "financial_candidate_id": 1782,
+          "fact_key": "capex",
+          "value": 69691000000,
+          "unit": "USD",
+          "period_type": "annual",
+          "effective_at": "2025-12-31",
+          "observed_at": "2026-11-12T18:33:18.691378+00:00",
+          "superseded_at": null,
+          "revision_number": 1,
+          "claim_type": "Fact"
+        },
+        {
+          "id": 1246,
+          "company_id": 15,
+          "raw_document_id": 29,
+          "financial_candidate_id": 1798,
+          "fact_key": "revenue",
+          "value": 200966000000,
+          "unit": "USD",
+          "period_type": "annual",
+          "effective_at": "2025-12-31",
+          "observed_at": "2026-11-12T18:33:18.725152+00:00",
+          "superseded_at": null,
+          "revision_number": 1,
+          "claim_type": "Fact"
+        },
+        {
+          "id": 1290,
+          "company_id": 16,
+          "raw_document_id": 32,
+          "financial_candidate_id": 1885,
+          "fact_key": "capex",
+          "value": 91447000000,
+          "unit": "USD",
+          "period_type": "annual",
+          "effective_at": "2025-12-31",
+          "observed_at": "2026-11-12T18:33:19.046026+00:00",
+          "superseded_at": null,
+          "revision_number": 1,
+          "claim_type": "Fact"
+        },
+        {
+          "id": 1304,
+          "company_id": 16,
+          "raw_document_id": 32,
+          "financial_candidate_id": 1901,
+          "fact_key": "revenue",
+          "value": 402836000000,
+          "unit": "USD",
+          "period_type": "annual",
+          "effective_at": "2025-12-31",
+          "observed_at": "2026-11-12T18:33:19.075749+00:00",
+          "superseded_at": null,
+          "revision_number": 1,
+          "claim_type": "Fact"
+        },
+        {
+          "id": 1366,
+          "company_id": 14,
+          "raw_document_id": 24,
+          "financial_candidate_id": 1940,
+          "fact_key": "preferred_stock",
+          "value": 0,
+          "unit": "USD",
+          "period_type": "annual",
+          "effective_at": "2026-01-25",
+          "observed_at": "2026-11-13T00:51:10.238219+00:00",
+          "superseded_at": null,
+          "revision_number": 1,
+          "claim_type": "Fact"
+        },
+        {
+          "id": 1450,
+          "company_id": 16,
+          "raw_document_id": 30,
+          "financial_candidate_id": 2014,
+          "fact_key": "preferred_stock",
+          "value": 0,
+          "unit": "USD",
+          "period_type": "annual",
+          "effective_at": "2025-12-31",
+          "observed_at": "2026-11-13T00:51:10.84116+00:00",
+          "superseded_at": null,
+          "revision_number": 1,
+          "claim_type": "Fact"
+        },
+        {
+          "id": 1472,
+          "company_id": 13,
+          "raw_document_id": 20,
+          "financial_candidate_id": 2048,
+          "fact_key": "minority_interests",
+          "value": 0,
+          "unit": "USD",
+          "period_type": "annual",
+          "effective_at": "2026-09-26",
+          "observed_at": "2026-11-13T02:17:12.904732+00:00",
+          "superseded_at": null,
+          "revision_number": 1,
+          "claim_type": "Calculation"
+        },
+        {
+          "id": 1473,
+          "company_id": 13,
+          "raw_document_id": 37,
+          "financial_candidate_id": 2051,
+          "fact_key": "preferred_stock",
+          "value": 0,
+          "unit": "USD",
+          "period_type": "annual",
+          "effective_at": "2026-09-26",
+          "observed_at": "2026-11-13T02:17:12.906795+00:00",
+          "superseded_at": null,
+          "revision_number": 1,
+          "claim_type": "Calculation"
+        },
+        {
+          "id": 1486,
+          "company_id": 14,
+          "raw_document_id": 24,
+          "financial_candidate_id": 2063,
+          "fact_key": "minority_interests",
+          "value": 0,
+          "unit": "USD",
+          "period_type": "annual",
+          "effective_at": "2026-01-25",
+          "observed_at": "2026-11-13T02:17:13.076158+00:00",
+          "superseded_at": null,
+          "revision_number": 1,
+          "claim_type": "Calculation"
+        },
+        {
+          "id": 1487,
+          "company_id": 14,
+          "raw_document_id": 24,
+          "financial_candidate_id": 2066,
+          "fact_key": "capex",
+          "value": 6042000000,
+          "unit": "USD",
+          "period_type": "annual",
+          "effective_at": "2026-01-25",
+          "observed_at": "2026-11-13T02:17:13.081345+00:00",
+          "superseded_at": null,
+          "revision_number": 1,
+          "claim_type": "Fact"
+        }
+      ]
+    },
+    "issuers": {
+      "AAPL": {
+        "company_id": 13,
+        "revenue_revision": 1123,
+        "original_annual_filing": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+        "companyfacts_sha256": "318ec41504bbfc17c05a974991cb9c56e3f5958c11b8ad083a2f6085d324f45f",
+        "observations": {
+          "revenue": {
+            "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "unit": "USD",
+            "start": "2025-09-28",
+            "end": "2026-09-26",
+            "val": 478834000000,
+            "accn": "0000320193-26-000026",
+            "fy": 2026,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "frame": "CY2026"
+          },
+          "operating_income": {
+            "concept": "OperatingIncomeLoss",
+            "unit": "USD",
+            "start": "2025-09-28",
+            "end": "2026-09-26",
+            "val": 158063000000,
+            "accn": "0000320193-26-000026",
+            "fy": 2026,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "frame": "CY2026"
+          },
+          "diluted_shares": {
+            "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+            "unit": "shares",
+            "start": "2025-09-28",
+            "end": "2026-09-26",
+            "val": 14720306000,
+            "accn": "0000320193-26-000026",
+            "fy": 2026,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "frame": "CY2026"
+          },
+          "cash": {
+            "concept": "CashAndCashEquivalentsAtCarryingValue",
+            "unit": "USD",
+            "end": "2026-09-26",
+            "val": 36305000000,
+            "accn": "0000320193-26-000026",
+            "fy": 2026,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "frame": "CY2026Q3I"
+          },
+          "prior_revenue": {
+            "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "unit": "USD",
+            "start": "2024-09-29",
+            "end": "2025-09-27",
+            "val": 416161000000,
+            "accn": "0000320193-26-000026",
+            "fy": 2026,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "frame": "CY2025"
+          }
+        },
+        "assumptions": {
+          "starting_invested_capital": 239417000000,
+          "projection_years_count": 10,
+          "revenue_growth_years_json": {
+            "1": 0.1,
+            "2": 0.09111111111111111,
+            "3": 0.08222222222222222,
+            "4": 0.07333333333333333,
+            "5": 0.06444444444444444,
+            "6": 0.05555555555555556,
+            "7": 0.046666666666666676,
+            "8": 0.03777777777777778,
+            "9": 0.028888888888888895,
+            "10": 0.020000000000000004
+          },
+          "current_operating_margin": 0.3300997840587761,
+          "target_operating_margin": 0.3300997840587761,
+          "tax_rate": 0.25,
+          "sales_to_capital_ratio": 2,
+          "wacc_start": 0.1,
+          "wacc_terminal": 0.1,
+          "terminal_growth_rate": 0.02,
+          "terminal_roic": 0.1,
+          "current_market_price": null,
+          "cash_flow_currency": "USD",
+          "discount_rate_currency": "USD",
+          "risk_free_rate": null,
+          "beta": null,
+          "equity_risk_premium": null,
+          "cost_of_equity": null,
+          "pre_tax_cost_of_debt": null,
+          "debt_to_capital": null,
+          "equity_to_capital": null,
+          "capex": null,
+          "depreciation": null,
+          "change_in_nwc": null
+        },
+        "financial_scenario": {
+          "valuation_date": "2026-11-12",
+          "scenario_as_of": "2026-11-12",
+          "inputs": [
+            {
+              "target_field": "debt",
+              "value": 81567000000,
+              "unit": "USD",
+              "basis": "Carry the reported financing subtotal forward. Freeze cash and financing on the same reported date. Exclude subsequent issuance, fees and repayments on both sides. Complete debt remains unverified.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm Apple reported notes, commercial paper and finance leases",
+              "period_end": "2026-09-26",
+              "evidence_date": "2026-11-03"
+            },
+            {
+              "target_field": "cash",
+              "value": 36305000000,
+              "unit": "USD",
+              "basis": "Carry reported cash and cash equivalents forward unchanged from the financing subtotal date. Exclude marketable securities.",
+              "provenance": "us-gaap:CashAndCashEquivalentsAtCarryingValue in https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+              "period_end": "2026-09-26",
+              "evidence_date": "2026-11-03"
+            },
+            {
+              "target_field": "diluted_shares",
+              "value": 14720306000,
+              "unit": "shares",
+              "basis": "Use consolidated annual weighted-average diluted shares as a proxy for common equivalents. Assume the same economic per-share entitlement across applicable common classes and no subsequent net share change.",
+              "provenance": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding in https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+              "period_end": "2026-09-26",
+              "evidence_date": "2026-11-03"
+            },
+            {
+              "target_field": "employee_options_value",
+              "value": 0,
+              "unit": "USD",
+              "basis": "Treat employee dilution solely through the chosen annual diluted-share denominator. Omit residual unreflected awards in this scenario. No separate award deduction.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm Annual diluted EPS denominator; scope choice by analyst.",
+              "period_end": "2026-09-26",
+              "evidence_date": "2026-11-03"
+            },
+            {
+              "target_field": "operating_leases",
+              "value": 0,
+              "unit": "USD",
+              "basis": "Leave operating rent in reported operating income. Do not capitalize a separate operating lease claim in this rent-expensed scenario. Finance lease coverage follows the stated debt subtotal.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm Analyst operating lease convention.",
+              "period_end": "2026-09-26",
+              "evidence_date": "2026-11-03"
+            },
+            {
+              "target_field": "cross_holdings",
+              "value": 0,
+              "unit": "USD",
+              "basis": "Exclude separately valued nonoperating investments from this operating-business scenario. The company may hold material investments.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm Analyst exclusion; no asserted zero balance.",
+              "period_end": "2026-09-26",
+              "evidence_date": "2026-11-03"
+            },
+            {
+              "target_field": "minority_interests",
+              "value": 0,
+              "unit": "USD",
+              "basis": "Carry no separate minority deduction under the historical wholly-owned scope; subsequent changes remain unverified.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+              "period_end": "2026-09-26",
+              "evidence_date": "2026-11-03"
+            },
+            {
+              "target_field": "preferred_stock",
+              "value": 0,
+              "unit": "USD",
+              "basis": "Assume no separate preferred stock claim under the selected scenario; monitor later issuances.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+              "period_end": "2026-09-26",
+              "evidence_date": "2026-11-03"
+            }
+          ]
+        },
+        "forecast_basis": "Start growth at the latest reported annual sales change, floored at zero and capped at 10%. Fade evenly to 2% in year ten. Hold reported annual EBIT margin fixed, apply a 25% scenario tax rate, USD 2 sales per USD 1 incremental investment, and starting invested capital equal to base sales / 2. Use a direct 10% USD discount rate and 10% terminal ROIC. These are conditional assumptions with no peer prior. No competing historical working-capital or D&A deduction is applied."
+      },
+      "NVDA": {
+        "company_id": 14,
+        "revenue_revision": 1185,
+        "original_annual_filing": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+        "companyfacts_sha256": "c8d2deb79257bf637db44c1166c78aa5f344a138d9e9071ba49c532054ee6e6f",
+        "observations": {
+          "revenue": {
+            "concept": "Revenues",
+            "unit": "USD",
+            "start": "2025-01-27",
+            "end": "2026-01-25",
+            "val": 215938000000,
+            "accn": "0001045810-26-000021",
+            "fy": 2026,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-02-25",
+            "frame": "CY2025"
+          },
+          "operating_income": {
+            "concept": "OperatingIncomeLoss",
+            "unit": "USD",
+            "start": "2025-01-27",
+            "end": "2026-01-25",
+            "val": 130387000000,
+            "accn": "0001045810-26-000021",
+            "fy": 2026,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-02-25",
+            "frame": "CY2025"
+          },
+          "diluted_shares": {
+            "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+            "unit": "shares",
+            "start": "2025-01-27",
+            "end": "2026-01-25",
+            "val": 24514000000,
+            "accn": "0001045810-26-000021",
+            "fy": 2026,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-02-25",
+            "frame": "CY2025"
+          },
+          "cash": {
+            "concept": "CashAndCashEquivalentsAtCarryingValue",
+            "unit": "USD",
+            "end": "2026-07-26",
+            "val": 22443000000,
+            "accn": "0001045810-26-000075",
+            "fy": 2027,
+            "fp": "Q2",
+            "form": "10-Q",
+            "filed": "2026-08-26",
+            "frame": "CY2026Q2I"
+          },
+          "prior_revenue": {
+            "concept": "Revenues",
+            "unit": "USD",
+            "start": "2024-01-29",
+            "end": "2025-01-26",
+            "val": 130497000000,
+            "accn": "0001045810-26-000021",
+            "fy": 2026,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-02-25",
+            "frame": "CY2024"
+          }
+        },
+        "assumptions": {
+          "starting_invested_capital": 107969000000,
+          "projection_years_count": 10,
+          "revenue_growth_years_json": {
+            "1": 0.1,
+            "2": 0.09111111111111111,
+            "3": 0.08222222222222222,
+            "4": 0.07333333333333333,
+            "5": 0.06444444444444444,
+            "6": 0.05555555555555556,
+            "7": 0.046666666666666676,
+            "8": 0.03777777777777778,
+            "9": 0.028888888888888895,
+            "10": 0.020000000000000004
+          },
+          "current_operating_margin": 0.6038168363141272,
+          "target_operating_margin": 0.6038168363141272,
+          "tax_rate": 0.25,
+          "sales_to_capital_ratio": 2,
+          "wacc_start": 0.1,
+          "wacc_terminal": 0.1,
+          "terminal_growth_rate": 0.02,
+          "terminal_roic": 0.1,
+          "current_market_price": null,
+          "cash_flow_currency": "USD",
+          "discount_rate_currency": "USD",
+          "risk_free_rate": null,
+          "beta": null,
+          "equity_risk_premium": null,
+          "cost_of_equity": null,
+          "pre_tax_cost_of_debt": null,
+          "debt_to_capital": null,
+          "equity_to_capital": null,
+          "capex": null,
+          "depreciation": null,
+          "change_in_nwc": null
+        },
+        "financial_scenario": {
+          "valuation_date": "2026-11-12",
+          "scenario_as_of": "2026-11-12",
+          "inputs": [
+            {
+              "target_field": "debt",
+              "value": 34352000000,
+              "unit": "USD",
+              "basis": "Carry the reported financing subtotal forward. Freeze cash and financing on the same reported date. Exclude subsequent issuance, fees and repayments on both sides. Complete debt remains unverified.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm NVIDIA notes plus deferred purchase consideration",
+              "period_end": "2026-07-26",
+              "evidence_date": "2026-08-26"
+            },
+            {
+              "target_field": "cash",
+              "value": 22443000000,
+              "unit": "USD",
+              "basis": "Carry reported cash and cash equivalents forward unchanged from the financing subtotal date. Exclude marketable securities.",
+              "provenance": "us-gaap:CashAndCashEquivalentsAtCarryingValue in https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+              "period_end": "2026-07-26",
+              "evidence_date": "2026-08-26"
+            },
+            {
+              "target_field": "diluted_shares",
+              "value": 24514000000,
+              "unit": "shares",
+              "basis": "Use consolidated annual weighted-average diluted shares as a proxy for common equivalents. Assume the same economic per-share entitlement across applicable common classes and no subsequent net share change.",
+              "provenance": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding in https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+              "period_end": "2026-01-25",
+              "evidence_date": "2026-02-25"
+            },
+            {
+              "target_field": "employee_options_value",
+              "value": 0,
+              "unit": "USD",
+              "basis": "Treat employee dilution solely through the chosen annual diluted-share denominator. Omit residual unreflected awards in this scenario. No separate award deduction.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm Annual diluted EPS denominator; scope choice by analyst.",
+              "period_end": "2026-01-25",
+              "evidence_date": "2026-02-25"
+            },
+            {
+              "target_field": "operating_leases",
+              "value": 0,
+              "unit": "USD",
+              "basis": "Leave operating rent in reported operating income. Do not capitalize a separate operating lease claim in this rent-expensed scenario. Finance lease coverage follows the stated debt subtotal.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm Analyst operating lease convention.",
+              "period_end": "2026-01-25",
+              "evidence_date": "2026-02-25"
+            },
+            {
+              "target_field": "cross_holdings",
+              "value": 0,
+              "unit": "USD",
+              "basis": "Exclude separately valued nonoperating investments from this operating-business scenario. The company may hold material investments.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm Analyst exclusion; no asserted zero balance.",
+              "period_end": "2026-01-25",
+              "evidence_date": "2026-02-25"
+            },
+            {
+              "target_field": "minority_interests",
+              "value": 0,
+              "unit": "USD",
+              "basis": "Carry no separate minority deduction under the historical wholly-owned scope; subsequent changes remain unverified.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+              "period_end": "2026-01-25",
+              "evidence_date": "2026-02-25"
+            },
+            {
+              "target_field": "preferred_stock",
+              "value": 0,
+              "unit": "USD",
+              "basis": "Assume no separate preferred stock claim under the selected scenario; monitor later issuances.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+              "period_end": "2026-01-25",
+              "evidence_date": "2026-02-25"
+            }
+          ]
+        },
+        "forecast_basis": "Start growth at the latest reported annual sales change, floored at zero and capped at 10%. Fade evenly to 2% in year ten. Hold reported annual EBIT margin fixed, apply a 25% scenario tax rate, USD 2 sales per USD 1 incremental investment, and starting invested capital equal to base sales / 2. Use a direct 10% USD discount rate and 10% terminal ROIC. These are conditional assumptions with no peer prior. No competing historical working-capital or D&A deduction is applied."
+      },
+      "META": {
+        "company_id": 15,
+        "revenue_revision": 1246,
+        "original_annual_filing": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+        "companyfacts_sha256": "bf3e14729040f61769bf8bd0961e990ee916030b8bae23265d5df37c2d87d808",
+        "observations": {
+          "revenue": {
+            "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "unit": "USD",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 200966000000,
+            "accn": "0001628280-26-003942",
+            "fy": 2025,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-01-29",
+            "frame": "CY2025"
+          },
+          "operating_income": {
+            "concept": "OperatingIncomeLoss",
+            "unit": "USD",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 83276000000,
+            "accn": "0001628280-26-003942",
+            "fy": 2025,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-01-29",
+            "frame": "CY2025"
+          },
+          "diluted_shares": {
+            "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+            "unit": "shares",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 2574000000,
+            "accn": "0001628280-26-003942",
+            "fy": 2025,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-01-29",
+            "frame": "CY2025"
+          },
+          "cash": {
+            "concept": "CashAndCashEquivalentsAtCarryingValue",
+            "unit": "USD",
+            "end": "2026-09-30",
+            "val": 11222000000,
+            "accn": "0001628280-26-066773",
+            "fy": 2026,
+            "fp": "Q3",
+            "form": "10-Q",
+            "filed": "2026-10-22",
+            "frame": "CY2026Q3I"
+          },
+          "prior_revenue": {
+            "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "unit": "USD",
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "val": 164501000000,
+            "accn": "0001628280-26-003942",
+            "fy": 2025,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-01-29",
+            "frame": "CY2024"
+          }
+        },
+        "assumptions": {
+          "starting_invested_capital": 100483000000,
+          "projection_years_count": 10,
+          "revenue_growth_years_json": {
+            "1": 0.1,
+            "2": 0.09111111111111111,
+            "3": 0.08222222222222222,
+            "4": 0.07333333333333333,
+            "5": 0.06444444444444444,
+            "6": 0.05555555555555556,
+            "7": 0.046666666666666676,
+            "8": 0.03777777777777778,
+            "9": 0.028888888888888895,
+            "10": 0.020000000000000004
+          },
+          "current_operating_margin": 0.41437855159579234,
+          "target_operating_margin": 0.41437855159579234,
+          "tax_rate": 0.25,
+          "sales_to_capital_ratio": 2,
+          "wacc_start": 0.1,
+          "wacc_terminal": 0.1,
+          "terminal_growth_rate": 0.02,
+          "terminal_roic": 0.1,
+          "current_market_price": null,
+          "cash_flow_currency": "USD",
+          "discount_rate_currency": "USD",
+          "risk_free_rate": null,
+          "beta": null,
+          "equity_risk_premium": null,
+          "cost_of_equity": null,
+          "pre_tax_cost_of_debt": null,
+          "debt_to_capital": null,
+          "equity_to_capital": null,
+          "capex": null,
+          "depreciation": null,
+          "change_in_nwc": null
+        },
+        "financial_scenario": {
+          "valuation_date": "2026-11-12",
+          "scenario_as_of": "2026-11-12",
+          "inputs": [
+            {
+              "target_field": "debt",
+              "value": 83669000000,
+              "unit": "USD",
+              "basis": "Carry the reported financing subtotal forward. Freeze cash and financing on the same reported date. Exclude subsequent issuance, fees and repayments on both sides. Complete debt remains unverified.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm Meta reported current and noncurrent notes",
+              "period_end": "2026-09-30",
+              "evidence_date": "2026-10-22"
+            },
+            {
+              "target_field": "cash",
+              "value": 11222000000,
+              "unit": "USD",
+              "basis": "Carry reported cash and cash equivalents forward unchanged from the financing subtotal date. Exclude marketable securities.",
+              "provenance": "us-gaap:CashAndCashEquivalentsAtCarryingValue in https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+              "period_end": "2026-09-30",
+              "evidence_date": "2026-10-22"
+            },
+            {
+              "target_field": "diluted_shares",
+              "value": 2574000000,
+              "unit": "shares",
+              "basis": "Use consolidated annual weighted-average diluted shares as a proxy for common equivalents. Assume the same economic per-share entitlement across applicable common classes and no subsequent net share change.",
+              "provenance": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding in https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+              "period_end": "2025-12-31",
+              "evidence_date": "2026-01-29"
+            },
+            {
+              "target_field": "employee_options_value",
+              "value": 0,
+              "unit": "USD",
+              "basis": "Treat employee dilution solely through the chosen annual diluted-share denominator. Omit residual unreflected awards in this scenario. No separate award deduction.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm Annual diluted EPS denominator; scope choice by analyst.",
+              "period_end": "2025-12-31",
+              "evidence_date": "2026-01-29"
+            },
+            {
+              "target_field": "operating_leases",
+              "value": 0,
+              "unit": "USD",
+              "basis": "Leave operating rent in reported operating income. Do not capitalize a separate operating lease claim in this rent-expensed scenario. Finance lease coverage follows the stated debt subtotal.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm Analyst operating lease convention.",
+              "period_end": "2025-12-31",
+              "evidence_date": "2026-01-29"
+            },
+            {
+              "target_field": "cross_holdings",
+              "value": 0,
+              "unit": "USD",
+              "basis": "Exclude separately valued nonoperating investments from this operating-business scenario. The company may hold material investments.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm Analyst exclusion; no asserted zero balance.",
+              "period_end": "2025-12-31",
+              "evidence_date": "2026-01-29"
+            },
+            {
+              "target_field": "minority_interests",
+              "value": 0,
+              "unit": "USD",
+              "basis": "Omit unquantified minority claims for this illustrative upper-bound bridge, subject to all other assumptions. Consolidation policy does not establish zero.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+              "period_end": "2025-12-31",
+              "evidence_date": "2026-01-29"
+            },
+            {
+              "target_field": "preferred_stock",
+              "value": 14375000000,
+              "unit": "USD",
+              "basis": "Use liquidation preference as a conditional proxy. 287.5 million depositary interests / 20 x USD 1,000, with no conversion or redemption assumed. Keep preferred conversion shares out of the common denominator.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526438017/d183592d8k.htm https://www.sec.gov/Archives/edgar/data/1326801/000119312526438017/d183592d8k.htm https://www.sec.gov/Archives/edgar/data/1326801/000119312526450754/d44678d424b5.htm",
+              "period_end": "2026-11-02",
+              "evidence_date": "2026-11-06"
+            }
+          ]
+        },
+        "forecast_basis": "Start growth at the latest reported annual sales change, floored at zero and capped at 10%. Fade evenly to 2% in year ten. Hold reported annual EBIT margin fixed, apply a 25% scenario tax rate, USD 2 sales per USD 1 incremental investment, and starting invested capital equal to base sales / 2. Use a direct 10% USD discount rate and 10% terminal ROIC. These are conditional assumptions with no peer prior. No competing historical working-capital or D&A deduction is applied."
+      },
+      "GOOGL": {
+        "company_id": 16,
+        "revenue_revision": 1304,
+        "original_annual_filing": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+        "companyfacts_sha256": "a2a32b65d22f488794d01a886600f19a0eafa50bc17c82aaacd90d5549ed2cc6",
+        "observations": {
+          "revenue": {
+            "concept": "Revenues",
+            "unit": "USD",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 402836000000,
+            "accn": "0001652044-26-000018",
+            "fy": 2025,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "frame": "CY2025"
+          },
+          "operating_income": {
+            "concept": "OperatingIncomeLoss",
+            "unit": "USD",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 129039000000,
+            "accn": "0001652044-26-000018",
+            "fy": 2025,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "frame": "CY2025"
+          },
+          "diluted_shares": {
+            "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+            "unit": "shares",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 12230000000,
+            "accn": "0001652044-26-000018",
+            "fy": 2025,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "frame": "CY2025"
+          },
+          "cash": {
+            "concept": "CashAndCashEquivalentsAtCarryingValue",
+            "unit": "USD",
+            "end": "2026-09-30",
+            "val": 56334000000,
+            "accn": "0001652044-26-000084",
+            "fy": 2026,
+            "fp": "Q3",
+            "form": "10-Q",
+            "filed": "2026-10-29",
+            "frame": "CY2026Q3I"
+          },
+          "prior_revenue": {
+            "concept": "Revenues",
+            "unit": "USD",
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "val": 350018000000,
+            "accn": "0001652044-26-000018",
+            "fy": 2025,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "frame": "CY2024"
+          }
+        },
+        "assumptions": {
+          "starting_invested_capital": 201418000000,
+          "projection_years_count": 10,
+          "revenue_growth_years_json": {
+            "1": 0.1,
+            "2": 0.09111111111111111,
+            "3": 0.08222222222222222,
+            "4": 0.07333333333333333,
+            "5": 0.06444444444444444,
+            "6": 0.05555555555555556,
+            "7": 0.046666666666666676,
+            "8": 0.03777777777777778,
+            "9": 0.028888888888888895,
+            "10": 0.020000000000000004
+          },
+          "current_operating_margin": 0.32032638592380025,
+          "target_operating_margin": 0.32032638592380025,
+          "tax_rate": 0.25,
+          "sales_to_capital_ratio": 2,
+          "wacc_start": 0.1,
+          "wacc_terminal": 0.1,
+          "terminal_growth_rate": 0.02,
+          "terminal_roic": 0.1,
+          "current_market_price": null,
+          "cash_flow_currency": "USD",
+          "discount_rate_currency": "USD",
+          "risk_free_rate": null,
+          "beta": null,
+          "equity_risk_premium": null,
+          "cost_of_equity": null,
+          "pre_tax_cost_of_debt": null,
+          "debt_to_capital": null,
+          "equity_to_capital": null,
+          "capex": null,
+          "depreciation": null,
+          "change_in_nwc": null
+        },
+        "financial_scenario": {
+          "valuation_date": "2026-11-12",
+          "scenario_as_of": "2026-11-12",
+          "inputs": [
+            {
+              "target_field": "debt",
+              "value": 129823000000,
+              "unit": "USD",
+              "basis": "Carry the reported financing subtotal forward. Freeze cash and financing on the same reported date. Exclude subsequent issuance, fees and repayments on both sides. Complete debt remains unverified.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm Alphabet reported notes, commercial paper and finance leases",
+              "period_end": "2026-09-30",
+              "evidence_date": "2026-10-29"
+            },
+            {
+              "target_field": "cash",
+              "value": 56334000000,
+              "unit": "USD",
+              "basis": "Carry reported cash and cash equivalents forward unchanged from the financing subtotal date. Exclude marketable securities.",
+              "provenance": "us-gaap:CashAndCashEquivalentsAtCarryingValue in https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+              "period_end": "2026-09-30",
+              "evidence_date": "2026-10-29"
+            },
+            {
+              "target_field": "diluted_shares",
+              "value": 12230000000,
+              "unit": "shares",
+              "basis": "Use consolidated annual weighted-average diluted shares as a proxy for common equivalents. Assume the same economic per-share entitlement across applicable common classes and no subsequent net share change.",
+              "provenance": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding in https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+              "period_end": "2025-12-31",
+              "evidence_date": "2026-02-05"
+            },
+            {
+              "target_field": "employee_options_value",
+              "value": 0,
+              "unit": "USD",
+              "basis": "Treat employee dilution solely through the chosen annual diluted-share denominator. Omit residual unreflected awards in this scenario. No separate award deduction.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm Annual diluted EPS denominator; scope choice by analyst.",
+              "period_end": "2025-12-31",
+              "evidence_date": "2026-02-05"
+            },
+            {
+              "target_field": "operating_leases",
+              "value": 0,
+              "unit": "USD",
+              "basis": "Leave operating rent in reported operating income. Do not capitalize a separate operating lease claim in this rent-expensed scenario. Finance lease coverage follows the stated debt subtotal.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm Analyst operating lease convention.",
+              "period_end": "2025-12-31",
+              "evidence_date": "2026-02-05"
+            },
+            {
+              "target_field": "cross_holdings",
+              "value": 0,
+              "unit": "USD",
+              "basis": "Exclude separately valued nonoperating investments from this operating-business scenario. The company may hold material investments.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm Analyst exclusion; no asserted zero balance.",
+              "period_end": "2025-12-31",
+              "evidence_date": "2026-02-05"
+            },
+            {
+              "target_field": "minority_interests",
+              "value": 6900000000,
+              "unit": "USD",
+              "basis": "Carry the September book noncontrolling balance forward as an explicit value proxy, inclusive of its redeemable subset.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm Reviewed carrying-value proxy in valuation-inputs-asof-20261112.",
+              "period_end": "2026-09-30",
+              "evidence_date": "2026-10-29"
+            },
+            {
+              "target_field": "preferred_stock",
+              "value": 19250000000,
+              "unit": "USD",
+              "basis": "Use USD 19.25 billion liquidation face as an explicit proxy. 385 million depositary interests / 20 x USD 1,000. The earlier FY2025 share denominator predates issuance.",
+              "provenance": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm Review key goog_preferred_face, valuation-inputs-asof-20261112.",
+              "period_end": "2026-09-30",
+              "evidence_date": "2026-10-29"
+            }
+          ]
+        },
+        "forecast_basis": "Start growth at the latest reported annual sales change, floored at zero and capped at 10%. Fade evenly to 2% in year ten. Hold reported annual EBIT margin fixed, apply a 25% scenario tax rate, USD 2 sales per USD 1 incremental investment, and starting invested capital equal to base sales / 2. Use a direct 10% USD discount rate and 10% terminal ROIC. These are conditional assumptions with no peer prior. No competing historical working-capital or D&A deduction is applied."
+      }
+    }
+  }
+}

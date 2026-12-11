@@ -4,6 +4,8 @@ import { CompanyResearchCards } from "@/components/company-research-cards";
 import { DataStateNotices, EmptyState, ErrorState, Panel } from "@/components/page";
 import type { Portfolio, PortfolioValuation } from "@/lib/api/portfolio";
 import { formatCurrency, formatDataLabel, formatNumber } from "@/lib/formatting";
+import { portfolioPriceDateLabel } from "@/lib/market-price-provenance";
+import {withResearchReturn} from "@/lib/research-return";
 import { serverFetchApiResponse } from "@/lib/server-api";
 import type { ReviewQueue } from "@/lib/api/review-queue";
 import { ResearchReviewQueue } from "@/components/review-queue";
@@ -35,13 +37,17 @@ export async function PortfolioOverview({ portfolio }: { portfolio: Portfolio })
         <caption className="sr-only">Holdings valued in {value.base_currency}; each price retains its own date and source.</caption>
         <thead><tr><th>Company</th><th className="numeric">Shares</th><th className="numeric">Price</th><th className="numeric">Value ({value.base_currency})</th><th className="numeric">Weight</th><th className="numeric">Unrealized change</th><th>Price evidence</th></tr></thead>
         <tbody>{value.holdings.map(holding => <tr key={holding.holding_id ?? `${holding.company_id}:${holding.ticker}:${holding.currency}`}>
-          <td>{holding.company_id ? <Link href={`/companies/${holding.company_id}`}>{holding.ticker}</Link> : <strong>{holding.ticker}</strong>}</td>
+          <td>{holding.company_id ? <Link href={withResearchReturn(`/companies/${holding.company_id}`, `/portfolio/${portfolio.id}`)}>{holding.ticker}</Link> : <strong>{holding.ticker}</strong>}</td>
           <td className="numeric">{formatNumber(holding.quantity, 6)}</td>
           <td className="numeric">{holding.market_price == null ? "Not available" : formatCurrency(holding.market_price, holding.currency)}</td>
           <td className="numeric">{money(holding.market_value_base)}</td>
           <td className="numeric">{holding.weight_percent == null ? "Not available" : `${formatNumber(holding.weight_percent, 1)}%`}</td>
           <td className="numeric">{money(holding.unrealized_pnl_base)}</td>
-          <td><span className="cell-primary">{holding.market_price_as_of || "No price"}{holding.market_price != null && holding.is_stale_price && <span className="badge badge-warn">Stale</span>}</span><span className="cell-secondary">{holding.market_price_provider ? formatDataLabel(holding.market_price_provider) : "No source"}{holding.market_price_id ? ` · #${holding.market_price_id}` : ""}</span></td>
+          <td>
+            <span className="cell-primary">{holding.market_price_as_of || "No price"}{holding.market_price != null && holding.is_stale_price && <span className="badge badge-warn">Stale</span>}</span>
+            {holding.market_price_as_of && <span className="cell-secondary">{portfolioPriceDateLabel(holding.market_price_date_basis)}</span>}
+            <span className="cell-secondary">{holding.market_price_provider ? formatDataLabel(holding.market_price_provider) : "No source"}{holding.market_price_id ? ` · #${holding.market_price_id}` : ""}</span>
+          </td>
         </tr>)}</tbody>
       </table></div>}
     </Panel>

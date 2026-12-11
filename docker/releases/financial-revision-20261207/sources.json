@@ -1,0 +1,20 @@
+{
+  "parent_image": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee",
+  "parent_source_manifest_sha256": "445fd98e9977777d52a4f9513351658ffa3c982e088d34d987d7f36a473d1bad",
+  "backend_source_manifest_sha256": "628716405d8a3fc1a664185d7cc289af8289d98af36f8954b78bee9d4817c807",
+  "candidate_tag": "market-intelligence-review-backend:20261207-financial-revision-628716405d8a",
+  "changes": {
+    "backend/app/api/routers/ingestion.py": {
+      "before": "2bb574f80e098c15c93518d4c963df8bd4147ff192adb10cf17d069e565ffd72",
+      "after": "20a60719033065037c7ba236cac8196595894bc07060c6d362f807362497b07c"
+    },
+    "backend/app/services/macro_ingestion.py": {
+      "before": "5b415608628e2f671137789d3c22d381ebee03be769251481cd3f6c6eb4358df",
+      "after": "45de447a2c2bcaf5fe5ae4220f1b3015a4bd691a4785c5b752aff7be418b47f3"
+    },
+    "backend/scripts/check_financial_refresh_acceptance.py": {
+      "before": "bd7be4d60d827cac6903436da7f126af67fc2244a098edab2ae0d74bd5c0b709",
+      "after": "c55f4d83d540763c14025e231dd895a12408b45ec34e18d4e5a6c668d022fd0b"
+    }
+  }
+}

@@ -5,6 +5,12 @@ import type { RawDocument } from "./documents.ts";
 import type { components } from "./generated/adapters.ts";
 
 type Schemas = components["schemas"];
+export type IdentityHistory = Schemas["IdentityHistoryResult"];
+export function getIdentityHistory(identifier: string, identifierType: IdentityHistory["identifier_type"], effectiveOn: string, knownOn: string, mic: string) {
+  const query = new URLSearchParams({ identifier, identifier_type: identifierType, effective_on: effectiveOn, known_on: knownOn });
+  if (mic.trim()) query.set("mic", mic.trim());
+  return fetchApi<IdentityHistory>(`/api/data-adapters/identity/history?${query}`);
+}
 export type SourceRequestByAction = {
   "sec-facts": Schemas["SecFactsAdapterRequest"];
   "india-filings": Schemas["IndiaFilingsRequest"];

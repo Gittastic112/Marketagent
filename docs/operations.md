@@ -20,8 +20,7 @@ installed_compose --profile '*' ps --all
 
 Use [normal runtime commands](#general-runtime-commands) to start the installed services.
 
-The daily brief scheduler belongs to the `automation` profile. Include `--profile automation` when checking its settings with `config --hash scheduler`. The optional source-refresh worker and pgAdmin can stay disabled.
-Their unused containers need not be retained. The optional pgAdmin image has a
+The Daily Brief and valuation source workers both run under the `automation` profile on this installation. Include `--profile automation` when checking their service definitions. pgAdmin is optional. The optional pgAdmin image has a
 registry-qualified digest so Docker can fetch that exact version when needed.
 Backend/frontend health checks use 30-second steady-state intervals and
 five-second startup intervals. An unhealthy transition can therefore take longer
@@ -35,7 +34,7 @@ the ordered absolute paths with the running database's Compose configuration lab
 before a dump or restore. Missing/mismatched configuration fails closed.
 For this installation the list must include the base file followed by the runtime
 override above. Verify images, volumes and writers without printing resolved secrets.
-The backup helper restores a new dump into a temporary database and checks its contents before marking it complete. The single retained recovery set covers the database immediately before the November 21 upgrade, at `w5w5w5w5w5w5`. The running app is at `x6x6x6x6x6x6`. Its installer matched all 110 original business-table fingerprints and the stored PDF before resuming application writes. For a future upgrade, compare the current live inventory again because quotes and processing records can change after startup. A populated legacy-version upgrade and off-device recovery still need independent proof. [When to make a backup](#when-to-make-a-backup) · [Recorded verification](current-state.md#dated-validation)
+The backup helper restores a new dump into a temporary database and checks its contents before marking it complete. The November 21 recovery set captures `w5w5w5w5w5w5`. The December 7 expansion recovery set captures the personal database at `x6x6x6x6x6x6`. Its isolated upgrade to `ad04jobcount` preserved 110 original business tables and one stored PDF. The expansion installer rechecks that inventory before changing the database. For a future upgrade, compare the current live inventory again because quotes and processing records can change after startup. All retained recovery sets postdate the four guarded historical migrations. Off-device recovery requires its own rehearsal. [Expansion installer](#install-the-research-expansion) · [Retained versions and upgrade verification](../data/reviews/populated-legacy-upgrade-20261210.json) · [When to make a backup](#when-to-make-a-backup)
 
 Ordinary updates should reuse this selected Compose project. Apply the
 [change-triggered backup policy](#when-to-make-a-backup), reusing a compatible
@@ -48,12 +47,33 @@ verified. A chain of stopped application stacks is not the backup strategy.
 Stop old writers and PostgreSQL before any replacement shares the same volume.
 Verify one selected container per service and backup-helper database selection.
 
+For a PostgreSQL operating-system update, compare the server, dump and restore
+binary hashes across the two images. Verify the same PostgreSQL version,
+cluster system identifier, data-directory mount and migration head after the
+switch. A replacement container gets a new ID. The cluster and original volume
+must match. Take the pre-switch table and original-asset fingerprints with
+writers quiesced, compare them before resuming writes, then open the saved
+portfolio and research records through the app. A mismatch requires diagnosis
+before enabling the workers. Use the [backup policy](#when-to-make-a-backup)
+to select a recovery point covering the latest saved work.
+
 If an exceptional investigation must retain an old container, renaming it does
 not change its Compose labels. Isolate that retained project from the replacement
 until the investigation is complete. The November 12
 [checkpoint](archive/checkpoints/2026/handoff-review-2026-11-12.md) and
 output/milestones/financial-completion-20261112/deployment-history retain the
 earlier rollout evidence; they do not require indefinite container retention.
+
+## Apply the December 10 search and portfolio update
+
+The personal installation runs the December 10 search and portfolio update. Run the release helper with `--check` to check the qualified images, service identities and readiness. On an installation using the qualified predecessor, `--apply` activates the frontend and backend using the private Compose settings in the project Terminal. [Release helper](../docker/releases/passage-search-20261210/activate.command) · [Installed verification](../data/reviews/passage-search-installed-20261210.json)
+
+~~~bash
+bash docker/releases/passage-search-20261210/activate.command --check
+bash docker/releases/passage-search-20261210/activate.command --apply
+~~~
+
+The helper supports `--rollback` to restore the qualified predecessor. The [handoff](HANDOFF.md#next-work) records the current installation.
 
 ## Update only the frontend
 
@@ -112,22 +132,22 @@ password into chat or commands. Never use `docker compose down -v`.
    characters (letters, digits, `_`, `-`). Preserve all other settings. Update any
    separately configured host DATABASE_URL privately. Leave pgAdmin disabled and
    PGADMIN_DEFAULT_PASSWORD unset unless that separate service is required.
-2. Use the current [installed-stack selection](#select-the-installed-local-stack). Record which services are running and validate their configuration. The stop command applies to the installed four-service setup. If the optional source worker or admin is running, stop it under its profile before rotating the credential.
+2. Use the current [installed-stack selection](#select-the-installed-local-stack). Record which services are running and validate their configuration. The stop command covers both installed workers. If pgAdmin is running, stop it under its own profile before rotating the credential.
 
    ~~~bash
    installed_compose --profile '*' ps --status running --services
    installed_compose --profile automation config --quiet
-   installed_compose --profile automation stop frontend backend scheduler
+   installed_compose --profile automation stop frontend backend scheduler source_scheduler
    docker exec -it market_intel_postgres psql -X -U marketintel -d marketintel
    ~~~
 
 3. At the database prompt, enter `\password marketintel`, then enter the new
    password twice at the hidden prompts. Use `\q` to exit. This changes the role;
    the PostgreSQL container's startup variable alone cannot do that for an existing volume.
-4. Recreate the previously running services with their current images and matching private setting. For the installed four-service setup, use the following commands.
+4. Recreate the previously running services with their current images and matching private setting. For the five-service installation verified December 6, use the following commands.
 
    ~~~bash
-   installed_compose --profile automation up -d --no-build --force-recreate postgres backend frontend scheduler
+   installed_compose --profile automation up -d --no-build --force-recreate postgres backend frontend scheduler source_scheduler
    installed_compose --profile '*' ps --all
    ~~~
 
@@ -148,11 +168,20 @@ Check the current override and actual service identities for each future rotatio
 
 ### Valuation source refresh
 
-With user approval, set `VALUATION_REFRESH_ENABLED=true` and
-`VALUATION_REFRESH_OWNER_ID` to the existing local user ID in ignored `.env`.
-Never print credential values. The fixed schedule is weekdays 07:00
-America/New_York; DST is handled automatically. The scope is active companies
-with exchange/local-symbol identities, not arbitrary test catalog rows.
+The installed combined financials and valuation release includes exact SEC document hashes, annual guidance ranges and saved conditional valuations. From the repository root in the private project Terminal, use the first command for a read-only preflight and the second to activate the verified images. The helper verifies the current installation, both rollback images, source manifests, owner, the four issuers and the next 15 minutes of scheduled work. It holds the worker lock while updating the API, frontend and both workers. The same database container and volume stay in use. To return to the preceding source-lineage release, run this helper with `--rollback`. [Combined release and installation record](../data/reviews/valuation-release-20261206.json) · [Preceding financial release](../data/reviews/financial-source-preflight-20261206.json)
+
+~~~bash
+bash output/milestones/valuation-scenarios-20261206/activate.command --check
+bash output/milestones/valuation-scenarios-20261206/activate.command --apply
+~~~
+
+After activation, verify the backend, frontend and both worker image IDs against the combined release record and check both readiness endpoints. Confirm that the PostgreSQL container ID still matches its preflight value. Run the packaged four-company exercise below and compare the four returned issuer records with `results` in the dated receipt. It uses the public filing bundle and a separate in-memory database. Monday's scheduled Processing Run has its own verification below. [Expected issuer results](../data/reviews/issuer-valuation-scenarios-20261206.json)
+
+~~~bash
+docker exec market_intel_backend python -B backend/scripts/verify_issuer_scenario_valuations.py
+~~~
+
+For another installation, select a build containing the worker, set `VALUATION_REFRESH_ENABLED=true` and `VALUATION_REFRESH_OWNER_ID` to an existing local user ID in the private configuration, then start the services below. The schedule is weekdays at 07:00 America/New_York, including daylight-saving changes. It covers active companies with exchange and local-symbol identities.
 
 ~~~bash
 installed_compose --profile automation up --no-build -d backend source_scheduler
@@ -166,6 +195,80 @@ checks every 30 seconds. **Refresh Stored Inputs** performs no provider fetch.
 Both paths preserve explicit edits and require review before model creation.
 Source refreshes do not approve financial candidates or recalculate saved models.
 
+The December 6 changes add an **SEC annual filings** step before **SEC annual facts**. The receipt records filings found, newly stored accessions, duplicates and previously missing texts recovered. A repeat may legitimately add zero filings. When a step fails, inspect its Processing Run and retry from the draft. The December 6 installation showed both workers running. Run 298 supplied the first weekday result on December 7. Data Health retains the four issuer outcomes, source links and duplicate counts.
+
+Expand **Potential outlook passages** in the annual filings step for matched sentences, filing dates and original links. The worker checks up to 4 MiB per filing, returns at most four passages per filing and 16 per company, and reports truncation. The range display recognizes explicit annual tax-rate and capex ranges. Inspect the filing date, units, original conditions and any interim revisions before using a range in a forecast. [Numerical range verification](../data/reviews/annual-guidance-ranges-20261206.json) · [Original-filing verification](../data/reviews/annual-outlook-verification-20261206.json)
+
+#### Queued source lookups
+
+The full-build source worker also serves queued OpenFIGI lookups once the durable-jobs migration and worker code are installed. In Research Lab, **Queued OpenFIGI lookups** shows when the worker last checked in, the job's processing run, attempts, and saved response. A worker can repeat the public read if it stops before saving the response. After that checkpoint, its successor uses the stored bytes. Jobs have separate three-attempt limits for fetching and finishing. The worker reports a stale check-in after 90 seconds. [Job API](adapters/README.md#market-identity-and-calendar)
+
+#### Install the research expansion
+
+The December 7 expansion is installed. Its guarded installer upgrades the personal database from `x6x6x6x6x6x6` to `ad04jobcount`. From the project Terminal, run the command below after the candidate, populated restore and current installation pass preflight. It uses the local Compose settings, checks the original cluster and volume, and quiesces the frontend, backend and both workers. It compares every original table and stored PDF inside the migration transaction before starting the new app. `--check` inspects without switching. If interrupted, rerun the same `--apply` command so the journal can resume from the database’s actual state. [Installer](../docker/releases/research-expansion-20261207/activate.command) · [Candidate verification](../docker/releases/research-expansion-20261207/README.md)
+
+~~~bash
+bash docker/releases/research-expansion-20261207/activate.command --apply
+~~~
+
+#### Install the financial revision update
+
+The December 7 backend update adds dated revision pairs to manual and scheduled FRED Processing Runs. It retains up to 100 pairs per child and reports the total and any truncation. Each pair identifies the incoming and retained value, the observation date, and whether the earlier value came from stored history or from the same response. The API exposes the evidence through the existing Processing Runs endpoint. The read-only checker below can diagnose earlier runs.
+
+The update is installed on the personal stack. For an installation still on its qualified predecessor, run the guarded update once from the project Terminal. It reuses the normal Compose configuration and replaces the backend and its two workers. The frontend, PostgreSQL and existing database volume stay in service. The guard checks the selected images, worker schedule, database, service identity and application readiness. Use `--check` for preflight and `--check-rollback` to inspect the recovery pins. [Installed proof](../data/reviews/financial-revision-installed-20261207.json) · [Qualified image and verification](../data/reviews/financial-revision-release-20261207.json) · [Guarded installer](../docker/releases/financial-revision-20261207/activate.command)
+
+~~~bash
+bash docker/releases/financial-revision-20261207/activate.command --apply
+~~~
+
+#### Install the NFCI review update
+
+The personal installation runs this release. To switch a matching installation from its qualified predecessor, run the guarded command from the project Terminal. It updates the backend, frontend and both workers against the existing database. Use `--check` to inspect the release and `--rollback` to restore the preceding image selection. [Installed verification](../data/reviews/nfci-review-installed-20261210.json) · [Installer](../docker/releases/nfci-review-20261210/activate.command)
+
+~~~bash
+bash docker/releases/nfci-review-20261210/activate.command --apply
+~~~
+
+After activation, Data Health shows the original collection outcome and the number of reviewed and pending revisions. The December 9–10 NFCI runs each show 92 reviewed and zero pending. A later conflicting value stays in the review queue. [Evidence by observation](../data/reviews/nfci-observation-review-20261210.json)
+
+#### Verify an unattended financial run
+
+The app’s source worker is configured for 07:00 New York on weekdays and needs the Mac and Docker to be running. The user removed both Codex schedules on December 8. To check a run manually, follow its original receipt to completion, diagnose failures and record any retry separately. Reproduce the example portfolio on the latest trading day with four supported closing prices. A morning receipt can contain the previous session’s close. Check for an existing capture before saving a newly supported date. [Scheduling decision](roadmaps/review-decisions.md#current-scope)
+
+The installed release includes the revision-aware checker. Substitute the desired New York date for subsequent read-only checks.
+
+~~~bash
+docker exec -e 'PGOPTIONS=-c default_transaction_read_only=on' market_intel_backend \
+  python -B backend/scripts/check_financial_refresh_acceptance.py \
+  --date 2026-12-07 --ticker AAPL --ticker NVDA --ticker META --ticker GOOGL
+~~~
+
+A check before the due time or during collection returns exit 2. Exit 0 means all expected source, draft and price outcomes verified. Exit 1 covers incomplete evidence, a provider failure, a nonscheduled date or a historical revision requiring review. A pure FRED revision hold returns `review_required` with the series, child ID and count. Compare the official vintages, preserve the earlier values and link the resulting evidence to the child. Monday’s reconciliation accounted for all 89 held differences. Exit 3 means the checker could not inspect the database or configuration. Inspect the linked child runs for each issuer and the two shared FRED series. A repeat may find only previously stored observations. A manual retry has its own receipt and retains the original scheduled outcome. Keep both IDs. [Official vintage comparison](../data/reviews/nfci-vintage-reconciliation-20261207.json)
+
+If Docker is offline, record the time and the checker’s inability to start. The scheduled result stays unknown until its database receipts can be inspected. At the next available check, run the command for each unresolved date before checking the current cycle. A same-day worker startup can still create that day’s due run. Keep the original monitoring observation and append a dated follow-up. [December 7 unavailable observation](../data/reviews/financial-refresh-observation-20261207.json) · [Later verified scheduled result](../data/reviews/financial-refresh-followup-20261207.json)
+
+For a FRED vintage review, compare each distinct stored/incoming pair with the official release available at each cutoff. A difference from the stored row may already have existed in the preceding release. In Research Lab, open **Source and document adapters** and select **FRED vintage observations** to capture the series, cutoff and observation window. Enter the returned document ID with the same request to replay it offline. Record the source document, processing runs and per-date findings in the review receipt. The original ingestion statuses describe what happened during collection. [Completed NFCI review](../data/reviews/nfci-observation-review-20261210.json)
+
+The report also shows whether SEC originals, CompanyFacts and owned drafts verified for each issuer. For CompanyFacts, `run_pinned_snapshot` means the checker matched the document ID, issuer and full original payload hash recorded by the child, including duplicate-only runs. Older receipts may show `legacy_issuer_evidence`, which only establishes that supporting issuer evidence existed by the time the run finished. A price or FRED problem retains its own outcome. For price results, check the market date, retrieval time, and available daily history. An Alpha Vantage trading date can precede retrieval by several days. Earlier quote records that only retained retrieval time cannot establish an original trading date.
+
+To check duplicate handling before a scheduled run, replay the retained public SEC responses from the repository root. The checker reads the installed database and runs the importer twice per issuer in temporary in-memory databases. It reports source hashes, selected periods and duplicate counts. The scheduled worker supplies the separate live provider and draft outcomes. [December 6 comparison](../data/reviews/financial-source-preflight-20261206.json)
+
+~~~bash
+docker exec -i market_intel_backend python - --as-of 2026-12-04 --ticker AAPL --ticker NVDA --ticker META --ticker GOOGL < backend/scripts/replay_financial_companyfacts.py
+~~~
+
+The optional `--as-of` switch selects the latest verified SEC original retrieved, ingested and stored before the following midnight in New York. The checker verifies the selected filing and period dates and writes only to a temporary scratch database. Omit the switch for a replay of the latest retained sources.
+
+For Friday’s four-company check, the December 4 cutoff applies to the retained filing and market records available in the installation at that time. Prices retrieved later can support a separately dated retrospective portfolio calculation. [Friday source inventory and replay](../data/reviews/financial-weekend-replay-20261206.json)
+
+To reproduce the example, use the [four closing-price rows from the original import](../data/reviews/example-portfolio-closes-20261204.csv). The USD amounts, market timestamps and source URLs match the price references in installed snapshot 25. From the repository root, `sha256sum -c data/reviews/local-research-inputs-20261206.sha256` verifies the original CSV and eight retained records spanning financials, valuations, portfolio reconciliation and the linked research decision. Preserve this dated set when the next run adds evidence. [Input checksums](../data/reviews/local-research-inputs-20261206.sha256)
+
+To prepare local extraction labels from existing reviewed decisions, run the following in the selected installation once the updated backend is present. The export uses verified native SEC observations, groups related filings, and reports unreviewed or unverifiable records separately. Store the output locally. [Command and effects](../backend/scripts/README.md)
+
+~~~bash
+installed_compose exec -T backend python backend/scripts/export_financial_review_labels.py --ticker AAPL --ticker NVDA --ticker META --ticker GOOGL > /tmp/marketagent-sec-review-labels.json
+~~~
+
 The worker must stay running for manual queued jobs even if weekday automation
 is disabled. A weekday startup after 07:00 runs that day's single due job; it does
 not backfill older dates. A stopped/interrupted job is marked failed on the next
@@ -173,13 +276,55 @@ worker cycle and requires explicit retry. Provider failures and manual India
 coverage appear in Data Health, not as fake success. Existing brief scheduling
 remains separate.
 
+### Activate and verify the example portfolio
+
+For the December 6 portfolio candidate, run the guarded installer from the project root in the local Terminal. Its preflight checks the selected images, original database, worker schedules and readiness. The release receipt distinguishes the staged candidate from the running installation. [Portfolio release](../data/reviews/portfolio-release-20261206.json)
+
+~~~bash
+bash output/milestones/portfolio-reconciliation-20261206/activate.command --check
+bash output/milestones/portfolio-reconciliation-20261206/activate.command --apply
+~~~
+
+On December 6, Compose recreated all four application containers and the backend became healthy. The frontend and two workers remained in Created state after the installation lock was released. Starting those three existing containers restored the UI and both workers. For a recurrence, verify the release image, Compose project/service identity and loopback bindings before starting any stopped role. Recheck the frontend, backend, worker processes and original database afterward. [Installed recovery record](../data/reviews/portfolio-release-20261206.json)
+
+To check the USD example after a capture, run the installed verifier with the portfolio owner’s ID. It checks ledger cash, quantities, prices, dated captures and calculated outputs, including the intermediate snapshots used for time-weighted returns.
+
+~~~bash
+docker exec -e 'PGOPTIONS=-c default_transaction_read_only=on' market_intel_backend \
+  python -B backend/scripts/check_example_portfolio_reconciliation.py \
+  --portfolio-id 2 --user-id YOUR_LOCAL_OWNER_ID --market-date 2026-12-07 --as-of-date 2026-12-10
+~~~
+
+### Verify the integrated local release
+
+The December 7 release updates the backend, frontend, two workers and the operating-system packages in PostgreSQL. The installed portfolio release supplies the fallback. From the project root, rebuild a missing operator package from its matching reviewed source revision. The existing staged package can run its checks directly after later source changes. The second command checks the staging files, both sets of installed image pins, local endpoints, original database volume and worker schedule. [Release and rollback identities](../data/reviews/integrated-contrast-release-20261207.json)
+
+~~~bash
+node docker/releases/integrated-local/stage.mjs
+bash output/milestones/integrated-local-contrast-20261207/activate.command --check
+~~~
+
+The candidate passed its browser and preservation checks. To activate the verified images, run the following command in the local project Terminal.
+
+~~~bash
+bash output/milestones/integrated-local-contrast-20261207/activate.command --apply
+~~~
+
+The guard pauses the application and workers, checks or creates a verified current recovery set and compares the original cluster, PostgreSQL binaries, tables and stored PDF contents before resuming writes. The completed maintenance journal preserves this comparison after new prices, research and job receipts arrive. An interrupted switch keeps a local maintenance journal. Follow the guard’s diagnostic and retry the same direction after resolving the cause. After the switch, the continuation runs the postcheck below. It verifies the installed images, current readiness, saved maintenance comparison and original cluster, then writes a receipt for the switch. The same guard accepts `--rollback` to reselect the preceding release. [Maintenance and recovery checks](../data/reviews/backend-integration-20261206.json)
+
+~~~bash
+node output/milestones/integrated-local-contrast-20261207/check-preservation.mjs --verify
+~~~
+
+If a managed session requires its configured transport to reach the published localhost ports, run `node docker/releases/integrated-local/verify-managed-loopback.mjs`. It compares each published readiness result with a direct read inside the installed container and uses the same locked preservation verifier. [Installed proof](../data/reviews/integrated-installed-preservation-20261207T072013Z-57757.json) · [Verifier release](../data/reviews/integrated-postcheck-release-20261207.json)
+
 ### General runtime commands
 
 These commands change the normal local runtime; use only within the requested
 workflow. A code review or diagnosis alone does not authorize deploying changes.
 
 ~~~bash
-installed_compose --profile automation up --no-build -d postgres backend frontend scheduler
+installed_compose --profile automation up --no-build -d postgres backend frontend scheduler source_scheduler
 installed_compose --profile '*' ps
 installed_compose logs --tail=100 backend frontend
 curl --fail http://localhost:8000/api/health
@@ -247,7 +392,7 @@ No automatic pruning is configured by these instructions.
 
 The [installed verification](current-state.md#dated-validation) records the last observed services. Docker can share image layers across tags. Inspect the current context before removing a container, image or volume.
 
-The [November 12 cleanup receipt](../data/reviews/docker-storage-cleanup-20261112.json) and [November 18 release record](https://github.com/Gittastic112/Marketagent/pull/21) preserve the earlier measured totals. Use the inspection commands above for a current measurement.
+The December 6 cleanup reduced image storage from 12.6 GB to 7.66 GB. During the next build, the December 7 cleanup reclaimed a further 2,186,969,069 image bytes across three measured removals. New builds between measurements brought the final image store to 7.49 GB. The installed services, database volumes, release and recovery images passed their checks. [December 6 and 7 cleanup](../data/reviews/docker-storage-cleanup-20261206.json) · [November 12 cleanup](../data/reviews/docker-storage-cleanup-20261112.json)
 
 ### Essential retention policy
 

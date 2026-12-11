@@ -27,7 +27,7 @@ AI is not the primary ingestion layer. Current ingestion and scoring should rema
 - **Market-Aware Filing Acquisition:** `GET /api/companies/{company_id}/filings/discover` reads source configuration/manual guidance without provider work. Explicit `POST` to that path checks for candidates and retains a Processing Run. The response distinguishes not-requested, complete and manual states, with a check timestamp after success. `POST /api/companies/{company_id}/filings/manual-link` stores reviewed manual filing links/text as traceable `RawDocument` records.
 - **Financial Candidate Extraction:** `POST /api/filings/{filing_id}/extract-financials` creates first-pass candidates from reviewed filing text with typed line/page/section locators. `POST /api/companies/{company_id}/extract-xbrl` creates SEC `companyfacts` candidates with concept, unit, fiscal period, filing, accession, and frame locators. Warning codes and confidence expose missing units, inferred fiscal years, and ambiguous source lines.
 - **PDF Filing Upload, Extraction, and Evidence Rendering:** Authenticated `POST /api/companies/{company_id}/filings/pdf` stores a validated original PDF, optional official source URL, extracted page text, and deterministic candidates. Files may be up to 40MB and 1,000 pages. Full scans stop at 500 pages; longer reports require explicit `page_ranges` covering at most 75 pages. `pdf_targeted_v8` preserves facing-page regions, fiscal-range end years and complete Indian number groups, and adds explicit statement totals, banking/cash-flow rows and bounded wrapped-label handling. Original row text and absolute highlight coordinates remain. Observed embedded ITFRupee header symbols retain font/position evidence and a review warning; unembedded fonts and bare letters do not establish currency. Explicit per-share currency and local share-count scales remain separate from monetary scales. Repeated Basic/Diluted labels under a share-denominator heading are share counts, not EPS; an explicit shares-in-thousands header remains separate from millions used for money. Earlier parser candidates are preserved for review rather than rewritten. Bank cash, deposits, interest, borrowing components, group/parent profit and cash-flow adjustments keep distinct meanings. Investment scope requires review; borrowing/lease rows are not automatically summed. EPS tokens with explicit rupee prefixes or uniquely matched embedded ITFRupee glyphs are supported with retained evidence. A repeated, geometrically separate right-margin navigation number can be excluded from cash-flow rows only after verifying year-column alignment; the original text and exclusion warning remain. Conflicting currencies, unverified glyphs and unexplained extra columns stay rejected. Existing v2/v3/v4 records are not rewritten. Locators preserve page/row/cell references and bounding boxes where available; certification accepts legacy and bounded regional locations. Processing limits remain enforced: select fewer pages when a batch exceeds them. `GET /api/raw-documents/{id}/asset` returns metadata only; authenticated `GET /api/raw-documents/{id}/asset/content` streams the original source. Authenticated `GET /api/raw-documents/{id}/asset/pages/{page}.png` renders a bounded stored page for exact evidence overlays; it is not a generic URL or arbitrary-PDF renderer.
-- **PDF Period Identity:** Local parser v7 retains original column/header context. Explicit quarterly/YTD and unresolved month durations cannot inherit annual scope from the upload category. Mixed headers without column mapping stay unknown; an end-date confirmation cannot establish annual duration. Legacy synthesized text-row FY labels need original duration evidence. Existing candidates are not rewritten.
+- **PDF Period Identity:** The current v8 parser retains the original column and header context. Explicit quarterly/YTD and unresolved month durations cannot inherit annual scope from the upload category. Mixed headers without column mapping stay unknown; an end-date confirmation cannot establish annual duration. Legacy synthesized text-row FY labels need original duration evidence. Existing candidates are not rewritten.
 - **Screener Workbook Extraction:** `POST /api/companies/{company_id}/fundamentals/screener` accepts `.xlsx` files up to 2MB. It retains original bytes once in DocumentAsset, hashes content, records processing and removes temporary parser files. Candidates retain sheet, row, column, cell and unit. An identical re-upload can restore a missing legacy asset only for the same company and matching recorded SHA-256, without re-extraction or candidate edits. Other duplicates remain rejected. Source pages expose an authenticated attachment download or an explicit missing-original notice; workbooks cannot use PDF page rendering or text-section parsing.
 - **Financial Candidate Review:** Review, reject, override, and promote endpoints exist. Units are mandatory. New overrides retain the original value/unit and each dated user edit; Undo/Accept/promotion preserve User Assumption classification. Unrecorded legacy originals remain unknown. Promotion writes legacy metrics and normalized snapshots with currency provenance and conflict guards.
 - Alpha Vantage checks the symbol returned by the provider before storing a quote or close. Massive corporate actions expose a historical venue only when the action supplies it. A current listing lookup cannot establish the venue on an earlier action date. Daily closes and quote updates have distinct stored identities.
@@ -63,15 +63,15 @@ AI is not the primary ingestion layer. Current ingestion and scoring should rema
 ### Price boundaries and explicit connectivity
 
 India discovery exposes a dated official issuer source only when the company's
-NSE symbol and ISIN match the fixed research scope. The source checklist supplies
+NSE symbol and ISIN match an entry in the dated identity catalog. The source checklist supplies
 report years and required notes; it neither downloads nor approves financial values.
 Upload the report or paste the exact excerpt with source date, page, currency,
 scale and consolidated/standalone basis, then use candidate review. Unknown or
 mismatched identities retain the generic manual-only path without a guessed link.
 
-The fixed scope and official identity sources live in
-[research-scope.json](../data/research-scope.json); this is a dated selection,
-not an automatically refreshed market-cap ranking. US/India history excludes the
+The September identity catalog supplies manual filing guidance for five NSE issuers. The November release covers four US issuers. [Historical identity catalog](../data/research-scope.json) · [Current release scope](limitations.md#confirmed-scope-and-input-checklist)
+
+US/India history excludes the
 current market-local date using America/New_York/Asia/Kolkata, bounded to 1-3650
 calendar days. Prior-date bars are provider data, not independently certified
 exchange closes. Current quote source timestamps/delay may remain unknown.
@@ -95,8 +95,7 @@ action; source-signature checks still block promotion against changed evidence.
 `POST /api/companies/{company_id}/valuation-source-refresh` queues an owned job
 and returns immediately. `GET` on that path returns schedule/latest-run status;
 `GET /api/valuation-source-refresh/{run_id}` returns only the caller's run.
-The local worker imports FRED DGS10/NFCI, supported SEC annual companyfacts and
-available prices. Companyfacts streams have a 32 MiB decoded-byte cap, no redirects,
+The financial worker installed December 6 also acquires up to six recent 10-K and 10-K/A filings per identified SEC issuer. It stores their filing text and accession, retries missing text and records duplicates and errors in Processing Runs. It imports FRED DGS10/NFCI, annual CompanyFacts and available prices. CompanyFacts streams have a 32 MiB decoded-byte cap, no redirects,
 20-second I/O timeout and an elapsed deadline checked between chunks. Invalid or
 wrong-issuer payloads fail before persistence. It then refreshes the owner's draft.
 Provider steps retain their
@@ -104,6 +103,7 @@ own Processing Runs and failures. A partial source failure does not hide the
 other results or change the date on an older price.
 
 The user-approved policy is the latest completed financial year, not TTM.
+Receivables, payables and inventory are year-end balances. Intangible amortization and stock compensation are annual expenses. The native SEC importer retains these as supporting evidence and preserves the original fact locator. Use them to review working capital, D&A and awards. Each total needs its own reconciliation. [Acquisition and provider evaluation](roadmaps/financial-automation.md)
 SEC v3 keeps debt components distinct and appends revised candidates. Derived
 amounts require matching annual source bases; unreviewed absolute values never
 fill gaps in a reviewed million-scale financial basis. DGS10 supplies a dated

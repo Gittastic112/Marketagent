@@ -80,3 +80,41 @@ test("financial review rejects stale evidence, preserves corrections and promote
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   await page.screenshot({path: test.info().outputPath("financial-review-recovery-mobile.png"), fullPage: true});
 });
+
+test("a dated financial scenario keeps the historical gap and leaves the company unchanged", async ({page}) => {
+  await signIn(page);
+  const ticker = `FS${Date.now().toString().slice(-7)}`;
+  const company = await createCompany(page, {ticker, local_symbol: ticker, name: "Mock Data dated scenario", currency: "USD"});
+  const companyApi = `/companies/${company.id}`;
+  const cutoff = "2026-11-12";
+  const historicalInputs = `${companyApi}/dated-inputs?valuation_date=${cutoff}`;
+  const before = await backendData(page, historicalInputs);
+  await page.goto(`${companyApi}/fundamentals?valuation_date=${cutoff}`);
+  // A streamed replacement can briefly contain a hidden copy outside main.
+  const panel = page.getByRole("main").locator("#financial-scenario");
+  await panel.locator("summary").click();
+  await panel.getByLabel("Period end for the amount").fill("2025-12-31");
+  await panel.getByLabel("Scenario knowledge date").fill("2026-11-20");
+  await panel.getByLabel("Date of scenario evidence or judgment").fill("2026-11-15");
+  await panel.getByLabel("Source and locator").fill("Mock Data analyst note, page 1");
+  await panel.getByLabel("Assumption and calculation").fill("Mock Data sum of two hypothetical debt balances.");
+  const amount = panel.getByLabel("Conditional amount in full USD");
+  await amount.fill("123.5");
+  const compare = panel.getByRole("button", {name: "Compare input"});
+  await compare.click();
+  const result = panel.getByRole("status");
+  await expect(result).toContainText("Historical evidence as of 2026-11-12");
+  await expect(result.locator("dd").first()).toContainText("Withheld");
+  await expect(result).toContainText("Assumption-based scenario as of 2026-11-20");
+  await expect(result.locator("dd").last()).toContainText("123.5 USD");
+  await expect(result).toContainText("Uses evidence dated after the historical cutoff.");
+
+  await amount.fill("0");
+  await expect(result).toHaveCount(0);
+  await compare.click();
+  await expect(result.locator("dd").last()).toContainText("0 USD");
+  await expect(result.locator("dd").first()).toContainText("Withheld");
+  expect(await backendData(page, historicalInputs)).toEqual(before);
+  expect(await backendData(page, `${companyApi}/financial-periods`)).toEqual([]);
+  expect(await backendData(page, `${companyApi}/valuation-drafts/current`)).toBeNull();
+});

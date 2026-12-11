@@ -20,9 +20,27 @@ class SourceAdapterCapability(SourceAdapterModel):
     warnings: list[str] = Field(default_factory=list)
 
 
+class SecFilingPeriod(SourceAdapterModel):
+    accession: str = Field(pattern=r"^[0-9]{10}-[0-9]{2}-[0-9]{6}$")
+    period_type: Literal["quarterly", "ytd", "transition", "instant"]
+    start: date | None = None
+    end: date
+    replay_document_id: int | None = Field(default=None, ge=1)
+
+    @model_validator(mode="after")
+    def exact_interval(self):
+        if self.period_type == "instant":
+            if self.start is not None:
+                raise ValueError("An instant has only an end date")
+        elif self.start is None or self.start > self.end:
+            raise ValueError("A duration needs an ordered start and end")
+        return self
+
+
 class SecFactsAdapterRequest(SourceAdapterModel):
     as_of: date | None = None
     max_years: int = Field(default=5, ge=1, le=10)
+    filing_period: SecFilingPeriod | None = None
 
 
 class IndiaFilingsRequest(SourceAdapterModel):
@@ -52,6 +70,7 @@ class FredVintageRequest(SourceAdapterModel):
     observation_end: date
     mode: Literal["as_of", "initial_release"] = "as_of"
     max_pages: int = Field(default=5, ge=1, le=10)
+    replay_document_id: int | None = Field(default=None, gt=0)
 
     @model_validator(mode="after")
     def ordered_dates(self):

@@ -17,7 +17,10 @@ from app.schemas.research_lab import (
     ResearchRunSummary,
     SimulationRequest,
 )
-from app.services.research_lab import service
+from app.schemas.research_presets import ResearchPresetRead, ResearchPresetReplayRequest, ResearchPresetSave
+from app.schemas.portfolio_history_runs import PortfolioHistoryRunRequest
+from app.services.research_lab.portfolio_history_runs import submit_history_run
+from app.services.research_lab import presets, service
 from app.services.research_lab.common import canonical_json
 from app.services.research_lab.errors import ResearchAdapterError
 from app.services.research_lab.reporting import render_html
@@ -32,7 +35,7 @@ def _public(exc: ResearchAdapterError) -> PublicApiError:
         code=exc.code,
         message=exc.message,
         processing_run_id=getattr(exc, "processing_run_id", None),
-        retryable=exc.code in {"RESEARCH_WORKER_BUSY", "RESEARCH_TIMEOUT"},
+        retryable=exc.code in {"RESEARCH_WORKER_BUSY", "RESEARCH_TIMEOUT", "RESEARCH_REPLAY_IN_PROGRESS", "PORTFOLIO_RESEARCH_IN_PROGRESS"},
     )
 
 
@@ -95,6 +98,18 @@ def peers(
     return _execute(db, user, "peers", payload)
 
 
+@router.post("/portfolio-history/{portfolio_id}/runs", response_model=ApiResponse[ResearchRunResult])
+def portfolio_history_run(portfolio_id: int, payload: PortfolioHistoryRunRequest,
+                          db: Session = Depends(get_db), user: dict = Depends(get_current_user)):
+    try:
+        result = submit_history_run(db, str(user["id"]), portfolio_id, payload)
+    except ResearchAdapterError as exc:
+        raise _public(exc) from exc
+    return ApiResponse(data=result, meta=ApiMeta(source=result.manifest.adapter,
+        status="partial" if result.result["outcome"] == "held" else "success",
+        last_updated=result.manifest.created_at, warnings=result.warnings, confidence="low"))
+
+
 @router.get("/runs", response_model=ApiResponse[list[ResearchRunSummary]])
 def runs(
     limit: int = Query(default=25, ge=1, le=100),
@@ -103,6 +118,37 @@ def runs(
     user: dict = Depends(get_current_user),
 ):
     return ApiResponse(data=service.history(db, str(user["id"]), limit, before_run_id))
+
+
+@router.post("/presets", response_model=ApiResponse[ResearchPresetRead])
+def save_preset(payload: ResearchPresetSave, db: Session = Depends(get_db), user: dict = Depends(get_current_user)):
+    try:
+        return ApiResponse(data=presets.save_preset(db, str(user["id"]), payload))
+    except ResearchAdapterError as exc:
+        raise _public(exc) from exc
+
+
+@router.get("/presets", response_model=ApiResponse[list[ResearchPresetRead]])
+def list_presets(
+    limit: int = Query(default=25, ge=1, le=100), before_id: int | None = Query(default=None, ge=1),
+    db: Session = Depends(get_db), user: dict = Depends(get_current_user),
+):
+    return ApiResponse(data=presets.list_presets(db, str(user["id"]), limit, before_id))
+
+
+@router.post("/presets/{preset_id}/replay", response_model=ApiResponse[ResearchRunResult])
+def replay_preset(
+    preset_id: int, payload: ResearchPresetReplayRequest,
+    db: Session = Depends(get_db), user: dict = Depends(get_current_user),
+):
+    try:
+        result = presets.replay_preset(db, str(user["id"]), preset_id, payload)
+    except ResearchAdapterError as exc:
+        raise _public(exc) from exc
+    return ApiResponse(data=result, meta=ApiMeta(
+        source=result.manifest.adapter, warnings=result.warnings,
+        last_updated=result.manifest.created_at, confidence="low",
+    ))
 
 
 @router.get("/runs/{run_id}", response_model=ApiResponse[ResearchRunResult])

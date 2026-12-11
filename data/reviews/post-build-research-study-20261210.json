@@ -1,0 +1,91 @@
+{
+  "study": "Five business days of personal research on the installed Marketagent app",
+  "as_of_new_york": "2026-12-10",
+  "time_zone": "America/New_York",
+  "study_definition": "docs/roadmaps/product-roadmap.md#after-the-full-product-is-built",
+  "expansion_verified_at_utc": "2026-12-08T02:42:14.060Z",
+  "status": "Awaiting the first documented personal research day",
+  "target_business_days": 5,
+  "confirmed_personal_research_days": [],
+  "coverage": "Across the five business days, record startup, source refresh, briefing, valuation and portfolio review. For each session, record the local date, the research question, what the researcher used, what they learned, and whether an interruption or missing run affected the work. Use the reported effects to prioritize fixes.",
+  "attribution": "The operator ran the December 10 activation command. The available records establish installation, automated collection and assisted checks. A personal research day requires evidence of the researcher's own use. Reading an existing item may leave no saved record.",
+  "assisted_research_session": {
+    "date": "2026-12-10",
+    "time_utc": "23:03 to 23:06",
+    "participant": "Codex, signed in to the installed app",
+    "question": "Which holding contributed most to the Sample portfolio decline since December 7, and what did the brief and Alphabet refresh establish?",
+    "startup": "Today opened with four companies, one alert and a $42,242.83 portfolio value.",
+    "brief": "Opening Daily Brief created brief 22 from stored evidence. It showed four stored events, older November Apple evidence, and a December 9 to 10 Apple price change of -3.08%. There was no prior reviewed brief or valuation or contradiction analysis. The session did not request an explicit refresh or mark the brief reviewed.",
+    "source_refresh": "Alphabet's valuation setup showed the failed SEC annual facts step in scheduled run 329. The later single-issuer run 345 found all 120 facts already stored.",
+    "valuation": "The Alphabet fundamentals checklist linked 8 of 13 FY2025 inputs and showed 56 pending candidates. The $21.136 billion PP&E depreciation figure does not establish total depreciation and amortization. The installed valuation page showed zero saved models. Its setup showed three existing annual filings and 29 required assumptions awaiting review. The session left the assumptions and model drafts as found.",
+    "portfolio": {
+      "basis": "Installed Performance & risk, hypothetical Sample holdings, December 7 to 10 frozen snapshots 26 and 27",
+      "period_return_percent_displayed": -2.87,
+      "price_movement_usd": -1249.56,
+      "price_movement_by_ticker_usd": {
+        "GOOGL": -634.06,
+        "NVDA": -323.30,
+        "AAPL": -268.55,
+        "META": -23.65
+      },
+      "position_change_usd": 0,
+      "fx_effect_usd": 0,
+      "external_cash_flow_usd": 0,
+      "rounded_residual_usd": 0,
+      "benchmark": "Unavailable"
+    },
+    "finding": "Alphabet accounted for 50.7% of the Sample decline. The Apple events in the brief offered no explanation for Alphabet's price change. The refresh issue delayed verification of annual facts. Its effect on Alphabet's market price is unknown.",
+    "receipts": [
+      "data/reviews/googl-companyfacts-followup-20261210.json",
+      "data/reviews/example-portfolio-after-close-20261210.json"
+    ]
+  },
+  "installed_record_check": {
+    "method": "Read-only aggregate counts from the installed database, using the expansion verification as the start and the database statement time as the end.",
+    "checked_at_utc": "2026-12-10T23:03:42Z",
+    "research_sessions_updated": 0,
+    "research_messages_created": 0,
+    "decision_logs_updated": 0,
+    "thesis_notes_updated": 0,
+    "daily_briefs_created": 1
+  },
+  "operations_observed": [
+    {
+      "date": "2026-12-07",
+      "actor": "Release verifier",
+      "observation": "The installed expansion passed its signed-in checks. The verifier reopened a stored Apple note and a dated Sample portfolio.",
+      "receipts": [
+        "data/reviews/research-expansion-installed-20261207.json",
+        "data/reviews/research-expansion-installed-browser-20261207.json"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "actor": "Automated monitor",
+      "observation": "The Docker engine was unavailable at the morning check. The installed portfolio could not be inspected then. Later inspection found no scheduled financial run for this date.",
+      "receipts": [
+        "data/reviews/example-portfolio-refresh-20261208.json",
+        "data/reviews/financial-refresh-followup-20261210.json"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "actor": "Scheduled worker",
+      "observation": "Run 314 began at 16:51 New York, 591 minutes after its scheduled time. All four issuers verified. The worker held 92 NFCI revisions for review. Its overall status was partial success.",
+      "receipts": [
+        "data/reviews/financial-refresh-followup-20261210.json",
+        "data/reviews/nfci-vintage-reconciliation-20261210.json"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "actor": "Scheduled worker, followed by separate operator and Codex actions",
+      "observation": "Run 329 verified three issuers. A later Alphabet extraction, run 345, succeeded with all 120 observations already present. The original failed child remains visible. Codex independently checked the installed search and the $42,242.83 saved and replayed values of the hypothetical portfolio.",
+      "receipts": [
+        "data/reviews/financial-refresh-followup-20261210.json",
+        "data/reviews/googl-companyfacts-followup-20261210.json",
+        "data/reviews/passage-search-installed-20261210.json"
+      ]
+    }
+  ]
+}

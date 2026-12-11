@@ -1,127 +1,61 @@
 # Product roadmap
 
-The first open milestone is M05, financial coverage for four selected companies. The November 20 release installed on November 21 added dated first-valuation confirmation and chart-to-thesis decisions. The [milestone board](completion-tracker.md#milestone-board) owns acceptance and [current state](../current-state.md#dated-validation) records release verification.
+**The user accepted the installed local research demo on December 7.** M01 through M10 are complete under the four-company scope. The installed workflow covers reviewed financials, assumption-based valuations, saved research and the USD example portfolio. [Acceptance decision](review-decisions.md#current-scope) · [Milestone board](completion-tracker.md#milestone-board)
+
+The release covers Apple, NVIDIA, Meta and Alphabet, the existing hypothetical USD portfolio, and labeled Sample research. The financial review uses the November 12, 2026 cutoff. The separately sourced Apple valuation is an Estimate. [Approved scope](../limitations.md#confirmed-scope-and-input-checklist)
+
+The user approved a second, assumption-based view on December 6. Close the company section by demonstrating what was knowable at the cutoff, what a named assumption changes and what the application still withholds for each issuer. Carry that distinction into saved valuations, portfolio coverage, research decisions and release checks. [Decision](review-decisions.md#review-authority) · [Financial automation, forecast design and provider choices](financial-automation.md)
 
 ## Planning rule
 
-Finish the connected review workflow before adding isolated engines or schema.
-Completion requires backend behavior, frontend states, source/ownership metadata,
-tests, and documentation to agree.
+Finish the work in each section before starting its successor. On December 6 the user directed valuation and the example portfolio to use the available dated evidence. The first unattended weekday run has its own operational check. A later correction reopens affected inputs and outputs through their review workflow. Within a row, finish its sources and decisions, backend and screen changes where needed, focused tests, normal user workflow and documentation together. Use the existing checklist IDs. Keep a dated record of the inputs, source or build version, checks performed and result. Link that evidence from the tracker, update the limitations for that section, then move the handoff to the next row.
 
-The user also requested essential-only storage. Apply the
-[retention policy](../operations.md#essential-retention-policy): no routine database
-dumps for documentation/UI work, no permanent rollback stacks, and explicit roles
-for the small amount of recovery material retained. Do not confuse deleting build
-waste with permission to destroy unique source evidence or live records.
-
-Preserve the November 9 four-company research scope. The removed historical
-universe must not be restored automatically. Further issuer intake needs an
-explicit company/source scope. The October 17 research/demo revision defers
-host/off-device work and excludes genuine portfolio validation from v1.
-
-The [workstream design](../workstreams/plan.md) retains detailed technical slices.
-Its ownership rules apply to an explicitly assigned parallel batch; the plan
-does not dispatch agents or replace current status.
+If the original evidence is unavailable, record exactly what is missing, what result the app withholds and what would unblock it. Keep that section active until the evidence arrives or the user explicitly changes its scope. Carry valid earlier verification forward. Reopen a closed section only when a correction, regression or changed requirement invalidates its evidence. [Decision authority](review-decisions.md#review-authority) · [Validation environments](../execution-runbook.md#choose-the-right-environment)
 
 ## Immediate delivery order
 
-| Order | Deliverable | Evidence required |
+| Order | What to finish in this section | Evidence required to advance |
 |---|---|---|
-| M05 | Complete the remaining annual inputs for the four scoped companies. Start with the missing component of each issuer's debt, working capital or equity claim. | Match each original disclosure to its period, currency, accounting and share scope. [Selected-company ledger](../limitations.md#selected-company-review-follow-up) |
-| M06 | Validate first-model proposals against complete issuer evidence. Annual revenue and net-income revisions can supply the draft. | First preview and confirmation preserve source identity, period and currency. Extend mapping only for a complete economic quantity. [Workspace plan](research-workspace-plan.md#delivery-sequence) |
-| M07 and M08 | Exercise a pinned price, an original filing and the selected assumption in actual research. A proposed change can refer to a saved valuation version. | The USD example reconciles on its two stored dates. Actual portfolio coverage depends on dated prices, currency conversions and benchmark inputs. |
-| M09 and M10 | Exercise the changed workflows on desktop and mobile, verify recovery within scope and record five actual business days of research use. | Keep technical results, user-reported use and final acceptance separately recorded. |
+| **1. M05 · Company financials** | Completed the four issuer dispositions under the approved scenario scope. Retain the holds on unreconciled financing, working capital, equity claims and ineligible benchmark versions. The installed worker is enabled for the four issuers. M06 uses the checked evidence now. | M05-03 and M05-05 have source and scenario evidence. Scheduled run 298 supplied the four issuer results, owned drafts, duplicate counts and the shared NFCI revision exceptions. [Weekday receipt](../../data/reviews/financial-refresh-followup-20261207.json) · [Issuer and benchmark checks](../../data/reviews/financial-scenario-verification-20261206.json) · [Operational gate](completion-tracker.md#m05-reviewed-financial-coverage) |
+| **2. M06 · Valuation** | Saved and reopened conditional valuations for each issuer. The strict views recorded the missing inputs. Peer and workbook comparisons respect the valuation date. The example assumptions and their effects on value are published. | Independent calculations checked all four equity bridges, 40 forecast years and 100 sensitivity cells. Signed-in browser checks followed each issuer from its original revenue revision to a saved model and exact export. PostgreSQL checks covered duplicate and competing saves. The installed release reproduced all four issuer results. [Four-company exercise](../reference/valuation.md#november-12-four-company-valuation-exercise) · [M06 checklist](completion-tracker.md#m06-consistent-valuation-and-sensitivity) |
+| **3. M07 · Example portfolio** | Completed the USD example. The installed app imported the December 4 closes, saved all four holdings and cash in snapshot 25, and preserved both November captures. The return is price-only. The account has no configured benchmark or eligible ordinary DCF gap. | Saved and independently replayed NAV agreed at $43,299.109879. All 787 installed checks passed, including attribution and eligible daily risk intervals. [Installed reconciliation](../../data/reviews/example-portfolio-reconciliation-20261206.json) · [M07 checklist](completion-tracker.md#m07-correct-portfolio-history-and-performance) |
+| **4. M08 · Daily research** | Qualified the connected workflow on the isolated production candidate. A filtered Today or holding leads to the exact source, chart point and Sample thesis, then returns to the original view. A matched later success clears its queue action and retains the failed receipt. | The retained-assumption decision reopened with its source. A later debt proposal created exactly one valuation version after confirmation. Earlier decisions, model exports and portfolio snapshots were preserved. [Signed-in journey](../../data/reviews/connected-research-ui-20261206.json) · [M08 checklist](completion-tracker.md#m08-connected-daily-research-and-review) |
+| **5. M09 · Integrated interface and reliability** | Completed desktop, mobile and failure recovery qualification on the frozen candidate. The December 6 suite passed 115 distinct workflows. The December 7 dropdown correction passed all 65 affected workflows and 360 visual checks. The backend checks cover an interrupted worker, a provider timeout and an explicit retry. | All 52 routes met the per-view time limit at both widths on the rebuilt image. The source, contract, performance and image receipts identify the exact inputs and test conditions. [Browser matrix](../../data/reviews/production-browser-matrix-20261206.json) · [Measured performance](../../data/reviews/integrated-source-performance-20261206.json) · [M09 checklist](completion-tracker.md#m09-complete-browser-workflows-and-responsiveness) · [Execution runbook](../execution-runbook.md) |
+| **6. M10 · Local release acceptance** | Freeze the reviewed inputs and source revision. Verify the candidate’s local install, authentication, loopback bindings, selected workers and data preservation. Verify startup, restart, provider failure and retry on the release candidate. Inspect local resource use, disk growth and sanitized failure records. | The user accepted the workflow on December 7. The installed checks and populated expansion upgrade passed. Host protection, off-device recovery and older guarded migrations retain their separate prerequisites. [M10 checklist](completion-tracker.md#m10-accepted-local-researchdemo-release) · [Recovery policy](../operations.md#essential-retention-policy) |
 
-The [Knull-led round](../workstreams/README.md#release-completion-round) returned its nine reviews. The [local handoff](../HANDOFF.md#next-work) tracks which source checks and workflow changes have passed and what remains.
+### First section in practice
 
-The [adapter worklist](ui-adapter-worklist.md#implementation-backlog-from-the-zip) names the remaining work in each of the 16 packages. For example, allocation and simulation already accept supplied returns. Connecting an owned portfolio requires aligned histories, cash flows, distributions and FX.
+1. Use Apple, NVIDIA, Meta, then Alphabet as the working order. For each issuer, open its existing ledger row, reviewed annual periods and original-source locators. Review every open field together. Prior dispositions and source-linked fields retain their evidence.
+2. For financing, reconcile the opening amount, movements and closing balance including relevant leases. For working capital, isolate operating items. For employee claims, reconcile awards with dilution and share rights. Meta also needs noncontrolling and preferred claims. Alphabet also needs annual depreciation and amortization. Apply the cutoff to every source and keep carrying-value estimates labeled.
+3. Verify each required benchmark version once. Record its file hash and evidence that the exact version was public by the cutoff. Reuse that record for other companies using the same version. Source and review the industry weights separately for each issuer.
+4. Exercise the approved scope on each issuer. Give M06 the eligible financial revisions and units, exact holds, conditional assumptions and their source locators. Withhold a benchmark from the historical view if its exact publication is unknown. Any scenario using an industry prior needs an explicit weight, version and rationale or must continue without that prior. Reproduce at least one comparison from original evidence for each company and verify a complete and a withheld path through the normal interface. The ledger tracks the original 20 company/input combinations separately. [Financial ledger](../limitations.md#selected-company-review-follow-up) · [Four-company verification](../../data/reviews/financial-scenario-verification-20261206.json)
 
 ### Review repair sequence
 
-The November 15 review produced 39 primary findings. The [intake register](../../data/reviews/code-review-intake-20261115.json) identifies each finding and its required check. The [repair ledger](../limitations.md#returned-code-review) records the published outcomes for R0 through R8, overlapping decisions and the remaining legacy-conversion limits.
-
-## Boundaries to preserve while delivering
-
-### Frontend and backend truth
-
-Preserve explicit missing/zero, loading, empty, unavailable, stale, partial,
-unconfigured, and Mock Data states. Verify representative desktop/mobile behavior,
-authenticated server/browser access, and provenance through saved-input,
-retry, and stale-write workflows. A build or source-string test alone is not
-browser evidence. New methodology defaults must be reviewed/versioned or remain
-explicit user assumptions.
-
-### Financial and source coverage
-
-Review the selected companies' financials and complete supported valuation
-bridges before expanding coverage. Retained AAPL/APSEZ reference certification
-and removed-universe receipts remain historical, not current database inventory.
-
-The next issuer/layout requires official sources, hashes, periods, units,
-security/share scope, reconciliation, and explicit promotion. Minority interests,
-cross-holdings, leases, currency, and dilution must stay visible.
-NSE MCP already supports scoped quotes, history and corporate actions. Expanding India coverage requires a permitted endpoint, documented freshness and limits, bounded requests, Processing Runs and independent checks for the new use case. Other exchanges and unsupported disclosures retain manual intake.
-
-### Daily evidence-to-decision loop
-
-Connect dashboard changes to exact sources, thesis review, valuation relevance,
-and portfolio exposure. Stored-public coverage counts, private research intake,
-search, reversible archiving, comparison receipts, and deterministic scheduling
-are implemented.
-
-Next acceptance depends on repeatable use and interpretation quality. Coverage
-must disclose its window, caps, exclusions, failures, and review state. Exact
-quotes or differing directions do not prove economic contradiction. No claim of
-comprehensive overnight news coverage or automatic numerical forecast edits.
-
-### Portfolio attribution and research context
-
-Preserve dated activity replay, FX, TWR/MWR, price/flow/position attribution,
-benchmark comparison, risk alignment, and residual diagnostics.
-Stale/missing prices and provisional histories must prevent false precision.
-DCF gaps are Estimates, not annualized forecasts or trading instructions.
-
-The existing example workflow can be checked against its stated inputs.
-Genuine activity and multi-currency proof require a later scope with real
-records. CSV preview/apply must retain exact hashes, ownership, source metadata,
-duplicate handling, atomic writes, and Processing Runs.
-
-### Provider health and market regime
-
-Keep configuration, attempts, failures, freshness, source coverage, formula,
-drivers, and confidence observable. Persisted FRED NFCI provides one
-exact-record-linked macro calculation; unsupported options/liquidity/volume/
-breadth feeds remain manual. A successful connection is not complete source coverage.
-
-### Source-backed AI research
-
-Retain exact citations, provenance, bounded output contracts, explicit disclosure,
-and current owner/provider/action consent. Permission history and each output's
-permitting decision are persisted. Revocation blocks future sends but cannot
-recall data already transmitted.
-
-Broaden evaluation using independently reviewed sources and known failure cases.
-Numeric/period/instruction cues are review aids, not semantic truth.
-Interpretation approval must not silently change financial facts or assumptions.
-The [AI boundary](../limitations.md#ai-boundary) owns the exact limitations.
+The November code review is a dated input to the sections above. Its 39 findings, implemented repairs and residual limits remain traceable. Use the affected section’s acceptance test if a repair changes. [Repair ledger](../limitations.md#returned-code-review) · [Intake register](../../data/reviews/code-review-intake-20261115.json)
 
 ## Source and expansion prerequisites
 
-| Work | Entry requirement |
-|---|---|
-| Financial/model review | Supported missing disclosures and explicit assumptions within the selected scope |
-| Additional issuer/layout | Selected company, dated official reports, reproducible reference checks |
-| Additional India coverage | The installed NSE MCP adapter has a verified dividend observation. Verify the specific permitted endpoint, listing, session and access terms before expanding price or filing coverage. |
-| Peer comparison expansion | Permitted peer data with currency, accounting, and period definitions before normalization/scoring |
-| Operating acceptance | Actual research use, failure/retry observations, and final acceptance |
+**All seven sections below are installed on the personal app.** The build paused at the verified upgrade milestone on December 7. [Installation](../../data/reviews/research-expansion-installed-20261207.json) · [Installed workflow checks](../../data/reviews/research-expansion-installed-domains-20261207.json) A missing entitlement, private record or source remains an explicit dependency for its affected claim. The [16-package worklist](ui-adapter-worklist.md#implementation-backlog-from-the-zip) retains the individual acceptance cases. The [workspace specification](research-workspace-plan.md#delivery-sequence) retains the screen and workflow designs.
 
-The delivered financial review planner, explicit-input macro calculations, and
-bounded AI claim-review cues support these steps. They do not close their evidence
-requirements. Keep cumulative acceptance in the existing gate order while following
-the implementation packages above. Do not expand scope to fill an empty screen.
+| Order | Section | Finish line for the selected scope |
+|---|---|---|
+| 1 | Security identities and trading calendars (MA-15), verified | Reconciled issuer, security, listing and share-class history against dated sources, including ambiguity, ticker reuse, delisting and corrections. Regular, special, closed and unverified sessions are distinct. [Verified user workflows and source coverage](../../data/reviews/identity-calendar-workflow-20261207.json) |
+| 2 | Durable source jobs and reproducible runs (MA-12, MA-13), verified | The OpenFIGI worker recovered across interruptions with one published receipt. Named versions reopened and replayed from their original hashes. PostgreSQL and browser checks covered lost replies, cancellation, owner boundaries and changed dependencies. [Verification](../../data/reviews/durable-jobs-replay-20261207.json) |
+| 3 | Broader filings and financial history (MA-01, MA-04), verified for the selected sources | Six SEC filings and both original and amended quarterly values matched their originals. ICICI Bank’s consolidated statement carried its printed unit, date and page locator through promotion. Standalone cash flow stayed outside group financials. [Verification and coverage](../../data/reviews/filing-period-workflows-20261207.json) |
+| 4 | Market, macro and transcript sources (MA-02, MA-03, MA-05, MA-10), verified for the selected sources | Issuer splits and dividends, venue interruptions, settlement exclusions, first-release and revised macro observations, owner-scoped original replays, and two issuer calls with amended transcripts passed qualification. Seven signed-in browser cases passed. [Evidence and provider limits](../../data/reviews/market-source-workflows-20261207.json) |
+| 5 | Owned portfolio history and Research Lab (MA-08, MA-06, MA-16), verified on the example | The four-company Sample reproduced two USD intervals from 12 original closing prices. A constrained allocation, simulation, recorded return report and interrupted save passed signed-in checks. FX, fees, distributions and changing membership have separate controlled tests. Personal-account verification remains deferred. [Qualification](../../data/reviews/portfolio-research-workflows-20261207.json) · [Decision](review-decisions.md#current-scope) |
+| 6 | Research workspace and valuation artifacts (MA-07, MA-09), verified | Named lists, resizable model/peer/source panes, exact PDF pages, version-specific draft recovery and historical memo downloads passed signed-in checks. Alphabet Class A and the three comparison issuers have independently reconciled fiscal-year earnings and closing prices. [Workspace checks and limits](../../data/reviews/research-workspace-qualification-20261207.json) |
+| 7 | Retrieval and AI evaluation (MA-11, MA-14), qualified on selected evidence | Exact passage links reopen the original and preserve the filters. Across 36 held-out questions, hybrid ranking improved top-three recall from 46% to 78% but returned three false answers on eleven unanswerable questions. Production keeps lexical ranking. After two corrections, the offline source-review replay matched all 15 expected outcomes. [Ranking comparison](../../data/reviews/passage-retrieval-qualification-20261207.json) · [Original passages](../../data/reviews/evidence-passages-originals-20261207.json) · [AI replay](../../data/reviews/brief-source-offline-evaluation-20261207.json) |
+
+Fold broader contract generation and provider consolidation into the section that needs them, with compatibility checks for existing callers. If the operator opts into automated backup pruning, the recovery work must protect the retained set and any active pre-change copy before deletion is enabled. [Valuation and peer boundaries](../limitations.md#valuation-boundary) · [Architecture follow-ups](../limitations.md#architecture-follow-ups) · [Workspace limits](../limitations.md#workspace-follow-up)
+
+## After the full product is built
+
+The December 10 assisted session examined a failed source refresh, its successful retry, the Alphabet valuation draft and the four-company portfolio loss. The study record distinguishes assisted use, scheduled jobs and confirmed personal research days. As of December 10, no personal day has been confirmed. [Study record](../../data/reviews/post-build-research-study-20261210.json) · [Release decision](review-decisions.md#current-scope)
+
+- [ ] Run a five-business-day study during actual research. Record dated sessions covering startup, source refresh, briefing, valuation and portfolio review. Capture interruptions, missed runs and the effect of any failures. Use these observations to prioritize follow-up fixes. The user moved this study out of release acceptance on December 6, 2026. Begin it after the full product build.
 
 ## Deferred
 
-Broker integration, public hosting, real-time trading feeds, unapproved social
-scraping, and new workbook parsers without a consuming workflow require separate
-scope and prerequisites. Keep their status explicit.
+Host protection and encrypted off-device recovery require a separately scoped operating exercise. Older databases with ambiguous pricing fields or unassigned private records also require an affected backup and evidence of the fields’ meaning or ownership. Genuine brokerage history and multi-currency certification require real records and permission. Broker integration, public hosting, additional issuers, paid feeds and a Sheets alternative each need a separate decision. Trading instructions and prohibited scraping are excluded. [Scope and deferrals](completion-tracker.md#scope-revision-approved-october-17-2026) · [Source prerequisites](../limitations.md#installed-adapters-and-remaining-source-prerequisites) · [Security limits](../limitations.md#security-boundary)

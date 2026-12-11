@@ -15,6 +15,10 @@ from app.services.research_lab.errors import ResearchAdapterError
 
 
 def dispatch(kind: str, data: dict, context: dict | None = None) -> dict:
+    if "portfolio_history_version" in data:
+        from app.schemas.portfolio_history_runs import FrozenPortfolioHistory
+        from app.services.research_lab.portfolio_history import calculate
+        return calculate(kind, FrozenPortfolioHistory.model_validate(data))
     if kind == "peers":
         from app.services.research_lab.peers import discover
 

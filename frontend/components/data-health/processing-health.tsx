@@ -1,4 +1,5 @@
 import { EmptyState, ErrorState, Panel } from "@/components/page";
+import { FredRevisionCounts } from "@/components/fred-revision-counts";
 import { hasUsableData } from "@/lib/data-state-meta";
 import type { DataHealthData } from "@/lib/server/data-health";
 import { formatDate, HealthMetric, statusBadge } from "./health-ui";
@@ -20,7 +21,7 @@ export function OperationsSummary({ processingRunsRes, successRuns, failedRuns, 
           <HealthMetric label="Successful runs" value={successRuns} tone="success" />
           <HealthMetric label="Failed runs" value={failedRuns} tone={failedRuns > 0 ? "danger" : "neutral"} />
           <HealthMetric label="Records created" value={totalCreated.toLocaleString()} />
-          <HealthMetric label="Processing errors" value={totalErrors.toLocaleString()} tone={totalErrors > 0 ? "danger" : "neutral"} />
+          <HealthMetric label="Recorded processing errors" value={totalErrors.toLocaleString()} tone={totalErrors > 0 ? "danger" : "neutral"} />
         </div>}
       </section>
   );
@@ -54,7 +55,7 @@ export function ProcessingHealthTables({ processingRunsRes, sourcesRes, processi
                         <td><strong>{type}</strong></td>
                         <td>{summary.count}</td>
                         <td>{latest ? formatDate(latest.started_at) : "—"}</td>
-                        <td>{latest ? statusBadge(latest.status) : "—"}</td>
+                        <td>{latest ? statusBadge(latest.status) : "—"}{latest?.revision_review && <><br /><FredRevisionCounts review={latest.revision_review} /></>}</td>
                         <td>{typeCreated.toLocaleString()}</td>
                       </tr>
                     );
@@ -123,11 +124,11 @@ export function ProcessingHealthTables({ processingRunsRes, sourcesRes, processi
                 <tr>
                   <th>Run Type</th>
                   <th>Source</th>
-                  <th>Status</th>
+                  <th>Recorded Status</th>
                   <th>Fetched</th>
                   <th>Created</th>
                   <th>Skipped</th>
-                  <th>Errors</th>
+                  <th>Recorded Errors</th>
                   <th>Started</th>
                   <th>Duration</th>
                 </tr>
@@ -146,9 +147,9 @@ export function ProcessingHealthTables({ processingRunsRes, sourcesRes, processi
 
                   return (
                     <tr key={run.id}>
-                      <td><strong>{run.run_type}</strong></td>
+                      <td><strong>{run.run_type}</strong><br /><small>Run #{run.id}</small></td>
                       <td>{source?.name ?? (run.source_type || "—")}</td>
-                      <td>{statusBadge(run.status)}</td>
+                      <td>{statusBadge(run.status)}{run.revision_review && <><br /><FredRevisionCounts review={run.revision_review} /></>}</td>
                       <td>{run.fetched_count}</td>
                       <td>{run.created_count}{typeof run.metadata_json?.completed_text_count === "number" && run.metadata_json.completed_text_count > 0 && <small className="muted"><br />{run.metadata_json.completed_text_count} filing text recovered</small>}</td>
                       <td>{run.skipped_duplicate_count}</td>

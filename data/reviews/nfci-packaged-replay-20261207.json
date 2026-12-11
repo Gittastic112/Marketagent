@@ -1,0 +1,54 @@
+{
+  "verified_at_utc": "2026-12-07T20:57:57.678262+00:00",
+  "classification": "Isolated replay of the packaged backend using official ALFRED data",
+  "immutable_backend_image": "sha256:16c87fd6d06e8131a47fbf113f0bfac45e392f04115d414206e477ac122f9121",
+  "source_checkout_replay": "data/reviews/nfci-candidate-replay-20261207.json",
+  "source_checkout_replay_sha256": "62ad3cb9477e2658d1c753e238e0b9084c89236ada4cec1277c2d43871ad896f",
+  "independent_reconciliation": "data/reviews/nfci-vintage-reconciliation-20261207.json",
+  "independent_reconciliation_sha256": "0fc5a018a7136fa0a93e33b6949d762a83721efb87dd89165cac1d4f36136b64",
+  "canonical_official_response_sha256": "7d7e8e39781ca1dc4ac2c829ce9ada0694079aca3690adf596654f500376f3f8",
+  "environment": "Executed the same harness via standard input in the read-only, network-disabled production candidate image. The official response archive and the independent public reconciliation were the only host mounts, both read-only. Application modules were loaded from the image. A connection guard allowed only the disposable SQLite in-memory engine.",
+  "harness_sha256": "e3824193ef356c590c7f75e1481987955d2e820809638d6f1b888bb9399e93fd",
+  "files_checked_inside_image": {
+    "backend/app/services/macro_ingestion.py": "45de447a2c2bcaf5fe5ae4220f1b3015a4bd691a4785c5b752aff7be418b47f3",
+    "backend/app/services/valuation_source_refresh.py": "12b7370aa3ea80800f4872d9aad5fff556938789a1704cb1a040eb12f463cb12",
+    "backend/app/services/processing_runs.py": "50da3ac778d6c35b1f6eeb7448fb106ee1c25328cd71a4fbd9c6ebb7cb0dabad",
+    "backend/app/providers/fred_provider.py": "2da3beaa88f5f4eb3f6b60a9c8314deae73231b56740d3a9263bd74f28bbdd54"
+  },
+  "passes": [
+    {
+      "pass_number": 1,
+      "status": "partial_success",
+      "source_observations": 100,
+      "new_dates": 8,
+      "duplicate_values": 3,
+      "revision_pairs": 89,
+      "values_held": 89,
+      "unchanged_seed_id_and_value_rows": 92,
+      "total_stored_dates": 100,
+      "complete_pairs_matched_to_independent_source": 89,
+      "truncated": false,
+      "reported_interval_start_and_end_matched": 89,
+      "processing_run_timestamps_present": true
+    },
+    {
+      "pass_number": 2,
+      "status": "partial_success",
+      "source_observations": 100,
+      "new_dates": 0,
+      "duplicate_values": 11,
+      "revision_pairs": 89,
+      "values_held": 89,
+      "unchanged_seed_id_and_value_rows": 92,
+      "total_stored_dates": 100,
+      "complete_pairs_matched_to_independent_source": 89,
+      "truncated": false,
+      "reported_interval_start_and_end_matched": 89,
+      "processing_run_timestamps_present": true
+    }
+  ],
+  "evidence_sha256": "317c6acba7302434a371694f327f3121da205b2018a41f70ebc0744b1f2463bc",
+  "both_passes_match_source_checkout_field_for_field": true,
+  "all_repeat_payloads_and_observation_rows_equal": true,
+  "scope": "The recorded date intervals refer to the official December 2 ALFRED as-of response. The verified held rows and duplicate outcomes apply to the 100-week observation window in the independent reconciliation; the original scheduled run 300 remains unchanged."
+}

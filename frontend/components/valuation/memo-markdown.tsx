@@ -6,7 +6,7 @@ import type { Root, RootContent, Text } from "mdast";
 import { memoLink, memoSourceAnchor } from "@/lib/valuation-memo";
 
 /** Transform source markers in prose, leaving code blocks and inline code untouched. */
-function sourceCitations(sourceIds: readonly string[], prefix: string) {
+function sourceCitations(sourceIds: readonly string[], prefix: string, failedSources: readonly string[]) {
   return () => (tree: Root) => {
     function visit(parent: { children: RootContent[] }) {
       parent.children = parent.children.flatMap(node => {
@@ -19,6 +19,7 @@ function sourceCitations(sourceIds: readonly string[], prefix: string) {
             const index = sourceIds.indexOf(match[1]);
             parts.push(index < 0
               ? { type: "text", value: `${match[0]} (unresolved citation)` }
+              : failedSources.includes(match[1]) ? { type: "text", value: `${match[0]} (citation failed validation)` }
               : { type: "link", url: `#${memoSourceAnchor(prefix, index)}`, children: [{ type: "text", value: match[0] }] });
             offset = match.index! + match[0].length;
           }
@@ -36,14 +37,14 @@ function sourceCitations(sourceIds: readonly string[], prefix: string) {
   };
 }
 
-export function MemoMarkdown({ markdown, sourceIds, sourceAnchorPrefix }: {
-  markdown: string; sourceIds: readonly string[]; sourceAnchorPrefix: string;
+export function MemoMarkdown({ markdown, sourceIds, sourceAnchorPrefix, failedSources = [] }: {
+  markdown: string; sourceIds: readonly string[]; sourceAnchorPrefix: string; failedSources?: readonly string[];
 }) {
   return <div className="memo-markdown" aria-label="Memo text">
     <Markdown
       skipHtml
-      remarkPlugins={[remarkGfm, sourceCitations(sourceIds, sourceAnchorPrefix)]}
-      urlTransform={url => memoLink(url, sourceIds, sourceAnchorPrefix) ?? ""}
+      remarkPlugins={[remarkGfm, sourceCitations(sourceIds, sourceAnchorPrefix, failedSources)]}
+      urlTransform={url => memoLink(url, sourceIds, sourceAnchorPrefix, failedSources) ?? ""}
       components={{
         a: ({ href, children }) => href
           ? <a href={href} {...(href.startsWith("#") ? {} : { target: "_blank", rel: "noopener noreferrer" })}>{children}</a>

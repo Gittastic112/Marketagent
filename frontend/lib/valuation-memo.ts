@@ -17,7 +17,8 @@ export function memoSessionKey(selection: MemoSelection): string {
 function sameTimestamp(left: string, right: string): boolean {
   if (left === right) return true;
   const parsed = Date.parse(left);
-  return Number.isFinite(parsed) && parsed === Date.parse(right);
+  const submillis = (value: string) => (/\.([0-9]+)(?:Z|[+-][0-9:]+)?$/.exec(value)?.[1] ?? "").slice(3).replace(/0+$/, "");
+  return Number.isFinite(parsed) && parsed === Date.parse(right) && submillis(left) === submillis(right);
 }
 
 /** Legacy content stays visibly unverified; known mismatched evidence is withheld. */
@@ -37,16 +38,28 @@ export function memoBasisError(memo: ValuationMemoResponse, selected: MemoSelect
   return null;
 }
 
+export async function verifyMemoText(memo: ValuationMemoResponse): Promise<ValuationMemoResponse> {
+  const expected = memo.evidence?.memo_text_sha256;
+  if (expected == null) return memo; // Legacy editions identify the absence of a generation fingerprint.
+  if (typeof memo.memo_markdown !== "string" || !/^[a-f0-9]{64}$/.test(expected) || !globalThis.crypto?.subtle) {
+    throw new Error("The saved memo text could not be verified against its generation receipt.");
+  }
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(memo.memo_markdown));
+  const actual = Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, "0")).join("");
+  if (actual !== expected) throw new Error("The returned memo text differs from its generation receipt.");
+  return memo;
+}
+
 export function memoSourceAnchor(prefix: string, index: number): string {
   return `${prefix}-source-${index + 1}`;
 }
 
 /** Generated content may link to declared source anchors or safe external HTTP(S) URLs only. */
-export function memoLink(href: string | undefined, sourceIds: readonly string[], prefix: string): string | null {
+export function memoLink(href: string | undefined, sourceIds: readonly string[], prefix: string, failedSources: readonly string[] = []): string | null {
   if (!href) return null;
   for (let index = 0; index < sourceIds.length; index++) {
     const anchor = `#${memoSourceAnchor(prefix, index)}`;
-    if (href === anchor || href === `source_id:${sourceIds[index]}`) return anchor;
+    if (href === anchor || href === `source_id:${sourceIds[index]}`) return failedSources.includes(sourceIds[index]) ? null : anchor;
   }
   return sourceLink(href);
 }

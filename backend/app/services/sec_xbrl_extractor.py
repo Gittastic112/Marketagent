@@ -4,7 +4,7 @@ import hashlib
 import json
 import math
 from datetime import UTC, date, datetime
-from typing import Any, Callable
+from typing import Any, Callable, Iterator
 
 from fastapi import HTTPException
 from sqlalchemy import select
@@ -18,6 +18,7 @@ from app.services.sec_ingestion import _normalize_cik, _sec_headers
 
 SEC_COMPANY_FACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
 EXTRACTION_METHOD = "sec_xbrl_v3"
+COMPONENT_EXTRACTION_METHOD = "sec_xbrl_components_v1"
 FLOW_METRICS = {"revenue", "ebit", "net_income", "capex", "diluted_shares", "basic_shares",
     "depreciation", "dividends", "buybacks", "stock_issuances", "tax_expense", "pre_tax_income",
     "long_term_debt_issued", "long_term_debt_repaid", "new_debt_issued", "debt_repaid", "interest_expense"}
@@ -71,6 +72,19 @@ US_GAAP_MAPPING = {
     "OperatingLeaseLiabilityCurrent": "operating_lease_current",
     "OperatingLeaseLiabilityNoncurrent": "operating_lease_noncurrent",
 }
+# These disclosures support review of a broader input. In particular, annual
+# compensation cost does not value outstanding awards. Keep them out of the
+# optional EdgarTools mapping and the SEC model-autofill extraction methods.
+COMPONENT_CONCEPTS = {
+    "AccountsReceivableNetCurrent": "accounts_receivable_trade_net",
+    "AccountsPayableCurrent": "accounts_payable_current",
+    "InventoryNet": "inventory_net",
+    "AmortizationOfIntangibleAssets": "intangible_amortization",
+    "ShareBasedCompensation": "share_compensation_expense",
+}
+COMPONENT_BALANCES = {"accounts_receivable_trade_net", "accounts_payable_current", "inventory_net"}
+COMPONENT_METRICS = frozenset(COMPONENT_CONCEPTS.values())
+ANNUAL_DURATION_METRICS = FLOW_METRICS | (COMPONENT_METRICS - COMPONENT_BALANCES)
 CONCEPT_PRIORITY = {
     metric: {
         concept: index
@@ -109,6 +123,11 @@ def _parse_iso_date(value: Any) -> date | None:
         return None
 
 
+def _standard_annual_duration(observation: dict[str, Any], end: date) -> bool:
+    start = _parse_iso_date(observation.get("start"))
+    return start is not None and 350 <= (end - start).days + 1 <= 380
+
+
 def _annual_period_year(metric_code: str, observation: dict[str, Any]) -> int | None:
     if observation.get("form") not in {"10-K", "10-K/A"} or observation.get("fp") not in {None, "FY"}:
         return None
@@ -118,7 +137,16 @@ def _annual_period_year(metric_code: str, observation: dict[str, Any]) -> int | 
     if (end is None or end > date.today() or (filed and filed > date.today())
         or isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value)):
         return None
-    if metric_code in FLOW_METRICS:
+    if metric_code in COMPONENT_METRICS:
+        if (filed is None or filed < end or not isinstance(observation.get("accn"), str)
+                or not observation["accn"].strip() or observation.get("dimensions") or observation.get("segment")):
+            return None
+        if metric_code in COMPONENT_BALANCES:
+            if observation.get("start") is not None:
+                return None
+        elif not _standard_annual_duration(observation, end):
+            return None
+    elif metric_code in FLOW_METRICS:
         start = _parse_iso_date(observation.get("start"))
         if start is None or not 300 <= (end - start).days <= 380:
             return None
@@ -126,7 +154,7 @@ def _annual_period_year(metric_code: str, observation: dict[str, Any]) -> int | 
 
 
 def _selection_quality(metric_code: str, concept: str, observation: dict[str, Any]) -> tuple[str, int, str]:
-    concept_rank = CONCEPT_PRIORITY[metric_code][concept]
+    concept_rank = 0 if metric_code in COMPONENT_METRICS else CONCEPT_PRIORITY[metric_code][concept]
     return (
         str(observation.get("filed") or ""),
         -concept_rank,
@@ -134,13 +162,11 @@ def _selection_quality(metric_code: str, concept: str, observation: dict[str, An
     )
 
 
-def select_annual_facts(
+def _annual_observations(
     us_gaap_facts: dict[str, Any],
     reporting_currency: str | None,
-    max_years: int = DEFAULT_ANNUAL_PERIODS,
-) -> dict[tuple[str, int], dict[str, Any]]:
-    selected: dict[tuple[str, int], dict[str, Any]] = {}
-    for concept, metric_code in US_GAAP_MAPPING.items():
+) -> Iterator[dict[str, Any]]:
+    for concept, metric_code in (US_GAAP_MAPPING | COMPONENT_CONCEPTS).items():
         concept_data = us_gaap_facts.get(concept)
         if not isinstance(concept_data, dict):
             continue
@@ -156,7 +182,7 @@ def select_annual_facts(
             fiscal_year = _annual_period_year(metric_code, observation)
             if fiscal_year is None:
                 continue
-            item = {
+            yield {
                 "metric_code": metric_code,
                 "concept": concept,
                 "concept_label": concept_data.get("label", concept),
@@ -164,15 +190,57 @@ def select_annual_facts(
                 "fiscal_year": fiscal_year,
                 "observation": observation,
             }
-            key = (metric_code, fiscal_year)
-            current = selected.get(key)
-            if current is None or _selection_quality(metric_code, concept, observation) > _selection_quality(
-                metric_code,
-                current["concept"],
-                current["observation"],
-            ):
-                selected[key] = item
-    selected_years = set(sorted({year for _, year in selected}, reverse=True)[:max_years])
+
+
+def select_annual_facts(
+    us_gaap_facts: dict[str, Any],
+    reporting_currency: str | None,
+    max_years: int = DEFAULT_ANNUAL_PERIODS,
+    *,
+    warnings: list[str] | None = None,
+) -> dict[tuple[str, int], dict[str, Any]]:
+    eligible = list(_annual_observations(us_gaap_facts, reporting_currency))
+    # A 10-K may also disclose balances on interim or transaction dates.
+    # Require an annual duration ending on the same date in that filing.
+    annual_ends = set()
+    for item in eligible:
+        observation = item["observation"]
+        if (item["metric_code"] in ANNUAL_DURATION_METRICS and isinstance(observation.get("accn"), str)
+                and not observation.get("dimensions") and not observation.get("segment")
+                and _standard_annual_duration(observation, date.fromisoformat(observation["end"]))):
+            annual_ends.add((observation["accn"], observation["end"]))
+    selected = {}
+    conflicting_components = set()
+    unmatched_balance_count = 0
+    for item in eligible:
+        metric, observation = item["metric_code"], item["observation"]
+        if metric in COMPONENT_BALANCES and (observation["accn"], observation["end"]) not in annual_ends:
+            unmatched_balance_count += 1
+            continue
+        key = (metric, item["fiscal_year"])
+        current = selected.get(key)
+        quality = _selection_quality(metric, item["concept"], observation)
+        existing_quality = _selection_quality(metric, current["concept"], current["observation"]) if current else None
+        if existing_quality is None or quality > existing_quality:
+            selected[key] = item
+            conflicting_components.discard(key)
+        elif metric in COMPONENT_METRICS and quality == existing_quality:
+            previous = current["observation"]
+            if any(observation.get(k) != previous.get(k) for k in ("start", "end", "val")):
+                conflicting_components.add(key)
+    for key in conflicting_components:
+        del selected[key]
+    if warnings is not None:
+        if unmatched_balance_count:
+            warnings.append(f"Held {unmatched_balance_count} balance observations without a matching annual period end in the same filing.")
+        if conflicting_components:
+            warnings.append(f"Held {len(conflicting_components)} financial component periods with conflicting observations in the selected filing.")
+    # A lone supporting disclosure must not displace existing statement coverage
+    # from the bounded import. Include additional component years when space permits.
+    statement_years = {year for metric, year in selected if metric not in COMPONENT_METRICS}
+    component_years = {year for _, year in selected} - statement_years
+    years = sorted(statement_years, reverse=True) + sorted(component_years, reverse=True)
+    selected_years = set(years[:max_years])
     return {key: item for key, item in selected.items() if key[1] in selected_years}
 
 
@@ -229,11 +297,15 @@ def company_sec_cik(company: Company) -> str | None:
     return None
 
 
+def companyfacts_payload_sha256(facts_data: dict[str, Any]) -> str:
+    canonical = json.dumps(facts_data, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
+
+
 def _payload_snapshot(db: Session, company: Company, facts_data: dict[str, Any]) -> tuple[RawDocument, str, str]:
     normalized_cik = _normalize_cik(company_sec_cik(company) or "")
     source_url = SEC_COMPANY_FACTS_URL.format(cik=normalized_cik)
-    canonical_payload = json.dumps(facts_data, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    payload_sha256 = hashlib.sha256(canonical_payload).hexdigest()
+    payload_sha256 = companyfacts_payload_sha256(facts_data)
     # RawDocument hashes are globally unique, while two listed share classes can
     # legitimately carry the same issuer payload. Keep their evidence ownership
     # separate and continue recognizing pre-v3 snapshot hashes.
@@ -283,6 +355,7 @@ def _candidate_locator(
         "form": observation.get("form"),
         "start": observation.get("start"),
         "end": observation.get("end"),
+        **({"instant": observation["end"]} if item["metric_code"] in COMPONENT_BALANCES else {}),
         "filed": observation.get("filed"),
         "accession": observation.get("accn"),
         "frame": observation.get("frame"),
@@ -319,12 +392,14 @@ def extract_xbrl_candidates(
             "warnings": ["No us-gaap facts found in the SEC response."],
         }
 
-    selected = select_annual_facts(us_gaap_facts, company.currency)
+    warnings: list[str] = []
+    selected = select_annual_facts(us_gaap_facts, company.currency, warnings=warnings)
     document, payload_sha256, source_url = _payload_snapshot(db, company, facts_data)
     existing_records = db.scalars(
         select(FinancialExtractionCandidate).where(
             FinancialExtractionCandidate.company_id == company_id,
-            FinancialExtractionCandidate.extraction_method.in_(("sec_xbrl_v1", "sec_xbrl_v2", EXTRACTION_METHOD)),
+            FinancialExtractionCandidate.extraction_method.in_(
+                ("sec_xbrl_v1", "sec_xbrl_v2", EXTRACTION_METHOD, COMPONENT_EXTRACTION_METHOD)),
         )
     ).all()
     for record in existing_records:
@@ -364,7 +439,7 @@ def extract_xbrl_candidates(
             source_row_label=item["concept_label"],
             source_column_label=f"FY{item['fiscal_year']}",
             source_locator_json=locator,
-            extraction_method=EXTRACTION_METHOD,
+            extraction_method=COMPONENT_EXTRACTION_METHOD if item["metric_code"] in COMPONENT_METRICS else EXTRACTION_METHOD,
             confidence_label="high",
             review_status="needs_review",
         )
@@ -391,7 +466,6 @@ def extract_xbrl_candidates(
         for year in selected_fiscal_years
         if CORE_METRICS - metrics_by_year[year]
     }
-    warnings: list[str] = []
     if missing_core_metrics_by_year:
         gap_summary = "; ".join(
             f"FY{year}: {', '.join(metrics)}"
@@ -402,6 +476,10 @@ def extract_xbrl_candidates(
         )
     return {
         "fetched_count": len(selected),
+        "companyfacts_receipt_version": 1,
+        "raw_document_id": document.id,
+        "payload_sha256": payload_sha256,
+        "source_url": source_url,
         "created_count": created_count,
         "skipped_existing_count": skipped_existing_count,
         "selected_fiscal_years": selected_fiscal_years,

@@ -788,6 +788,7 @@ class PeerValuationSetService:
         diagnostics = calculate_peer_diagnostics(members, target_context=target)
         return {
             "peerSetId": peer_set.id,
+            "peerSetVersion": peer_set.version,
             "peerSetName": peer_set.name,
             "reviewStatus": peer_set.review_status,
             "reviewedAt": peer_set.reviewed_at,

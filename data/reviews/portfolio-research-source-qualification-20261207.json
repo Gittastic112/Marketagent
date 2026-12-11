@@ -1,0 +1,1046 @@
+{
+  "schema_version": 1,
+  "review_date_et": "2026-12-07",
+  "verified_at_utc": "2026-12-08T01:44:57.391Z",
+  "classification": "Mock Data portfolio, Fact closing-price observations, Calculation for the independently reconciled historical book.",
+  "scope": "Isolated PostgreSQL acceptance against an owner-scoped hypothetical Sample. Three U.S. equity sessions give two adjacent USD price-return intervals.",
+  "sources": [
+    {
+      "path": "data/reviews/example-portfolio-reconciliation-20261206.json",
+      "sha256": "694cbcb0d66c01e89b4a02fda8aba98ba2591fba485954b05226be3df83e2396"
+    },
+    {
+      "path": "data/reviews/example-portfolio-monday-close-20261207.json",
+      "sha256": "80bd7a8924a3f333fce2770820b62274709e4f71bf5b668efe9b0275185c6b5d"
+    },
+    {
+      "path": "data/reviews/example-portfolio-closes-20261203.csv",
+      "sha256": "c60fad43f53f397e757cd6954abd4ed281f98abd25aace9f915c5fc2dab3b167"
+    },
+    {
+      "path": "data/reviews/example-portfolio-closes-20261204.csv",
+      "sha256": "282c353d45b03877bab64edb3ad7a9c62e5626cbe90fd13a94f1094c2b30f798"
+    },
+    {
+      "path": "data/reviews/example-portfolio-closes-20261207.csv",
+      "sha256": "97d8963a5e924c3878945fb9b172e8d6bf92f1b43a7dadae99cd8cfe8268de05"
+    }
+  ],
+  "source_provenance": [
+    {
+      "as_of": "2026-12-03",
+      "first_web_review_utc": "2026-12-08T01:29:13Z",
+      "session_close_utc": "2026-12-03T21:00:00Z",
+      "source_time_basis": "The CSV timestamp describes the regular close. The observations were read retrospectively from the filed supplements. EDGAR acceptance times were not used as quote times.",
+      "securities": [
+        {
+          "symbols": [
+            "AAPL"
+          ],
+          "value_usd": [
+            "346.85"
+          ],
+          "url": "https://www.sec.gov/Archives/edgar/data/2155477/000144554626009140/s487.htm",
+          "locator": "FT 13419 American Strength Portfolio, Series 22, Schedule of Investments, page 9, Apple common stock. The trust uses the prior business day closing price at its December 4 opening. Its Nasdaq valuation definition uses the Nasdaq Official Closing Price with a fallback where unavailable."
+        },
+        {
+          "symbols": [
+            "NVDA"
+          ],
+          "value_usd": [
+            "150.57"
+          ],
+          "url": "https://www.sec.gov/Archives/edgar/data/1665650/000121390026127003/ea0314591-01_424b2.htm",
+          "locator": "Historical Information in the NVIDIA pricing supplement gives the December 3 common share closing value and attributes it to Bloomberg. The same value was independently printed in the FT 13419 page 9 schedule."
+        },
+        {
+          "symbols": [
+            "GOOGL",
+            "META"
+          ],
+          "value_usd": [
+            "291.71",
+            "627.51"
+          ],
+          "url": "https://www.sec.gov/Archives/edgar/data/947263/000114036126047190/ef20087131_424b2.htm",
+          "locator": "Market linked securities pricing supplement, historical information P-19 and P-20. Each section identifies the Nasdaq Class A ticker and states its December 3 close. The issuer credits Bloomberg."
+        }
+      ]
+    },
+    {
+      "as_of": "2026-12-04",
+      "session_close_utc": "2026-12-04T21:00:00Z",
+      "original_local_check_utc": "2026-12-06T22:59:02.683096Z",
+      "prior_review": "example-portfolio-reconciliation-20261206.json",
+      "source_time_basis": "Regular-session prices from the reviewed Stock Analysis history CSV. Original observations and capture took place Sunday December 6."
+    },
+    {
+      "as_of": "2026-12-07",
+      "session_close_utc": "2026-12-07T21:00:00Z",
+      "original_local_check_utc": "2026-12-07T21:19:53.450301Z",
+      "prior_review": "example-portfolio-monday-close-20261207.json",
+      "source_time_basis": "The original workflow reviewed the 4 p.m. EST Stock Analysis closes and finished its evidence import at 21:18:33.213521Z. The section 5 replay has its own later recording times."
+    }
+  ],
+  "setup": {
+    "database": "ma_expansion_stage5_e2e",
+    "portfolio_id": 2,
+    "name": "Technology Portfolio | Sample (verified listings)",
+    "owner": "local-user",
+    "note": "Copied only the publicly documented hypothetical November 6 deposit and four buys. Each entered the owned normal transaction route with its historical effective date and current insertion time. A separate fully identified XNAS Apple listing was added while preserving the earlier unqualified company row and Sample 1.",
+    "ledger": [
+      {
+        "id": 6,
+        "kind": "deposit",
+        "ticker": "CASH",
+        "effective": "2026-11-06",
+        "recorded_at_utc": "2026-12-08T01:39:06.058382Z",
+        "quantity": 45800,
+        "price_usd": 0,
+        "fee_usd": 0
+      },
+      {
+        "id": 7,
+        "kind": "buy",
+        "ticker": "AAPL",
+        "effective": "2026-11-06",
+        "recorded_at_utc": "2026-12-08T01:39:06.066876Z",
+        "quantity": 33.44335,
+        "price_usd": 342.37,
+        "fee_usd": 0
+      },
+      {
+        "id": 8,
+        "kind": "buy",
+        "ticker": "NVDA",
+        "effective": "2026-11-06",
+        "recorded_at_utc": "2026-12-08T01:39:06.074430Z",
+        "quantity": 61.348049,
+        "price_usd": 186.64,
+        "fee_usd": 0
+      },
+      {
+        "id": 9,
+        "kind": "buy",
+        "ticker": "META",
+        "effective": "2026-11-06",
+        "recorded_at_utc": "2026-12-08T01:39:06.082102Z",
+        "quantity": 18.765877,
+        "price_usd": 610.15,
+        "fee_usd": 0
+      },
+      {
+        "id": 10,
+        "kind": "buy",
+        "ticker": "GOOGL",
+        "effective": "2026-11-06",
+        "recorded_at_utc": "2026-12-08T01:39:06.091969Z",
+        "quantity": 40.206475,
+        "price_usd": 284.78,
+        "fee_usd": 0
+      }
+    ],
+    "evidence_intake": "Normal evidence-bundle preview and SHA-256-bound apply. For the positive book the existing nine NVDA/GOOGL/META price rows were identified as duplicates. The three XNAS Apple rows were admitted. These transfers of public source evidence did not create a personal portfolio or alter the original sample.",
+    "runs": [
+      {
+        "id": 94,
+        "status": "completed",
+        "run_type": "portfolio_evidence_import",
+        "started_at": "2026-12-08 01:33:13.471107+00:00",
+        "finished_at": "2026-12-08 01:33:13.483788+00:00",
+        "fetched_count": 4,
+        "created_count": 4,
+        "skipped_duplicate_count": 0,
+        "error_count": 0
+      },
+      {
+        "id": 95,
+        "status": "completed",
+        "run_type": "portfolio_evidence_import",
+        "started_at": "2026-12-08 01:33:21.789776+00:00",
+        "finished_at": "2026-12-08 01:33:21.796619+00:00",
+        "fetched_count": 4,
+        "created_count": 0,
+        "skipped_duplicate_count": 4,
+        "error_count": 0
+      },
+      {
+        "id": 96,
+        "status": "completed",
+        "run_type": "portfolio_evidence_import",
+        "started_at": "2026-12-08 01:33:21.810896+00:00",
+        "finished_at": "2026-12-08 01:33:21.818449+00:00",
+        "fetched_count": 4,
+        "created_count": 4,
+        "skipped_duplicate_count": 0,
+        "error_count": 0
+      },
+      {
+        "id": 97,
+        "status": "completed",
+        "run_type": "portfolio_evidence_import",
+        "started_at": "2026-12-08 01:33:21.834133+00:00",
+        "finished_at": "2026-12-08 01:33:21.840662+00:00",
+        "fetched_count": 4,
+        "created_count": 4,
+        "skipped_duplicate_count": 0,
+        "error_count": 0
+      },
+      {
+        "id": 98,
+        "status": "completed",
+        "run_type": "portfolio_evidence_import",
+        "started_at": "2026-12-08 01:39:06.124321+00:00",
+        "finished_at": "2026-12-08 01:39:06.133566+00:00",
+        "fetched_count": 4,
+        "created_count": 1,
+        "skipped_duplicate_count": 3,
+        "error_count": 0
+      },
+      {
+        "id": 99,
+        "status": "completed",
+        "run_type": "portfolio_evidence_import",
+        "started_at": "2026-12-08 01:39:06.148554+00:00",
+        "finished_at": "2026-12-08 01:39:06.154827+00:00",
+        "fetched_count": 4,
+        "created_count": 1,
+        "skipped_duplicate_count": 3,
+        "error_count": 0
+      },
+      {
+        "id": 100,
+        "status": "completed",
+        "run_type": "portfolio_evidence_import",
+        "started_at": "2026-12-08 01:39:06.169244+00:00",
+        "finished_at": "2026-12-08 01:39:06.175252+00:00",
+        "fetched_count": 4,
+        "created_count": 1,
+        "skipped_duplicate_count": 3,
+        "error_count": 0
+      }
+    ],
+    "source_price_to_original_run": {
+      "2": 94,
+      "3": 94,
+      "4": 94,
+      "6": 96,
+      "7": 96,
+      "8": 96,
+      "10": 97,
+      "11": 97,
+      "12": 97,
+      "13": 98,
+      "14": 99,
+      "15": 100
+    },
+    "snapshot_versions": [
+      {
+        "id": 4,
+        "day": "2026-12-03",
+        "created_at": "2026-12-08 01:39:06.178223+00:00",
+        "captured_at": "2026-12-08T01:39:29.671942+00:00",
+        "ledger_hash": "475ba1e93a7af0e5a68e1a9adf65003d11d264eb16eaa1ac611cbe91637eb297"
+      },
+      {
+        "id": 5,
+        "day": "2026-12-04",
+        "created_at": "2026-12-08 01:39:06.194454+00:00",
+        "captured_at": "2026-12-08T01:39:29.708391+00:00",
+        "ledger_hash": "475ba1e93a7af0e5a68e1a9adf65003d11d264eb16eaa1ac611cbe91637eb297"
+      },
+      {
+        "id": 6,
+        "day": "2026-12-07",
+        "created_at": "2026-12-08 01:39:06.204951+00:00",
+        "captured_at": "2026-12-08T01:39:29.731304+00:00",
+        "ledger_hash": "475ba1e93a7af0e5a68e1a9adf65003d11d264eb16eaa1ac611cbe91637eb297"
+      }
+    ],
+    "known_at": "2026-12-08T01:39:30Z"
+  },
+  "independent_decimal": {
+    "valuations": [
+      {
+        "date": "2026-12-03",
+        "close_usd": {
+          "AAPL": "346.85",
+          "NVDA": "150.57",
+          "META": "627.51",
+          "GOOGL": "291.71"
+        },
+        "values_usd": {
+          "AAPL": "11599.82594750",
+          "NVDA": "9237.17573793",
+          "META": "11775.77547627",
+          "GOOGL": "11728.63082225",
+          "CASH": "0.000594"
+        },
+        "nav_usd": "44341.40857795",
+        "csv_sha256": "c60fad43f53f397e757cd6954abd4ed281f98abd25aace9f915c5fc2dab3b167"
+      },
+      {
+        "date": "2026-12-04",
+        "close_usd": {
+          "AAPL": "345.87",
+          "NVDA": "138.81",
+          "META": "625.70",
+          "GOOGL": "285.39"
+        },
+        "values_usd": {
+          "AAPL": "11567.05146450",
+          "NVDA": "8515.72268169",
+          "META": "11741.80923890",
+          "GOOGL": "11474.52590025",
+          "CASH": "0.000594"
+        },
+        "nav_usd": "43299.10987934",
+        "csv_sha256": "282c353d45b03877bab64edb3ad7a9c62e5626cbe90fd13a94f1094c2b30f798"
+      },
+      {
+        "date": "2026-12-07",
+        "close_usd": {
+          "AAPL": "349.46",
+          "NVDA": "130.84",
+          "META": "650.60",
+          "GOOGL": "287.75"
+        },
+        "values_usd": {
+          "AAPL": "11687.11309100",
+          "NVDA": "8026.77873116",
+          "META": "12209.07957620",
+          "GOOGL": "11569.41318125",
+          "CASH": "0.000594"
+        },
+        "nav_usd": "43492.38517361",
+        "csv_sha256": "97d8963a5e924c3878945fb9b172e8d6bf92f1b43a7dadae99cd8cfe8268de05"
+      }
+    ],
+    "intervals": [
+      {
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-04",
+        "asset_returns": {
+          "AAPL": "-0.0028254288597376387487386478",
+          "NVDA": "-0.0781032078103207810320781032",
+          "META": "-0.0028844161846026358145686921",
+          "GOOGL": "-0.0216653525761886805388913647",
+          "CASH": "0"
+        },
+        "portfolio_return": "-0.0235062153422052552542416498",
+        "opening_weights": {
+          "AAPL": "0.2616025588611620340560994910",
+          "NVDA": "0.2083194024315105502447842316",
+          "META": "0.2655706224480616122100315629",
+          "GOOGL": "0.2645074028632096327479721157",
+          "CASH": "1.339605617074111259886411305E-8"
+        }
+      },
+      {
+        "start_date": "2026-12-04",
+        "end_date": "2026-12-07",
+        "asset_returns": {
+          "AAPL": "0.010379622401480324977592737",
+          "NVDA": "-0.0574166126359772350695194871",
+          "META": "0.039795429119386287358158862",
+          "GOOGL": "0.008269385752829461438732962",
+          "CASH": "0"
+        },
+        "portfolio_return": "0.004463724423171584563744691",
+        "opening_weights": {
+          "AAPL": "0.2671429388902789689326422735",
+          "NVDA": "0.1966720033141661322804853384",
+          "META": "0.2711789981738760431717853639",
+          "GOOGL": "0.2650060459031520393531027559",
+          "CASH": "1.371852681626198426827181949E-8"
+        }
+      }
+    ],
+    "cash_usd": "0.000594",
+    "cumulative_return": "-0.0191474161865530028947590473"
+  },
+  "ledger_performance": {
+    "base_currency": "USD",
+    "calculation_status": "complete",
+    "return_decimal": -0.01914741617886362,
+    "start_date": "2026-12-03",
+    "end_date": "2026-12-07",
+    "warnings": [],
+    "source_snapshot_ids": [
+      4,
+      5,
+      6
+    ],
+    "source_transaction_ids": []
+  },
+  "research_inputs": {
+    "portfolio_id": 2,
+    "base_currency": "USD",
+    "start_date": "2026-12-03",
+    "end_date": "2026-12-07",
+    "known_at": "2026-12-08T01:39:30Z",
+    "origin": "sample",
+    "status": "complete",
+    "input_sha256": "391c64e712e23d7c2e2fa51a4196a0c8fda208c3ca5c1fc3fffa9b311742da27",
+    "dataset": {
+      "base_currency": "USD",
+      "periods_per_year": 252,
+      "return_basis": "price_return",
+      "source_label": "Mock Data portfolio with sourced prices",
+      "assets": [
+        {
+          "key": "CASH",
+          "ticker": "USD",
+          "currency": "USD"
+        },
+        {
+          "key": "COMPANY10",
+          "ticker": "AAPL",
+          "currency": "USD"
+        },
+        {
+          "key": "COMPANY7",
+          "ticker": "NVDA",
+          "currency": "USD"
+        },
+        {
+          "key": "COMPANY8",
+          "ticker": "META",
+          "currency": "USD"
+        },
+        {
+          "key": "COMPANY9",
+          "ticker": "GOOGL",
+          "currency": "USD"
+        }
+      ],
+      "observations": [
+        {
+          "start_date": "2026-12-03",
+          "end_date": "2026-12-04",
+          "returns": {
+            "CASH": 0.0,
+            "COMPANY10": -0.0028254288597376388,
+            "COMPANY7": -0.07810320781032078,
+            "COMPANY8": -0.002884416184602636,
+            "COMPANY9": -0.02166535257618868
+          }
+        },
+        {
+          "start_date": "2026-12-04",
+          "end_date": "2026-12-07",
+          "returns": {
+            "CASH": 0.0,
+            "COMPANY10": 0.010379622401480324,
+            "COMPANY7": -0.057416612635977235,
+            "COMPANY8": 0.039795429119386286,
+            "COMPANY9": 0.00826938575282946
+          }
+        }
+      ]
+    },
+    "windows": [
+      {
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-07",
+        "dataset": {
+          "base_currency": "USD",
+          "periods_per_year": 252,
+          "return_basis": "price_return",
+          "source_label": "Mock Data portfolio with sourced prices",
+          "assets": [
+            {
+              "key": "CASH",
+              "ticker": "USD",
+              "currency": "USD"
+            },
+            {
+              "key": "COMPANY10",
+              "ticker": "AAPL",
+              "currency": "USD"
+            },
+            {
+              "key": "COMPANY7",
+              "ticker": "NVDA",
+              "currency": "USD"
+            },
+            {
+              "key": "COMPANY8",
+              "ticker": "META",
+              "currency": "USD"
+            },
+            {
+              "key": "COMPANY9",
+              "ticker": "GOOGL",
+              "currency": "USD"
+            }
+          ],
+          "observations": [
+            {
+              "start_date": "2026-12-03",
+              "end_date": "2026-12-04",
+              "returns": {
+                "CASH": 0.0,
+                "COMPANY10": -0.0028254288597376388,
+                "COMPANY7": -0.07810320781032078,
+                "COMPANY8": -0.002884416184602636,
+                "COMPANY9": -0.02166535257618868
+              }
+            },
+            {
+              "start_date": "2026-12-04",
+              "end_date": "2026-12-07",
+              "returns": {
+                "CASH": 0.0,
+                "COMPANY10": 0.010379622401480324,
+                "COMPANY7": -0.057416612635977235,
+                "COMPANY8": 0.039795429119386286,
+                "COMPANY9": 0.00826938575282946
+              }
+            }
+          ]
+        },
+        "opening_weights": {
+          "CASH": 1.3396056170741112e-08,
+          "COMPANY10": 0.261602558861162,
+          "COMPANY7": 0.20831940243151054,
+          "COMPANY8": 0.2655706224480616,
+          "COMPANY9": 0.2645074028632096
+        },
+        "opening_known_at": "2026-12-08T01:39:29.671942Z",
+        "knowledge_basis": "retrospective"
+      }
+    ],
+    "intervals": [
+      {
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-04",
+        "opening_assets": [
+          {
+            "key": "CASH",
+            "ticker": "USD",
+            "company_id": null,
+            "mic": null,
+            "currency": "USD",
+            "quantity": "0.000594",
+            "value_base": "0.000594",
+            "weight": 1.3396056170741112e-08
+          },
+          {
+            "key": "COMPANY10",
+            "ticker": "AAPL",
+            "company_id": 10,
+            "mic": "XNAS",
+            "currency": "USD",
+            "quantity": "33.443350",
+            "value_base": "11599.825947500000",
+            "weight": 0.261602558861162
+          },
+          {
+            "key": "COMPANY7",
+            "ticker": "NVDA",
+            "company_id": 7,
+            "mic": "XNAS",
+            "currency": "USD",
+            "quantity": "61.348049",
+            "value_base": "9237.175737930000",
+            "weight": 0.20831940243151054
+          },
+          {
+            "key": "COMPANY8",
+            "ticker": "META",
+            "company_id": 8,
+            "mic": "XNAS",
+            "currency": "USD",
+            "quantity": "18.765877",
+            "value_base": "11775.775476270000",
+            "weight": 0.2655706224480616
+          },
+          {
+            "key": "COMPANY9",
+            "ticker": "GOOGL",
+            "company_id": 9,
+            "mic": "XNAS",
+            "currency": "USD",
+            "quantity": "40.206475",
+            "value_base": "11728.630822250000",
+            "weight": 0.2645074028632096
+          }
+        ],
+        "membership_basis": "reconciled_opening_snapshot",
+        "opening_known_at": "2026-12-08T01:39:29.671942Z",
+        "knowledge_basis": "retrospective",
+        "start_nav": "44341.408577950000",
+        "end_nav": "43299.109879340000",
+        "opening_cash_base": "0.000594",
+        "closing_cash_base": "0.000594",
+        "net_external_flow": "0",
+        "fees_base": "0",
+        "dividends_base": "0",
+        "taxes_base": "0",
+        "asset_returns": {
+          "CASH": 0.0,
+          "COMPANY10": -0.0028254288597376388,
+          "COMPANY7": -0.07810320781032078,
+          "COMPANY8": -0.002884416184602636,
+          "COMPANY9": -0.02166535257618868
+        },
+        "portfolio_return": -0.02350621535097414,
+        "nav_basis": "reconciled_snapshots",
+        "benchmark_return": null,
+        "benchmark_config_id": null,
+        "source_snapshot_ids": [
+          4,
+          5
+        ],
+        "source_transaction_ids": [],
+        "opening_activity_count": 5,
+        "closing_activity_count": 5,
+        "interval_transaction_ids": [],
+        "source_market_price_ids": [
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          13,
+          14
+        ],
+        "source_fx_observation_ids": [],
+        "exclusions": [
+          "BENCHMARK_NOT_CONFIGURED_FOR_INTERVAL"
+        ]
+      },
+      {
+        "start_date": "2026-12-04",
+        "end_date": "2026-12-07",
+        "opening_assets": [
+          {
+            "key": "CASH",
+            "ticker": "USD",
+            "company_id": null,
+            "mic": null,
+            "currency": "USD",
+            "quantity": "0.000594",
+            "value_base": "0.000594",
+            "weight": 1.3718526816261984e-08
+          },
+          {
+            "key": "COMPANY10",
+            "ticker": "AAPL",
+            "company_id": 10,
+            "mic": "XNAS",
+            "currency": "USD",
+            "quantity": "33.443350",
+            "value_base": "11567.051464500000",
+            "weight": 0.26714293889027896
+          },
+          {
+            "key": "COMPANY7",
+            "ticker": "NVDA",
+            "company_id": 7,
+            "mic": "XNAS",
+            "currency": "USD",
+            "quantity": "61.348049",
+            "value_base": "8515.722681690000",
+            "weight": 0.19667200331416612
+          },
+          {
+            "key": "COMPANY8",
+            "ticker": "META",
+            "company_id": 8,
+            "mic": "XNAS",
+            "currency": "USD",
+            "quantity": "18.765877",
+            "value_base": "11741.809238900000",
+            "weight": 0.27117899817387603
+          },
+          {
+            "key": "COMPANY9",
+            "ticker": "GOOGL",
+            "company_id": 9,
+            "mic": "XNAS",
+            "currency": "USD",
+            "quantity": "40.206475",
+            "value_base": "11474.525900250000",
+            "weight": 0.265006045903152
+          }
+        ],
+        "membership_basis": "reconciled_opening_snapshot",
+        "opening_known_at": "2026-12-08T01:39:29.708391Z",
+        "knowledge_basis": "retrospective",
+        "start_nav": "43299.109879340000",
+        "end_nav": "43492.385173610000",
+        "opening_cash_base": "0.000594",
+        "closing_cash_base": "0.000594",
+        "net_external_flow": "0",
+        "fees_base": "0",
+        "dividends_base": "0",
+        "taxes_base": "0",
+        "asset_returns": {
+          "CASH": 0.0,
+          "COMPANY10": 0.010379622401480324,
+          "COMPANY7": -0.057416612635977235,
+          "COMPANY8": 0.039795429119386286,
+          "COMPANY9": 0.00826938575282946
+        },
+        "portfolio_return": 0.004463724440066105,
+        "nav_basis": "reconciled_snapshots",
+        "benchmark_return": null,
+        "benchmark_config_id": null,
+        "source_snapshot_ids": [
+          5,
+          6
+        ],
+        "source_transaction_ids": [],
+        "opening_activity_count": 5,
+        "closing_activity_count": 5,
+        "interval_transaction_ids": [],
+        "source_market_price_ids": [
+          6,
+          7,
+          8,
+          10,
+          11,
+          12,
+          14,
+          15
+        ],
+        "source_fx_observation_ids": [],
+        "exclusions": [
+          "BENCHMARK_NOT_CONFIGURED_FOR_INTERVAL"
+        ]
+      }
+    ],
+    "report_returns": [
+      {
+        "date": "2026-12-04",
+        "return_decimal": -0.02350621535097414
+      },
+      {
+        "date": "2026-12-07",
+        "return_decimal": 0.004463724440066105
+      }
+    ],
+    "benchmark_returns": null,
+    "source_transaction_ids": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "price_sources": [
+      {
+        "id": 2,
+        "company_id": 7,
+        "ticker": "NVDA",
+        "date": "2026-12-03",
+        "price": "150.570000",
+        "currency": "USD",
+        "provider": "SEC-filed pricing supplement (Bloomberg)",
+        "provider_symbol": "NVDA",
+        "price_type": "close",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1665650/000121390026127003/ea0314591-01_424b2.htm",
+        "source_timestamp": "2026-12-03T21:00:00Z",
+        "observed_at": "2026-12-08T01:33:13.481911Z",
+        "adjustment_state": "not_applicable"
+      },
+      {
+        "id": 3,
+        "company_id": 8,
+        "ticker": "META",
+        "date": "2026-12-03",
+        "price": "627.510000",
+        "currency": "USD",
+        "provider": "SEC-filed pricing supplement (Bloomberg)",
+        "provider_symbol": "META",
+        "price_type": "close",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/947263/000114036126047190/ef20087131_424b2.htm",
+        "source_timestamp": "2026-12-03T21:00:00Z",
+        "observed_at": "2026-12-08T01:33:13.481913Z",
+        "adjustment_state": "not_applicable"
+      },
+      {
+        "id": 4,
+        "company_id": 9,
+        "ticker": "GOOGL",
+        "date": "2026-12-03",
+        "price": "291.710000",
+        "currency": "USD",
+        "provider": "SEC-filed pricing supplement (Bloomberg)",
+        "provider_symbol": "GOOGL",
+        "price_type": "close",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/947263/000114036126047190/ef20087131_424b2.htm",
+        "source_timestamp": "2026-12-03T21:00:00Z",
+        "observed_at": "2026-12-08T01:33:13.481913Z",
+        "adjustment_state": "not_applicable"
+      },
+      {
+        "id": 6,
+        "company_id": 7,
+        "ticker": "NVDA",
+        "date": "2026-12-04",
+        "price": "138.810000",
+        "currency": "USD",
+        "provider": "Stock Analysis (S&P Global Market Intelligence)",
+        "provider_symbol": "NVDA",
+        "price_type": "close",
+        "source_url": "https://stockanalysis.com/stocks/nvda/history/",
+        "source_timestamp": "2026-12-04T21:00:00Z",
+        "observed_at": "2026-12-08T01:33:21.817355Z",
+        "adjustment_state": "not_applicable"
+      },
+      {
+        "id": 7,
+        "company_id": 8,
+        "ticker": "META",
+        "date": "2026-12-04",
+        "price": "625.700000",
+        "currency": "USD",
+        "provider": "Stock Analysis (S&P Global Market Intelligence)",
+        "provider_symbol": "META",
+        "price_type": "close",
+        "source_url": "https://stockanalysis.com/stocks/meta/history/",
+        "source_timestamp": "2026-12-04T21:00:00Z",
+        "observed_at": "2026-12-08T01:33:21.817356Z",
+        "adjustment_state": "not_applicable"
+      },
+      {
+        "id": 8,
+        "company_id": 9,
+        "ticker": "GOOGL",
+        "date": "2026-12-04",
+        "price": "285.390000",
+        "currency": "USD",
+        "provider": "Stock Analysis (S&P Global Market Intelligence)",
+        "provider_symbol": "GOOGL",
+        "price_type": "close",
+        "source_url": "https://stockanalysis.com/stocks/googl/history/",
+        "source_timestamp": "2026-12-04T21:00:00Z",
+        "observed_at": "2026-12-08T01:33:21.817356Z",
+        "adjustment_state": "not_applicable"
+      },
+      {
+        "id": 10,
+        "company_id": 7,
+        "ticker": "NVDA",
+        "date": "2026-12-07",
+        "price": "130.840000",
+        "currency": "USD",
+        "provider": "Stock Analysis",
+        "provider_symbol": "NVDA",
+        "price_type": "close",
+        "source_url": "https://stockanalysis.com/stocks/nvda/history/",
+        "source_timestamp": "2026-12-07T21:00:00Z",
+        "observed_at": "2026-12-08T01:33:21.839849Z",
+        "adjustment_state": "not_applicable"
+      },
+      {
+        "id": 11,
+        "company_id": 8,
+        "ticker": "META",
+        "date": "2026-12-07",
+        "price": "650.600000",
+        "currency": "USD",
+        "provider": "Stock Analysis",
+        "provider_symbol": "META",
+        "price_type": "close",
+        "source_url": "https://stockanalysis.com/stocks/meta/history/",
+        "source_timestamp": "2026-12-07T21:00:00Z",
+        "observed_at": "2026-12-08T01:33:21.839849Z",
+        "adjustment_state": "not_applicable"
+      },
+      {
+        "id": 12,
+        "company_id": 9,
+        "ticker": "GOOGL",
+        "date": "2026-12-07",
+        "price": "287.750000",
+        "currency": "USD",
+        "provider": "Stock Analysis",
+        "provider_symbol": "GOOGL",
+        "price_type": "close",
+        "source_url": "https://stockanalysis.com/stocks/googl/history/",
+        "source_timestamp": "2026-12-07T21:00:00Z",
+        "observed_at": "2026-12-08T01:33:21.839850Z",
+        "adjustment_state": "not_applicable"
+      },
+      {
+        "id": 13,
+        "company_id": 10,
+        "ticker": "AAPL",
+        "date": "2026-12-03",
+        "price": "346.850000",
+        "currency": "USD",
+        "provider": "First Trust FT 13419 SEC filing",
+        "provider_symbol": "AAPL",
+        "price_type": "close",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/2155477/000144554626009140/s487.htm",
+        "source_timestamp": "2026-12-03T21:00:00Z",
+        "observed_at": "2026-12-08T01:39:06.132960Z",
+        "adjustment_state": "not_applicable"
+      },
+      {
+        "id": 14,
+        "company_id": 10,
+        "ticker": "AAPL",
+        "date": "2026-12-04",
+        "price": "345.870000",
+        "currency": "USD",
+        "provider": "Stock Analysis (S&P Global Market Intelligence)",
+        "provider_symbol": "AAPL",
+        "price_type": "close",
+        "source_url": "https://stockanalysis.com/stocks/aapl/history/",
+        "source_timestamp": "2026-12-04T21:00:00Z",
+        "observed_at": "2026-12-08T01:39:06.154509Z",
+        "adjustment_state": "not_applicable"
+      },
+      {
+        "id": 15,
+        "company_id": 10,
+        "ticker": "AAPL",
+        "date": "2026-12-07",
+        "price": "349.460000",
+        "currency": "USD",
+        "provider": "Stock Analysis",
+        "provider_symbol": "AAPL",
+        "price_type": "close",
+        "source_url": "https://stockanalysis.com/stocks/aapl/statistics/",
+        "source_timestamp": "2026-12-07T21:00:00Z",
+        "observed_at": "2026-12-08T01:39:06.174991Z",
+        "adjustment_state": "not_applicable"
+      }
+    ],
+    "fx_sources": [],
+    "exclusions": [
+      "BENCHMARK_NOT_CONFIGURED_FOR_INTERVAL"
+    ],
+    "notes": [
+      "Asset returns use exact-session closing prices in the account currency. Cash earns zero local interest; foreign cash changes with FX.",
+      "Account returns use reconciled saved NAV and recorded fees, taxes and dividends. Deposits and withdrawals assume end-of-interval timing.",
+      "Opening weights describe recorded holdings. A later source is retrospective. Ledger-only membership has no reconciled opening snapshot.",
+      "The ordered account activity IDs are shared across intervals. The opening and closing activity counts identify the applicable prefixes."
+    ]
+  },
+  "held_cases": {
+    "earlier_than_stage5_intake": {
+      "cutoff": "2026-12-07T21:00:00Z",
+      "status": "unavailable",
+      "exclusions": [
+        "PORTFOLIO_VERSION_UNAVAILABLE_AT_CUTOFF"
+      ]
+    },
+    "before_current_capture_version": {
+      "cutoff": "2026-12-08T01:39:07Z",
+      "status": "partial",
+      "input_sha256": "ee2ebee63cc459ebe3b01b633f682852fb8f7ccf595ae5a93cf6bf2ede96ef6d",
+      "exclusions": [
+        "BENCHMARK_NOT_CONFIGURED_FOR_INTERVAL",
+        "OPENING_MEMBERSHIP_FROM_RECORDED_ACTIVITY_ONLY",
+        "RECONCILED_ACCOUNT_NAV_UNAVAILABLE"
+      ],
+      "has_asset_matrix": true,
+      "has_portfolio_returns": false,
+      "price_source_count": 12,
+      "opening": [
+        {
+          "ticker": "USD",
+          "mic": null
+        },
+        {
+          "ticker": "AAPL",
+          "mic": "XNAS"
+        },
+        {
+          "ticker": "NVDA",
+          "mic": "XNAS"
+        },
+        {
+          "ticker": "META",
+          "mic": "XNAS"
+        },
+        {
+          "ticker": "GOOGL",
+          "mic": "XNAS"
+        }
+      ]
+    },
+    "unresolved_older_apple_listing": {
+      "portfolio_id": 1,
+      "cutoff": "2026-12-08T01:39:30Z",
+      "status": "unavailable",
+      "input_sha256": "b2dfa446bd0a06808d134f39555b5aec5a89f389ddb2a6f89a1e589c7a3a62d9",
+      "exclusions": [
+        "BENCHMARK_NOT_CONFIGURED_FOR_INTERVAL",
+        "DAILY_TRADING_INTERVAL_UNVERIFIED",
+        "EXACT_PRICE_OR_FX_UNAVAILABLE_OR_CONFLICTING",
+        "LISTING_AT_CUTOFF_UNVERIFIED",
+        "OPENING_MEMBERSHIP_FROM_RECORDED_ACTIVITY_ONLY",
+        "RECONCILED_ACCOUNT_NAV_UNAVAILABLE",
+        "FULL_CONTIGUOUS_FIXED_UNIVERSE_UNAVAILABLE"
+      ],
+      "has_asset_matrix": false,
+      "has_portfolio_returns": false,
+      "price_source_count": 9,
+      "opening": [
+        {
+          "ticker": "USD",
+          "mic": null
+        },
+        {
+          "ticker": "AAPL",
+          "mic": null
+        },
+        {
+          "ticker": "NVDA",
+          "mic": "XNAS"
+        },
+        {
+          "ticker": "META",
+          "mic": "XNAS"
+        },
+        {
+          "ticker": "GOOGL",
+          "mic": "XNAS"
+        }
+      ]
+    },
+    "default_risk_model": {
+      "calculation_status": "not_available",
+      "minimum": 20,
+      "observations_by_company": {
+        "AAPL": 2,
+        "NVDA": 2,
+        "META": 2,
+        "GOOGL": 2
+      },
+      "annualized_portfolio_volatility": null,
+      "blockers": [
+        "AAPL has 2 return observations; 20 are required.",
+        "GOOGL has 2 return observations; 20 are required.",
+        "META has 2 return observations; 20 are required.",
+        "NVDA has 2 return observations; 20 are required."
+      ]
+    }
+  },
+  "limitations": [
+    "The observed returns price the recorded positions and cash. This ledger booked no fees, dividends, taxes or external cash flows in these two intervals. The prior receipt identifies the Alphabet USD 0.22 dividend with December 7 record date and December 14 payable date. The Sample never booked an entitlement or payment.",
+    "Opening weights are reconstructed as known by the December 8 UTC cutoff. These delayed local source captures cannot establish an implementable strategy at the historical market closes.",
+    "The original Sample has no selected benchmark. A missing series remains empty. Matching and mismatching benchmark series are qualified under separate explicit Mock Data tests.",
+    "Only two observations are available. The default risk model requires twenty. This proof does not establish long-run performance, rolling risk, total returns, broker reconciliation, or personal-account use."
+  ],
+  "checks": {
+    "script": "backend/scripts/check_sample_research_inputs.py",
+    "command": "python backend/scripts/check_sample_research_inputs.py --response data/reviews/portfolio-research-source-qualification-20261207.json",
+    "criteria": "Re-read the three CSVs and the frozen hypothetical activity. Reconcile each of the twelve quotes, each opening share/cash weight, asset and NAV returns against independent Decimal arithmetic, base currency, recorded cutoff and source references. Allow USD 0.000001 at the captured NAV boundary and 1e-10 in return/weight decimals. Independently reconstructed the canonical SHA-256 including the full source ID list, both interval prefix counts, the empty in-period trade lists and both reconciled opening snapshots.",
+    "test_file": "backend/tests/test_portfolio_research_inputs_qualification.py",
+    "focused": 10,
+    "combined_with_replay_and_twr": {
+      "passed": 29,
+      "failed": 0
+    },
+    "extended_controls": "Mock Data only: cash deposits, withdrawals, equal-and-opposite transfers, booking fees/dividends/taxes, missing opening funding, sale and replacement, missing terminal quote, rejected in-kind transfer type, INR equity and cash with one missing FX boundary, matching benchmark vs wrong source/symbol, and snapshot recapture cutoff."
+  }
+}

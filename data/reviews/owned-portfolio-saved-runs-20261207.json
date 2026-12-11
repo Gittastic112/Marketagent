@@ -1,0 +1,114 @@
+{
+  "qualified_at_utc": "2026-12-08T01:48:51.746807+00:00",
+  "scope": "Disposable labeled USD Sample, four securities plus USD cash, two trading intervals; historical closes are public, positions are example holdings.",
+  "portfolio_id": 2,
+  "start_date": "2026-12-03",
+  "end_date": "2026-12-07",
+  "known_at": "2026-12-08T01:39:30+00:00",
+  "input_dataset_sha256": "391c64e712e23d7c2e2fa51a4196a0c8fda208c3ca5c1fc3fffa9b311742da27",
+  "recorded_file_sha256": {
+    "example-portfolio-closes-20261203.csv": "c60fad43f53f397e757cd6954abd4ed281f98abd25aace9f915c5fc2dab3b167",
+    "example-portfolio-closes-20261204.csv": "282c353d45b03877bab64edb3ad7a9c62e5626cbe90fd13a94f1094c2b30f798",
+    "example-portfolio-closes-20261207.csv": "97d8963a5e924c3878945fb9b172e8d6bf92f1b43a7dadae99cd8cfe8268de05",
+    "example-portfolio-monday-close-20261207.json": "80bd7a8924a3f333fce2770820b62274709e4f71bf5b668efe9b0275185c6b5d"
+  },
+  "source_snapshot_ids": [
+    4,
+    5,
+    6
+  ],
+  "reconstructed_nav_usd": {
+    "2026-12-03": "44341.40857795",
+    "2026-12-04": "43299.10987934",
+    "2026-12-07": "43492.38517361"
+  },
+  "recorded_nav_usd": {
+    "2026-12-03": "44341.408578",
+    "2026-12-04": "43299.109879",
+    "2026-12-07": "43492.385174"
+  },
+  "observed_account_return": "-0.0191474161788636357378822644",
+  "hypothetical_equal_weight_buy_and_hold_return": "-0.0200578863574187051544517086",
+  "assumed_cash_weight": 0.2,
+  "initial_actual_cash_usd": "0.000594",
+  "checked_formula": "For each day, sum frozen share quantities multiplied by the retained source CSV closes and add recorded cash. The stored NAV rounds to six decimals and supplies the reported account return. The higher precision reconstruction supplies an independent reconciliation. For equal-weight hypothetical growth use the unweighted average of the four final-to-initial price ratios and one unit cash ratio, minus one.",
+  "constrained_allocation": {
+    "initial_equal_target": 0.2,
+    "bounds": {
+      "COMPANY10": {
+        "max_weight": 0.2
+      },
+      "CASH": {
+        "max_weight": 0
+      }
+    },
+    "weights": {
+      "CASH": 0.0,
+      "COMPANY10": 0.2,
+      "COMPANY7": 0.2666666666666667,
+      "COMPANY8": 0.2666666666666667,
+      "COMPANY9": 0.2666666666666667
+    },
+    "check": "Cash excluded by its cap, Apple capped at 0.20 and the other three weights independently equal 0.8/3. No realized returns enter the optimization."
+  },
+  "recorded_attribution_reconciled_intervals": 2,
+  "infeasible_bounds_outcome": [
+    "ALLOCATION_BOUNDS_INFEASIBLE",
+    "BENCHMARK_NOT_CONFIGURED_FOR_INTERVAL"
+  ],
+  "runs": [
+    {
+      "kind": "allocation",
+      "outcome": "computed",
+      "run_id": 124,
+      "input_sha256": "50a8a6c400fa5e93155992b1606c780fa6ff53706cfde5f34d1a2c390987a90b",
+      "output_sha256": "b09a3c8bb1d1a339cfdb623fd18a861f3248f55397dc471a96d8448dfcbb77c6",
+      "receipt_sha256": "8e7424d80ae90f0f7ce29dfad64c7d5ae8de4ab645887b543a381d22d3a265e9"
+    },
+    {
+      "kind": "simulation",
+      "outcome": "computed",
+      "run_id": 125,
+      "input_sha256": "a6df74c5ad1fdf89bebdfe898d8036d1a00ca1f99906b4260449aca86afe9a9b",
+      "output_sha256": "3f32db8df58432433cac277682eb21946425890613ba7b8f1ae1b075c79fd38d",
+      "receipt_sha256": "2d733e66ca60f4e914d7009607e770d4a17f539cc0db15d9f3b8e1ade30ae432"
+    },
+    {
+      "kind": "report",
+      "outcome": "computed",
+      "run_id": 127,
+      "input_sha256": "d520b05fed0f088f54f342d9bf34e6027626cd9ff8484e329f34dc165791723b",
+      "output_sha256": "a4f572fd47a4732768fec309d00b249fc0d97cf636a922ab0e66f733b76e5ee2",
+      "receipt_sha256": "79c91f69322cfeda36dd70434546415678c852804a7bde0a713dabd767917312"
+    },
+    {
+      "kind": "allocation",
+      "outcome": "held",
+      "run_id": 126,
+      "input_sha256": "7962ec3428d397a3e43613376b9578a3b0c58302cd4d87067c19387804b27a6e",
+      "output_sha256": "2a6c7d1c68b1bdbe713ab073504bd79ecd106f3cee428558c48117520b3e6bdd",
+      "receipt_sha256": "cd0e9cdb95acb7dfbc677b6bd1880ef247dbd6f671654e3d4588608afde54e1e"
+    }
+  ],
+  "named_preset": {
+    "id": 2,
+    "replay_run_id": 128,
+    "output_matches": true,
+    "receipt_sha256": "f55d8bf0459a9905fe65c72be5fc344f7080b9e7ca55ec4514d18c38fe3ac2ec"
+  },
+  "postgres_competing_same_request": {
+    "clients": 2,
+    "first_responses": [
+      "PORTFOLIO_RESEARCH_IN_PROGRESS",
+      "127"
+    ],
+    "receipts_created": 1,
+    "lost_reply_retry_run_id": 127
+  },
+  "wrong_owner_export_http_equivalent": 404,
+  "independent_benchmark_available": false,
+  "limits": [
+    "Two trading intervals establish period results only. Annualized risk, forward forecasts and benchmark comparisons were withheld.",
+    "The equal-weight and constrained allocations are explicitly hypothetical; a retrospectively reconstructed opening roster is disclosed. Personal brokerage records were not used."
+  ]
+}

@@ -2,7 +2,7 @@
 
 Source reviewed November 20, 2026. [Installed readiness and preservation](current-state.md#dated-validation)
 
-**Current source head:** `x6x6x6x6x6x6`. The [release-evidence migration](../backend/alembic/versions/x6x6x6x6x6x6_dated_release_evidence.py) follows `w5w5w5w5w5w5`. It adds optional workbook publication evidence and thesis decision receipts. A unique index on thesis and request ID protects retries. Existing rows keep their prior values.
+**Current source head:** `ad04jobcount`. The [retry-counter repair](../backend/alembic/versions/ad04jobcount_source_job_finalization_count.py) handles earlier source-job databases that lack the counter and preserves every previously recorded attempt count. The [research-list migration](../backend/alembic/versions/ac03lists_company_research_lists.py) stores owner-scoped names, versions and ordered company membership. The [transcript migration](../backend/alembic/versions/ab02transcript_passage_reviews.py) stores owner-scoped passage reviews and opt-in polling schedules. The [reviewed filing period migration](../backend/alembic/versions/aa01periodv2_reviewed_financial_periods.py) adds revision history with links to the candidate, original filing and complete CompanyFacts response. The preceding [preset migration](../backend/alembic/versions/z8z8z8z8z8z8_owned_research_presets.py) stores named versions of research receipts and replay request keys. The [durable source jobs migration](../backend/alembic/versions/y7y7y7y7y7y7_durable_source_jobs.py) stores the owner, request, processing run, lease and captured response.
 
 This document maps ownership and relationships. SQLAlchemy models and Alembic
 migrations are the field-level source of truth. Do not duplicate every column

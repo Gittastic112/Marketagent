@@ -1,0 +1,148 @@
+#!/bin/bash
+# Local integrated, five-service maintenance release. The preflight reads staged public files and running service identities.
+set -euo pipefail
+umask 077
+dir="$(cd "$(dirname "$0")" && pwd -P)"
+base="$(cd "$dir/../../.." && pwd -P)"
+active="$base/output/milestones/product-development-20261107/runtime-images.yml"
+previous="$dir/runtime-images.previous.yml"
+candidate="$dir/runtime-images.candidate.yml"
+project=market-intelligence-review-20261112-financial-history
+base_compose_hash=f7665625fa4a82011d1858ef472742c35d5091f815ba25016b4375c714edf4e7
+old_hash=773e0318bd0daed96afb284436c9c5f894fdf03432373777942c3ae9857bb2ff
+new_hash=@SELECTOR_SHA@
+new_tag=market-intelligence-review-backend:20261206-integrated-repaired-445fd98e9977
+new_image=sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee
+old_tag=market-intelligence-review-backend:20261206-portfolio-reconciliation-dc7eeda900f1
+old_image=sha256:8eef1799ef4babd6e1405bc7c8a18868fb44649ac0232cce585335bea3b4cee5
+old_front_image=sha256:39a4bf06c1d067489d4c96dc89eb4a5a2c30ad48292205c590e87c219fe3d8fe
+new_front_tag=@FRONTEND_TAG@
+old_front_tag=market-intelligence-review-frontend:20261206-portfolio-reconciliation-50b1d9ae0bf3
+front_image=@FRONTEND_IMAGE@
+old_db_image=sha256:ba023b77f84f85def321997ce68bf869bb0674e1bc71c674db2b0b0035dbfc8e
+new_db_image=sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4
+old_db_tag=market-intelligence-review-postgres:20261107-security-r2
+new_db_tag=market-intelligence-review-postgres:20261206-integrated-repaired-0f9612659940
+mode="${1:---check}"
+docker_bin="$(command -v docker || true)"
+[[ -n "$docker_bin" ]] || docker_bin=/Applications/Docker.app/Contents/Resources/bin/docker
+fail() { echo "$1" >&2; exit 1; }
+hash_file() { /usr/bin/openssl dgst -sha256 -r "$1" | cut -d ' ' -f 1; }
+inspect() { "$docker_bin" container inspect -f "$2" "$1"; }
+container() { echo "market_intel_$1"; }
+compose() {
+    "$docker_bin" compose --project-directory "$base" -p "$project" -f "$base/docker-compose.yml" -f "$active" --profile automation "$@"
+}
+sql() {
+    "$docker_bin" exec -e PGOPTIONS='-c default_transaction_read_only=on -c statement_timeout=10000' market_intel_postgres \
+        psql -X -w -qAt -v ON_ERROR_STOP=1 -U marketintel -d marketintel -c "$1"
+}
+identity() {
+    local name role
+    role="$1"
+    name="$(container "$role")"
+    [[ "$(inspect "$name" '{{index .Config.Labels "com.docker.compose.project"}}')" == "$project" &&
+       "$(inspect "$name" '{{index .Config.Labels "com.docker.compose.service"}}')" == "$role" ]] ||
+        fail "Unexpected Compose ownership for $name."
+}
+ready() {
+    curl -fsS --max-time 10 -o /dev/null http://127.0.0.1:8000/api/readiness &&
+    curl -fsS --max-time 10 -o /dev/null http://127.0.0.1:3000/api/auth/readiness
+}
+verify_workers() {
+for role in scheduler source_scheduler; do
+    name="$(container "$role")"
+    module=app.workers.daily_brief_scheduler
+    [[ "$role" != source_scheduler ]] || module=app.workers.valuation_source_scheduler
+    "$docker_bin" exec "$name" python -c '
+import pathlib, sys
+def is_worker(path, module):
+    try:
+        fields = path.read_bytes().split(b"\0")
+    except (FileNotFoundError, PermissionError, ProcessLookupError):
+        return False
+    return len(fields) >= 3 and fields[0].split(b"/")[-1] in {b"python", b"python3"} and fields[1:3] == [b"-m", module]
+sys.exit(0 if any(is_worker(p, sys.argv[1].encode()) for p in pathlib.Path("/proc").glob("[0-9]*/cmdline")) else 1)
+' "$module" || fail "$role does not have its expected worker process."
+    [[ "$(inspect "$name" '{{.RestartCount}}')" == 0 ]] || fail "$role restarted unexpectedly. Inspect the local worker."
+done
+}
+verify_loopback() {
+    local role port ports
+    for role in postgres backend frontend; do
+        case "$role" in postgres) port=5432 ;; backend) port=8000 ;; frontend) port=3000 ;; esac
+        ports="$(inspect "$(container "$role")" '{{range $p, $bindings := .HostConfig.PortBindings}}{{range $bindings}}{{printf "%s=%s:%s " $p .HostIp .HostPort}}{{end}}{{end}}')"
+        [[ "$ports" == "$port/tcp=127.0.0.1:$port " ]] || fail "$role does not have the expected loopback-only binding."
+    done
+}
+quiet_window() {
+    local reason
+    reason="$(sql "WITH clock AS (
+      SELECT CURRENT_TIMESTAMP AT TIME ZONE 'America/New_York' AS local_now
+    ), financial_schedule AS (
+      SELECT local_now, local_now::date + n AS due_day FROM clock CROSS JOIN generate_series(0,1) AS n
+    ) SELECT CASE
+      WHEN EXISTS (SELECT 1 FROM processing_runs WHERE status IN ('queued','running')
+        AND run_type IN ('valuation_source_refresh','daily_brief_schedule')) THEN 'financial or Daily Brief work is queued or running'
+      WHEN EXISTS (SELECT 1 FROM daily_brief_schedules WHERE enabled AND
+        (lease_expires_at > CURRENT_TIMESTAMP OR next_run_at <= CURRENT_TIMESTAMP + INTERVAL '15 minutes'))
+        THEN 'a Daily Brief lease or schedule is active or due within 15 minutes'
+      WHEN EXISTS (SELECT 1 FROM financial_schedule WHERE EXTRACT(ISODOW FROM due_day) BETWEEN 1 AND 5
+        AND due_day + TIME '07:00' <= local_now + INTERVAL '15 minutes'
+        AND NOT EXISTS (SELECT 1 FROM processing_runs WHERE run_type='valuation_source_refresh'
+          AND metadata_json->>'user_id'='local-user' AND metadata_json->>'scheduled_for'=due_day::text))
+        THEN 'a financial batch is due or starts within 15 minutes'
+      ELSE 'idle' END")"
+    [[ "$reason" == "idle" ]] || fail "Wait for a quiet rollout window: $reason."
+}
+case "$mode" in --check|--apply|--rollback) ;; *) fail "Use --check, --apply or --rollback." ;; esac
+[[ $# -le 1 ]] || fail "Supply at most one mode."
+[[ "$(hash_file "$base/docker-compose.yml")" == "$base_compose_hash" ]] || fail "The base Compose definition changed."
+[[ "$(hash_file "$dir/runtime-images.previous.yml")" == "773e0318bd0daed96afb284436c9c5f894fdf03432373777942c3ae9857bb2ff" ]] || fail "Staged runtime-images.previous.yml changed."
+[[ "$(hash_file "$dir/runtime-images.candidate.yml")" == "@SELECTOR_SHA@" ]] || fail "Staged runtime-images.candidate.yml changed."
+[[ "$(hash_file "$dir/image-ids.txt")" == "@IMAGE_IDS_SHA@" ]] || fail "Staged image-ids.txt changed."
+[[ "$(hash_file "$dir/backend-source.sha256")" == "445fd98e9977777d52a4f9513351658ffa3c982e088d34d987d7f36a473d1bad" ]] || fail "Staged backend-source.sha256 changed."
+[[ "$(hash_file "$dir/frontend-source.sha256")" == "@FRONTEND_SOURCE_SHA@" ]] || fail "Staged frontend-source.sha256 changed."
+[[ "$(hash_file "$dir/postgres-maintenance.sh")" == "03f60e5bbb766fcd8c396f92d7dca3557bdcf5982e385f6a7b7058c5413602f0" ]] || fail "Staged postgres-maintenance.sh changed."
+[[ "$(hash_file "$dir/postgres-source.sha256")" == "43f61c01988d17f8d839356809084160fdaeb8ecffc7fd4018979ce1d88325f5" ]] || fail "Staged postgres-source.sha256 changed."
+[[ "$(hash_file "$dir/postgres-binaries.sha256")" == "e853a0326ae4abeab9c43975b19f0afcb44eb81bce8d17ae7280a2adde5c1f1a" ]] || fail "Staged postgres-binaries.sha256 changed."
+[[ "$("$docker_bin" image inspect -f '{{.Id}}' market-intelligence-review-backend:20261206-integrated-repaired-445fd98e9977)" == sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee && "$("$docker_bin" image inspect -f '{{.Id}}' market-intelligence-review-backend:20261206-portfolio-reconciliation-dc7eeda900f1)" == sha256:8eef1799ef4babd6e1405bc7c8a18868fb44649ac0232cce585335bea3b4cee5 ]] || fail "Unexpected backend image pin."
+[[ "$("$docker_bin" image inspect -f '{{index .Config.Labels "org.marketagent.release.inputs.sha256"}} {{index .Config.Labels "org.marketagent.base.reference"}}' sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee)" == "445fd98e9977777d52a4f9513351658ffa3c982e088d34d987d7f36a473d1bad python:3.14-slim@sha256:44dd04494ee8f3b538294360e7c4b3acb87c8268e4d0a4828a6500b1eff50061" ]] || fail "Unexpected backend source or base image."
+[[ "$("$docker_bin" image inspect -f '{{.Id}}' @FRONTEND_TAG@)" == @FRONTEND_IMAGE@ && "$("$docker_bin" image inspect -f '{{.Id}}' market-intelligence-review-frontend:20261206-portfolio-reconciliation-50b1d9ae0bf3)" == sha256:39a4bf06c1d067489d4c96dc89eb4a5a2c30ad48292205c590e87c219fe3d8fe ]] || fail "Unexpected frontend image pin."
+[[ "$("$docker_bin" image inspect -f '{{index .Config.Labels "org.marketagent.release.inputs.sha256"}} {{index .Config.Labels "org.marketagent.base.reference"}}' @FRONTEND_IMAGE@)" == "@FRONTEND_SOURCE_SHA@ node:24-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6" ]] || fail "Unexpected frontend source or base image."
+[[ "$("$docker_bin" image inspect -f '{{.Id}}' market-intelligence-review-postgres:20261206-integrated-repaired-0f9612659940)" == sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4 && "$("$docker_bin" image inspect -f '{{.Id}}' market-intelligence-review-postgres:20261107-security-r2)" == sha256:ba023b77f84f85def321997ce68bf869bb0674e1bc71c674db2b0b0035dbfc8e ]] || fail "Unexpected postgres image pin."
+[[ "$("$docker_bin" image inspect -f '{{index .Config.Labels "org.marketagent.release.inputs.sha256"}} {{index .Config.Labels "org.marketagent.base.reference"}}' sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4)" == "0f96126599405fad6c2088a78bcfd040d89063d85997ca40271ce10381d35af5 postgres:16.15-trixie@sha256:f9a7b9ebf6f56201f949db745e47bc423c0f0f8294bafe991cc10bf74b029657" ]] || fail "Unexpected postgres source or base image."
+. "$dir/postgres-maintenance.sh"
+if [[ "$mode" == --check ]]; then
+    [[ ! -e "$dir/maintenance-active" ]] || fail "Maintenance is in progress. Resume its recorded operation."
+    case "$(inspect market_intel_backend '{{.Image}}')" in
+        "$old_image") selected="$old_hash" ;;
+        "$new_image") selected="$new_hash" ;;
+        *) fail "Installed backend lies outside the admitted rollback and candidate pair." ;;
+    esac
+else
+    selected="$(hash_file "$active")"
+    [[ "$selected" == "$old_hash" || "$selected" == "$new_hash" ]] || fail "The installed selector is outside this release."
+fi
+target="$candidate";target_hash="$new_hash";expected="$new_image";expected_front="$front_image";expected_db="$new_db_image"
+if [[ "$mode" == --rollback ]];then target="$previous";target_hash="$old_hash";expected="$old_image";expected_front="$old_front_image";expected_db="$old_db_image";fi
+if [[ "$mode" != --check && -e "$dir/maintenance-active" ]];then switch_maintenance;exit;fi
+current_backend="$old_image";current_front="$old_front_image";current_db="$old_db_image"
+if [[ "$selected" == "$new_hash" ]];then current_backend="$new_image";current_front="$front_image";current_db="$new_db_image";fi
+verify_postgres_selection "$current_db"
+for role in backend frontend scheduler source_scheduler;do
+    name="$(container "$role")"; identity "$role"
+    pin="$current_backend"; [[ "$role" != frontend ]] || pin="$current_front"
+    [[ "$(inspect "$name" '{{.Image}} {{.State.Status}} {{.HostConfig.RestartPolicy.Name}}')" == "$pin running unless-stopped" ]] || fail "$role disagrees with the selected release."
+done
+for role in backend frontend; do [[ "$(inspect "$(container "$role")" '{{.State.Health.Status}}')" == healthy ]] || fail "$role is unhealthy."; done
+[[ "$(sql 'SELECT version_num FROM alembic_version')" == x6x6x6x6x6x6 ]] || fail "The schema changed."
+[[ "$(sql "SELECT count(*) FROM users WHERE id='local-user'")" == 1 ]] || fail "The expected local owner is missing."
+[[ "$(sql "SELECT string_agg(ticker, ',' ORDER BY ticker) FROM companies WHERE active AND primary_exchange IS NOT NULL AND local_symbol IS NOT NULL")" == AAPL,GOOGL,META,NVDA ]] || fail "The four-company financial universe changed."
+quiet_window
+verify_loopback
+verify_workers
+ready || fail "Application readiness failed."
+if [[ "$mode" == --check ]];then echo "Read-only preflight passed for the known installed pair, candidate tags, source manifests, worker and endpoint readiness, PostgreSQL volume and quiet window.";exit;fi
+if [[ "$selected" == "$target_hash" ]]; then echo "This release is already selected and healthy.";exit;fi
+switch_maintenance

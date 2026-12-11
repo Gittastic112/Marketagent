@@ -133,3 +133,13 @@ test("selected model uses its server-provided review inputs", () => {
   assert.equal(reviewFieldValueIsValid("probability_of_failure", 1.1), false);
   assert.equal(reviewFieldValueIsValid("projection_years_count", 2.5), false);
 });
+
+test("sales-to-capital models can leave unused equity cash-flow amounts unfilled", () => {
+  const metadata = {promotion_ready: false, requires_review: true, placeholder_fields: [],
+    source_counts_by_type: {}, review_fields: ["capex", "depreciation", "debt"]};
+  const values = {capex: null, depreciation: 35, debt: null};
+  for (const modelType of ["fcff_dcf", "distressed"]) {
+    assert.deepEqual(reviewFieldsForModel(metadata, modelType, values), ["depreciation", "debt"]);
+  }
+  assert.deepEqual(reviewFieldsForModel(metadata, "fcfe_ddm", values), ["capex", "depreciation", "debt"]);
+});

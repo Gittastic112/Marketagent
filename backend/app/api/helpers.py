@@ -27,6 +27,7 @@ from app.api.schemas import (
 from app.models import (
     Alert,
     Company,
+    CompanyResearchListMember,
     Event,
     Portfolio,
     PortfolioCashBalance,
@@ -150,6 +151,7 @@ def validate_portfolio_snapshot_refs(db: Session, payload: PortfolioSnapshotCrea
 
 def company_has_linked_records(db: Session, company_id: int) -> bool:
     linked_queries = (
+        select(CompanyResearchListMember.company_id).where(CompanyResearchListMember.company_id == company_id),
         select(RawDocument.id).where(RawDocument.company_id == company_id),
         select(Event.id).where(Event.company_id == company_id),
         select(Alert.id).where(Alert.company_id == company_id),

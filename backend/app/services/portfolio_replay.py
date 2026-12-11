@@ -24,6 +24,24 @@ def activity_input_hash(records) -> str:
         sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
+def activity_prefix_hashes(records, counts):
+    """Compute legacy snapshot fingerprints for many boundaries in one ledger pass."""
+    hashes = {}
+    stream = sha256(b"[")
+    if 0 in counts:
+        hashes[0] = sha256(b"[]").hexdigest()
+    for i, row in enumerate(records, 1):
+        if i > 1:
+            stream.update(b",")
+        value = {key: str(getattr(row, key)) for key in HASH_FIELDS}
+        stream.update(json.dumps(value, sort_keys=True, separators=(",", ":")).encode())
+        if i in counts:
+            prefix = stream.copy()
+            prefix.update(b"]")
+            hashes[i] = prefix.hexdigest()
+    return hashes
+
+
 def snapshot_replay_is_verified(snapshot, db: Session | None = None) -> bool:
     basis = (snapshot.payload_json or {}).get("replay_basis")
     verified = (isinstance(basis, dict) and basis.get("method") == METHOD
@@ -57,8 +75,12 @@ def _key(record):
     return record.company_id, record.ticker.upper(), record.currency.upper()
 
 
-def _book(transactions, convert_cost=None):
-    positions, cash, blockers, missing_fx = {}, defaultdict(lambda: ZERO), set(), set()
+def _book(transactions, convert_cost=None, *, starting_book=None):
+    if starting_book is None:
+        positions, cash, blockers, missing_fx = {}, defaultdict(lambda: ZERO), set(), set()
+    else:
+        positions, previous_cash, blockers, missing_fx = starting_book
+        cash = defaultdict(lambda: ZERO, previous_cash)
     for item in transactions:
         quantity, price, fees = (Decimal(str(value)) for value in (item.quantity, item.price, item.fees))
         if any(not value.is_finite() or value < 0 for value in (quantity, price, fees)):

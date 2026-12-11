@@ -1,4 +1,5 @@
 import Link from "next/link";
+import {passageFilters, SourcePassageSearch, type PassageParams} from "@/components/source-passage-search";
 
 import { EmptyState, ErrorState, PageHeader, Panel } from "@/components/page";
 import { DataStateNotices } from "@/components/ui/data-states";
@@ -26,26 +27,44 @@ type SearchType = keyof typeof SEARCH_TYPES;
 export default async function EvidenceSearchPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; type?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const params = await searchParams;
+  const raw = await searchParams;
+  const params: PassageParams & {type?: string} = {};
+  for (const key of ["q", "type", "mode", "passage", ...passageFilters] as const) {
+    const value = raw[key];
+    if (Array.isArray(value)) return <>
+      <PageHeader eyebrow="Evidence" title="Search"/>
+      <ErrorState message={`The ${key} field appears more than once. Use one value per search field.`}/>
+      <Link href="/search">Start a new search</Link>
+    </>;
+    if (value !== undefined) params[key] = value;
+  }
+  if (params.mode === "passages" || params.passage) return <>
+    <PageHeader eyebrow="Evidence" title="Search source passages"/>
+    <Link href="/search">Search all stored records</Link><SourcePassageSearch params={params}/>
+  </>;
+  const scoped = params.company_id !== undefined;
+  const companyId = scoped && typeof params.company_id === "string" && /^[1-9]\d*$/.test(params.company_id)
+    && Number.isSafeInteger(Number(params.company_id)) ? params.company_id : null;
   const query = params.q?.trim() || "";
-  const selectedType = params.type && params.type in SEARCH_TYPES
+  const selectedType = params.type && Object.hasOwn(SEARCH_TYPES, params.type)
     ? params.type as SearchType
     : "";
   let searchResponse = null;
   let searchFailed = false;
-  if (query.length >= 2) {
+  if (query.length >= 2 && (!scoped || companyId)) {
     try {
       searchResponse = await serverFetchApiResponse<EvidenceSearchResult[]>(
-        `/search/evidence?q=${encodeURIComponent(query)}${selectedType ? `&type=${selectedType}` : ""}`,
+        `/search/evidence?q=${encodeURIComponent(query)}${selectedType ? `&type=${selectedType}` : ""}${companyId ? `&company_id=${companyId}` : ""}`,
       );
+      searchFailed = searchResponse.errors.length > 0 || searchResponse.data === null;
     } catch {
       searchFailed = true;
     }
   }
   const results = searchResponse?.data || [];
-  const status = query
+  const status = query && !searchFailed && (!scoped || companyId)
     ? `${results.length} results${searchResponse?.meta.processing_time_ms !== null && searchResponse?.meta.processing_time_ms !== undefined
       ? ` in ${searchResponse.meta.processing_time_ms} ms`
       : ""}`
@@ -62,7 +81,10 @@ export default async function EvidenceSearchPage({
         />
       ) : null}
       <Panel title="Search">
+        <Link href={"/search?" + new URLSearchParams({mode:"passages",...(query ? {q:query}:{}),...(companyId ? {company_id:companyId}:{})})}>Search exact source passages</Link>
+        {companyId && <p>Searching records for <Link href={`/companies/${companyId}`}>company {companyId}</Link>.</p>}
         <form action="/search" className="search-form" method="get">
+          {scoped && <input type="hidden" name="company_id" value={companyId ?? ""} />}
           <div className="field" style={{ flex: "1 1 320px" }}>
             <label htmlFor="evidence-query">Search terms</label>
             <input id="evidence-query" name="q" defaultValue={query} minLength={2} maxLength={200} required placeholder="Search sources, narratives, private research, and reviewed AI" />
@@ -79,7 +101,7 @@ export default async function EvidenceSearchPage({
           <button type="submit">Search</button>
         </form>
       </Panel>
-      {searchFailed ? (
+      {scoped && !companyId ? <ErrorState message="The company filter is invalid. Reopen search from the company’s Financials tab." /> : searchFailed ? (
         <ErrorState message="Stored research search is unavailable. Check backend readiness and try again." />
       ) : !query ? (
         <EmptyState label="Enter a term to search stored evidence." />

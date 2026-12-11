@@ -26,6 +26,15 @@ TRACKS = {
                          "debt_repaid", "dividends", "buybacks", "stock_issuances", *COMMON),
 }
 ALIASES = {"change_in_nwc": ("change_in_nwc", "change_in_working_capital")}
+# Each line is useful for reviewing the input but has a different economic definition.
+COMPONENT_METRICS = {
+    "debt": ("long_term_debt_total", "long_term_debt_current", "long_term_debt_noncurrent",
+             "current_debt", "short_term_borrowings", "commercial_paper", "operating_leases"),
+    "change_in_nwc": ("accounts_receivable_trade_net", "accounts_payable_current", "inventory_net",
+                      "current_assets", "current_liabilities"),
+    "depreciation": ("intangible_amortization",),
+    "employee_options_value": ("employee_awards", "share_compensation_expense"),
+}
 LABELS = {
     "ebit": "Operating income (EBIT)", "pre_tax_income": "Profit before tax", "tax_expense": "Tax expense",
     "change_in_nwc": "Change in operating working capital", "net_income_parent": "Profit attributable to parent",
@@ -41,6 +50,14 @@ def _scaled(field, value, unit, currency):
         return None
     dimension = "diluted_shares" if field == "diluted_shares" else "revenue"
     return canonical_financial_input(dimension, value, {"unit": unit}, currency)[0]
+
+
+def _source_link(row):
+    path = "financial-evidence" if row.asset_id else "sections"
+    return {"candidate_id": row.id, "document_id": row.raw_document_id,
+            "href": f"/documents/{row.raw_document_id}/{path}?candidate_id={row.id}",
+            "metric": row.metric_code, "value": row.value if row.value is not None and math.isfinite(row.value) else None,
+            "unit": row.unit, "review_status": row.review_status}
 
 
 def build_financial_review_plan(db: Session, company_id: int, *, track: str = "operating",
@@ -77,25 +94,31 @@ def build_financial_review_plan(db: Session, company_id: int, *, track: str = "o
     candidates = list(db.execute(select(FinancialExtractionCandidate.id, FinancialExtractionCandidate.fiscal_year,
         FinancialExtractionCandidate.metric_code, FinancialExtractionCandidate.value, FinancialExtractionCandidate.unit,
         FinancialExtractionCandidate.review_status, FinancialExtractionCandidate.raw_document_id,
-        RawDocument.content_hash, DocumentAsset.id.label("asset_id"))
+        RawDocument.content_hash, DocumentAsset.id.label("asset_id"), SourceFactRevision.superseded_at)
         .join(RawDocument, RawDocument.id == FinancialExtractionCandidate.raw_document_id)
         .outerjoin(DocumentAsset, DocumentAsset.raw_document_id == RawDocument.id)
+        .outerjoin(SourceFactRevision, SourceFactRevision.financial_candidate_id == FinancialExtractionCandidate.id)
         .where(FinancialExtractionCandidate.company_id == company_id, RawDocument.company_id == company_id,
             FinancialExtractionCandidate.period_type == "annual", FinancialExtractionCandidate.fiscal_year.in_(years))
-        .order_by(FinancialExtractionCandidate.id).limit(MAX_EVIDENCE_ROWS + 1)))
+        .order_by(FinancialExtractionCandidate.id.desc()).limit(MAX_EVIDENCE_ROWS + 1)))
     revisions = list(db.execute(select(SourceFactRevision.id, SourceFactRevision.financial_candidate_id,
-        SourceFactRevision.fact_key, SourceFactRevision.value, SourceFactRevision.unit, SourceFactRevision.effective_at)
+        SourceFactRevision.fact_key, SourceFactRevision.value, SourceFactRevision.unit,
+        SourceFactRevision.effective_at, SourceFactRevision.raw_document_id)
         .where(SourceFactRevision.company_id == company_id, SourceFactRevision.period_type == "annual",
             SourceFactRevision.superseded_at.is_(None), SourceFactRevision.effective_at >= date(years[-1], 1, 1) if years else False,
             SourceFactRevision.effective_at <= date(years[0], 12, 31) if years else False)
         .order_by(SourceFactRevision.id).limit(MAX_EVIDENCE_ROWS + 1)))
     truncated = any(len(rows) > MAX_EVIDENCE_ROWS for rows in (metrics, candidates, revisions))
+    revisions_truncated = len(revisions) > MAX_EVIDENCE_ROWS
     metrics, candidates, revisions = (rows[:MAX_EVIDENCE_ROWS] for rows in (metrics, candidates, revisions))
     periods_by_year, metrics_by_period, candidates_by_year = defaultdict(list), defaultdict(list), defaultdict(list)
     for row in period_rows: periods_by_year[row.year].append(row)
     for row in metrics: metrics_by_period[row.period_id].append(row)
     for row in candidates: candidates_by_year[row.fiscal_year].append(row)
     revision_by_candidate = {row.financial_candidate_id: row for row in revisions}
+    active_by_basis = defaultdict(list)
+    for revision in revisions:
+        active_by_basis[(revision.effective_at, revision.fact_key)].append(revision)
     periods = []
     for year in years:
         stored_periods = periods_by_year[year]
@@ -112,6 +135,8 @@ def build_financial_review_plan(db: Session, company_id: int, *, track: str = "o
             aliases = ALIASES.get(field, (field,))
             recorded = [row for row in metrics_by_period[period.id] if row.metric_name in aliases] if period else []
             evidence = [row for row in candidates_by_year[year] if row.metric_code in aliases and row.review_status != "rejected"]
+            component_codes = COMPONENT_METRICS.get(field, ())
+            components = [row for row in candidates_by_year[year] if row.metric_code in component_codes and row.review_status != "rejected"]
             scaled = [_scaled(field, row.value, row.unit, currency) for row in recorded]
             candidate_ids = [row.id for row in evidence]
             source_ids = sorted({row.raw_document_id for row in evidence})
@@ -124,13 +149,24 @@ def build_financial_review_plan(db: Session, company_id: int, *, track: str = "o
             elif recorded:
                 for candidate in evidence:
                     revision = revision_by_candidate.get(candidate.id)
-                    if (revision and candidate.content_hash and candidate.review_status in {"reviewed", "overridden", "promoted"}
-                        and revision.fact_key in aliases and revision.effective_at.year == year
+                    if (revision and not revisions_truncated and candidate.content_hash
+                        and candidate.review_status in {"reviewed", "overridden", "promoted"}
+                        and revision.raw_document_id == candidate.raw_document_id
+                        and revision.fact_key == candidate.metric_code and revision.effective_at == period.report_date
+                        and sum(len(active_by_basis[(period.report_date, code)]) for code in aliases) == 1
                         and _scaled(field, candidate.value, candidate.unit, currency) == scaled[0]
                         and _scaled(field, revision.value, revision.unit, currency) == scaled[0]):
                         linked.append(candidate)
                 if linked:
                     status, action = "recorded_with_source", "Inspect the linked source, period and scope. This is traceability, not independent certification."
+                    pending = [row for row in evidence if row.id != linked[0].id and row.superseded_at is None
+                               and row.review_status in {"needs_review", "reviewed", "overridden"}]
+                    if pending:
+                        needs_review = any(row.review_status == "needs_review" for row in pending)
+                        status = "candidate_review" if needs_review else "promotion_review"
+                        action = "Compare the other filing evidence with the recorded source before replacing the value."
+                        pending_ids = {row.id for row in pending}
+                        evidence = pending + [row for row in evidence if row.id not in pending_ids]
                 else:
                     status, action = "source_review", "Trace this recorded value to reviewed source evidence; a manual value or normalized row alone is insufficient."
             elif any(row.review_status == "promoted" for row in evidence):
@@ -147,12 +183,12 @@ def build_financial_review_plan(db: Session, company_id: int, *, track: str = "o
             fields.append({"metric": field, "label": LABELS.get(field, field.replace("_", " ").capitalize()),
                 "status": status, "action": action, "recorded_metric_ids": [row.id for row in recorded],
                 "candidate_ids": candidate_ids[:20], "candidate_count": len(candidate_ids), "source_document_ids": source_ids[:20],
-                "source_links": [{"candidate_id": row.id, "document_id": row.raw_document_id,
-                    "href": (f"/documents/{row.raw_document_id}/financial-evidence?candidate_id={row.id}" if row.asset_id
-                             else f"/documents/{row.raw_document_id}/sections?candidate_id={row.id}")} for row in evidence[:5]]})
+                "source_links": [_source_link(row) for row in evidence[:5]],
+                "recorded_source": _source_link(linked[0]) if linked else None,
+                "component_count": len(components), "component_sources": [_source_link(row) for row in components[:10]]})
         periods.append({"year": year, "period_id": period.id if period else None, "currency": currency,
             "report_date": period.report_date if period else None, "notes": notes, "fields": fields,
-            "source_linked_count": sum(field["status"] == "recorded_with_source" for field in fields),
+            "source_linked_count": sum(field["recorded_source"] is not None for field in fields),
             "checklist_count": len(fields)})
     actions = [
         {"label": "Add or inspect annual filings", "href": f"/companies/{company_id}/filings",

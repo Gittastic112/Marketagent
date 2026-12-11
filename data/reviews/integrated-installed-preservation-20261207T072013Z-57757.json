@@ -1,0 +1,85 @@
+{
+  "scope": "Evidence for the maintenance interval before writers restarted. Live readiness and disk figures were sampled at the later postcheck.",
+  "historical_receipt": "integrated-installed-preservation-20261206.json",
+  "historical_receipt_sha256": "ad10a5b63938478651a1a9c1ac8e581b78454bd5b51aa318d100846fe93437e3",
+  "preservation": {
+    "journal": "maintenance-complete-20261207T072013Z-57757",
+    "journal_manifest_sha256": "28a321faa27ffcf0e039fb746c616b5e3938c5e11c8fd109e1582107d2a90d84",
+    "source_selector_sha256": "773e0318bd0daed96afb284436c9c5f894fdf03432373777942c3ae9857bb2ff",
+    "target_selector_sha256": "87a91ba659d53fb5a7e87ea6a5170eea2cd256e350db499a76810b146f243e61",
+    "original_cluster_identifier": "7676870637286260774",
+    "server_version_num": "160015",
+    "schema": "x6x6x6x6x6x6",
+    "named_volume": "market-intelligence-md-filescopy_marketintel_postgres_data",
+    "postgres_binaries_sha256": "e853a0326ae4abeab9c43975b19f0afcb44eb81bce8d17ae7280a2adde5c1f1a",
+    "selected_roles": {
+      "postgres": {
+        "original_id": "2e7314405f4e7c7b2d551e5e30c3db9d8239a8a5cee89cbdb76bc6f828cbbdc5",
+        "selected_id": "d579812d2d7409632d8b271663f6dbe1c452778914b3700b2e83159369e122ae",
+        "image": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4"
+      },
+      "backend": {
+        "original_id": "c1f6c3e70d0c9bcc9cfe8ca6cadbe98509e442f4985a2b48f29470525aa1cde6",
+        "selected_id": "d76adb1db8b05787fcf188d78a08be987f75f1d199b530cf33585bd1fd419005",
+        "image": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee"
+      },
+      "frontend": {
+        "original_id": "cf4e7174c9635946265ff3a4aa300043734869cb93846469c20280fe71aead43",
+        "selected_id": "91ca8d414d8f6b2f3b0d24eb1da6a065a7dca1ce6b2cd992b31217ea6d60b021",
+        "image": "sha256:a0e33a948c21421e37a3d817be7555a566361f32556e034ecd3fe37ae976d319"
+      },
+      "scheduler": {
+        "original_id": "9a53f702b6a0c4d4be86391a594fc9eb40e0f024dd2b3e129e4b886a042fa366",
+        "selected_id": "ed1386f901468a10a1be5a75a57848402c00fd894821cb3d0a18cc478ae8b42c",
+        "image": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee"
+      },
+      "source_scheduler": {
+        "original_id": "78edd41a2f3816d794db23b0fc197fb58ef5b2b04e4f50b89eb6e94a1683e826",
+        "selected_id": "dc8c10ac5650a823030a67e34612ee02161cc45cfee76457e3f3e2e0399ce2b9",
+        "image": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee"
+      }
+    },
+    "quiesced_inventory": {
+      "sha256": "e0f1a08ee8b8af7694808a8d15912e98a5bba28b107a8c8e1a562655bfeb0331",
+      "table_count": 111,
+      "total_rows": 6521,
+      "private_asset_stores": [
+        {
+          "name": "brief_sources",
+          "count": 0,
+          "content_bytes": 0
+        },
+        {
+          "name": "document_assets",
+          "count": 1,
+          "content_bytes": 1858048
+        }
+      ]
+    }
+  },
+  "current_observation": {
+    "at_utc": "2026-12-07T20:33:44.272Z",
+    "database_bytes": 41565207,
+    "postgres_filesystem": {
+      "total_bytes": 240120725504,
+      "used_bytes": 12159598592,
+      "available_bytes": 215689068544
+    },
+    "host_checkout_filesystem": {
+      "total_bytes": 245107195904,
+      "used_bytes": 143116795904,
+      "available_bytes": 101990400000
+    },
+    "restart_counts": {
+      "postgres": 0,
+      "backend": 0,
+      "frontend": 0,
+      "scheduler": 0,
+      "source_scheduler": 0
+    },
+    "backend_database_and_schema_ready": true,
+    "frontend_local_authentication_configured": true,
+    "both_worker_processes_running": true,
+    "readiness_transport": "Managed host loopback and direct container loopback agreed for both endpoints."
+  }
+}

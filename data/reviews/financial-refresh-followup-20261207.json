@@ -1,0 +1,735 @@
+{
+  "checked_at_utc": "2026-12-07T20:34:37.658Z",
+  "scheduled_date": "2026-12-07",
+  "timezone": "America/New_York",
+  "prior_observation": {
+    "file": "data/reviews/financial-refresh-observation-20261207.json",
+    "file_sha256": "1b6e6a80d80df99e90055719a3cd3a1d1689576426a12608fb75faf19165dc87",
+    "observed_at_utc": "2026-12-07T17:29:18.739Z",
+    "result": "Docker unavailable during the earlier check. The original observation remains a record of that time."
+  },
+  "scheduled_parent": {
+    "id": 298,
+    "status": "partial_success",
+    "started_at_utc": "2026-12-07T18:42:18.346Z",
+    "finished_at_utc": "2026-12-07T18:43:05.711Z",
+    "due": "2026-12-07T07:00:00-05:00",
+    "elapsed_seconds": 47.365,
+    "manual_retry_ids": [],
+    "terminal_checker_status": "provider_error",
+    "terminal_checker_exit": 1,
+    "checker_result_sha256": "20ca15ba6677f1ebcc5b13e656eea598eabe51a55807b359364f66a48943073c",
+    "scope": "scheduled target snapshot"
+  },
+  "financial_evidence": {
+    "annual_filings": {
+      "created_count": 6,
+      "fetched_count": 17,
+      "skipped_duplicate_count": 11
+    },
+    "companyfacts": {
+      "created_count": 80,
+      "fetched_count": 528,
+      "skipped_duplicate_count": 448
+    },
+    "expected_issuer_count": 4,
+    "owned_drafts_verified": 4,
+    "status": "verified",
+    "verified_company_ids": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "verified_issuer_count": 4
+  },
+  "issuers": [
+    {
+      "ticker": "AAPL",
+      "company_id": 13,
+      "annual_filings": {
+        "child": 301,
+        "fetched": 6,
+        "created": 3,
+        "duplicates": 3,
+        "document_ids": [
+          20,
+          23,
+          36,
+          57,
+          58,
+          59
+        ],
+        "outlook_discovery": "candidates_found",
+        "scan_truncated": false
+      },
+      "companyfacts": {
+        "child": 302,
+        "fetched": 145,
+        "created": 23,
+        "duplicates": 122,
+        "created_review_status": "needs_review",
+        "issuer_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+        "original_id": 21,
+        "original_sha256": "318ec41504bbfc17c05a974991cb9c56e3f5958c11b8ad083a2f6085d324f45f",
+        "linkage": "run_pinned_snapshot"
+      },
+      "prices": {
+        "child": 303,
+        "provider": "yfinance_personal",
+        "quote_id": 3827,
+        "quote_source_date": null,
+        "history_count": 5,
+        "history_first": "2026-11-30",
+        "history_last": "2026-12-04",
+        "fetched": 6,
+        "created": 6,
+        "duplicates": 0
+      },
+      "owned_draft_id": 14
+    },
+    {
+      "ticker": "NVDA",
+      "company_id": 14,
+      "annual_filings": {
+        "child": 304,
+        "fetched": 6,
+        "created": 3,
+        "duplicates": 3,
+        "document_ids": [
+          24,
+          25,
+          33,
+          60,
+          61,
+          62
+        ],
+        "outlook_discovery": "candidates_found",
+        "scan_truncated": false
+      },
+      "companyfacts": {
+        "child": 305,
+        "fetched": 142,
+        "created": 25,
+        "duplicates": 117,
+        "created_review_status": "needs_review",
+        "issuer_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+        "original_id": 26,
+        "original_sha256": "c8d2deb79257bf637db44c1166c78aa5f344a138d9e9071ba49c532054ee6e6f",
+        "linkage": "run_pinned_snapshot"
+      },
+      "prices": {
+        "child": 306,
+        "provider": "yfinance_personal",
+        "quote_id": 3833,
+        "quote_source_date": null,
+        "history_count": 5,
+        "history_first": "2026-11-30",
+        "history_last": "2026-12-04",
+        "fetched": 6,
+        "created": 6,
+        "duplicates": 0
+      },
+      "owned_draft_id": 15
+    },
+    {
+      "ticker": "META",
+      "company_id": 15,
+      "annual_filings": {
+        "child": 307,
+        "fetched": 2,
+        "created": 0,
+        "duplicates": 2,
+        "document_ids": [
+          27,
+          28
+        ],
+        "outlook_discovery": "candidates_found",
+        "scan_truncated": true
+      },
+      "companyfacts": {
+        "child": 308,
+        "fetched": 121,
+        "created": 15,
+        "duplicates": 106,
+        "created_review_status": "needs_review",
+        "issuer_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+        "original_id": 29,
+        "original_sha256": "bf3e14729040f61769bf8bd0961e990ee916030b8bae23265d5df37c2d87d808",
+        "linkage": "run_pinned_snapshot"
+      },
+      "prices": {
+        "child": 309,
+        "provider": "yfinance_personal",
+        "quote_id": 3839,
+        "quote_source_date": null,
+        "history_count": 5,
+        "history_first": "2026-11-30",
+        "history_last": "2026-12-04",
+        "fetched": 6,
+        "created": 6,
+        "duplicates": 0
+      },
+      "owned_draft_id": 16
+    },
+    {
+      "ticker": "GOOGL",
+      "company_id": 16,
+      "annual_filings": {
+        "child": 310,
+        "fetched": 3,
+        "created": 0,
+        "duplicates": 3,
+        "document_ids": [
+          30,
+          31,
+          34
+        ],
+        "outlook_discovery": "candidates_found",
+        "scan_truncated": true
+      },
+      "companyfacts": {
+        "child": 311,
+        "fetched": 120,
+        "created": 17,
+        "duplicates": 103,
+        "created_review_status": "needs_review",
+        "issuer_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+        "original_id": 63,
+        "original_sha256": "208020a8b9f4e36d2193b73fd8a908e5f8f5a49b1d140b65fa9092dc5bff7c8d",
+        "linkage": "run_pinned_snapshot"
+      },
+      "prices": {
+        "child": 312,
+        "provider": "yfinance_personal",
+        "quote_id": 3845,
+        "quote_source_date": null,
+        "history_count": 5,
+        "history_first": "2026-11-30",
+        "history_last": "2026-12-04",
+        "fetched": 6,
+        "created": 6,
+        "duplicates": 0
+      },
+      "owned_draft_id": 17
+    }
+  ],
+  "macro_steps": [
+    {
+      "series": "DGS10",
+      "source": "https://fred.stlouisfed.org/series/DGS10",
+      "child": 299,
+      "status": "verified",
+      "child_status": "success",
+      "fetched": 100,
+      "created": 18,
+      "duplicates": 78,
+      "missing": 4,
+      "requires_review": 0,
+      "last_retained_observation": "2026-12-03"
+    },
+    {
+      "series": "NFCI",
+      "source": "https://fred.stlouisfed.org/series/NFCI",
+      "child": 300,
+      "status": "provider_error",
+      "child_status": "partial_success",
+      "fetched": 100,
+      "created": 8,
+      "duplicates": 3,
+      "missing": 0,
+      "requires_review": 89,
+      "last_retained_observation": "2026-11-27"
+    }
+  ],
+  "revision_diagnosis": {
+    "series": "NFCI",
+    "code": "FRED_OBSERVATION_REVISION_REQUIRES_REVIEW",
+    "count": 89,
+    "invalid_observations": 0,
+    "scope": "The feed returned 100 weekly observations. Eight new dates were stored and three existing values matched. For the other 89 dates the service retained the installed observation and recorded that the fetched number differed. Each retained row remains on its existing basis.",
+    "provider_status": "FRED responded. Child 300 completed partially on historical value differences. The 89 recorded errors all carry the same review-required code.",
+    "review_limit": "The ordinary ingestion receipt records the error codes without the individual revised values or observation dates. Comparing the exact two values for each date requires a dated vintage review. No historical values were replaced and a duplicate provider retry would not resolve that review.",
+    "source_crosscheck": {
+      "series_url": "https://alfred.stlouisfed.org/series?seid=NFCI",
+      "release_observed": "2026-12-02",
+      "latest_observation_date": "2026-11-27",
+      "published_index_value": -0.407,
+      "latest_five_published_values_matched_installed": true,
+      "source_explanation": "https://www.chicagofed.org/-/media/publications/nfci/nfci-faqs-pdf.pdf",
+      "meaning": "The Chicago Fed explains that its weekly index history changes with incoming information and revisions to component data.",
+      "dated_comparison": {
+        "retained_NFCI_vintage_documents": 0,
+        "retained_series_observations": 108,
+        "retained_observations_in_100_week_window": 100,
+        "from": "2025-01-03",
+        "through": "2026-11-27",
+        "retained_window_sha256": "fdd3ccdf78bfea47946b0d2759fb7e3f7634cb0c01e9fcfc6a7e186c48f9851e",
+        "retained_window_digest_basis": "100 ascending date,value lines without header, comma separator, LF line endings, native PostgreSQL text numeric rendering. This fingerprints the installed window after the eight new dates were stored.",
+        "public_table": "https://fred.stlouisfed.org/data/NFCI",
+        "public_vintage_selection": "https://alfred.stlouisfed.org/series/downloaddata?seid=NFCI",
+        "public_table_last_updated": "2026-12-02 07:36 CST",
+        "latest_five_matches": 5,
+        "publisher_revision_method": "https://www.chicagofed.org/research/data/nfci/current-data",
+        "raw_vintage_pair_verified": false,
+        "individual_conflict_pairs_verified": 0,
+        "access": "The accessible public FRED table confirmed the release timestamp and coverage. The public series page supplied the five latest numbers. The CSV download was unavailable in the permitted browser retrieval and the sandbox network allowlist blocked direct FRED and ALFRED host access. No dated NFCI raw snapshot was retained in the installation. The 89 conflicts are genuine provider revision-guard events, with no independent per-conflict value comparison yet.",
+        "future_check": "Retain an approved source-dated full public FRED/ALFRED snapshot for the December 2 release and its checksum. Join the 100 published dates to this installed-window digest, report exact matches and revised pairs, and keep the vintages separate. The ordinary run stored its guard counts without the response body. Individual earlier publication dates cannot be inferred from the installed numbers."
+      }
+    }
+  },
+  "portfolio": {
+    "scope": "Example portfolio 2 only, calculated read-only against installed prices before the December 7 regular-session close.",
+    "latest_common_close_date": "2026-12-04",
+    "common_issuer_count": 4,
+    "default_dated_price_ranking": "For the same security and market date, the dated valuation selects the highest eligible price row ID. New unadjusted yfinance_personal end-of-day bars therefore back the read-only recomputation. Their retrieved prices agree to cents with the independently retained Stock Analysis (S&P Global Market Intelligence) closes used by the original snapshot.",
+    "frozen_snapshot": {
+      "id": 25,
+      "created_at_utc": "2026-12-06T22:58:17.549571+00:00",
+      "nav_usd": "43299.109879",
+      "source_import_run_id": 297
+    },
+    "recomputed_nav_usd": "43299.1104177148",
+    "same_nav_rounded_usd": "43299.11",
+    "december_7_status": "Four dated-on-retrieval quotes exist, with unknown price type and no provider source time or source date. December 7 had zero eligible Fact closing prices in the installed rows at this check.",
+    "prices": [
+      {
+        "ticker": "AAPL",
+        "end_of_day_id": 3832,
+        "end_of_day_usd": "345.869995",
+        "bar_observed_at": "2026-12-07T18:42:37.855Z",
+        "frozen_price_id": 3823,
+        "frozen_close_usd": "345.870000",
+        "frozen_source": "https://stockanalysis.com/stocks/aapl/history/",
+        "monday_quote_id": 3827,
+        "monday_quote_observed_at": "2026-12-07T18:42:32.111Z"
+      },
+      {
+        "ticker": "NVDA",
+        "end_of_day_id": 3838,
+        "end_of_day_usd": "138.809998",
+        "bar_observed_at": "2026-12-07T18:42:49.301Z",
+        "frozen_price_id": 3824,
+        "frozen_close_usd": "138.810000",
+        "frozen_source": "https://stockanalysis.com/stocks/nvda/history/",
+        "monday_quote_id": 3833,
+        "monday_quote_observed_at": "2026-12-07T18:42:47.070Z"
+      },
+      {
+        "ticker": "META",
+        "end_of_day_id": 3844,
+        "end_of_day_usd": "625.700012",
+        "bar_observed_at": "2026-12-07T18:42:55.751Z",
+        "frozen_price_id": 3825,
+        "frozen_close_usd": "625.700000",
+        "frozen_source": "https://stockanalysis.com/stocks/meta/history/",
+        "monday_quote_id": 3839,
+        "monday_quote_observed_at": "2026-12-07T18:42:53.355Z"
+      },
+      {
+        "ticker": "GOOGL",
+        "end_of_day_id": 3850,
+        "end_of_day_usd": "285.390015",
+        "bar_observed_at": "2026-12-07T18:43:05.254Z",
+        "frozen_price_id": 3826,
+        "frozen_close_usd": "285.390000",
+        "frozen_source": "https://stockanalysis.com/stocks/googl/history/",
+        "monday_quote_id": 3845,
+        "monday_quote_observed_at": "2026-12-07T18:43:00.113Z"
+      }
+    ],
+    "new_snapshot_captured": false
+  },
+  "followup": "All four financial sources and owned drafts verified. Remaining work on this batch is the vintage comparison for the 89 NFCI revisions. The original scheduled parent remains partial. A subsequent sample closing capture requires four closes on a newer common trading date.",
+  "source_supersession_check": {
+    "checked_at_utc": "2026-12-07T20:39:54.522596+00:00",
+    "valuation_cutoff": "2026-11-12",
+    "method": "Selected the 80 financial candidates created during CompanyFacts child runs 302, 305, 308 and 311 using their company, run time window, pinned original and extraction method. Verified each amount, unit, concept, fiscal year, start/end, accession, form and filed date against the retained source. Used read-only, repeatable-read PostgreSQL transactions. Recomputed each old and new full payload SHA-256 before comparing native bounded annual selections.",
+    "result": {
+      "new_candidates": 80,
+      "in_selected_three_year_windows": 48,
+      "earlier_years": 32,
+      "filed_after_cutoff": 0,
+      "needs_review": 80,
+      "promoted": 0,
+      "existing_source_revisions_sharing_issuer_fact_key_and_effective_date": 0,
+      "identical_weekend_and_monday_selected_annual_observations": 528
+    },
+    "per_issuer": {
+      "AAPL": {
+        "selected_review_window": [
+          2024,
+          2026
+        ],
+        "in_review_window": 15,
+        "earlier_years": 8,
+        "by_period_end": {
+          "2022-09-24": 4,
+          "2023-09-30": 4,
+          "2024-09-28": 5,
+          "2025-09-27": 5,
+          "2026-09-26": 5
+        },
+        "metric_fiscal_years": {
+          "accounts_payable_current": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ],
+          "accounts_receivable_trade_net": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ],
+          "inventory_net": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ],
+          "share_compensation_expense": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ],
+          "intangible_amortization": [
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "original_10k_filings": [
+          {
+            "accession": "0000320193-23-000106",
+            "filed": "2023-11-03",
+            "candidate_count": 3
+          },
+          {
+            "accession": "0000320193-24-000123",
+            "filed": "2024-11-01",
+            "candidate_count": 4
+          },
+          {
+            "accession": "0000320193-25-000079",
+            "filed": "2025-10-31",
+            "candidate_count": 4
+          },
+          {
+            "accession": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "candidate_count": 12
+          }
+        ],
+        "weekend_raw_document_id": 21,
+        "monday_raw_document_id": 21,
+        "unchanged_annual_observations": 145,
+        "selected_identity_sha256": "2e61cfc1a0d93aaf71afaed5a832e9cd59cc14f7d0105ac1bbd52bf6013bd91c",
+        "unchanged_conditional_source_revision_ids": [
+          1104,
+          1123,
+          1472,
+          1473
+        ]
+      },
+      "NVDA": {
+        "selected_review_window": [
+          2024,
+          2026
+        ],
+        "in_review_window": 15,
+        "earlier_years": 10,
+        "by_period_end": {
+          "2022-01-30": 5,
+          "2023-01-29": 5,
+          "2024-01-28": 5,
+          "2025-01-26": 5,
+          "2026-01-25": 5
+        },
+        "metric_fiscal_years": {
+          "accounts_payable_current": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ],
+          "accounts_receivable_trade_net": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ],
+          "intangible_amortization": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ],
+          "inventory_net": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ],
+          "share_compensation_expense": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "original_10k_filings": [
+          {
+            "accession": "0001045810-23-000017",
+            "filed": "2023-02-24",
+            "candidate_count": 3
+          },
+          {
+            "accession": "0001045810-24-000029",
+            "filed": "2024-02-21",
+            "candidate_count": 5
+          },
+          {
+            "accession": "0001045810-25-000023",
+            "filed": "2025-02-26",
+            "candidate_count": 5
+          },
+          {
+            "accession": "0001045810-26-000021",
+            "filed": "2026-02-25",
+            "candidate_count": 12
+          }
+        ],
+        "weekend_raw_document_id": 26,
+        "monday_raw_document_id": 26,
+        "unchanged_annual_observations": 142,
+        "selected_identity_sha256": "a46e3d8bd639c648e9a2897fc8b1e64a2bf50aabda5648b4e4acca354cb1652d",
+        "unchanged_conditional_source_revision_ids": [
+          1185,
+          1366,
+          1486,
+          1487
+        ]
+      },
+      "META": {
+        "selected_review_window": [
+          2023,
+          2025
+        ],
+        "in_review_window": 9,
+        "earlier_years": 6,
+        "by_period_end": {
+          "2021-12-31": 3,
+          "2022-12-31": 3,
+          "2023-12-31": 3,
+          "2024-12-31": 3,
+          "2025-12-31": 3
+        },
+        "metric_fiscal_years": {
+          "accounts_receivable_trade_net": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "intangible_amortization": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "share_compensation_expense": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "original_10k_filings": [
+          {
+            "accession": "0001326801-23-000013",
+            "filed": "2023-02-02",
+            "candidate_count": 1
+          },
+          {
+            "accession": "0001326801-24-000012",
+            "filed": "2024-02-02",
+            "candidate_count": 3
+          },
+          {
+            "accession": "0001326801-25-000017",
+            "filed": "2025-01-30",
+            "candidate_count": 3
+          },
+          {
+            "accession": "0001628280-26-003942",
+            "filed": "2026-01-29",
+            "candidate_count": 8
+          }
+        ],
+        "weekend_raw_document_id": 29,
+        "monday_raw_document_id": 29,
+        "unchanged_annual_observations": 121,
+        "selected_identity_sha256": "9d46711a69457c4a1ef4d9d9c0c20586008ab42556e3fdbabfc8586868735115",
+        "unchanged_conditional_source_revision_ids": [
+          1230,
+          1246
+        ]
+      },
+      "GOOGL": {
+        "selected_review_window": [
+          2023,
+          2025
+        ],
+        "in_review_window": 9,
+        "earlier_years": 8,
+        "by_period_end": {
+          "2021-12-31": 4,
+          "2022-12-31": 4,
+          "2023-12-31": 3,
+          "2024-12-31": 3,
+          "2025-12-31": 3
+        },
+        "metric_fiscal_years": {
+          "accounts_payable_current": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "accounts_receivable_trade_net": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "inventory_net": [
+            2021,
+            2022
+          ],
+          "share_compensation_expense": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "original_10k_filings": [
+          {
+            "accession": "0001652044-23-000016",
+            "filed": "2023-02-03",
+            "candidate_count": 4
+          },
+          {
+            "accession": "0001652044-24-000022",
+            "filed": "2024-01-31",
+            "candidate_count": 3
+          },
+          {
+            "accession": "0001652044-25-000014",
+            "filed": "2025-02-05",
+            "candidate_count": 3
+          },
+          {
+            "accession": "0001652044-26-000018",
+            "filed": "2026-02-05",
+            "candidate_count": 7
+          }
+        ],
+        "weekend_raw_document_id": 32,
+        "monday_raw_document_id": 63,
+        "unchanged_annual_observations": 120,
+        "selected_identity_sha256": "136ee6f176c1deff2063f92e0f29f44200ad1a7f8044971a1a760bfdbd33e60d",
+        "unchanged_conditional_source_revision_ids": [
+          1290,
+          1304,
+          1450
+        ]
+      }
+    },
+    "selected_identity_digest_basis": "SHA-256 of compact sorted-key ASCII JSON array ordered by metric code and fiscal year, each row [metric, fiscal year, concept, unit, start or null, end, filed, accession, original value, form]. The same digest was independently generated from each retained version for Alphabet. The other three issuers retained the same hash-verified original.",
+    "alphabet_new_original": {
+      "weekend_sha256": "a2a32b65d22f488794d01a886600f19a0eafa50bc17c82aaacd90d5549ed2cc6",
+      "monday_sha256": "208020a8b9f4e36d2193b73fd8a908e5f8f5a49b1d140b65fa9092dc5bff7c8d",
+      "changed_observations": "Compared all observation objects, preserving duplicate counts, across all four namespaces. Six filing-fee disclosure observations were added. None was removed or changed. The us-gaap, dei and ecd observation sets were identical.",
+      "namespace": "ffd",
+      "form": "424B2",
+      "filed": "2026-11-23",
+      "accession": "0001193125-26-470750",
+      "concepts": [
+        "NetFeeAmt",
+        "NrrtvMaxAggtOfferingPric",
+        "TtlFeeAmt",
+        "TtlOfferingAmt",
+        "TtlOffsetAmt",
+        "TtlPrevslyPdAmt"
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526470750/0001193125-26-470750-index.htm",
+      "scope": "A filing after the November 12 cutoff can inform a separately dated financing review. Filing-fee table figures alone do not establish outstanding debt or cash movements."
+    },
+    "frozen_conditional_exercise": {
+      "receipt": "data/reviews/issuer-valuation-scenarios-20261206.json",
+      "receipt_sha256": "4c836f66eb17c4ba0d6a6d7588aa72af8002fe8a27df274463899fcee671cfa6",
+      "unchanged_reviewed_revision_records": 13,
+      "fields_compared": "All frozen SourceFactRevision fields, including source/candidate identity, fact, amount, unit, period, effective and observed dates, supersession, revision number and claim type; timestamp equality uses the instant.",
+      "exact_source_observations_by_issuer": 5,
+      "exact_source_observations_total": 20,
+      "observations": [
+        "revenue",
+        "prior_revenue",
+        "operating_income",
+        "diluted_shares",
+        "cash"
+      ],
+      "checks": "Matched all receipt observation fields and monetary/share units to the same original observation in the Monday payload. All eight annual revenue and net income observations in the November 21 issuer workflow also match on amount, unit, period, accession and filing date. No component is a direct forecast or equity-bridge field in the four frozen cases.",
+      "november_21_workflow_receipt": "data/reviews/issuer-workflow-verification-20261121.json",
+      "limits": "This checks the original inputs to the four retrospective conditional calculations. The published scenarios retain their stated debt, cash, award and other assumptions. A candidate for amortization, trade balances or compensation expense cannot validate an aggregate or forecast choice by itself."
+    },
+    "installed_apple_estimate": {
+      "saved_model_id": 13,
+      "assumption_set_id": 14,
+      "output_id": 14,
+      "recorded_on": "2026-11-09",
+      "archived_estimate_usd_per_gross_diluted_share_equivalent": 150.54,
+      "assumption_record_fields_compared": 49,
+      "output_record_fields_compared": 32,
+      "archive_field_differences": 0,
+      "independent_base_components_matched": [
+        "sum_pv_fcff",
+        "pv_terminal_value",
+        "enterprise_value",
+        "equity_value",
+        "intrinsic_value_per_share"
+      ],
+      "independent_reconciliation_tolerance_usd": 0.01,
+      "archived_assumptions": "output/milestones/apple-workflows-20261109/assumption-selected.json",
+      "archived_assumptions_sha256": "9ae39f683824723dba5b5f74ae0a0faf104d19227b33950aa217a92d42ac59b9",
+      "archived_independent_arithmetic": "output/milestones/apple-workflows-20261109/independent-valuation-check.json",
+      "archived_independent_arithmetic_sha256": "885dd4d0a3bf2ed0baea4069717f0ad29ce00711ae727ba2f9b6f83c4cc9fc77",
+      "scope": "Compared archived numeric and null fields, numeric growth schedule, currencies and reinvestment method against the saved model records. The independent November base calculations agreed within one cent. Gross RSUs and an operating-cash reserve remain choices in this November 9 Estimate. Annual compensation expense cannot replace the value of an outstanding award. No historical valuation was refreshed."
+    },
+    "disposition": "These were newly extracted historical components. All were filed by the cutoff and already present in the earlier originals. They add usable support for the relevant metric and period. None displaced a selected annual observation, a frozen source revision or a direct input in the named valuations. Full operating working capital, full Alphabet D&A and award economics still require their separate reconciliation; a newer valuation date needs its own review.",
+    "related": [
+      "data/reviews/financial-working-capital-components-20261206.json",
+      "data/reviews/financial-five-input-review-20261112.json",
+      "data/reviews/financial-weekend-replay-20261206.json"
+    ]
+  }
+}

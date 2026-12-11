@@ -1,0 +1,173 @@
+{
+  "checked_at": "2026-12-10T22:11:26.539Z",
+  "status": "qualified_local_candidate",
+  "baseline": {
+    "tag": "market-intelligence-review-frontend:expansion-20261207-45fa28af7a76",
+    "id": "sha256:224778cf45443debd30773aad9c35dc2e19f7640b212f9b21dc632cf79bf6eb4",
+    "source_manifest_sha256": "3203368ed204711bcee2b7538d223566e701b78cdc33de7440382affc98d2306"
+  },
+  "frontend": {
+    "tag": "market-intelligence-review-frontend:expansion-20261207-e2d6e6f74bd7",
+    "id": "sha256:8f13f97d7372d1fc2e532bc643319447ecea4bd2afaa6716e9a5e5fd204c9009",
+    "source_manifest_sha256": "83fdd92b6d2c57d3a3ab7ff95e686e7e6e523d4346fc8fe4acdb33b8302e6421"
+  },
+  "changed_sources": [
+    {
+      "path": "frontend/app/portfolio/page.tsx",
+      "before_sha256": "283307a46811b968dec84542ed9ec69cb74f01fe809266e0bbd859d9d09ce82b",
+      "after_sha256": "f4ce9b2884f18014c8d6b57528684352b4714cab1bca1373ef8dec940fbebc30"
+    },
+    {
+      "path": "frontend/app/search/page.tsx",
+      "before_sha256": "54e5eb1cb92e097b4530db6e16e005baac477e46078264d4ac9a18b17b97f953",
+      "after_sha256": "b693d7555b9c148bc39abb07a4f0ac11e262a9d4d51133202492277c8e14c797"
+    },
+    {
+      "path": "frontend/components/portfolio-risk-return-panel.tsx",
+      "before_sha256": "254e2d889eb87104463064c52e928dcc2387588676eaa8b79e81ccb3ac2b35e5",
+      "after_sha256": "1ed892742cf17694d9ac81846f0864dccb438f377c49a4b4aea1c9277f94df14"
+    },
+    {
+      "path": "frontend/components/portfolio/overview.tsx",
+      "before_sha256": "71a170a0a2b111896191dc9f1b9add937547647b685465d69a675a763940aba7",
+      "after_sha256": "452f4fe0eb32dee3e05521275eafc9be29ec58d5ac4817f9db6b09094eafcc1a"
+    },
+    {
+      "path": "frontend/components/portfolio/period-end-values.tsx",
+      "before_sha256": "963d4984e82322deaca78969ecd789fdb8a511414830f4d18c04780121a861db",
+      "after_sha256": "8226ccc267c02648ff52d32f849cc3fd1a7f4a692c399151464393198f5bd518"
+    },
+    {
+      "path": "frontend/components/source-passage-search.tsx",
+      "before_sha256": "5a4c619e54ba3d2fe9fa918a1df44a82d499ef6bdff5ee680145453b8ebd6213",
+      "after_sha256": "a392552ab3548b746c99a82835bff7de2437c4d882e37f5c2515be0186cc39c6"
+    },
+    {
+      "path": "frontend/lib/market-price-provenance.ts",
+      "before_sha256": "0b418f708314e73e8add2691e5b6c4ce5c90a1d64fe1b20879bcf916b8c0898c",
+      "after_sha256": "866f1def5ffebf9dcf888ef67be4516e5bda5c2b1a0fb37dbb5c2c84b8faf117"
+    },
+    {
+      "path": "frontend/lib/portfolio-replay.test.ts",
+      "before_sha256": "e2cb2fd2e32d1bcac7c37d9229ab4319458c251e0089c96ba4435c87b6a39e26",
+      "after_sha256": "4c33799b742b5c63334c0ef96bb6bb2eaa9e1b16a2022016d7220948a82a738d"
+    },
+    {
+      "path": "frontend/lib/portfolio-replay.ts",
+      "before_sha256": "07bb8aa9b2b40e1993fbdd70999f0113bd7f3a6339d1b64b8b3aa6e9f29ddb27",
+      "after_sha256": "8ca30439ab6545d40e770da7919b1fd97cd4f006c5b8c13a4cb731629ab4271f"
+    },
+    {
+      "path": "frontend/lib/server-page-states.test.ts",
+      "before_sha256": "9e5cbdc22cff757a19ae6d1df297c50bfb8f69743eb8bf1034f0af2f0de3625e",
+      "after_sha256": "90b0d156937dc139fc1b70df462d5a5c85826c142fa8562fad3ae8281496a756"
+    }
+  ],
+  "source_comparison": {
+    "manifest_paths": 456,
+    "added": 0,
+    "removed": 0,
+    "other_changes": 0
+  },
+  "build": {
+    "packager": "docker/releases/research-expansion-20261207/build.mjs",
+    "packager_sha256": "d5d9968799dcf7aa1c99d820dea426853c48dacd7fd98b6d0600e6acf7def249",
+    "recipe": "docker/releases/research-expansion-20261207/frontend.Dockerfile",
+    "recipe_sha256": "7715333d03d570d6d2886b50687384ce032220585e696484529ef4cfaf4dadb7",
+    "release_recipe_sha256": "a248ea09401f54433326e49c983c2881202750fdc717631d50b1e5c84a732a37",
+    "builder_id": "sha256:57d4fc8c78c7d7ce284008b4d3547deee7b44d6247bd175105ca36503a763c56",
+    "runtime_parent_id": "sha256:a0e33a948c21421e37a3d817be7555a566361f32556e034ecd3fe37ae976d319",
+    "build_network": "none",
+    "verified": [
+      "source manifest",
+      "standalone files",
+      "static files",
+      "public files",
+      "runtime parent layers",
+      "server syntax"
+    ]
+  },
+  "verification": {
+    "frontend_tests": {
+      "passed": 441,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rendered_page_tests": {
+      "passed": 62,
+      "includes_search_regressions": 2,
+      "includes_portfolio_date_regressions": 1
+    },
+    "typecheck": "passed",
+    "regressions_before_fix": [
+      "Duplicate search terms threw a TypeError.",
+      "Native cutoff controls received an offset timestamp and a six-digit fraction that the browser could not retain.",
+      "The portfolio list labeled all stored dates Price as of, including both an explicitly unverified quote time and a legacy row without date provenance."
+    ],
+    "browser": {
+      "browser": "Firefox",
+      "runtime": "Packaged standalone Next.js server from the candidate image, with a disposable authenticated session and loopback-only Mock Data API.",
+      "published_ports": 0,
+      "company_id": 7,
+      "submitted_publication_cutoff": "2026-12-07T21:30:04.125-05:00",
+      "observed_publication_cutoff_after_resubmit": "2026-12-08T02:30:04.125Z",
+      "observed_recorded_cutoff_after_resubmit": "2026-12-08T03:00:01.123456Z",
+      "duplicate_query_blocked": true,
+      "duplicate_company_filter_blocked": true,
+      "portfolio_overview_date_basis_verified": true,
+      "portfolio_detail_date_basis_verified": true,
+      "period_end_snapshot_date_basis_verified": true,
+      "period_end_replay_date_basis_verified": true,
+      "risk_panel_stored_date_and_stale_age_verified": true,
+      "portfolio_date_cases": [
+        "stored_date_only",
+        "daily_observation",
+        "provider_timestamp",
+        "legacy_missing_basis",
+        "no_date"
+      ],
+      "portfolio_routes": [
+        "/portfolio",
+        "/portfolio/7?tab=overview",
+        "/portfolio/7?tab=performance"
+      ]
+    },
+    "packaged_snapshot_round_trip": {
+      "checked_at": "2026-12-10T22:13:40.637Z",
+      "frontend_id": "sha256:8f13f97d7372d1fc2e532bc643319447ecea4bd2afaa6716e9a5e5fd204c9009",
+      "backend_id": "sha256:5106e2813a7905e7949148627df7a3d16b50a23ed21a42e8b119b688312632ab",
+      "browser": "Firefox",
+      "database": "Disposable SQLite with three Mock Data holdings and price rows, no recorded transactions.",
+      "network": "Isolated loopback shared by the two production images and the browser, zero published ports.",
+      "method": "Signed in with disposable local credentials and submitted a dated capture through the same-origin app proxy. Repeated the capture, read the saved snapshot by ID, and opened both period-end price lists in Firefox.",
+      "date": "2026-08-07",
+      "portfolio_id": 1,
+      "snapshot_id": 1,
+      "repeat_capture_same_id": true,
+      "readback_matches": true,
+      "calculation_status": "partial",
+      "price_basis_by_ticker": {
+        "STORED": "stored_date_only",
+        "DAILY": "daily_observation",
+        "TIMED": "provider_timestamp"
+      },
+      "live_frontend_sections": [
+        "Saved snapshot value",
+        "Dated replay value"
+      ],
+      "provider_calls": 0,
+      "limitation": "The fixture has no transaction history. Its partial calculation status is expected. This check establishes the persistence and display of the three price date bases."
+    }
+  },
+  "installation": {
+    "installed": false,
+    "observed_running_frontend_id": "sha256:224778cf45443debd30773aad9c35dc2e19f7640b212f9b21dc632cf79bf6eb4",
+    "selector_modified": false
+  },
+  "previous_search_verification": {
+    "checked_at": "2026-12-10T22:05:34.118Z",
+    "frontend_tests_passed": 440,
+    "rendered_page_tests_passed": 61,
+    "packaged_browser_check_passed": true
+  }
+}

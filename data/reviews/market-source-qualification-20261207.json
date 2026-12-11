@@ -1,0 +1,258 @@
+{
+  "qualification_date": "2026-12-07",
+  "environment": "Isolated PostgreSQL stage 4 under the normal authenticated application. Public source cases and historical NSE archive replay.",
+  "issuer_and_venue_records": [
+    {
+      "action_type": "split",
+      "ticker": "NVDA",
+      "mic": "XNAS",
+      "issuer_id": "cik-0001045810",
+      "security_id": "cik-0001045810-common",
+      "listing_id": "cik-0001045810-common-XNAS",
+      "announcement_date": "2024-05-22",
+      "public_on": "2024-06-07",
+      "record_date": "2024-06-06",
+      "ex_date": null,
+      "effective_date": "2024-06-07",
+      "distribution_date": "2024-06-07",
+      "split_trading_date": "2024-06-10",
+      "payment_date": null,
+      "cash_amount": null,
+      "currency": null,
+      "old_shares": 1,
+      "new_shares": 10,
+      "prior_price_multiplier": "0.1",
+      "per_share_basis": "One existing common share becomes ten. The price multiplier applies to a pre-split raw price only.",
+      "status": "issuer_confirmed",
+      "sources": [
+        {
+          "title": "NVIDIA May 22 Form 8-K, Item 8.01",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000113/nvda-20240522.htm",
+          "public_on": "2024-05-22"
+        },
+        {
+          "title": "NVIDIA June 7 Form 8-K, certificate amendment",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000144/nvda-20240607.htm",
+          "public_on": "2024-06-07"
+        }
+      ]
+    },
+    {
+      "action_type": "dividend",
+      "ticker": "NVDA",
+      "mic": "XNAS",
+      "issuer_id": "cik-0001045810",
+      "security_id": "cik-0001045810-common",
+      "listing_id": "cik-0001045810-common-XNAS",
+      "announcement_date": "2024-05-22",
+      "public_on": "2024-06-11",
+      "record_date": "2024-06-11",
+      "ex_date": "2024-06-11",
+      "effective_date": null,
+      "distribution_date": null,
+      "split_trading_date": null,
+      "payment_date": "2024-06-28",
+      "cash_amount": "0.010",
+      "currency": "USD",
+      "old_shares": null,
+      "new_shares": null,
+      "prior_price_multiplier": null,
+      "per_share_basis": "Post-split common share, equivalent to USD 0.10 per pre-split share.",
+      "status": "announced",
+      "sources": [
+        {
+          "title": "NVIDIA May 22 Form 8-K, Item 8.01",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000113/nvda-20240522.htm",
+          "public_on": "2024-05-22"
+        },
+        {
+          "title": "NVIDIA June 11 split FAQ, dividend timetable on page 2",
+          "url": "https://s201.q4cdn.com/141608511/files/doc_downloads/2024/06/nvidia-2024-stock-split_faq_investors.pdf#page=2",
+          "public_on": "2024-06-11"
+        }
+      ]
+    },
+    {
+      "action_type": "dividend",
+      "ticker": "INFY",
+      "mic": "XNSE",
+      "issuer_id": "cik-0001067491",
+      "security_id": "cik-0001067491-equity",
+      "listing_id": "cik-0001067491-equity-XNSE",
+      "announcement_date": "2025-10-16",
+      "public_on": "2026-11-17",
+      "record_date": "2025-10-27",
+      "ex_date": "2025-10-27",
+      "effective_date": null,
+      "distribution_date": null,
+      "split_trading_date": null,
+      "payment_date": "2025-11-07",
+      "cash_amount": "23",
+      "currency": "INR",
+      "old_shares": null,
+      "new_shares": null,
+      "prior_price_multiplier": null,
+      "per_share_basis": "Indian ordinary equity share. ADS cash distributions require their own evidence.",
+      "status": "issuer_confirmed",
+      "sources": [
+        {
+          "title": "Infosys October 16 board outcome filed with NSE, page 1",
+          "url": "https://nsearchives.nseindia.com/corporate/Infosys_16102025160458_BM_Outcome_Oct162025.pdf#page=1",
+          "public_on": "2025-10-16"
+        },
+        {
+          "title": "Infosys January 14 board filing, dividend payment",
+          "url": "https://nsearchives.nseindia.com/corporate/Infosys_14012026160405_BM_Outcome_January142026.pdf#page=24",
+          "public_on": "2026-01-14"
+        },
+        {
+          "title": "NSE Bhavcopy, captured INFY dividend record",
+          "url": "https://mcp.nseindia.in/bhavcopy/cm/mcp",
+          "public_on": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "mic": "XNAS",
+      "session_date": "2013-08-22",
+      "affected_scope": "Nasdaq-listed Tape C equities",
+      "quote_feed_loss_at": "2013-08-22T12:03:00-04:00",
+      "all_symbols_halted_by": "2013-08-22T12:23:00-04:00",
+      "general_resumption_at": "2013-08-22T15:25:00-04:00",
+      "exception_note": "AAME reopened at 15:00 New York for observation. The remaining symbols entered a quote-only period at 15:10.",
+      "sources": [
+        {
+          "title": "Nasdaq Equity Trader Alert 2013-77, August 22 postmortem",
+          "url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2013-77",
+          "public_on": "2013-08-23"
+        }
+      ]
+    }
+  ],
+  "independent_split_price_calculation": {
+    "venue": "XNAS",
+    "ticker": "NVDA",
+    "currency": "USD",
+    "raw_session": "2024-06-07",
+    "raw_close": "1208.88",
+    "split_only_multiplier": "0.1",
+    "same_session_equivalent": "120.888",
+    "independent_published_adjusted_initial_level": "120.888",
+    "source": "https://www.sec.gov/Archives/edgar/data/1114446/000183988224018439/ubs_424b2-11021.htm",
+    "locator": "UBS pricing supplement cover, offering-table footnote and Historical Information. The underlying close is reported by UBS; this is a per-share conversion of the June 7 value. No June 10 execution price or total return is claimed."
+  },
+  "paid_provider_validation": {
+    "fmp": {
+      "http_status": 503,
+      "operation": "history",
+      "processing_run_id": 41,
+      "result": "PROVIDER_NOT_CONFIGURED",
+      "scope": "No key supplied in disposable environment. Paid endpoint entitlements and historical provider prices remain unverified."
+    },
+    "massive": {
+      "http_status": 503,
+      "operation": "corporate-actions",
+      "processing_run_id": 42,
+      "result": "PROVIDER_NOT_CONFIGURED",
+      "scope": "No key supplied in disposable environment. Paid endpoint entitlements and historical provider prices remain unverified."
+    }
+  },
+  "nse_captured_source_replay": {
+    "method": "Original public tool results re-entered through the authenticated provider workflow with the network boundary replaced. Processing Run timestamps record replay time. The source responses were archived in the November 17 adapter batch. Live service delivery, SLA and redistribution rights have not been verified.",
+    "fixture_sha256": {
+      "nse-get_stock_history-sample.json": "cdaee648d898345ffbaf619c5e7fce502d0f58aa3da6ef01247ef7895adee30f",
+      "nse-get_corporate_actions-detail-sample.json": "36bdd2a4aa1b9b950e96d33dd7c3ed1413f81ceb14a7119cfcc8cc60031787a1",
+      "nse-cm_get_stock_quote-detail-sample.json": "c4c1bb970fb73aa58cc61db2c860c51d915426222bd5ca425b78638954fa491e"
+    },
+    "quote": {
+      "processing_run_id": 43,
+      "document_ids": [
+        26
+      ],
+      "status": "success",
+      "current_price": "1130.0",
+      "currency": "INR",
+      "source_timestamp": "2026-11-17T10:30:29Z",
+      "price_type": "delayed",
+      "delay_minutes": null
+    },
+    "history": {
+      "processing_run_id": 44,
+      "document_ids": [
+        27,
+        28
+      ],
+      "status": "partial",
+      "raw_eq_prices": 18,
+      "gaps": [
+        {
+          "start_date": "2025-10-20",
+          "end_date": "2025-10-20",
+          "code": "PROVIDER_UNSUPPORTED_SERIES",
+          "retryable": false,
+          "scope": "prices",
+          "reported_series": "T0"
+        },
+        {
+          "start_date": "2025-10-23",
+          "end_date": "2025-10-23",
+          "code": "PROVIDER_UNSUPPORTED_SERIES",
+          "retryable": false,
+          "scope": "prices",
+          "reported_series": "T0"
+        }
+      ],
+      "muhurat_close_INR": "1472.4",
+      "muhurat_date": "2025-10-21"
+    },
+    "corporate_actions": {
+      "processing_run_id": 45,
+      "document_ids": [
+        29
+      ],
+      "status": "success",
+      "ex_date": "2025-10-27",
+      "description": "Interim Dividend - Rs 23 Per Share",
+      "cash_amount": null,
+      "source_locator": "$.result.content[0].text::actions[0]",
+      "source_response_hash": "72c32caf44659e1ad9b220a7ed17aa49667282e347200ba124f7224a6736f91e"
+    }
+  },
+  "exchange_calendar": [
+    {
+      "date": "2025-10-21",
+      "status": "scheduled",
+      "scope": "Muhurat normal equity market",
+      "source": "https://nsearchives.nseindia.com/content/circulars/CMTR70319.pdf",
+      "opens_at": "2025-10-21T13:45:00+05:30",
+      "closes_at": "2025-10-21T14:45:00+05:30",
+      "processing_run_id": 46
+    },
+    {
+      "date": "2026-02-01",
+      "status": "scheduled",
+      "scope": "Union Budget Sunday normal equity market, excluding T+0",
+      "source": "https://nsearchives.nseindia.com/content/circulars/CMTR72349.pdf",
+      "opens_at": "2026-02-01T09:15:00+05:30",
+      "closes_at": "2026-02-01T15:30:00+05:30",
+      "processing_run_id": 47
+    },
+    {
+      "date": "2026-11-10",
+      "status": "closed",
+      "scope": "Capital market closed for Diwali Balipratipada",
+      "source": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+      "opens_at": null,
+      "closes_at": null,
+      "processing_run_id": 48
+    }
+  ],
+  "settlement_sources": {
+    "NSE_normal_cash_market": "https://www.nseindia.com/static/market-data/market-timings",
+    "NSE_series_legend": "https://www.nseindia.com/static/market-data/legend-of-series",
+    "SEBI_optional_T0_separate_order_book_0915_to_1330_IST": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/T0_SEBI_Circluar.pdf#page=2"
+  },
+  "mock_data_boundary_tests": [
+    "Additional BE row on same EQ session; latest T0 without EQ; action-only 429; full empty window; truncated price window; currency mismatch; 403 entitlement and 429 throttle on one/both US action datasets. These outcomes test application behavior without claiming a live denial or throttle."
+  ]
+}

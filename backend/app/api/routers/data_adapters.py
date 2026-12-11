@@ -1,13 +1,18 @@
 """Explicit, authenticated official-source adapter actions; no implicit fetch on reads."""
-from datetime import timedelta
+from datetime import date, timedelta
 from typing import Literal
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_current_user
 from app.api.errors import PublicApiError
+from app.api.routers.source_jobs import router as source_job_router
 from app.db.session import get_db
+from app.providers.identity.history import resolve_identity_history
+from app.providers.market_data.reviewed_events import market_evidence
+from app.schemas.market_evidence import MarketEvidenceRead
+from app.schemas.identity_history import IdentityHistoryResult
 from app.schemas.common import ApiMeta, ApiResponse
 from app.schemas.data_adapters import (AdapterActionRequest, AdapterActionsResult, AdapterDatedQuoteRequest,
     AdapterDatedQuoteResult, AdapterHistoryRequest, AdapterHistoryResult, CalendarScheduleRequest,
@@ -17,7 +22,19 @@ from app.services.market_data.adapter_workflow import execute_data_adapter
 from app.services.market_data.base import MarketDataProviderError
 
 router = APIRouter(prefix="/api/data-adapters", tags=["data-adapters"], dependencies=[Depends(get_current_user)])
+router.include_router(source_job_router)
 OfficialProvider = Literal["fmp", "massive", "nse_mcp"]
+
+
+@router.get("/market-evidence", response_model=ApiResponse[MarketEvidenceRead])
+def reviewed_market_evidence(mic: str = Query(pattern=r"^[A-Za-z0-9]{4}$"),
+                            ticker: str = Query(min_length=1, max_length=40, pattern=r"^[A-Za-z0-9._&/-]+$"),
+                            *, start_date: date, end_date: date, known_on: date):
+    if end_date < start_date:
+        raise HTTPException(422, "The end date must be on or after the start date.")
+    result = market_evidence(mic, ticker, start_date, end_date, known_on)
+    return ApiResponse(data=result, meta=ApiMeta(status="success" if result.coverage == "reviewed_events" else "empty",
+                                                source="reviewed_market_notices"))
 
 
 async def _execute(db, user, provider, operation, payload):
@@ -72,6 +89,22 @@ async def adapter_reference(provider: OfficialProvider, payload: MarketDataReque
 async def adapter_identity(payload: IdentityMappingRequest, db: Session = Depends(get_db),
     user: dict = Depends(get_current_user)):
     return await _execute(db, user, "openfigi", "identity", payload)
+
+
+@router.get("/identity/history", response_model=ApiResponse[IdentityHistoryResult])
+def reviewed_identity_history(
+    effective_on: date,
+    known_on: date,
+    identifier: str = Query(min_length=1, max_length=100, pattern=r"\S"),
+    identifier_type: Literal["ticker", "issuer_id", "security_id", "listing_id"] = "ticker",
+    mic: str | None = Query(default=None, pattern=r"^[a-zA-Z0-9]{4}$"),
+):
+    result = resolve_identity_history(
+        identifier=identifier.strip(), identifier_type=identifier_type,
+        effective_on=effective_on, known_on=known_on, mic=mic.upper() if mic else None,
+    )
+    status = {"unresolved": "empty", "ambiguous": "partial"}.get(result.resolution, "success")
+    return ApiResponse(data=result, meta=ApiMeta(status=status, source="reviewed_security_history"))
 
 
 @router.post("/calendars/schedule", response_model=ApiResponse[DataAdapterReceipt[CalendarScheduleResult]])

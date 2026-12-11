@@ -7,9 +7,11 @@ from app.models.company import Company
 from app.models.dcf import DcfAssumptionSet, DcfOutput, ValuationModel
 from app.services.ai_contract import AIProvenance, execute_ai_generation
 from app.services.valuation_ai_basis import valuation_basis
+from app.services.valuation_review import saved_version_receipt
 
 
 PROMPT_VERSION = "v1.2.0-memo-writer-contract"
+SCENARIO_PROMPT_VERSION = "v1.3.0-memo-writer-dated-scenario"
 
 
 class ValuationMemoAgent:
@@ -27,9 +29,9 @@ class ValuationMemoAgent:
         output: DcfOutput,
         privacy_disclosure_version: str | None = None,
     ) -> str:
-        basis = valuation_basis(assumption_set)
+        basis = valuation_basis(assumption_set, include_assumptions_hash=True)
         context = {
-            "saved_basis": basis,
+            "saved_basis": {key: value for key, value in basis.items() if key != "assumptions_hash"},
             "company": {
                 "name": company.name,
                 "ticker": company.ticker,
@@ -70,6 +72,18 @@ class ValuationMemoAgent:
             },
         }
 
+        scenario = saved_version_receipt(assumption_set).get("financial_scenario")
+        if scenario:
+            # The memo needs the classification and cutoffs. Keep the receipt's free-text source notes local.
+            context["financial_scenario"] = {
+                "valuation_date": scenario["valuation_date"], "scenario_as_of": scenario["scenario_as_of"],
+                "inputs": [{"field": row["target_field"], "period_end": row["period_end"],
+                            "historical_status": row["historical"]["status"], "conditional_value": row["scenario"]["value"],
+                            "unit": row["scenario"]["unit"], "claim_type": row["scenario"]["claim_type"],
+                            "evidence_date": row["scenario"]["evidence_date"],
+                            "uses_later_evidence": row["scenario"]["uses_later_evidence"]} for row in scenario["rows"]]}
+            context["limitations"].append("Describe the saved valuation as conditional. Identify historical holds and inputs using later evidence.")
+
         prompt = f"""
 You are a financial valuation analyst following Aswath Damodaran's methodology.
 Write a structured valuation memo for {company.name} ({company.ticker}) using only
@@ -105,7 +119,7 @@ risks visible in the supplied context.
             self.db,
             provenance=AIProvenance(
                 user_id=valuation.user_id,
-                prompt_version=PROMPT_VERSION,
+                prompt_version=SCENARIO_PROMPT_VERSION if scenario else PROMPT_VERSION,
                 input_text=prompt,
                 reference_type="dcf_assumption_set",
                 reference_id=assumption_set.id,

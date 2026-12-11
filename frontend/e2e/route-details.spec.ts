@@ -4,9 +4,12 @@ import { expect, test, type Page } from "@playwright/test";
 import { backendData, signIn } from "./helpers";
 import { verifyRoutes } from "./route-checks";
 
+const DETAIL_GROUPS = ["company", "valuation", "originals", "research", "triage"] as const;
+type DetailRoutes = Record<typeof DETAIL_GROUPS[number], Array<[string, string]>>;
+
 // Every record is isolated Mock Data. This audits rendered route states, not
 // financial correctness or every control; functional workflows have separate tests.
-async function detailRoutes(page: Page): Promise<Array<[string, string]>> {
+async function detailRoutes(page: Page): Promise<DetailRoutes> {
   const companies = await backendData<Array<{ id: number; ticker: string }>>(page, "/companies");
   const company = companies.find(item => item.ticker === "E2EUSD")!;
   const comparisonCompany = companies.find(item => item.ticker === "BRIEFCMP")!;
@@ -57,39 +60,61 @@ async function detailRoutes(page: Page): Promise<Array<[string, string]>> {
       notes: "Mock Data route audit only, not a review of genuine company evidence.", evidence_reviewed: true },
   });
   const companyPath = `/companies/${company.id}`;
-  return [
-    ...["", "/decisions", "/evidence", "/filings", "/fundamentals", "/setup", "/thesis", "/valuation", "/valuation/draft", "/valuation/peers"]
-      .map(suffix => [`company${suffix.replaceAll("/", "-")}`, `${companyPath}${suffix}`] as [string, string]),
-    ["saved-valuation", `${companyPath}/valuation/${models[0].id}`],
-    ["alert-evidence", `/alerts/${alert.id}`],
-    ["document-ai", `/documents/${documentId}/ai`],
-    ["document-event", `/documents/${documentId}/event-evidence?evidence_reference=${reference.id}`],
-    ["document-financial", `/documents/${documentId}/financial-evidence?candidate_id=${candidate.id}`],
-    ["document-sections", `/documents/${documentId}/sections`],
-    ["event-resolution", `/events/${event.id}/evidence-resolution`],
-    ["portfolio-detail", `/portfolio/${portfolio.id}`],
-    ["research-session", `/research/sessions/${session.id}`],
-    ["thesis-detail", `/thesis-notes/${thesis.id}`],
-    ["private-source", `/daily-brief/sources/${comparison.sources[0].id}`],
-    ["private-receipt", `/daily-brief/triage/reviews/${receipt.id}`],
-    // These core pages now contain the events, notes and partial brief produced
-    // by the workflows above. Empty-page accessibility alone misses their states.
-    ["populated-dashboard", "/"],
-    ["populated-brief", "/daily-brief"],
-    ["populated-thesis-notes", "/thesis-notes"],
-  ];
+  const companyRoutes = (suffixes: string[]): Array<[string, string]> => suffixes.map(
+    suffix => [`company${suffix.replaceAll("/", "-")}`, `${companyPath}${suffix}`],
+  );
+  return {
+    company: companyRoutes(["", "/decisions", "/evidence", "/filings", "/fundamentals", "/setup"]),
+    valuation: [
+      ...companyRoutes(["/thesis", "/valuation", "/valuation/draft", "/valuation/peers"]),
+      ["saved-valuation", `${companyPath}/valuation/${models[0].id}`],
+    ],
+    originals: [
+      ["alert-evidence", `/alerts/${alert.id}`],
+      ["document-ai", `/documents/${documentId}/ai`],
+      ["document-event", `/documents/${documentId}/event-evidence?evidence_reference=${reference.id}`],
+      ["document-financial", `/documents/${documentId}/financial-evidence?candidate_id=${candidate.id}`],
+      ["document-sections", `/documents/${documentId}/sections`],
+    ],
+    research: [
+      ["event-resolution", `/events/${event.id}/evidence-resolution`],
+      ["portfolio-detail", `/portfolio/${portfolio.id}`],
+      ["research-session", `/research/sessions/${session.id}`],
+      ["thesis-detail", `/thesis-notes/${thesis.id}`],
+    ],
+    triage: [
+      ["private-source", `/daily-brief/sources/${comparison.sources[0].id}`],
+      ["private-receipt", `/daily-brief/triage/reviews/${receipt.id}`],
+      ["populated-dashboard", "/"],
+      ["populated-brief", "/daily-brief"],
+      ["populated-thesis-notes", "/thesis-notes"],
+    ],
+  };
 }
 
-for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
-  test(`owned detail routes at ${viewport.width}px retain accessible evidence and bounded layouts`, async ({ page }, testInfo) => {
-    // Twenty-five pages each include axe and full-page screenshots. Keep the
-    // 15-second per-route readiness budget; allow the aggregate audit to finish.
-    test.setTimeout(180_000);
+let routes: DetailRoutes;
+test.beforeAll(async ({ browser, baseURL }) => {
+  // Both viewports and all batches should inspect the same saved records.
+  const page = await browser.newPage({ baseURL });
+  try {
     await signIn(page);
-    const routes = await detailRoutes(page);
-    await verifyRoutes(page, testInfo, routes, viewport, "Isolated Mock Data detail records");
-    const note = page.getByRole("row").filter({ has: page.getByRole("link", { name:"Mock Data route audit thesis", exact:true }) }).first();
-    await expect(note.getByText("unreviewed", { exact:true })).toBeVisible();
-    await expect(note.getByText("reviewed", { exact:true })).toHaveCount(0);
-  });
+    routes = await detailRoutes(page);
+  } finally {
+    await page.close();
+  }
+});
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  for (const group of DETAIL_GROUPS) {
+    test(`owned detail routes at ${viewport.width}px for ${group}`, async ({ page }, testInfo) => {
+      test.setTimeout(180_000);
+      await signIn(page);
+      await verifyRoutes(page, testInfo, routes[group], viewport, "Isolated Mock Data detail records");
+      if (group === "triage") {
+        const note = page.getByRole("row").filter({ has: page.getByRole("link", { name: "Mock Data route audit thesis", exact: true }) }).first();
+        await expect(note.getByText("unreviewed", { exact: true })).toBeVisible();
+        await expect(note.getByText("reviewed", { exact: true })).toHaveCount(0);
+      }
+    });
+  }
 }

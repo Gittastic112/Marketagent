@@ -1,0 +1,5 @@
+record_type,ticker,price,currency,base_currency,quote_currency,rate,as_of_date,provider_name,provider_symbol,source_url,source_timestamp,price_type
+market_price,AAPL,346.85,USD,,,,2026-12-03,First Trust FT 13419 SEC filing,AAPL,https://www.sec.gov/Archives/edgar/data/2155477/000144554626009140/s487.htm,2026-12-03T21:00:00Z,close
+market_price,NVDA,150.57,USD,,,,2026-12-03,SEC-filed pricing supplement (Bloomberg),NVDA,https://www.sec.gov/Archives/edgar/data/1665650/000121390026127003/ea0314591-01_424b2.htm,2026-12-03T21:00:00Z,close
+market_price,META,627.51,USD,,,,2026-12-03,SEC-filed pricing supplement (Bloomberg),META,https://www.sec.gov/Archives/edgar/data/947263/000114036126047190/ef20087131_424b2.htm,2026-12-03T21:00:00Z,close
+market_price,GOOGL,291.71,USD,,,,2026-12-03,SEC-filed pricing supplement (Bloomberg),GOOGL,https://www.sec.gov/Archives/edgar/data/947263/000114036126047190/ef20087131_424b2.htm,2026-12-03T21:00:00Z,close

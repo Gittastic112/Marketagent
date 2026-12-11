@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-07",
+  "basis": "Read-only, signed-in Codex in-app browser on the installed localhost frontend. No records were created or edited during these checks.",
+  "release_receipt": "integrated-installed-preservation-20261207T072013Z-57757.json",
+  "research_receipt": "integrated-installed-research-20261207.json",
+  "example_portfolio_id": 2,
+  "holding_basis": "Hypothetical USD holdings, labeled Mock Data in the installed interface.",
+  "performance_views": [
+    {"from": "2026-11-06", "through": "2026-11-09", "period_twr_display": "1.60%", "saved_end_value_usd_display": "46,531.97"},
+    {"from": "2026-11-09", "through": "2026-12-04", "period_twr_display": "-6.95%", "saved_end_value_usd_display": "43,299.11", "dated_replay_usd_display": "43,299.11"},
+    {"from": "2026-11-06", "through": "2026-12-04", "period_twr_display": "-5.46%", "saved_end_value_usd_display": "43,299.11", "dated_replay_usd_display": "43,299.11"}
+  ],
+  "research_views": [
+    {"note_id": 20, "view": "Existing Apple financial input review opened from the installed note list."},
+    {"note_id": 19, "view": "Existing Apple sourced valuation memo opened with its thesis visible."}
+  ],
+  "original_filing": {
+    "document_id": 56,
+    "detail_and_local_original_link_opened": true,
+    "embedded_pdf_viewer_display": "No visible page in the native inline PDF view during this check.",
+    "app_rendered_page": 1,
+    "app_rendered_pixel_dimensions": [918, 1188],
+    "visually_confirmed": "Apple Inc. Form 10-K cover for the year ended September 27, 2025."
+  },
+  "acceptance": "Technical verification only. Final user acceptance is outstanding."
+}

@@ -175,6 +175,9 @@ def evaluate_ai_output(output: AiOutput) -> dict[str, Any]:
         "citation_source_coverage": not citations_required or referenced_sources.issubset(validated_sources),
         "citations_valid": not citations_required or output.citation_validation_status == "valid",
     }
+    scope_review = (output.evaluation_json or {}).get("brief_scope_review") if isinstance(output.evaluation_json, dict) else None
+    if isinstance(scope_review, dict):
+        checks["source_interpretation_within_scope"] = not scope_review.get("withheld")
     passed = all(
         value
         for key, value in checks.items()
@@ -182,6 +185,7 @@ def evaluate_ai_output(output: AiOutput) -> dict[str, Any]:
     )
     return {
         "version": "ai-output-eval-v4",
+        **({"brief_scope_review":scope_review} if isinstance(scope_review, dict) else {}),
         # Generation provenance is immutable even when citation/review checks change.
         **({"execution": output.evaluation_json["execution"]}
            if isinstance(output.evaluation_json, dict) and "execution" in output.evaluation_json else {}),

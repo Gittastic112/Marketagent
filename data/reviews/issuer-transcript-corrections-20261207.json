@@ -1,0 +1,181 @@
+{
+  "scope": "First-party Bally Total Fitness Holding Corporation SEC prepared remarks, two calls, four public exhibits. FMP and EarningsCall entitlements were not used.",
+  "recorded_at": "2026-12-08T01:28:00.039157+00:00",
+  "issuer_cik": "0000770944",
+  "company_id": 6,
+  "source_method": "Fetched each exact original through the application's configured SEC source client. All source characters are ASCII; the retained exhibit string round-trips byte-for-byte. Isolated PostgreSQL intake and replay used those captured originals. The application verifies each expected SHA-256 before parsing.",
+  "public_submission_metadata_url": "https://data.sec.gov/submissions/CIK0000770944.json",
+  "editions": [
+    {
+      "document_id": 19,
+      "predecessor_document_id": null,
+      "accession": "0000950137-06-007366",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/770944/000095013706007366/c06397exv99w1.htm",
+      "published_at": "2006-06-28T21:18:15+00:00",
+      "publication_basis": "SEC acceptanceDateTime",
+      "first_observed_at": "2026-12-08T01:17:46.143790+00:00",
+      "bytes": 42371,
+      "sha256": "66a86a4941dc5b46847198d834cd85c93848b15626181267545955e9f80ee10b",
+      "selected_passages": 17
+    },
+    {
+      "document_id": 20,
+      "predecessor_document_id": 19,
+      "accession": "0000950137-06-007463",
+      "form": "8-K/A",
+      "url": "https://www.sec.gov/Archives/edgar/data/770944/000095013706007463/c06452exv99w1.htm",
+      "published_at": "2006-06-29T21:03:28+00:00",
+      "publication_basis": "SEC acceptanceDateTime",
+      "first_observed_at": "2026-12-08T01:17:46.143790+00:00",
+      "bytes": 38503,
+      "sha256": "96317eed52b630b99174005e1dff0b787b2919805ae8f1d8f5e53ef0fc09c828",
+      "selected_passages": 17
+    },
+    {
+      "document_id": 21,
+      "predecessor_document_id": null,
+      "accession": "0000950137-07-003928",
+      "form": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/770944/000095013707003928/c13365exv99w1.htm",
+      "published_at": "2007-03-16T16:23:01+00:00",
+      "publication_basis": "SEC acceptanceDateTime",
+      "first_observed_at": "2026-12-08T01:17:46.143790+00:00",
+      "bytes": 19343,
+      "sha256": "fdd9055fd08ec2b2979d5ea52acadb6eb05a4a30c3b37cdc98261cdb38971101",
+      "selected_passages": 15
+    },
+    {
+      "document_id": 22,
+      "predecessor_document_id": 21,
+      "accession": "0000950137-07-003964",
+      "form": "8-K/A",
+      "url": "https://www.sec.gov/Archives/edgar/data/770944/000095013707003964/c13365a1exv99w1.htm",
+      "published_at": "2007-03-16T19:17:11+00:00",
+      "publication_basis": "SEC acceptanceDateTime",
+      "first_observed_at": "2026-12-08T01:17:46.143790+00:00",
+      "bytes": 19046,
+      "sha256": "89532b6f55a673b6ef2297a4efe7a7f27642b063ccfd97d20ee03f569f77fccb",
+      "selected_passages": 15
+    }
+  ],
+  "end_to_end": {
+    "processing_run_ids": {
+      "initial": 31,
+      "initial_replay": 32,
+      "discovery_overlapping_repeat": 67,
+      "before_correction": 68,
+      "retained_replay": 69
+    },
+    "notice_window_sha256": "eece3135f131aa70a5040587fe65bbdda262815874078e3107a8f5d437e581a5",
+    "unqualified_notice_sample_size": 26,
+    "first_raw_documents_created": 4,
+    "overlap_duplicates": 4,
+    "discovered_8k_notices": 30,
+    "other_notices_without_qualified_call": 26,
+    "as_of_before_correction": "2007-03-16T17:00:00Z",
+    "eligible_document_ids_before_correction": [
+      19,
+      20,
+      21
+    ],
+    "local_replay_duplicate_count": 4,
+    "local_replay_network_requests": 0,
+    "calls": 2,
+    "cross_call_compared_topics": [
+      "Cash and liquidity",
+      "Club investment",
+      "Membership collections",
+      "Revenue"
+    ]
+  },
+  "corrected_historical_statement": {
+    "speaker": "Don Kornstein",
+    "original_excerpt": "closing 200 performing clubs",
+    "corrected_excerpt": "closing two underperforming clubs",
+    "stable_anchor": "b10d7fb3450a857972a3f034b973e1d5"
+  },
+  "reviewed_passages": [
+    {
+      "source_document_id": 22,
+      "anchor": "b10d7fb3450a857972a3f034b973e1d5",
+      "speaker": "Don Kornstein",
+      "section": "prepared_remarks",
+      "speaker_role": "Interim Chairman",
+      "topic": "Club closures",
+      "classification": "historical",
+      "review_id": 1,
+      "numeric_assumption_allowed": false
+    },
+    {
+      "source_document_id": 22,
+      "anchor": "c22eabdafe8876224c068034c05463a0",
+      "speaker": "Don Kornstein",
+      "section": "prepared_remarks",
+      "speaker_role": "Interim Chairman",
+      "topic": "Cash and liquidity",
+      "classification": "aspiration",
+      "review_id": 2,
+      "numeric_assumption_allowed": false
+    },
+    {
+      "source_document_id": 22,
+      "anchor": "675367c44cf0f8454a622b9202754b2b",
+      "speaker": "Barry Elson",
+      "section": "prepared_remarks",
+      "speaker_role": "Acting CEO",
+      "topic": "Membership collections",
+      "classification": "management_guidance",
+      "review_id": 3,
+      "numeric_assumption_allowed": false
+    }
+  ],
+  "numeric_input_rejected": true,
+  "other_owner_review_visibility": false,
+  "limitations": [
+    "Selected source coverage is the qualified issuer-published prepared remarks. Documents list other Form 8-K notices separately; they are not automatically identified as transcripts.",
+    "June’s amendment also revised a reconciliation table outside the selected management passages. The March correction changed a quoted historical club count.",
+    "Qualitative outlook and aspirations require review. No passage automatically writes a numeric forecast, cash flow, company financial, or valuation input."
+  ],
+  "http_original_recheck": [
+    {
+      "accession": "0000950137-06-007366",
+      "retrieved_at": "2026-12-08T01:21:57.479870+00:00",
+      "sha256": "66a86a4941dc5b46847198d834cd85c93848b15626181267545955e9f80ee10b",
+      "byte_length": 42371,
+      "content_type": "text/html",
+      "http_status": 200
+    },
+    {
+      "accession": "0000950137-06-007463",
+      "retrieved_at": "2026-12-08T01:21:58.390623+00:00",
+      "sha256": "96317eed52b630b99174005e1dff0b787b2919805ae8f1d8f5e53ef0fc09c828",
+      "byte_length": 38503,
+      "content_type": "text/html",
+      "http_status": 200
+    },
+    {
+      "accession": "0000950137-07-003928",
+      "retrieved_at": "2026-12-08T01:21:58.979637+00:00",
+      "sha256": "fdd9055fd08ec2b2979d5ea52acadb6eb05a4a30c3b37cdc98261cdb38971101",
+      "byte_length": 19343,
+      "content_type": "text/html",
+      "http_status": 200
+    },
+    {
+      "accession": "0000950137-07-003964",
+      "retrieved_at": "2026-12-08T01:21:59.403843+00:00",
+      "sha256": "89532b6f55a673b6ef2297a4efe7a7f27642b063ccfd97d20ee03f569f77fccb",
+      "byte_length": 19046,
+      "content_type": "text/html",
+      "http_status": 200
+    }
+  ],
+  "owner_review_postgres": {
+    "simultaneous_review_submissions": 2,
+    "created_versions": 1,
+    "conflict_code": "TRANSCRIPT_REVIEW_CONFLICT",
+    "other_owner_visible_reviews": 0
+  },
+  "release_time_zone": "America/New_York"
+}

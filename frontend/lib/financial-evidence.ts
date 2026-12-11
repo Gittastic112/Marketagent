@@ -69,6 +69,25 @@ function finiteNumber(value: unknown): number | null {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
 }
 
+export function continuedTableReviews(value: unknown) {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap(raw => {
+    const entry = record(raw);
+    if (!entry || (entry.status !== "linked" && entry.status !== "withheld")
+      || typeof entry.page !== "number" || !Number.isSafeInteger(entry.page) || entry.page < 1) return [];
+    const previous = finiteNumber(entry.previous_page);
+    return [{
+      status: entry.status, page: entry.page,
+      previousPage: previous === entry.page - 1 && previous > 0 ? previous : null,
+      title: typeof entry.statement_title === "string" ? entry.statement_title : null,
+      scope: typeof entry.statement_scope === "string" ? entry.statement_scope : null,
+      reason: typeof entry.reason === "string" ? entry.reason.replaceAll("_", " ") : null,
+      unit: [entry.currency, entry.scale].filter(v => typeof v === "string").join(" "),
+      headers: Array.isArray(entry.period_headers) ? entry.period_headers.filter((v): v is string => typeof v === "string") : [],
+    }];
+  });
+}
+
 function parseBox(
   locator: Record<string, unknown>,
   pageNumber: number,
@@ -82,7 +101,7 @@ function parseBox(
   const box = record(locator[boxField]);
   if (
     locatorPage !== pageNumber
-    || coordinateSystem !== "pdfplumber_top_left_points"
+    || (coordinateSystem !== "pdfplumber_top_left_points" && coordinateSystem !== "top_left_pdf_points")
     || !box
   ) {
     return null;

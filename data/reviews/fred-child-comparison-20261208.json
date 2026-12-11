@@ -1,0 +1,33 @@
+{
+  "check_date_new_york": "2026-12-08",
+  "scope": "Original FRED children of the independently monitored four-company refresh",
+  "checked_at_utc": "2026-12-08T15:43:55.689Z",
+  "state": "current_run_unverified",
+  "installed": {
+    "scheduled_date": "2026-12-08",
+    "parent_run_id": null,
+    "macro_children": null,
+    "provider_failures": null,
+    "reason": "The Docker engine socket was unavailable for the scoped worker log check. An original December 8 child export was unavailable at the time of inspection."
+  },
+  "previously_verified_source": {
+    "prior_parent_run_id": 298,
+    "prior_nfci_child_id": 300,
+    "receipt": "data/reviews/nfci-vintage-reconciliation-20261207.json",
+    "receipt_sha256": "0fc5a018a7136fa0a93e33b6949d762a83721efb87dd89165cac1d4f36136b64",
+    "official_series_url": "https://alfred.stlouisfed.org/series?seid=NFCI",
+    "official_publication_vintage": "2026-12-02",
+    "older_vintage": "2026-10-11",
+    "canonical_archive_sha256": "7d7e8e39781ca1dc4ac2c829ce9ada0694079aca3690adf596654f500376f3f8",
+    "dated_response_rows": 3977,
+    "available_december_observations": 100,
+    "overlapping_october_observations": 92,
+    "changed_observations": 89,
+    "unchanged_overlap": 3,
+    "normalized_revision_pairs_sha256": "08c2715facb65709ab6e2a7f978642d0d5230e53bdc77ca853b7d4d661c65a6f",
+    "pair_digest_format": "SHA-256 of UTF-8 compact JSON, ascending rows [observation date, prior numeric value, incoming numeric value]."
+  },
+  "disposition": "Historical revisions are independently reproducible from retained official data. Whether the December 8 children fetched the same values, new revisions, or encountered a provider failure requires the original dated run evidence.",
+  "writes_to_application": 0,
+  "provider_retries": 0
+}

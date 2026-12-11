@@ -1,0 +1,160 @@
+{
+  "schema_version": "financial-candidate-backlog-audit-v1",
+  "observed_at": "2026-12-06T21:11:52.763511+00:00",
+  "valuation_cutoff": "2026-11-12",
+  "database_access": "Repeatable-read, read-only PostgreSQL; no provider calls.",
+  "conclusion": {
+    "native_pending": 179,
+    "outside_native": 229,
+    "local_decisions_exported": 269,
+    "pending_native_candidates_in_current_three_annual_year_blocks": 0,
+    "new_complete_held_inputs": 0,
+    "source": "Stored extraction candidates, retained sources and existing decisions for the four supported US issuer CIKs."
+  },
+  "selection": {
+    "issuers": {
+      "AAPL": "0000320193",
+      "GOOGL": "0001652044",
+      "META": "0001326801",
+      "NVDA": "0001045810"
+    },
+    "count_sql": "SELECT c.ticker,f.extraction_method,f.review_status,f.metric_code,f.fiscal_year,count(*) FROM financial_extraction_candidates f JOIN companies c ON c.id=f.company_id WHERE c.market='US' AND c.ticker IN ('AAPL','NVDA','META','GOOGL') GROUP BY 1,2,3,4,5 ORDER BY 1,2,3,4,5",
+    "native_methods": ["sec_xbrl_v3", "sec_xbrl_components_v1"],
+    "decided_statuses": ["reviewed", "promoted", "overridden", "rejected"],
+    "cohorts": "Rows from either native method outside the decided statuses, plus every row from another extraction method. The installed exporter's CIK was checked for each ticker.",
+    "candidates_in_full_scope": 677,
+    "existing_exporter_counts": {
+      "scoped_candidates": 677,
+      "outside_native_scope": 229,
+      "unreviewed": 179,
+      "unverified": 0,
+      "conflicting": 0,
+      "duplicate": 0,
+      "emitted": 269
+    },
+    "selected_candidate_ids_sha256": "c4e977330c217f6b2859bd3ffcc8e0bae6f134bb06a1e41346f2f57c14ffd8a6",
+    "digest_basis": "SHA-256 of the 408 selected decimal candidate IDs sorted as strings, one per line, including a final newline.",
+    "exporter": "backend/scripts/export_financial_review_labels.py --ticker AAPL --ticker NVDA --ticker META --ticker GOOGL"
+  },
+  "retained_source_checks": {
+    "native_document_ids": {
+      "AAPL": [21],
+      "GOOGL": [32],
+      "META": [29],
+      "NVDA": [26]
+    },
+    "native_period_ends": {
+      "AAPL": ["2022-09-24", "2023-09-30"],
+      "GOOGL": ["2021-12-31", "2022-12-31"],
+      "META": ["2021-12-31", "2022-12-31"],
+      "NVDA": ["2022-01-30", "2023-01-29"]
+    },
+    "native_filing_dates": ["2022-02-02", "2026-11-03"],
+    "native_filing_forms": {
+      "10-K": 179
+    },
+    "native_candidate_counts": {
+      "issuer_endpoint": 179,
+      "candidate_and_document_digest": 179,
+      "unit_match": 179,
+      "source_observation": 179,
+      "period_end_and_filed_by_cutoff": 179,
+      "dimension_free": 179,
+      "year_length_or_instant": 179,
+      "native_snapshot_identity": 179,
+      "native_locator": 179,
+      "fact_value_matches_source": 179,
+      "all_checks_passed": 179
+    },
+    "verification": "For each stored issuer, document, US-GAAP tag and unit, the exporter's bounded _observations lookup matched accession, form, filing date, start, end and amount. Native mapping, expected full USD or share units, exact period or annual duration, snapshot/locator digest, CIK and canonical SEC URL were checked separately. Digest equality to stored identities does not rehash the full payload.",
+    "edgartools_candidate_counts": {
+      "issuer_endpoint": 24,
+      "candidate_and_document_digest": 24,
+      "unit_match": 24,
+      "source_observation": 24,
+      "period_end_and_filed_by_cutoff": 24,
+      "dimension_free": 24,
+      "year_length_or_instant": 24,
+      "all_checks_passed": 24
+    },
+    "edgartools_period_ends": ["2009-09-26"],
+    "edgartools_filing_forms": {
+      "10-K": 12,
+      "10-K/A": 12
+    },
+    "original_filing_review_counts": {
+      "with_matching_source_revision": 190,
+      "with_verified_document_identity": 190,
+      "with_retained_original_text": 190,
+      "with_explicit_usd_or_shares": 190,
+      "filed_by_cutoff": 190,
+      "from_10_k": 187,
+      "from_apple_charter_exhibit_3_1": 3,
+      "with_matching_candidate_accession": 143,
+      "with_document_level_accession_only": 47,
+      "with_review_decision_id": 190
+    },
+    "original_filing_document_ids": {
+      "AAPL": [20, 23, 36, 37],
+      "GOOGL": [30, 31],
+      "META": [27, 28, 35],
+      "NVDA": [24, 25, 33]
+    },
+    "original_locator_note": "All 47 rows without a candidate-level accession reference still have a decision ID, nonempty components, a matching source revision and a verified retained original. The other 143 have matching accessions and original cell IDs. The Apple exhibit is document 37.",
+    "historical_amendment": {
+      "issuer": "AAPL",
+      "fiscal_period_end": "2009-09-26",
+      "adapter_document_id": 51,
+      "original": {
+        "form": "10-K",
+        "filed": "2009-10-27",
+        "accession": "0001193125-09-214859"
+      },
+      "amended": {
+        "form": "10-K/A",
+        "filed": "2010-01-25",
+        "accession": "0001193125-10-012091"
+      },
+      "changed_metrics": ["book_equity", "current_assets", "current_liabilities", "ebit", "net_income", "pre_tax_income", "revenue", "tax_expense"],
+      "unchanged_metrics": ["basic_shares", "cash", "diluted_shares", "stock_issuances"],
+      "revenue_example": {
+        "original_candidate": 2102,
+        "original_usd": 36537000000,
+        "amended_candidate": 2114,
+        "amended_usd": 42905000000
+      },
+      "interpretation": "Each selected observation matches its retained filing version. Keep the amendment as a separate dated observation. Both rows remain pending and do not dispute an existing local decision."
+    },
+    "pdf_candidates_without_recorded_units": 15,
+    "pdf_boundary": "Method, metric, recorded period, unit and status were inspected. No PDF contents or non-SEC candidate amounts were used as public evidence."
+  },
+  "overlap_method": {
+    "broad": "Other decided candidates in the same issuer, fiscal year and metric. Amounts compared only for published SEC source rows with matching recorded unit, period type and exact period end. Different component scopes can produce different amounts under the same metric.",
+    "strict": "Against other decided, unsegmented XBRL facts with the same issuer, metric, namespace, concept, accession, period start/end and unit. All 408 selected rows had zero other decided rows at this full identity.",
+    "chronological": "All 179 pending native rows precede the three annual review years for their issuer. Lookback blocks start in FY2024 for AAPL/NVDA and FY2023 for META/GOOGL.",
+    "broad_numerical_disagreements": [],
+    "qualification": "Six Apple FY2024/FY2025 PDF metric/year rows overlap a recorded EBIT or net-income decision; no comparable PDF unit and exact source period were retained. The other three pending PDF rows are FY2023. The six rejected EPS observations remain rejected. No contradiction with a recorded amount was established."
+  },
+  "cohorts": [
+    {"issuer":"AAPL","method":"edgartools_companyfacts_v1","status":"needs_review","candidates":24,"fiscal_years":{"2009":24},"units":{"USD":20,"shares":4},"metric_counts":{"basic_shares":2,"book_equity":2,"cash":2,"current_assets":2,"current_liabilities":2,"diluted_shares":2,"ebit":2,"net_income":2,"pre_tax_income":2,"revenue":2,"stock_issuances":2,"tax_expense":2},"overlap":{"no_other_recorded_decision":24}},
+    {"issuer":"AAPL","method":"original_filing_review_v1","status":"promoted","candidates":42,"fiscal_years":{"2024":14,"2025":14,"2026":14},"units":{"USD":36,"shares":6},"metric_counts":{"borrowings_and_finance_leases_carrying_value":3,"borrowings_carrying_value":3,"common_shares_outstanding_year_end":3,"disclosed_trade_cash_flow_effect":3,"finance_lease_liabilities":3,"finance_lease_liabilities_current":3,"finance_lease_liabilities_noncurrent":3,"minority_interests":3,"operating_assets_liabilities_cash_flow":3,"preferred_stock":3,"reported_notes_fair_value":3,"revenue_products":3,"revenue_services":3,"unvested_equity_awards_shares":3},"overlap":{"no_other_recorded_decision":42}},
+    {"issuer":"AAPL","method":"pdf_camelot_adapter_v1","status":"needs_review","candidates":6,"fiscal_years":{"2023":2,"2024":2,"2025":2},"units":{"unrecorded":6},"metric_counts":{"ebit":3,"net_income":3},"overlap":{"unit_or_exact_period_unverified":4,"no_other_recorded_decision":2}},
+    {"issuer":"AAPL","method":"pdf_targeted_v7","status":"needs_review","candidates":3,"fiscal_years":{"2023":1,"2024":1,"2025":1},"units":{"unrecorded":3},"metric_counts":{"ebit":3},"overlap":{"no_other_recorded_decision":1,"unit_or_exact_period_unverified":2}},
+    {"issuer":"AAPL","method":"pdf_targeted_v7","status":"rejected","candidates":6,"fiscal_years":{"2023":2,"2024":2,"2025":2},"units":{"unrecorded":6},"metric_counts":{"basic_eps":3,"diluted_eps":3},"overlap":{"no_other_recorded_decision":6}},
+    {"issuer":"AAPL","method":"sec_xbrl_v3","status":"needs_review","candidates":50,"fiscal_years":{"2022":25,"2023":25},"units":{"USD":46,"shares":4},"metric_counts":{"basic_shares":2,"book_equity":2,"buybacks":2,"capex":2,"cash":2,"commercial_paper":2,"current_assets":2,"current_liabilities":2,"depreciation":2,"diluted_shares":2,"dividends":2,"ebit":2,"interest_expense":2,"long_term_debt_current":2,"long_term_debt_issued":2,"long_term_debt_noncurrent":2,"long_term_debt_repaid":2,"long_term_debt_total":2,"net_income":2,"operating_lease_current":2,"operating_lease_noncurrent":2,"operating_leases":2,"pre_tax_income":2,"revenue":2,"tax_expense":2},"overlap":{"no_other_recorded_decision":50}},
+    {"issuer":"GOOGL","method":"original_filing_review_v1","status":"promoted","candidates":66,"fiscal_years":{"2023":22,"2024":22,"2025":22},"units":{"USD":51,"shares":15},"metric_counts":{"borrowings_and_finance_leases_carrying_value":3,"borrowings_carrying_value":3,"class_a_shares_outstanding_year_end":3,"class_b_shares_outstanding_year_end":3,"class_c_shares_outstanding_year_end":3,"common_shares_outstanding_year_end":3,"depreciation_property_equipment":3,"disclosed_trade_cash_flow_effect":3,"finance_lease_liabilities":3,"finance_lease_liabilities_current":3,"finance_lease_liabilities_noncurrent":3,"long_term_debt_principal":3,"noncontrolling_interests_book":3,"operating_assets_liabilities_cash_flow":3,"preferred_stock":3,"redeemable_noncontrolling_interests_book":3,"reported_notes_fair_value":3,"revenue_google_cloud":3,"revenue_google_services":3,"revenue_hedging_adjustment":3,"revenue_other_bets":3,"unvested_equity_awards_shares":3},"overlap":{"no_other_recorded_decision":66}},
+    {"issuer":"GOOGL","method":"sec_xbrl_v3","status":"needs_review","candidates":39,"fiscal_years":{"2021":18,"2022":21},"units":{"USD":37,"shares":2},"metric_counts":{"basic_shares":1,"book_equity":2,"buybacks":2,"capex":2,"cash":2,"commercial_paper":2,"current_assets":2,"current_liabilities":2,"diluted_shares":1,"dividends":1,"ebit":2,"interest_expense":2,"long_term_debt_current":2,"long_term_debt_total":2,"net_income":2,"operating_lease_current":2,"operating_lease_noncurrent":2,"operating_leases":2,"pre_tax_income":2,"revenue":2,"tax_expense":2},"overlap":{"no_other_recorded_decision":39}},
+    {"issuer":"META","method":"original_filing_review_v1","status":"promoted","candidates":39,"fiscal_years":{"2023":13,"2024":13,"2025":13},"units":{"USD":30,"shares":9},"metric_counts":{"borrowings_and_finance_leases_carrying_value":3,"borrowings_carrying_value":3,"class_a_shares_outstanding_year_end":3,"class_b_shares_outstanding_year_end":3,"disclosed_trade_cash_flow_effect":3,"finance_lease_liabilities":3,"finance_lease_liabilities_current":3,"finance_lease_liabilities_noncurrent":3,"operating_assets_liabilities_cash_flow":3,"reported_notes_fair_value":3,"revenue_family_of_apps":3,"revenue_reality_labs":3,"unvested_equity_awards_shares":3},"overlap":{"no_other_recorded_decision":39}},
+    {"issuer":"META","method":"sec_xbrl_v3","status":"needs_review","candidates":42,"fiscal_years":{"2021":20,"2022":22},"units":{"USD":38,"shares":4},"metric_counts":{"basic_shares":2,"book_equity":2,"buybacks":2,"capex":2,"cash":2,"current_assets":2,"current_liabilities":2,"depreciation":2,"diluted_shares":2,"dividends":1,"ebit":2,"interest_expense":2,"long_term_debt_issued":2,"long_term_debt_noncurrent":2,"long_term_debt_total":1,"net_income":2,"operating_lease_current":2,"operating_lease_noncurrent":2,"operating_leases":2,"pre_tax_income":2,"revenue":2,"tax_expense":2},"overlap":{"no_other_recorded_decision":42}},
+    {"issuer":"NVDA","method":"original_filing_review_v1","status":"promoted","candidates":43,"fiscal_years":{"2024":13,"2025":14,"2026":16},"units":{"USD":37,"shares":6},"metric_counts":{"accrued_purchase_consideration":2,"borrowings_carrying_value":3,"capex":3,"commercial_paper":1,"common_shares_outstanding_year_end":3,"disclosed_trade_cash_flow_effect":3,"financed_asset_principal_payments":3,"groq_license_transaction_cash_payment":1,"minority_interests":3,"operating_assets_liabilities_cash_flow":3,"preferred_stock":3,"purchases_ppe_and_intangibles":3,"reported_notes_fair_value":3,"revenue_compute_networking":3,"revenue_graphics":3,"unvested_equity_awards_shares":3},"overlap":{"no_other_recorded_decision":43}},
+    {"issuer":"NVDA","method":"sec_xbrl_v3","status":"needs_review","candidates":48,"fiscal_years":{"2022":24,"2023":24},"units":{"USD":44,"shares":4},"metric_counts":{"basic_shares":2,"book_equity":2,"buybacks":2,"cash":2,"commercial_paper":2,"current_assets":2,"current_debt":2,"current_liabilities":2,"debt_repaid":2,"depreciation":2,"diluted_shares":2,"dividends":2,"ebit":2,"interest_expense":2,"long_term_debt_current":2,"long_term_debt_noncurrent":2,"long_term_debt_total":2,"net_income":2,"operating_lease_current":2,"operating_lease_noncurrent":2,"operating_leases":2,"pre_tax_income":2,"revenue":2,"tax_expense":2},"overlap":{"no_other_recorded_decision":48}}
+  ],
+  "next_work": [
+    "The next M05 release gate is the genuine scheduled receipt. This backlog audit supplies no reason to reopen the four approved scenario dispositions.",
+    "If upgrading strict historical evidence, check the exact held debt balance dates first: AAPL 2026-09-26, NVDA 2026-07-26, META and GOOGL 2026-09-30. Alphabet's USD 6.9 billion carrying-value estimate for noncontrolling interests stays conditional. The recorded Apple minority/preferred and NVIDIA capex/minority scope checks already have historical evidence.",
+    "Use the signed-off originals and matched date for the held financing, working-capital and employee-award inputs. Gross notes, lease balances, issuance, repayment, current assets and current liabilities are components with distinct accounting definitions. The pending rows establish historical components only.",
+    "Prioritize each held input's required source: funding and claim scope for debt, operating working-capital changes with cash, financing, FX and other excluded movements reconciled, and a dated employee-award valuation bridge. Keep later-dated or judgment-based inputs in the scenario view.",
+    "Treat the 190 promoted filing-review records as existing decisions and retain the six recorded PDF rejections. Review historical candidate rows only for a specifically requested history expansion or separately labeled extraction evaluation. They add no dated industry allocations or publisher-version evidence."
+  ],
+  "references": ["data/reviews/financial-five-input-review-20261112.json", "data/reviews/financial-scenario-verification-20261206.json", "data/reviews/financial-automation-release-20261206.json"]
+}

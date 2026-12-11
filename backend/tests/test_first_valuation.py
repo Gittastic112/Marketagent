@@ -146,3 +146,123 @@ def test_benchmark_eligibility_requires_both_source_publications(client, db):
     assert problems()==[]
     dataset.publication_date=date(2026,11,13); db.commit()
     assert len(problems())==1 and "benchmark publication" in problems()[0]
+
+
+def test_conditional_first_model_preserves_strict_hold_and_exact_saved_basis(client, db, monkeypatch):
+    base, command, _, _, _ = prepared(client, db)
+    scenario = {"valuation_date": command["valuation_date"], "scenario_as_of": "2026-11-17",
+                "inputs": [{"target_field": "debt", "period_end": "2026-09-30", "unit": "USD", "value": 40_000_000,
+                            "basis": "Mock Data financing subtotal held constant.", "provenance": "Mock Data prospectus.",
+                            "evidence_date": "2026-11-16"}]}
+    cmd = {**command, "financial_scenario": scenario}
+    preview = client.post(base + "/preview", json=cmd).json()["data"]
+    assert preview["ready"], preview["blockers"]
+    expected = preview["financial_scenario"]
+    row, = expected["rows"]
+    assert row["historical"]["status"] == "withheld"
+    assert row["scenario"]["uses_later_evidence"]
+    assert row["scenario"]["claim_type"] == "User Assumption"
+    assert preview["assumptions"]["debt"] == 40_000_000
+    assert abs(preview["proposed_output"]["intrinsic_value_per_share"] - 11.50) < 1e-9
+    assert counts(db) == [0] * 6
+    confirm = {**cmd, "preview_hash": preview["preview_hash"], "submission_id": str(uuid4()),
+               "reason": "Verify the separate conditional financing case."}
+    changed = {**scenario, "inputs": [{**scenario["inputs"][0], "basis": "Changed rationale"}]}
+    assert client.post(base + "/confirm", json={**confirm, "financial_scenario": changed}).status_code == 409
+    saved = client.post(base + "/confirm", json=confirm)
+    assert saved.status_code == 201, saved.text
+    ids = saved.json()["data"]
+    assert client.post(base + "/confirm", json=confirm).json()["data"]["replayed"]
+    path = f"/valuation-models/{ids['model_id']}"
+    receipt, = client.get(path + "/version-receipts").json()["data"]
+    assert receipt["financial_scenario"] == expected
+    export = client.get(path + f"/assumptions/{ids['assumption_set_id']}/export").json()["data"]
+    assert export["financial_scenario"] == expected
+    assert export["saved_version"]["debt"] == 40_000_000
+
+    from types import SimpleNamespace
+    from app.services import memo_writer
+    def capture_memo(db, *, provenance, generate):
+        assert '"historical_status": "withheld"' in provenance.input_text
+        assert '"uses_later_evidence": true' in provenance.input_text
+        assert row["scenario"]["provenance"] not in provenance.input_text
+        assert row["scenario"]["basis"] not in provenance.input_text
+        return SimpleNamespace(output_text="Mock Data memo")
+    monkeypatch.setattr(memo_writer, "execute_ai_generation", capture_memo)
+    version = db.get(DcfAssumptionSet, ids["assumption_set_id"])
+    model = version.valuation_model
+    assert memo_writer.ValuationMemoAgent(db).generate_memo(model.company, model, version, version.outputs) == "Mock Data memo"
+    monkeypatch.undo()
+    memo_path = f"/valuation/{model.id}/scenarios/{version.scenario}/ai/memo"
+    generated = client.post(memo_path, json={"privacy_disclosure_version": "v1"}).json()["data"]["evidence"]
+    reopened = client.get(memo_path, params={"assumption_set_id": version.id}).json()["data"]["evidence"]
+    assert generated == reopened
+    assert reopened["is_mock"] and reopened["prompt_version"] == memo_writer.SCENARIO_PROMPT_VERSION
+
+
+def test_held_or_ambiguous_scenario_never_falls_back_to_existing_draft_value(client, db):
+    base, command, *_ = prepared(client, db)
+    item = {"target_field": "debt", "period_end": "2026-09-30", "unit": "EUR", "value": 20,
+            "basis": "Mock Data subtotal", "provenance": "Mock Data", "evidence_date": "2026-11-15"}
+    def preview(items, **kwargs):
+        scenario = {"valuation_date": command["valuation_date"], "inputs": items, **kwargs}
+        return client.post(base + "/preview", json={**command, "financial_scenario": scenario})
+
+    for entry in [item, {**item, "unit": "USD"}, {**item, "evidence_date": "2026-11-01"},
+                  {**item, "unit": "USD", "evidence_date": "2026-11-01", "target_field": "starting_revenue"}]:
+        result = preview([entry]).json()["data"]
+        assert not result["ready"] and result["proposed_output"] is None
+    assert preview([item], valuation_date="2026-11-10").status_code == 422
+    assert preview([item, {**item, "period_end": "2026-08-30"}]).status_code == 422
+    assert counts(db) == [0] * 6
+
+
+def test_scenario_revisions_inherit_only_the_reviewed_basis(client, db):
+    base, command, _, _, source_ref = prepared(client, db)
+    row = {"target_field": "debt", "period_end": "2026-09-30", "unit": "USD", "value": 40_000_000,
+           "basis": "Mock Data financing", "provenance": "Mock Data original", "evidence_date": "2026-11-01"}
+    scenario = {"valuation_date": command["valuation_date"], "inputs": [row]}
+    first = {**command, "financial_scenario": scenario}
+    preview = client.post(base + "/preview", json=first).json()["data"]
+    saved = client.post(base + "/confirm", json={**first, "submission_id": str(uuid4()),
+        "preview_hash": preview["preview_hash"], "reason": "Mock Data initial conditional case"}).json()["data"]
+    url = f"/valuation-models/{saved['model_id']}/assumptions"
+    version, = client.get(url).json()["data"]
+    settings = {"base_assumption_set_id": version["id"], "base_assumption_set_updated_at": version["updated_at"],
+                "valuation_date": command["valuation_date"], "target_operating_margin": 0.23}
+    inherited = client.post(url + "/preview", json=settings)
+    assert inherited.status_code == 200, inherited.text
+    assert inherited.json()["data"]["financial_scenario"] == preview["financial_scenario"]
+    assert client.post(url + "/preview", json={**settings, "debt": 30_000_000}).status_code == 409
+    assert client.post(url + "/preview", json={**settings, "financial_scenario": None}).status_code == 409
+    assert client.post(url + "/preview", json={**settings, "valuation_date": "2026-11-14"}).status_code == 409
+    revised = {**settings, "debt": 30_000_000, "financial_scenario": {**scenario,
+               "inputs": [{**row, "value": 30_000_000, "basis": "Mock Data updated scope"}]}}
+    fresh = client.post(url + "/preview", json=revised).json()["data"]
+    assert fresh["ready"], fresh
+    assert fresh["financial_scenario"]["rows"][0]["scenario"]["value"] == 30_000_000
+    response = client.post(url, json={**revised, "submission_id": str(uuid4()), "preview_hash": fresh["preview_hash"],
+                                     "change_reason": "Reviewed the new Mock Data scope"})
+    assert response.status_code == 201, response.text
+    current = client.get(url + f"/{response.json()['data']['id']}/export").json()["data"]
+    original = client.get(url + f"/{version['id']}/export").json()["data"]
+    assert current["financial_scenario"] == fresh["financial_scenario"]
+    assert original["financial_scenario"] == preview["financial_scenario"]
+    receipts = client.get(f"/valuation-models/{saved['model_id']}/version-receipts").json()["data"]
+    assert all(item["sources"][0]["ref"] == source_ref for item in receipts)
+
+
+def test_fcff_can_omit_unavailable_supplementary_capex_without_using_it(client, db):
+    from app.models.dcf import ValuationSetupDraft
+    base, command, *_ = prepared(client, db)
+    draft = db.get(ValuationSetupDraft, int(base.rsplit("/", 1)[1]))
+    draft.source_metadata_json = {**draft.source_metadata_json, "review_fields": [*draft.source_metadata_json["review_fields"], "capex"]}
+    draft.assumptions_json = {**draft.assumptions_json, "capex": 1234}
+    draft.reviewed_fields_json = [field for field in draft.reviewed_fields_json if field != "capex"]
+    db.commit()
+    command["expected_updated_at"] = draft.updated_at.isoformat()
+    assert "capex" in client.post(base + "/preview", json=command).json()["data"]["blockers"]
+    draft = client.patch(base, json={"assumptions_patch": {"capex": None}, "reviewed_fields": draft.reviewed_fields_json}).json()["data"]
+    result = client.post(base + "/preview", json={**command, "expected_updated_at": draft["updated_at"]}).json()["data"]
+    assert result["ready"], result["blockers"]
+    assert result["assumptions"]["capex"] is None

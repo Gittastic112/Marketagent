@@ -114,6 +114,59 @@ def test_changed_calculation_cannot_keep_an_earlier_memo_current(client, db_sess
     response = client.get(memo_path(model)).json()["data"]
     assert response["evidence"]["output_hash"] == generated["evidence"]["output_hash"]
     assert response["evidence"]["is_current"] is False
+    assert response["evidence"]["saved_basis_status"] == "changed"
+
+
+def test_memo_edition_paging_exact_reads_integrity_and_ownership(client, db_session):
+    from hashlib import sha256
+    from test_api_research_ownership import use_user
+    model, old = saved(client, db_session)
+    url = memo_path(model)
+    first, second = [client.post(url, json=request_basis(old)).json()["data"] for _ in range(2)]
+    newer = client.post(f"/valuation-models/{model.id}/assumptions", json={**basis(old), "cash": 234}).json()["data"]
+    third = client.post(url, json=request_basis(newer)).json()["data"]
+    ids = [entry["ai_output_id"] for entry in (first, second, third)]
+    page = client.get(url + "/history", params={"limit": 2}).json()["data"]
+    assert [e["ai_output_id"] for e in page["editions"]] == ids[:0:-1]
+    assert all("memo_markdown" not in e for e in page["editions"])
+    last = client.get(url + "/history", params={"before_id": page["next_before_id"]}).json()["data"]
+    assert [e["ai_output_id"] for e in last["editions"]] == ids[:1] and last["next_before_id"] is None
+    params = {"assumption_set_id": old["id"], "ai_output_id": ids[0]}
+    historical = client.get(url, params=params).json()["data"]
+    historical_evidence = historical["evidence"]
+    assert historical_evidence["saved_basis_status"] == "matched" and historical_evidence["is_current"] is False
+    assert historical_evidence["assumptions_hash"] != third["evidence"]["assumptions_hash"]
+    assert historical_evidence["output_hash"] == first["evidence"]["output_hash"]
+    assert historical_evidence["memo_text_sha256"] == sha256(first["memo_markdown"].encode()).hexdigest()
+    assert client.get(url, params={**params, "assumption_set_id": newer["id"]}).status_code == 404
+    assert client.get(url.replace("/Base/", "/Bear/") + "/history").json()["data"]["editions"] == []
+    # Citation validation can change the human review record, never the original memo fingerprint.
+    source = f"dcf_assumption_set:{old['id']}"
+    assert client.post(f"/ai-outputs/{ids[0]}/citations/validate", json={"citations": [{"source_id":source, "quote":"Mock Data claim"}]}).status_code == 200
+    checked = client.get(url, params=params).json()["data"]["evidence"]
+    assert checked["citation_validation_status"] == "invalid" and source in checked["failed_source_ids"]
+    assert checked["memo_text_sha256"] == historical_evidence["memo_text_sha256"]
+    stored = db_session.get(AiOutput, ids[0])
+    stored.output_text += "\nChanged after generation"
+    db_session.commit()
+    assert client.get(url, params=params).status_code == 409
+    use_user("different-researcher")
+    assert client.get(url + "/history").status_code == 404
+    assert client.get(url, params=params).status_code == 404
+
+
+def test_legacy_memo_without_digests_is_retained_as_legacy(client, db_session):
+    model, row = saved(client, db_session)
+    url = memo_path(model)
+    generated = client.post(url, json=request_basis(row)).json()["data"]
+    original = db_session.get(AiOutput, generated["ai_output_id"])
+    legacy = dict(original.evaluation_json["valuation_basis"])
+    legacy.pop("assumptions_hash")
+    original.evaluation_json = {"valuation_basis": legacy}
+    db_session.commit()
+    old = client.get(url, params={"assumption_set_id":row["id"], "ai_output_id":original.id}).json()["data"]
+    assert old["memo_markdown"] == generated["memo_markdown"]
+    assert old["evidence"]["saved_basis_status"] == "legacy" and old["evidence"]["memo_text_sha256"] is None
 
 
 def test_malformed_legacy_calculation_preserves_memo_history_without_verifying_it(client, db_session):

@@ -1,0 +1,462 @@
+{
+  "reviewed_on": "2026-12-07",
+  "section": "MA-15",
+  "claim_type": "Source Summary",
+  "scope": "Dated identity observations for selected US and Indian securities. This is a curated reference, with nine issuers including two unrelated users of NYSE symbol GAP.",
+  "catalog": {
+    "path": "backend/app/providers/identity/reviewed_history.json",
+    "sha256": "4b9567acc6ac36f39092b8831969bbe35ae5a65fd260d6d6ca5c449894a3cc4a",
+    "version": "2026-12-07.1",
+    "revisions": 37,
+    "assertions": 26,
+    "issuers": 9,
+    "distinct_primary_documents": 21
+  },
+  "method": "Compared issuer filings, exchange notices and individual source dates. Publicly observed dates use end-of-day precision. The source below may report a historical event that occurred before publication. A new filer or share class receives a separate security identity. Stable local listing keys are independent of the ticker. The assertion stores the operating MIC where the source identifies the venue.",
+  "exchange_directory": {
+    "source": "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt",
+    "file_creation_footer": "1207202615:41",
+    "retrieved_on": "2026-12-07",
+    "fields": [
+      "symbol",
+      "security_name",
+      "market_category",
+      "test_issue"
+    ],
+    "selected_rows": [
+      [
+        "AAPL",
+        "Apple Inc. - Common Stock",
+        "Q",
+        "N"
+      ],
+      [
+        "GOOG",
+        "Alphabet Inc. - Class C Capital Stock",
+        "Q",
+        "N"
+      ],
+      [
+        "GOOGL",
+        "Alphabet Inc. - Class A Common Stock",
+        "Q",
+        "N"
+      ],
+      [
+        "META",
+        "Meta Platforms, Inc. - Class A Common Stock",
+        "Q",
+        "N"
+      ],
+      [
+        "NVDA",
+        "NVIDIA Corporation - Common Stock",
+        "Q",
+        "N"
+      ]
+    ],
+    "coverage": "Selected rows transcribed from the exchange text directory as stamped. The source URL rolls forward, so the footer and the exact identity fields are retained here."
+  },
+  "source_cross_checks": [
+    {
+      "case": "Same venue, unrelated issuers",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/43300/000095012310094958/c07143exv99w1.htm",
+        "https://www.sec.gov/Archives/edgar/data/43300/000119312510283494/d8k.htm",
+        "https://investors.gapinc.com/press-releases/news-details/2024/Gap-Inc.-To-Change-Ticker-Symbol-to-GAP-on-August-22-To-Report-Second-Quarter-Fiscal-2024-Results-on-August-29/default.aspx",
+        "https://tv.nyse.com/videos/tune-in-as-gap-celebrates-its-55th-anniversary-of-founding"
+      ],
+      "finding": "A&P, the grocery company, used GAP on NYSE in 2010. NYSE suspended trading effective December 13 per the issuer's December 17 filing. The apparel company The Gap, Inc. changed from GPS to GAP on the same exchange in 2024. Suspension and formal delisting have separate dates."
+    },
+    {
+      "case": "Class change followed by successor issuer",
+      "sources": [
+        "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2014-24",
+        "https://www.sec.gov/Archives/edgar/data/1288776/000128877615000008/goog2014123110-k.htm",
+        "https://www.nasdaqtrader.com/TraderNews.aspx?id=dtn2015-21",
+        "https://www.sec.gov/Archives/edgar/data/1288776/000119312515336550/d56649d8k.htm"
+      ],
+      "finding": "On April 3, 2014 the regular-way GOOG ticker changed from Google Class A to Class C. Class A became GOOGL. The legal reorganization took effect October 2, 2015. Nasdaq distinguished Google through the October 2 session and Alphabet beginning October 5. Equivalent shares converted one for one across the two legal issuers."
+    },
+    {
+      "case": "Same issuer, security and listing across ticker and legal name changes",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1326801/000132680121000071/fb-20211028.htm",
+        "https://www.sec.gov/Archives/edgar/data/1326801/000132680122000070/may312022-exhibit991.htm",
+        "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000013/meta-20221231.htm"
+      ],
+      "finding": "FB remained on the existing Class A stock after Facebook became Meta in October 2021. The proposed MVRS ticker had no established session. The switch to META in June 2022 preserved the security."
+    },
+    {
+      "case": "Transfer, delisting and listing ambiguity",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1067491/000119312512486617/d447581dex991.htm",
+        "https://www.infosys.com/newsroom/press-releases/Documents/2012/NYSE-ADS-trading.pdf#page=1",
+        "https://www.infosys.com/investors/documents/exchange-filings/2025/form20f-2025.pdf#page=116",
+        "https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_120286_16102025214434_iXBRL_WEB.html",
+        "https://www.infosys.com/investors/shareholder-services/faqs.html"
+      ],
+      "finding": "The Infosys ADS moved from Nasdaq to NYSE between the December 11 and December 12, 2012 sessions. Current XNYS, XNSE and XBOM use INFY. XNSE and XBOM list the underlying Indian equity. XNYS lists the ADS. BSE also uses numeric scrip code 500209. The numeric code is outside symbol lookup in this catalog."
+    },
+    {
+      "case": "Historical correction and unverified OTC venue",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1840416/000117184324002224/exh_991.htm",
+        "https://www.sec.gov/Archives/edgar/data/1840416/000117184324002289/exh_991.htm"
+      ],
+      "finding": "The original April 25, 2024 release identified the US OTC symbol as SEVC. The next day's amendment identified SEVCF with the same effective date. This is one corrected observation, with a stable security and quotation ID. No execution MIC was established."
+    }
+  ],
+  "acceptance": {
+    "environment": "New read-only Docker container, no network, installed backend image with edited backend app mounted read-only. No user database or worker was mounted.",
+    "base_image": "sha256:16c87fd6d06e8131a47fbf113f0bfac45e392f04115d414206e477ac122f9121",
+    "entry_point": "app.providers.identity.history.resolve_identity_history",
+    "cases_checked": 35,
+    "passed": 35,
+    "column_order": [
+      "ticker",
+      "effective_on",
+      "known_on",
+      "mic",
+      "expected_resolution",
+      "expected_candidate_listing_ids"
+    ],
+    "cases": [
+      [
+        "AAPL",
+        "2026-12-07",
+        "2026-12-07",
+        "XNAS",
+        "resolved",
+        [
+          "cik-0000320193-common-XNAS"
+        ]
+      ],
+      [
+        "NVDA",
+        "2026-12-07",
+        "2026-12-07",
+        "XNAS",
+        "resolved",
+        [
+          "cik-0001045810-common-XNAS"
+        ]
+      ],
+      [
+        "META",
+        "2026-12-07",
+        "2026-12-07",
+        "XNAS",
+        "resolved",
+        [
+          "cik-0001326801-a-XNAS"
+        ]
+      ],
+      [
+        "GOOGL",
+        "2026-12-07",
+        "2026-12-07",
+        "XNAS",
+        "resolved",
+        [
+          "cik-0001652044-a-XNAS"
+        ]
+      ],
+      [
+        "GOOG",
+        "2026-12-07",
+        "2026-12-07",
+        "XNAS",
+        "resolved",
+        [
+          "cik-0001652044-c-XNAS"
+        ]
+      ],
+      [
+        "AAPL",
+        "2025-10-30",
+        "2025-10-30",
+        "XNAS",
+        "unresolved",
+        []
+      ],
+      [
+        "GOOG",
+        "2014-04-02",
+        "2014-04-02",
+        "XNAS",
+        "resolved",
+        [
+          "cik-0001288776-a-XNAS"
+        ]
+      ],
+      [
+        "GOOG",
+        "2014-04-03",
+        "2014-04-03",
+        "XNAS",
+        "resolved",
+        [
+          "cik-0001288776-c-XNAS"
+        ]
+      ],
+      [
+        "GOOGL",
+        "2015-10-02",
+        "2015-10-02",
+        "XNAS",
+        "resolved",
+        [
+          "cik-0001288776-a-XNAS"
+        ]
+      ],
+      [
+        "GOOGL",
+        "2015-10-05",
+        "2015-10-05",
+        "XNAS",
+        "resolved",
+        [
+          "cik-0001652044-a-XNAS"
+        ]
+      ],
+      [
+        "FB",
+        "2021-10-27",
+        "2021-10-28",
+        "XNAS",
+        "resolved",
+        [
+          "cik-0001326801-a-XNAS"
+        ]
+      ],
+      [
+        "FB",
+        "2021-10-28",
+        "2021-10-28",
+        "XNAS",
+        "resolved",
+        [
+          "cik-0001326801-a-XNAS"
+        ]
+      ],
+      [
+        "MVRS",
+        "2021-12-01",
+        "2021-12-01",
+        "XNAS",
+        "unresolved",
+        []
+      ],
+      [
+        "FB",
+        "2022-06-08",
+        "2022-06-08",
+        "XNAS",
+        "resolved",
+        [
+          "cik-0001326801-a-XNAS"
+        ]
+      ],
+      [
+        "FB",
+        "2022-06-09",
+        "2022-06-09",
+        "XNAS",
+        "unresolved",
+        []
+      ],
+      [
+        "META",
+        "2022-06-09",
+        "2022-06-09",
+        "XNAS",
+        "resolved",
+        [
+          "cik-0001326801-a-XNAS"
+        ]
+      ],
+      [
+        "INFY",
+        "2012-12-11",
+        "2012-12-11",
+        "XNAS",
+        "resolved",
+        [
+          "cik-0001067491-ads-XNAS"
+        ]
+      ],
+      [
+        "INFY",
+        "2012-12-12",
+        "2012-12-12",
+        "XNAS",
+        "delisted",
+        [
+          "cik-0001067491-ads-XNAS"
+        ]
+      ],
+      [
+        "INFY",
+        "2012-12-12",
+        "2012-12-12",
+        "XNYS",
+        "resolved",
+        [
+          "cik-0001067491-ads-XNYS"
+        ]
+      ],
+      [
+        "INFY",
+        "2026-12-07",
+        "2026-12-07",
+        null,
+        "ambiguous",
+        [
+          "cik-0001067491-ads-XNYS",
+          "cik-0001067491-equity-XBOM",
+          "cik-0001067491-equity-XNSE"
+        ]
+      ],
+      [
+        "INFY",
+        "2026-12-07",
+        "2026-12-07",
+        "XBOM",
+        "resolved",
+        [
+          "cik-0001067491-equity-XBOM"
+        ]
+      ],
+      [
+        "INFY",
+        "2026-12-07",
+        "2026-12-07",
+        "XNSE",
+        "resolved",
+        [
+          "cik-0001067491-equity-XNSE"
+        ]
+      ],
+      [
+        "SEVC",
+        "2024-04-25",
+        "2024-04-25",
+        null,
+        "resolved",
+        [
+          "cik-0001840416-ord-US-OTC"
+        ]
+      ],
+      [
+        "SEVCF",
+        "2024-04-25",
+        "2024-04-25",
+        null,
+        "unresolved",
+        []
+      ],
+      [
+        "SEVC",
+        "2024-04-25",
+        "2024-04-26",
+        null,
+        "unresolved",
+        []
+      ],
+      [
+        "SEVCF",
+        "2024-04-25",
+        "2024-04-26",
+        null,
+        "resolved",
+        [
+          "cik-0001840416-ord-US-OTC"
+        ]
+      ],
+      [
+        "SEVCF",
+        "2024-04-25",
+        "2024-04-26",
+        "XNAS",
+        "unresolved",
+        []
+      ],
+      [
+        "GAP",
+        "2010-10-21",
+        "2010-10-21",
+        "XNYS",
+        "resolved",
+        [
+          "cik-0000043300-common-XNYS"
+        ]
+      ],
+      [
+        "GAP",
+        "2010-12-13",
+        "2010-12-17",
+        "XNYS",
+        "unresolved",
+        []
+      ],
+      [
+        "GPS",
+        "2024-08-21",
+        "2024-08-21",
+        "XNYS",
+        "resolved",
+        [
+          "cik-0000039911-common-XNYS"
+        ]
+      ],
+      [
+        "GAP",
+        "2024-08-22",
+        "2024-08-22",
+        "XNYS",
+        "resolved",
+        [
+          "cik-0000039911-common-XNYS"
+        ]
+      ],
+      [
+        "GAP",
+        "2017-08-22",
+        "2026-12-07",
+        "XNYS",
+        "unresolved",
+        []
+      ],
+      [
+        "AAPL",
+        "2026-12-08",
+        "2026-12-08",
+        "XNAS",
+        "unresolved",
+        []
+      ],
+      [
+        "FB",
+        "2021-10-27",
+        "2021-10-27",
+        "XNAS",
+        "unresolved",
+        []
+      ],
+      [
+        "AAPL",
+        "2026-11-12",
+        "2026-11-12",
+        "XNAS",
+        "unresolved",
+        []
+      ]
+    ]
+  },
+  "limits": [
+    "The reviewed observations do not certify every day of a security's life or every exchange. For example, Apple has a December 7, 2026 directory observation and a 2025 filing. A December 7 listing cannot retrospectively establish the November 12, 2026 vintage.",
+    "The catalog distinguishes listings, reported quotations and venue delisting. It does not establish daily prices, individual executions, security entitlements or dividend/adjustment factors.",
+    "The directory footer records the exchange's source stamp. The receipt retains selected rows rather than a snapshot or digest of the full exchange file."
+  ]
+}

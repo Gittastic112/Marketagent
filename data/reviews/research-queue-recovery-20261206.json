@@ -1,0 +1,146 @@
+{
+  "review_date": "2026-12-06",
+  "verified_at_utc": "2026-12-06T22:52:56.239531+00:00",
+  "environment": "Installed PostgreSQL in a repeatable-read, read-only transaction, candidate projection. No provider requests.",
+  "scope": "Queue totals and timings only. Private item titles, receipts, identities and contents are excluded.",
+  "observed_queue": [
+    {
+      "view": "Today",
+      "counts": {
+        "needs_review": 216,
+        "waiting_for_source": 0,
+        "in_progress": 1,
+        "new_source": 27
+      },
+      "total": 244,
+      "returned": 8,
+      "sql_selects": 13,
+      "cold_elapsed_ms": 909.486,
+      "warm_median_elapsed_ms": 198.579,
+      "stable_order_repetitions": 5
+    },
+    {
+      "view": "USD example holdings",
+      "counts": {
+        "needs_review": 216,
+        "waiting_for_source": 0,
+        "in_progress": 1,
+        "new_source": 27
+      },
+      "total": 244,
+      "returned": 8,
+      "sql_selects": 14,
+      "cold_elapsed_ms": 391.756,
+      "warm_median_elapsed_ms": 147.062,
+      "stable_order_repetitions": 5
+    },
+    {
+      "view": "Today pending sources",
+      "counts": {
+        "needs_review": 216,
+        "waiting_for_source": 0,
+        "in_progress": 1,
+        "new_source": 27
+      },
+      "total": 0,
+      "returned": 0,
+      "sql_selects": 8,
+      "cold_elapsed_ms": 296.47,
+      "warm_median_elapsed_ms": 135.751,
+      "stable_order_repetitions": 5
+    },
+    {
+      "view": "USD example holdings pending sources",
+      "counts": {
+        "needs_review": 216,
+        "waiting_for_source": 0,
+        "in_progress": 1,
+        "new_source": 27
+      },
+      "total": 0,
+      "returned": 0,
+      "sql_selects": 9,
+      "cold_elapsed_ms": 121.9,
+      "warm_median_elapsed_ms": 91.0745,
+      "stable_order_repetitions": 5
+    }
+  ],
+  "limitations": [
+    "The live sample had no pending source failures. Matching and ambiguous retry behavior is verified by isolated regression cases.",
+    "Elapsed times are local measurements. During concurrent builds, the full Today and holdings projections had 198.58 and 147.06 ms warm median latency. The warm pending-source count alone took 0.27 to 0.43 ms of PostgreSQL execution time."
+  ],
+  "checks": {
+    "source_retry_chart_ingestion_and_brief_regressions": 55,
+    "failures": 0,
+    "elapsed_seconds": 54.90,
+    "database": "Isolated SQLite",
+    "endpoint_scope": "Research queue, typed close chart and thesis pins, price decisions, private processing visibility, RSS and SEC ingestion, and historic brief coverage."
+  },
+  "verified_behaviors": [
+    "A later complete and error-free attempt with matching issuer, source, operation, owner and request clears the source action. Earlier, overlapping, future, incomplete and different-scope attempts do not resolve it.",
+    "The original failed run and the successful retry remain in processing history. Later failures reopen the action.",
+    "Ambiguous legacy RSS attempts retain their action. Submitted XML, effective feed URLs and manual SEC filing batches get a request fingerprint for new retries.",
+    "Source-labeled end-of-day, close, official_close and manual_close rows can be charted or pinned. Quotes, NAV, separately typed adjusted_close, unknown and generic manual rows are excluded.",
+    "A public connectivity success can resolve a matching SEC identity probe or a FRED probe whose successful receipt identifies DGS10. A different probe or issuer leaves the action pending."
+  ],
+  "postgresql_retry_scope_regression": {
+    "scope": "Mock Data in a SELECT common table expression. No database records were created.",
+    "postgres_read_only": true,
+    "attempts": 485,
+    "expected_pending": 121,
+    "actual_pending": 121,
+    "repetitions": 5,
+    "warm_median_ms": 66.8065,
+    "all_matched": true
+  },
+  "earlier_warm_median_ms_by_view": [
+    {
+      "view": "Today",
+      "warm_median_elapsed_ms": 16.4795
+    },
+    {
+      "view": "USD example holdings",
+      "warm_median_elapsed_ms": 19.314
+    },
+    {
+      "view": "Today pending sources",
+      "warm_median_elapsed_ms": 12.503
+    },
+    {
+      "view": "USD example holdings pending sources",
+      "warm_median_elapsed_ms": 12.835999999999999
+    }
+  ],
+  "postgresql_installed_pending_count_execution_plan_ms": [
+    {
+      "planning_ms": 70.38,
+      "execution_ms": 17.691,
+      "shared_blocks_read": 0,
+      "shared_blocks_hit": 20
+    },
+    {
+      "planning_ms": 1.656,
+      "execution_ms": 0.428,
+      "shared_blocks_read": 0,
+      "shared_blocks_hit": 20
+    },
+    {
+      "planning_ms": 2.732,
+      "execution_ms": 0.345,
+      "shared_blocks_read": 0,
+      "shared_blocks_hit": 20
+    },
+    {
+      "planning_ms": 2.073,
+      "execution_ms": 0.292,
+      "shared_blocks_read": 0,
+      "shared_blocks_hit": 20
+    },
+    {
+      "planning_ms": 1.479,
+      "execution_ms": 0.267,
+      "shared_blocks_read": 0,
+      "shared_blocks_hit": 20
+    }
+  ]
+}

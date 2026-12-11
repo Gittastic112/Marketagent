@@ -4,20 +4,29 @@ import { DataStateNotices } from "@/components/ui/data-states";
 import { RegimeInputForm } from "@/components/portfolio/RegimeInputForm";
 import { FredMacroRegimePanel } from "@/components/portfolio/fred-macro-regime-panel";
 import type { MarketRegimeMacroProviderRead, MarketRegimeScoreRead } from "@/lib/api";
+import Link from "next/link";
+import { sourceLink } from "@/lib/source-link";
 
 export const dynamic = "force-dynamic";
 
-export default async function MarketRegimePage() {
+export default async function MarketRegimePage({searchParams}: {searchParams:Promise<{as_of?:string}>}) {
+  const { as_of: asOf } = await searchParams;
+  const dateControl = <form method="get" className="form-grid">
+    <label>Market context as of<input type="date" name="as_of" defaultValue={asOf} required /></label>
+    <button type="submit">View dated market context</button>
+    {asOf && <Link href="/portfolio/regime">Return to current market context</Link>}
+  </form>;
   try {
     const [regimeRes, macroProviderRes] = await Promise.all([
-      serverFetchApiResponse<MarketRegimeScoreRead>("/market-regime/current"),
-      serverFetchApiResponse<MarketRegimeMacroProviderRead>("/market-regime/providers/fred/macro/preview"),
+      serverFetchApiResponse<MarketRegimeScoreRead>(asOf ? `/market-regime/current?as_of=${encodeURIComponent(asOf)}` : "/market-regime/current"),
+      asOf ? null : serverFetchApiResponse<MarketRegimeMacroProviderRead>("/market-regime/providers/fred/macro/preview"),
     ]);
     const score = regimeRes.data;
     if (!score) {
       return (
         <>
           <PageHeader eyebrow="Portfolio" title="Market Regime" />
+          {dateControl}
           <DataStateNotices metas={[regimeRes.meta]} unavailableMessage="Market Regime is unavailable. No score is being shown." />
           <ErrorState message="Could not load Market Regime data." />
         </>
@@ -34,6 +43,8 @@ export default async function MarketRegimePage() {
           badge={<span className="badge badge-outline">{score.mode}</span>}
         />
 
+        {dateControl}
+        {asOf && <p>Market context as of {score.score_date}. Missing historical inputs stay excluded.</p>}
         <DataStateNotices
           metas={[regimeRes.meta]}
           mockMessage="Market Regime data is simulated or incomplete. Please provide metric inputs."
@@ -153,7 +164,7 @@ export default async function MarketRegimePage() {
                       <tr key={source.input_id}>
                         <td>{source.metric_name}</td>
                         <td>{source.claim_type}</td>
-                        <td>{source.source_url ? <a href={source.source_url} rel="noreferrer" target="_blank">{source.source_name}</a> : source.source_name}</td>
+                        <td>{sourceLink(source.source_url) ? <a href={source.source_url!} rel="noreferrer" target="_blank">{source.source_name}</a> : source.source_name}</td>
                         <td>{source.source_record_id ? `${source.source_record_type} #${source.source_record_id}` : source.evidence_state.replaceAll("_", " ")}</td>
                         <td>{source.as_of_date}</td>
                         <td>{source.age_days} days old, limit {source.freshness_threshold_days}</td>
@@ -166,14 +177,14 @@ export default async function MarketRegimePage() {
             )}
           </Panel>
 
-          <Panel title="Submit Metric Data">
+          {!asOf && <Panel title="Submit Metric Data">
              <RegimeInputForm />
-          </Panel>
+          </Panel>}
 
-          <FredMacroRegimePanel
+          {macroProviderRes && <FredMacroRegimePanel
             meta={macroProviderRes.meta}
             preview={macroProviderRes.data}
-          />
+          />}
         </div>
       </div>
     </>
@@ -182,6 +193,7 @@ export default async function MarketRegimePage() {
     return (
       <>
         <PageHeader eyebrow="Portfolio" title="Market Regime" />
+        {dateControl}
         <ErrorState message={`Could not load Market Regime data. ${error?.message || error}`} />
       </>
     );

@@ -13,6 +13,8 @@ project_started=false
 export NEXTAUTH_SECRET="${NEXTAUTH_SECRET:-browser-check-secret-not-for-production}"
 export LOCAL_AUTH_USERNAME="${LOCAL_AUTH_USERNAME:-browser-check-user}"
 export LOCAL_AUTH_PASSWORD="${LOCAL_AUTH_PASSWORD:-browser-check-password}"
+# The ordinary suite exercises real provider-not-configured responses.
+export E2E_LOCAL_AI_DEMO=0
 
 cleanup() {
   local runner_exit_status=$?
@@ -88,3 +90,14 @@ fi
 
 cd "$ROOT_DIR/frontend"
 E2E_BASE_URL="http://127.0.0.1:${E2E_FRONTEND_PORT}" npx --no-install playwright test "$@"
+
+# Exercise the local deterministic provider only after the ordinary failure-state checks.
+# A targeted invocation can request this additional phase with E2E_VERIFY_MEMO_HISTORY=1.
+if [[ $# -eq 0 || "${E2E_VERIFY_MEMO_HISTORY:-0}" == 1 ]]; then
+  export E2E_LOCAL_AI_DEMO=1
+  E2E_FRONTEND_PORT="$E2E_FRONTEND_PORT" E2E_BACKEND_PORT="$E2E_BACKEND_PORT" \
+    "${COMPOSE[@]}" up --detach --no-deps --force-recreate --wait --wait-timeout 120 backend-e2e
+  E2E_BASE_URL="http://127.0.0.1:${E2E_FRONTEND_PORT}" npx --no-install playwright test \
+    e2e/valuation-explanation.spec.ts --grep "local provider memo history" --reporter=line \
+    --output=../output/playwright/test-results/memo-provider
+fi

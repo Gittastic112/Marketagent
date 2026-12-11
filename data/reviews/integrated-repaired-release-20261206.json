@@ -1,0 +1,249 @@
+{
+  "prepared_at_utc": "2026-12-07T04:13:08.092Z",
+  "status": "The December 6 candidate passed 115 distinct browser workflows. Manual keyboard inspection subsequently found a low-contrast dropdown indicator that disappears on focus. A replacement frontend and final M09 qualification are in progress.",
+  "scope": "Five local service roles, one verified existing data volume, one checked recovery point. The installed M07 pair remains selected until the user starts this guarded command.",
+  "backend": {
+    "tag": "market-intelligence-review-backend:20261206-integrated-repaired-445fd98e9977",
+    "id": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee",
+    "rollback_tag": "market-intelligence-review-backend:20261206-portfolio-reconciliation-dc7eeda900f1",
+    "rollback_id": "sha256:8eef1799ef4babd6e1405bc7c8a18868fb44649ac0232cce585335bea3b4cee5",
+    "source_manifest_sha256": "445fd98e9977777d52a4f9513351658ffa3c982e088d34d987d7f36a473d1bad"
+  },
+  "frontend": {
+    "tag": "market-intelligence-review-frontend:20261206-integrated-repaired-f90c2001c02f",
+    "id": "sha256:116bcd6b83a943b5d8b5f48fbd55c1b0edba5efae3f2d6d801f5a1c20887f1ff",
+    "rollback_tag": "market-intelligence-review-frontend:20261206-portfolio-reconciliation-50b1d9ae0bf3",
+    "rollback_id": "sha256:39a4bf06c1d067489d4c96dc89eb4a5a2c30ad48292205c590e87c219fe3d8fe",
+    "source_manifest_sha256": "f90c2001c02fa324f0098a29a982bb9c02a865029f3f5ce637d4ff3ec1ebdede"
+  },
+  "postgres": {
+    "tag": "market-intelligence-review-postgres:20261206-integrated-repaired-0f9612659940",
+    "id": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4",
+    "rollback_tag": "market-intelligence-review-postgres:20261107-security-r2",
+    "rollback_id": "sha256:ba023b77f84f85def321997ce68bf869bb0674e1bc71c674db2b0b0035dbfc8e",
+    "source_manifest_sha256": "0f96126599405fad6c2088a78bcfd040d89063d85997ca40271ce10381d35af5"
+  },
+  "rollback_selector_sha256": "773e0318bd0daed96afb284436c9c5f894fdf03432373777942c3ae9857bb2ff",
+  "selector_sha256": "4a8e7853f83e5b73434944141451eb4aa8213a1cefc02884f841d962da33719a",
+  "guard_sha256": "e60d646d1bbeee65f942e7dc2092b68fb571a468de962fb0f047a677accf3a38",
+  "helper_sha256": "03f60e5bbb766fcd8c396f92d7dca3557bdcf5982e385f6a7b7058c5413602f0",
+  "operator_command": "bash output/milestones/integrated-local-repaired-20261206/activate.command --apply",
+  "rollback_command": "bash output/milestones/integrated-local-repaired-20261206/activate.command --rollback",
+  "checks": {
+    "guard": {
+      "read_only_installed_preflight": "Read-only preflight passed for the known installed pair, candidate tags, source manifests, worker and endpoint readiness, PostgreSQL volume and quiet window.",
+      "staged_file_negative_controls": [
+        "Staged runtime-images.candidate.yml changed.",
+        "Staged postgres-maintenance.sh changed."
+      ]
+    },
+    "backend_packaged_source": {
+      "verified_files": 543,
+      "build_context_files": 545,
+      "build_only": [
+        "backend/Dockerfile",
+        "backend/requirements-test.lock"
+      ],
+      "all_packaged_files_match": true,
+      "digest": "31df0b00cbafe942e5138b4caa204abbd056fadb1a72dda69d1609f03b91d098"
+    },
+    "backend_application_delta": {
+      "all": {
+        "scope": "app, executable scripts and migration Python",
+        "original": 489,
+        "repaired": 489,
+        "unchanged": 488,
+        "changed": [
+          {
+            "file": "backend/app/providers/extraction/jobs.py",
+            "original": "a6fb1cb5954bcdf1fa386aec0afa7eacca3ebaaff158d666ce38e18a495a1522",
+            "repaired": "f7a79e5a29dbca90a370acb106e6ab99511dbe3d87ef78dad2b8c6df185defcb"
+          }
+        ],
+        "removed": [],
+        "added": [],
+        "repaired_diff_against_checkout": [],
+        "original_manifest": "44d7b3450791b73df354a2f099824675e31c289f3853dd05016d1105d8e635b1",
+        "repaired_manifest": "ca9aec05f24bd1f5acbbab4a226d24466bbacab36d4a41b655184db76f6e4b0a"
+      },
+      "app": {
+        "scope": "backend/app/**/*.py",
+        "original": 399,
+        "repaired": 399,
+        "unchanged": 398,
+        "changed": [
+          {
+            "file": "backend/app/providers/extraction/jobs.py",
+            "original": "a6fb1cb5954bcdf1fa386aec0afa7eacca3ebaaff158d666ce38e18a495a1522",
+            "repaired": "f7a79e5a29dbca90a370acb106e6ab99511dbe3d87ef78dad2b8c6df185defcb"
+          }
+        ],
+        "removed": [],
+        "added": [],
+        "repaired_diff_against_checkout": [],
+        "original_manifest": "cfa81fec086842f35d45495ae2fea7fdd5db2d8882c1e97ce09819a5829a878b",
+        "repaired_manifest": "18f472a9b639c8e9f771cf7e4d6c959a559ba1f025d17fbcbb28173c3be92945"
+      }
+    },
+    "frontend_source": {
+      "allowlisted_files": 416,
+      "staged_input_manifest": "f90c2001c02fa324f0098a29a982bb9c02a865029f3f5ce637d4ff3ec1ebdede",
+      "checkout_difference": []
+    },
+    "frontend_unit": {
+      "run": 433,
+      "passed": 433,
+      "failed": 0,
+      "skipped": 0
+    },
+    "contracts": [
+      "Verified 42 frontend/backend contracts",
+      "Adapter OpenAPI snapshot matches the registered backend.",
+      "Adapter types match the committed OpenAPI snapshot."
+    ],
+    "four_company_normal_valuation": {
+      "tickers": [
+        "AAPL",
+        "NVDA",
+        "META",
+        "GOOGL"
+      ],
+      "baked_public_receipt_sha256": "4c836f66eb17c4ba0d6a6d7588aa72af8002fe8a27df274463899fcee671cfa6",
+      "same_saved_versions_conditional_values_sensitivity_exports": true,
+      "network": "none",
+      "writes": "isolated in-memory fixture",
+      "run_script": "backend/scripts/verify_issuer_scenario_valuations.py"
+    },
+    "initial_installation_baseline": "data/reviews/integrated-installed-preservation-20261206.json",
+    "maintenance_helper": {
+      "qualified_failure_retry_cases": 18,
+      "same_volume_rollback_reapply": "data/reviews/production-browser-matrix-20261206.json#postgresql_preservation",
+      "unchanged_postgres_engine_bytes": [
+        "a3b0418538ae54f287fe31f3a5ca78a0b506e897617cd55731cd4e036dce4915  /usr/lib/postgresql/16/bin/postgres",
+        "cf40fbfecf9dcbaf8fddd47289b9729146b33c7f6b46ee5e409649da271cddc0  /usr/lib/postgresql/16/bin/pg_dump",
+        "7831a506282d19fa0a89e020c8a522aa493692e6738fe022e114809b3c0abce2  /usr/lib/postgresql/16/bin/pg_restore"
+      ],
+      "engine_version": "postgres (PostgreSQL) 16.15 (Debian 16.15-1.pgdg13+2)",
+      "current_guard_qualification": {
+        "verified_at_utc": "2026-12-07T06:15:54.169Z",
+        "previous_guard_sha256": "9e517d6b2831719e8e356920506712e009f07ccd5f0594b87c37e91a54c8144d",
+        "previous_helper_sha256": "40add38aa8bc1b917ab70cfff1f9deac6348c9a15bc2d35b2a0602e845489b17",
+        "current_guard_sha256": "e60d646d1bbeee65f942e7dc2092b68fb571a468de962fb0f047a677accf3a38",
+        "current_helper_sha256": "03f60e5bbb766fcd8c396f92d7dca3557bdcf5982e385f6a7b7058c5413602f0",
+        "read_only_preflight": "The previous guard passed against the running M07 installation in this check. Substituting the previous helper SHA into the revised guard reproduces its complete previous SHA. The added helper code executes only during a guarded switch.",
+        "staged_negative_controls_replayed": [
+          "changed candidate selector rejected before Docker access",
+          "changed helper rejected before Docker access"
+        ],
+        "original_harness_replayed": {
+          "invocations": 18,
+          "passed": 18,
+          "environment": "Mock Data temporary filesystem and Docker command fixture",
+          "case_groups": [
+            "backup failure, retry and no-op repeat",
+            "offline cluster, named volume, current backup, shutdown, live schema and content failures with retry",
+            "pre-change cluster, binary and replacement role rejection with retained inventories",
+            "original-service auto-resume refuses changed cluster, binary or container identity"
+          ],
+          "additional_evidence": "The revised helper generated all 24 expected verified.sha256 entries for the selected release. Every entry matched its file.",
+          "command": "bash output/milestones/integrated-local-repaired-20261206/guard-tests/run.sh"
+        },
+        "postcheck_fixtures": {
+          "passed": 28,
+          "environment": "Mock Data journals, five-role Docker and HTTP observations, file writes confined to temporary fixtures",
+          "command": "node --test output/milestones/integrated-local-repaired-20261206/test-postcheck.mjs",
+          "coverage": [
+            "separate quiesced contents and later pool observations",
+            "older successful apply superseded by rollback, active/ambiguous/missing journal, no-op, reapply",
+            "journal hashes, selector and live image identities, original cluster, named volume and binary pins",
+            "private asset counts and byte sizes, role/process/loopback/HTTP readiness and stale or concurrently recreated containers",
+            "late failure prevents publication, retry and live rechecks preserve the first successful receipt"
+          ]
+        },
+        "prior_public_observation_sha256": "ad10a5b63938478651a1a9c1ac8e581b78454bd5b51aa318d100846fe93437e3",
+        "fixtures_sha256": {
+          "test-postcheck.mjs": "44975191f957bcb53d95499da66a220b0cf34abee16eac75ab6513a2f48a555e",
+          "guard-tests/harness.sh": "dd43f17e09478f8db17452076e751761a9fc91fed5ff89f0086e8b5af02e5c35",
+          "guard-tests/run.sh": "a83271d6b7e930a670207ded1f316795cc9750cc45330a8140fe3b7be66d8989"
+        }
+      }
+    },
+    "checks_by_owner": {
+      "backend": "data/reviews/backend-integration-20261206.json",
+      "browser": "data/reviews/production-browser-matrix-20261206.json",
+      "security": "data/reviews/integrated-security-20261206.json",
+      "performance": "data/reviews/integrated-source-performance-20261206.json"
+    },
+    "generated_types_completed": true,
+    "security_gate": {
+      "all_three_reports_passed": true,
+      "snapshot_utc": "20261206T180000Z",
+      "original_fixable_severe_package_records": 77,
+      "repaired_fixable_severe_package_records": 0,
+      "gate": "scripts/check_container_scan.py"
+    },
+    "actual_python_audit": {
+      "packages": 127,
+      "skipped": 0,
+      "advisories": 0
+    },
+    "browser_qualification": {
+      "receipt": "data/reviews/production-browser-matrix-20261206.json",
+      "completed_at_utc": "2026-12-07T06:11:21.290Z",
+      "ordinary_unique_passed": 112,
+      "gated_unique_passed": 3,
+      "total_unique_passed": 115,
+      "remaining": 0,
+      "automated_accessibility_violations": 0,
+      "horizontal_overflows": 0,
+      "incomplete_automated_rule": [
+        "color-contrast"
+      ],
+      "fixture": "Isolated Mock Data on the candidate backend, frontend and PostgreSQL images. Installed acceptance remains pending."
+    }
+  },
+  "split_qualification": {
+    "cold_warm_completed": true
+  },
+  "installation": {
+    "state": "pending",
+    "post_check": "node output/milestones/integrated-local-repaired-20261206/check-preservation.mjs --verify",
+    "before_asset_counts": [
+      {
+        "kind": "assets",
+        "bytes": 1858048,
+        "count": 1,
+        "store": "document_assets",
+        "sha256": "ca1d2d25b90604d2d9eb6afc9bc3d74e8ce0765438b21b81543e4288ce26afe2"
+      },
+      {
+        "kind": "assets",
+        "bytes": 0,
+        "count": 0,
+        "store": "brief_sources",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "postcheck_file_sha256": {
+      "check-preservation.mjs": "5a39fc80eaa594cf0664492c4e84360abdb6f7ac07cd0568d869c48e568f4a63",
+      "preservation-journal.mjs": "776c96f91c45c8257e733e204d0857f0a1683466d0668267518bb7a83b026fd3",
+      "verify-installed.mjs": "715860ccfb6de81f6b3a026626f49caacfc30d9b0c06060164b6d381cefc37d9"
+    },
+    "postcheck_receipt": "data/reviews/integrated-installed-preservation-<completed maintenance UTC stamp>-<process id>.json",
+    "preservation_basis": "The December 6 inventory is retained as historical context. The postcheck compares the completed switch's three quiesced inventories, checks the original cluster and five installed container identities against current readiness, and publishes a separate write-once receipt for each successful switch. A later container recreation requires separate installation evidence.",
+    "reviewed_schema_table_names_sha256": "ff068aa79d4b3d6f2f094af1b8032894c39f529e4e0fc7e9350f2a95bc48da25",
+    "operator_staging": {
+      "source": "docker/releases/integrated-local/",
+      "stage_command": "node docker/releases/integrated-local/stage.mjs --december-6",
+      "check_command": "node docker/releases/integrated-local/stage.mjs --december-6 --check",
+      "requires": "Run from the reviewed checkout. Staging uses repository source and the public receipts. Applying requires the original local M07 installation, its volume and the six pinned images.",
+      "browser_test_after_image_freeze": {
+        "file": "e2e/financial-review-recovery.spec.ts",
+        "image_context_sha256": "4a425b10689ace60e7b032b537f7c980ee8540746901ef97eae27f712db130cc",
+        "qualified_test_sha256": "599432081a476d1357b8257b971d5a30e49d00d0b650fc6d0f98f31fa33fff87"
+      },
+      "clean_fixture_rehearsal": "All 16 public files staged and verified and 28 postcheck fixtures passed in an isolated source-only checkout with no private inventory, installed selector, Docker or older output."
+    }
+  },
+  "supersedes": "data/reviews/integrated-release-20261206.json"
+}

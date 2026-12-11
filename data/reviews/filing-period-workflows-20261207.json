@@ -1,0 +1,38 @@
+{
+  "qualification_date_new_york": "2026-12-07",
+  "environment": "Isolated PostgreSQL databases and signed-in Firefox on the local production frontend build",
+  "selected_scope": "USD US-GAAP filing periods and native PDF tables with repeated headings and units",
+  "sec": {
+    "companies": 4,
+    "original_filings": 6,
+    "period_selections": 8,
+    "original_values_checked": 63,
+    "new_candidates_on_repeat": 0,
+    "cases": ["quarter only", "year to date", "instant", "10-QT", "10-KT", "original 10-Q and two 10-Q/A filings"],
+    "filing_evidence": "sec-filing-periods-20261207.json",
+    "review_evidence": "financial-period-promotions-20261207.json"
+  },
+  "pdf": {
+    "issuer": "ICICI Bank Limited",
+    "source_evidence": "financial-pdf-continuation-20261207.json",
+    "physical_pages": [13, 14, 139, 140],
+    "approved_consolidated_cell": "P140:T1:R8:C3",
+    "approved_value": 2649807233,
+    "unit": "INR thousand",
+    "held": ["standalone statement", "consolidated candidate before its exact period end was confirmed"]
+  },
+  "browser": [
+    "Replayed Apple FY2024 Q3 using the retained SEC original, reviewed and promoted its USD 85,777,000,000 quarterly revenue, reopened its source and excluded it before its August 2 publication. The YTD candidate retained USD 296,105,000,000.",
+    "Uploaded the retained ICICI issuer PDF through the signed-in API, extracted pages 13 and 14 in Research Lab, opened the highlighted page 14 cell and verified both the heading page and value page links."
+  ],
+  "database_upgrade": {
+    "from": "z8z8z8z8z8z8",
+    "to": "aa01periodv2",
+    "baseline_tables_compared": 114,
+    "populated_baseline_tables": 11,
+    "baseline_rows_compared": 141,
+    "changed_baseline_fingerprints": 0,
+    "added_tables": ["reviewed_financial_period_revisions"]
+  },
+  "limits": ["Broader currencies, taxonomies and dimensions require separate source qualification.", "A PDF without suitable headers cannot establish the continuation. Scanned-page OCR was not qualified.", "The accepted four-company installation and the expanded isolated build have separate release evidence."]
+}

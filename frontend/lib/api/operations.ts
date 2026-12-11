@@ -93,6 +93,13 @@ export async function fetchOAuthStatus(): Promise<TokenStatusResponse[]> {
   return fetchApi<TokenStatusResponse[]>("/oauth/status");
 }
 
+export type FredRevisionReview = {
+  series_id: string;
+  reviewed_count: number;
+  pending_count: number;
+  vintage_date?: string | null;
+};
+
 export type ProcessingRun = {
   id: number;
   run_type: string;
@@ -108,6 +115,7 @@ export type ProcessingRun = {
   error_count: number;
   error_details_json: Record<string, unknown> | null;
   metadata_json: Record<string, unknown> | null;
+  revision_review?: FredRevisionReview | null;
   created_at: string;
 };
 

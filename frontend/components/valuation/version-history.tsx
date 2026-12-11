@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { FinancialScenarioResults } from "../financial-scenario-comparison";
 import { useState } from "react";
 import { exportSavedValuation } from "@/lib/api/valuation";
 import type { DcfAssumptionSet } from "@/lib/api/valuation";
@@ -11,6 +12,7 @@ export function ValuationVersionHistory({ companyId, modelId, versions, selected
   receipts: ValuationVersionReceipt[] | null;
 }) {
   const selected = versions.find(v => v.id === selectedId);
+  const financialScenario = receipts?.find(receipt => receipt.assumption_set_id === selectedId)?.financial_scenario;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   async function download() {
@@ -37,6 +39,9 @@ export function ValuationVersionHistory({ companyId, modelId, versions, selected
         </tbody></table>
       </div>
     </details>
+    {financialScenario && <details><summary>Saved assumption-based valuation</summary>
+      <FinancialScenarioResults result={financialScenario} />
+    </details>}
     <button className="secondary-button" type="button" onClick={download} disabled={!selected || busy}>{busy ? "Preparing saved archive…" : `Export exact saved version #${selectedId}`}</button>
     {error && <p role="alert">{error}</p>}
     <p>The export preserves the original stored calculations and warnings. Current interpretations on this page may differ. Unsaved edits are excluded.</p>

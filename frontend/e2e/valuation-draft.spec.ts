@@ -202,6 +202,7 @@ test("bind a dated original and recover a first-model receipt after a lost respo
   await review.getByRole("combobox", {name:/Revenue/i}).selectOption({index:1});
   await review.getByRole("button", {name:"Apply source selection"}).click();
   await expect(review.getByRole("link", {name:/Inspect original revision/})).toBeVisible();
+  await expect(review.getByRole("button", {name:"Preview first valuation"})).toBeEnabled();
   await page.reload();
   await expect(review.getByLabel("Research date")).toHaveValue("2026-11-12");
   await review.getByLabel("Reason for this first version").fill("Mock Data dated revenue reviewed against the original filing");

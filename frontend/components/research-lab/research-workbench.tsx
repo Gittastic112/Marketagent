@@ -8,9 +8,11 @@ import { createRequestGate } from "@/lib/latest-request";
 import { useLatestResource } from "@/lib/use-latest-resource";
 import { ResearchRunForm, RESEARCH_KIND_LABELS } from "./research-run-form";
 import { ResearchRunResult } from "./research-run-result";
+import { ResearchPresets } from "./research-presets";
 import { AdapterFailure } from "./adapter-failure";
+import { PortfolioHistoryPanel, type PortfolioHistorySelection } from "./portfolio-history-panel";
 
-export function ResearchWorkbench() {
+export function ResearchWorkbench({initialSelection}: {initialSelection?:PortfolioHistorySelection}) {
   const [kind, setKind] = useState<ResearchKind>("allocation");
   const [busy, setBusy] = useState(false);
   const [run, setRun] = useState<ResearchRun | null>(null);
@@ -53,6 +55,11 @@ export function ResearchWorkbench() {
   }
 
   return <div className="research-lab-workbench">
+    <PortfolioHistoryPanel initial={initialSelection} onSaved={saved => {
+      requests.invalidate(); setBusy(false); setError(null); setRun(saved); setKind(saved.kind);
+      setHistoryCursors([]);
+      if (beforeRunId === undefined) void history.reload().catch(() => {});
+    }}/>
     <Panel title="Research adapters" collapsible>
       {capabilities.status === "loading" ? <p role="status">Checking installed adapters…</p> : capabilities.status === "error" ? <p role="alert">Adapter status unavailable: {capabilities.error}</p> : capabilities.data && <>
         <div className="table-wrap" role="region" aria-label="Research adapter availability" tabIndex={0}><table><thead><tr><th scope="col">Adapter</th><th scope="col">Status</th><th scope="col">Version / requirement</th></tr></thead>
@@ -79,6 +86,7 @@ export function ResearchWorkbench() {
       <AdapterFailure error={error} />
       {run && <div ref={resultRegion} tabIndex={-1}><ResearchRunResult key={run.run_id} run={run} /></div>}
     </Panel>
+    <ResearchPresets run={run} onOpen={id => void loadRun(id)} />
     <Panel title="Saved research runs" collapsible>
       <p>Page {historyCursors.length + 1}, up to 25 runs, newest first. Older pages retain their position when new runs arrive.</p>
       {history.status === "loading" ? <p role="status">Loading saved research…</p> : history.status === "error" ? <p role="alert">Saved runs unavailable: {history.error}</p>

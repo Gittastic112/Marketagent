@@ -1,0 +1,595 @@
+{
+  "schema_version": "financial-candidate-backlog-audit-v2",
+  "local_date": "2026-12-10",
+  "counts_observed_at_utc": "2026-12-11T00:21:49.918183+00:00",
+  "research_scope": "Installed PostgreSQL database, US issuers AAPL, GOOGL, META and NVDA. Read-only repeatable-read transactions. Four issuer CIKs verified. No database writes or provider calls.",
+  "selection": {
+    "filter": "companies.market = US, exact four issuer tickers, financial_extraction_candidates.review_status = needs_review. Join on company and raw-document primary keys. One row per candidate primary key.",
+    "four_company_status_counts": {
+      "needs_review": 292,
+      "promoted": 456,
+      "rejected": 9
+    },
+    "needs_review_by_issuer": {
+      "AAPL": 106,
+      "GOOGL": 56,
+      "META": 57,
+      "NVDA": 73
+    },
+    "needs_review_by_method": {
+      "edgartools_companyfacts_v1": 24,
+      "pdf_camelot_adapter_v1": 6,
+      "pdf_targeted_v7": 3,
+      "sec_xbrl_components_v1": 80,
+      "sec_xbrl_v3": 179
+    },
+    "selected_candidate_ids_sha256": "81708c3921b89cc33864cd766ddcfca018d5b6e127d02bf9e0557b58814b0f83",
+    "digest_basis": "Numeric candidate IDs sorted numerically ascending, decimal text with one newline after each ID."
+  },
+  "dashboard_needs_review": {
+    "total": 296,
+    "counts_by_domain_and_record_status": [
+      {
+        "domain": "alert",
+        "status": "unreviewed",
+        "n": 1
+      },
+      {
+        "domain": "financial",
+        "status": "needs_review",
+        "n": 292
+      },
+      {
+        "domain": "thesis",
+        "status": "unreviewed",
+        "n": 3
+      }
+    ],
+    "selection": "Dashboard review_queue.py needs_review predicates and timestamp cutoff, across shared financial candidates and alerts/thesis impacts scoped to the sole installed account. Aggregate counts only."
+  },
+  "cohorts": [
+    {
+      "ticker": "AAPL",
+      "method": "sec_xbrl_components_v1",
+      "source_document_id": 21,
+      "rows": 23,
+      "fiscal_year_counts": {
+        "2022": 4,
+        "2023": 4,
+        "2024": 5,
+        "2025": 5,
+        "2026": 5
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "method": "sec_xbrl_v3",
+      "source_document_id": 21,
+      "rows": 50,
+      "fiscal_year_counts": {
+        "2022": 25,
+        "2023": 25
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "method": "sec_xbrl_components_v1",
+      "source_document_id": 26,
+      "rows": 25,
+      "fiscal_year_counts": {
+        "2022": 5,
+        "2023": 5,
+        "2024": 5,
+        "2025": 5,
+        "2026": 5
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "method": "sec_xbrl_v3",
+      "source_document_id": 26,
+      "rows": 48,
+      "fiscal_year_counts": {
+        "2022": 24,
+        "2023": 24
+      }
+    },
+    {
+      "ticker": "META",
+      "method": "sec_xbrl_components_v1",
+      "source_document_id": 29,
+      "rows": 15,
+      "fiscal_year_counts": {
+        "2021": 3,
+        "2022": 3,
+        "2023": 3,
+        "2024": 3,
+        "2025": 3
+      }
+    },
+    {
+      "ticker": "META",
+      "method": "sec_xbrl_v3",
+      "source_document_id": 29,
+      "rows": 42,
+      "fiscal_year_counts": {
+        "2021": 20,
+        "2022": 22
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "method": "sec_xbrl_v3",
+      "source_document_id": 32,
+      "rows": 39,
+      "fiscal_year_counts": {
+        "2021": 18,
+        "2022": 21
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "method": "edgartools_companyfacts_v1",
+      "source_document_id": 51,
+      "rows": 24,
+      "fiscal_year_counts": {
+        "2009": 24
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "method": "pdf_camelot_adapter_v1",
+      "source_document_id": 56,
+      "rows": 6,
+      "fiscal_year_counts": {
+        "2023": 2,
+        "2024": 2,
+        "2025": 2
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "method": "pdf_targeted_v7",
+      "source_document_id": 56,
+      "rows": 3,
+      "fiscal_year_counts": {
+        "2023": 1,
+        "2024": 1,
+        "2025": 1
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "method": "sec_xbrl_components_v1",
+      "source_document_id": 63,
+      "rows": 17,
+      "fiscal_year_counts": {
+        "2021": 4,
+        "2022": 4,
+        "2023": 3,
+        "2024": 3,
+        "2025": 3
+      }
+    }
+  ],
+  "sec_observation_checks": {
+    "matched_companyfacts_observations": 283,
+    "basis": "Candidate's official issuer URL and recorded capture digest matched the retained source metadata. Within that capture the document, US GAAP concept, unit, accession, form, filing date, period start/end, unsegmented scope and exact amount matched a single distinct value. The whole CompanyFacts payload was not rehashed.",
+    "native_annual_facts": {
+      "count": 179,
+      "current_three_year_window_count": 0,
+      "periods": "AAPL/NVDA FY2022–2023; META/GOOGL FY2021–2022."
+    },
+    "amendments": {
+      "issuer": "AAPL",
+      "year": 2009,
+      "original_accession": "0001193125-09-214859",
+      "amended_accession": "0001193125-10-012091",
+      "pairs": 12,
+      "changed_amounts": 8,
+      "unchanged_amounts": 4,
+      "interpretation": "The paired filings have separate publication histories. Each candidate matches the retained observation in its own filing version."
+    },
+    "overlap": {
+      "exact_structured_source_identity_duplicate_or_conflicting_pairs_touching_pending": 0,
+      "identity": "Issuer, metric, namespace/concept, period type, dates, unit, dimensions/segment and accession for candidates carrying an XBRL fact locator. Original filing accession supplied from the document where available.",
+      "same_issuer_fiscal_year_and_metric_matches_to_decided_candidate": 6,
+      "finding": "Only six PDF candidates overlap a prior decision at the broad issuer/metric/year level. Their scaled source amounts agree with the four promoted candidate records below. No numerical disagreement was observed with a prior disposition in this scope."
+    }
+  },
+  "component_review": {
+    "count": 80,
+    "metrics": {
+      "accounts_payable_current": 15,
+      "accounts_receivable_trade_net": 20,
+      "intangible_amortization": 13,
+      "inventory_net": 12,
+      "share_compensation_expense": 20
+    },
+    "in_current_three_annual_years": {
+      "AAPL": 15,
+      "GOOGL": 9,
+      "META": 9,
+      "NVDA": 15
+    },
+    "matched_exact_original_filing_facts": 75,
+    "matched_in_current_three_annual_years": 48,
+    "original_filing_comparison": "Read retained public SEC 10-K inline XBRL, match CIK, accession, US GAAP concept, exact dates or instant, dimension-free entity-wide context and USD unit, apply sign and scale, and require exactly one distinct amount equal to the candidate. Repeated facts with identical values are allowed. Fact IDs point into the retained HTML.",
+    "filings": [
+      {
+        "document_id": 20,
+        "ticker": "AAPL",
+        "accession": "0000320193-26-000026",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+        "retained_html_sha256": "26f653329048525930ff2f4983ece2e2ec57a69b36b377dd1f0abcb61f331402",
+        "candidate_to_source_fact": {
+          "2142": "f-695",
+          "2144": "f-285",
+          "2145": "f-184",
+          "2146": "f-162",
+          "2147": "f-694",
+          "2148": "f-166",
+          "2149": "f-284",
+          "2150": "f-183",
+          "2151": "f-161",
+          "2152": "f-693",
+          "2153": "f-165",
+          "2154": "f-283"
+        }
+      },
+      {
+        "document_id": 23,
+        "ticker": "AAPL",
+        "accession": "0000320193-25-000079",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+        "retained_html_sha256": "7f20c467eb2bea320749a97e28ef82c9a959d76d81ff08cdaf84fd906b19e512",
+        "candidate_to_source_fact": {
+          "2139": "f-285",
+          "2140": "f-184",
+          "2141": "f-164",
+          "2143": "f-168"
+        }
+      },
+      {
+        "document_id": 24,
+        "ticker": "NVDA",
+        "accession": "0001045810-26-000021",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+        "retained_html_sha256": "e73d877b9beb873f8fd733e3eca68b5bacc3f3b0595db6627958f26e119b82aa",
+        "candidate_to_source_fact": {
+          "2167": "f-586",
+          "2169": "f-304",
+          "2170": "f-170",
+          "2171": "f-146",
+          "2172": "f-585",
+          "2173": "f-148",
+          "2174": "f-303",
+          "2175": "f-169",
+          "2176": "f-145",
+          "2177": "f-584",
+          "2178": "f-147",
+          "2179": "f-302"
+        }
+      },
+      {
+        "document_id": 25,
+        "ticker": "NVDA",
+        "accession": "0001045810-25-000023",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm",
+        "retained_html_sha256": "1874d05364a5d37332ac9f4663bb99b3960872c599dac24cce1182fc25384f69",
+        "candidate_to_source_fact": {
+          "2162": "f-604",
+          "2164": "f-321",
+          "2165": "f-188",
+          "2166": "f-166",
+          "2168": "f-168"
+        }
+      },
+      {
+        "document_id": 27,
+        "ticker": "META",
+        "accession": "0001628280-26-003942",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+        "retained_html_sha256": "d1ac32b2a731fe3fcd07e91b24b5670028477fa8bdbdeb896c2559cba704c11d",
+        "candidate_to_source_fact": {
+          "2187": "f-888",
+          "2188": "f-270",
+          "2189": "f-62",
+          "2190": "f-887",
+          "2191": "f-269",
+          "2192": "f-61",
+          "2193": "f-886",
+          "2194": "f-268"
+        }
+      },
+      {
+        "document_id": 28,
+        "ticker": "META",
+        "accession": "0001326801-25-000017",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+        "retained_html_sha256": "a9343f904a73c9879914929ec0d757606762834af6d1a6bfef13b81097fbd040",
+        "candidate_to_source_fact": {
+          "2184": "f-906",
+          "2185": "f-261",
+          "2186": "f-62"
+        }
+      },
+      {
+        "document_id": 30,
+        "ticker": "GOOGL",
+        "accession": "0001652044-26-000018",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+        "retained_html_sha256": "cc684e02ec4e8edd2e25637a14348ca780633670631db86f58004ed7050444f3",
+        "candidate_to_source_fact": {
+          "2205": "f-346",
+          "2206": "f-118",
+          "2207": "f-98",
+          "2208": "f-347",
+          "2209": "f-119",
+          "2210": "f-99",
+          "2211": "f-348"
+        }
+      },
+      {
+        "document_id": 31,
+        "ticker": "GOOGL",
+        "accession": "0001652044-25-000014",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm",
+        "retained_html_sha256": "e74f9fe92f246979322dbd9505043aa80dc14d4e872e33f01fdfba3cb0a80490",
+        "candidate_to_source_fact": {
+          "2202": "f-312",
+          "2203": "f-85",
+          "2204": "f-65"
+        }
+      },
+      {
+        "document_id": 33,
+        "ticker": "NVDA",
+        "accession": "0001045810-24-000029",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+        "retained_html_sha256": "26fa2dad8c04e8899fd5027943648cbca42af3a616d698f35eb043c39e5f0375",
+        "candidate_to_source_fact": {
+          "2157": "f-635",
+          "2159": "f-302",
+          "2160": "f-160",
+          "2161": "f-138",
+          "2163": "f-140"
+        }
+      },
+      {
+        "document_id": 34,
+        "ticker": "GOOGL",
+        "accession": "0001652044-24-000022",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm",
+        "retained_html_sha256": "6ec3a4637478456ffc690c4770552689e92723d53bdaba926b89fe5363775f32",
+        "candidate_to_source_fact": {
+          "2198": "f-294",
+          "2199": "f-70",
+          "2200": "f-50"
+        }
+      },
+      {
+        "document_id": 35,
+        "ticker": "META",
+        "accession": "0001326801-24-000012",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000012/meta-20231231.htm",
+        "retained_html_sha256": "952a02e1429b2485b61c962b95b1e2175edd07045e4cfc183bfa771753dd2663",
+        "candidate_to_source_fact": {
+          "2181": "f-947",
+          "2182": "f-243",
+          "2183": "f-47"
+        }
+      },
+      {
+        "document_id": 36,
+        "ticker": "AAPL",
+        "accession": "0000320193-24-000123",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+        "retained_html_sha256": "1e2f36be646ba9f0873ce76dfb5c24f15d14e1ed24f8bde680d266a3680b56a0",
+        "candidate_to_source_fact": {
+          "2135": "f-273",
+          "2136": "f-172",
+          "2137": "f-152",
+          "2138": "f-156"
+        }
+      },
+      {
+        "document_id": 57,
+        "ticker": "AAPL",
+        "accession": "0000320193-23-000106",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/aapl-20230930.htm",
+        "retained_html_sha256": "9ff9c28c0f49b7e2fb5d759287ac31b484b30591f74a969ea3076de4ed49baff",
+        "candidate_to_source_fact": {
+          "2132": "f-175",
+          "2133": "f-155",
+          "2134": "f-159"
+        }
+      },
+      {
+        "document_id": 60,
+        "ticker": "NVDA",
+        "accession": "0001045810-23-000017",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/nvda-20230129.htm",
+        "retained_html_sha256": "44190e3be9b96887da5775af1ab7da6b163748bdb0742dbc5c57b604c625e66c",
+        "candidate_to_source_fact": {
+          "2155": "id3VybDovL2RvY3MudjEvZG9jOjhjZTVjMjViOTM4NDQ1YjFiZWM4MzU3NzdkNmNlY2U5L3NlYzo4Y2U1YzI1YjkzODQ0NWIxYmVjODM1Nzc3ZDZjZWNlOV8xMDMvZnJhZzo0MGFmNDY2YWY0OWQ0YmRiOWE4Mjk4MTUzZWRlNDliNy90YWJsZToyY2Q4YzI2ZjZhMzQ0NjJkYWQ2N2EzNmMxZTg1ZmI2Ni90YWJsZXJhbmdlOjJjZDhjMjZmNmEzNDQ2MmRhZDY3YTM2YzFlODVmYjY2XzE5LTMtMS0xLTY2MjAw_daf48e34-b100-4641-855f-55a19cb437fe",
+          "2156": "id3VybDovL2RvY3MudjEvZG9jOjhjZTVjMjViOTM4NDQ1YjFiZWM4MzU3NzdkNmNlY2U5L3NlYzo4Y2U1YzI1YjkzODQ0NWIxYmVjODM1Nzc3ZDZjZWNlOV8xMDMvZnJhZzo0MGFmNDY2YWY0OWQ0YmRiOWE4Mjk4MTUzZWRlNDliNy90YWJsZToyY2Q4YzI2ZjZhMzQ0NjJkYWQ2N2EzNmMxZTg1ZmI2Ni90YWJsZXJhbmdlOjJjZDhjMjZmNmEzNDQ2MmRhZDY3YTM2YzFlODVmYjY2XzUtMy0xLTEtNjYyMDA_7288619b-c798-45b5-b546-9808d6d94061",
+          "2158": "id3VybDovL2RvY3MudjEvZG9jOjhjZTVjMjViOTM4NDQ1YjFiZWM4MzU3NzdkNmNlY2U5L3NlYzo4Y2U1YzI1YjkzODQ0NWIxYmVjODM1Nzc3ZDZjZWNlOV8xMDMvZnJhZzo0MGFmNDY2YWY0OWQ0YmRiOWE4Mjk4MTUzZWRlNDliNy90YWJsZToyY2Q4YzI2ZjZhMzQ0NjJkYWQ2N2EzNmMxZTg1ZmI2Ni90YWJsZXJhbmdlOjJjZDhjMjZmNmEzNDQ2MmRhZDY3YTM2YzFlODVmYjY2XzYtMy0xLTEtNjYyMDA_7fe60a2d-a147-4c03-a6b5-bdc6b2a3ee66"
+        }
+      }
+    ],
+    "without_retained_primary_filing": [
+      {
+        "candidate_id": 2180,
+        "ticker": "META",
+        "fiscal_year": 2021,
+        "metric": "accounts_receivable_trade_net"
+      },
+      {
+        "candidate_id": 2195,
+        "ticker": "GOOGL",
+        "fiscal_year": 2021,
+        "metric": "accounts_payable_current"
+      },
+      {
+        "candidate_id": 2196,
+        "ticker": "GOOGL",
+        "fiscal_year": 2021,
+        "metric": "accounts_receivable_trade_net"
+      },
+      {
+        "candidate_id": 2197,
+        "ticker": "GOOGL",
+        "fiscal_year": 2021,
+        "metric": "inventory_net"
+      },
+      {
+        "candidate_id": 2201,
+        "ticker": "GOOGL",
+        "fiscal_year": 2022,
+        "metric": "inventory_net"
+      }
+    ],
+    "limits": "Five older observations have matching CompanyFacts records but no retained matching primary filing in this audit. A balance or stock compensation expense is one disclosed component. It does not establish a complete working-capital change, an award valuation, or Alphabet's missing combined annual D&A."
+  },
+  "apple_pdf_review": {
+    "source_document_id": 56,
+    "source_url": "https://s2.q4cdn.com/470004039/files/doc_earnings/2025/q4/filing/10K-Q4-2025-as-filed.pdf",
+    "source_sha256": "3eb270b22acb7d8d8e9c32a43dc221dec3345f8e4bca02755fdbc1ee16c823de",
+    "pdf_page": 32,
+    "printed_page": 29,
+    "corroborating_filing": {
+      "source_document_id": 23,
+      "accession": "0000320193-25-000079",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+      "retained_html_sha256": "7f20c467eb2bea320749a97e28ef82c9a959d76d81ff08cdaf84fd906b19e512"
+    },
+    "comparison": "The exact bytes of the retained 80-page original PDF matched the stored checksum. Page 32 labels the consolidated statement in millions and names the three fiscal year-end dates. Read both rows against those columns. The original SEC HTML independently reports the six USD-scaled amounts for the exact annual periods. The nine candidates have no recorded unit. All nine are still pending.",
+    "candidate_count": 9,
+    "distinct_printed_observations": 6,
+    "same_printed_value_duplicate_extraction_pairs": 3,
+    "pending_pdf_rows_with_matching_previously_promoted_observations": 6,
+    "distinct_matching_promoted_ids": 4,
+    "observations": [
+      {
+        "fiscal_year": 2025,
+        "metric": "ebit",
+        "pdf_candidate_ids": [
+          2125,
+          2126
+        ],
+        "pdf_cell_locators": [
+          "P32:L20:Y2025",
+          "P32:T1:R17:C3"
+        ],
+        "printed_usd_millions": 133050,
+        "matched_original_ixbrl_id": "f-102",
+        "matched_native_candidate_id": 1540,
+        "native_status": "promoted",
+        "native_accession": "0000320193-26-000026"
+      },
+      {
+        "fiscal_year": 2024,
+        "metric": "ebit",
+        "pdf_candidate_ids": [
+          2122,
+          2127
+        ],
+        "pdf_cell_locators": [
+          "P32:L20:Y2024",
+          "P32:T1:R17:C5"
+        ],
+        "printed_usd_millions": 123216,
+        "matched_original_ixbrl_id": "f-103",
+        "matched_native_candidate_id": 1516,
+        "native_status": "promoted",
+        "native_accession": "0000320193-26-000026"
+      },
+      {
+        "fiscal_year": 2023,
+        "metric": "ebit",
+        "pdf_candidate_ids": [
+          2119,
+          2128
+        ],
+        "pdf_cell_locators": [
+          "P32:L20:Y2023",
+          "P32:T1:R17:C7"
+        ],
+        "printed_usd_millions": 114301,
+        "matched_original_ixbrl_id": "f-104",
+        "matched_native_candidate_id": 1491,
+        "native_status": "needs_review",
+        "native_accession": "0000320193-25-000079"
+      },
+      {
+        "fiscal_year": 2025,
+        "metric": "net_income",
+        "pdf_candidate_ids": [
+          2129
+        ],
+        "pdf_cell_locators": [
+          "P32:T1:R21:C3"
+        ],
+        "printed_usd_millions": 112010,
+        "matched_original_ixbrl_id": "f-114",
+        "matched_native_candidate_id": 1546,
+        "native_status": "promoted",
+        "native_accession": "0000320193-26-000026"
+      },
+      {
+        "fiscal_year": 2024,
+        "metric": "net_income",
+        "pdf_candidate_ids": [
+          2130
+        ],
+        "pdf_cell_locators": [
+          "P32:T1:R21:C5"
+        ],
+        "printed_usd_millions": 93736,
+        "matched_original_ixbrl_id": "f-115",
+        "matched_native_candidate_id": 1522,
+        "native_status": "promoted",
+        "native_accession": "0000320193-26-000026"
+      },
+      {
+        "fiscal_year": 2023,
+        "metric": "net_income",
+        "pdf_candidate_ids": [
+          2131
+        ],
+        "pdf_cell_locators": [
+          "P32:T1:R21:C7"
+        ],
+        "printed_usd_millions": 96995,
+        "matched_original_ixbrl_id": "f-116",
+        "matched_native_candidate_id": 1498,
+        "native_status": "needs_review",
+        "native_accession": "0000320193-25-000079"
+      }
+    ]
+  },
+  "review_order": [
+    {
+      "priority": 1,
+      "group": "Apple FY2023–2025 operating income and net income, document 56, PDF page 32.",
+      "basis": "The nine rows represent six disclosed observations. Three operating-income pairs duplicate the same printed cells. Six rows agree with four promoted FY2024–2025 facts from later comparative filings, and the three FY2023 rows agree with two pending native candidates. Review unit, exact period and duplicate/source-version treatment together before any disposition."
+    },
+    {
+      "priority": 2,
+      "group": "The 48 current-window SEC component rows. Start with the 12 sourced to Apple's September 2026 10-K (document 20), then repeat by the original filing groups above.",
+      "basis": "All 48 match original filing facts. Review on the individual reported basis. A receipt documenting agreement does not complete the held valuation inputs."
+    },
+    {
+      "priority": 3,
+      "group": "Remaining historical native facts, older components and Apple FY2009 original/amended observations.",
+      "basis": "Historical series expansion and extraction evaluation. Preserve the separate as-filed and amended versions. The five missing original filings are identified above."
+    }
+  ],
+  "disposition": "Triage only. Candidate statuses, prior review decisions and valuation drafts were not modified.",
+  "related_evidence": [
+    "data/reviews/financial-candidate-backlog-20261206.json",
+    "data/reviews/financial-working-capital-components-20261206.json",
+    "docs/limitations.md#selected-company-review-follow-up"
+  ]
+}

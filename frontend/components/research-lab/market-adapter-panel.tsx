@@ -45,6 +45,8 @@ export function MarketAdapterPanel() {
           ...(text("exchange_code") ? { exchange_code: text("exchange_code") } : {}), ...(text("mic_code") ? { mic_code: text("mic_code") } : {}) };
       } else if (action === "calendar") {
         payload = { exchange: text("calendar_exchange") as DataRequestByAction["calendar"]["exchange"], start_date: text("start_date"), end_date: text("end_date"),
+          ...(text("observed_as_of") ? { observed_as_of: text("observed_as_of") } : {}),
+          ...(text("published_as_of") ? { published_as_of: text("published_as_of") } : {}),
           ...(overrides.trim() ? { overrides: parseResearchJson<DataRequestByAction["calendar"]["overrides"]>(overrides, "Calendar overrides", "array") } : {}) };
       } else {
         const identity = { market: text("market"), ticker: text("ticker"), ...(text("exchange") ? { exchange: text("exchange") } : {}), ...(text("currency") ? { currency: text("currency") } : {}) };
@@ -96,6 +98,9 @@ export function MarketAdapterPanel() {
         </div>}
         {action === "calendar" && <>
           <div className="field"><label htmlFor={`${id}-calendar`}>Exchange calendar</label><select id={`${id}-calendar`} name="calendar_exchange"><option value="XNYS">NYSE</option><option value="XNAS">NASDAQ</option><option value="XNSE">NSE</option><option value="XBOM">BSE</option></select></div>
+          <div className="field"><label htmlFor={`${id}-published`}>Exchange notices public by (optional)</label><input id={`${id}-published`} name="published_as_of" type="date" /></div>
+          <div className="field"><label htmlFor={`${id}-observed`}>Notices reviewed locally by (optional)</label><input id={`${id}-observed`} name="observed_as_of" type="date" /></div>
+          <p>Either cutoff limits the result to dated exchange notices. Dates without an eligible notice are unverified. Leave overrides empty for a dated lookup.</p>
           <ResearchJsonInput label="Calendar overrides JSON" value={overrides} onChange={setOverrides} required={false} rows={5}
             description="Optional sourced session overrides: date, closed or timezone-aware opens_at/closes_at, HTTPS source_url and reason. Library calendars can miss exceptional sessions; inspect returned coverage and warnings." />
         </>}
@@ -105,6 +110,16 @@ export function MarketAdapterPanel() {
     {busy && <p role="status">Waiting for the source receipt…</p>}<AdapterFailure error={error} />
     {receipt && execution && <>
       <DataStateNotices metas={[execution.meta]} showWarnings={false} staleMessage="This source observation exceeds the adapter freshness threshold. Check its source timestamp and market session before use." />
+      {"notices" in receipt.result && <section aria-label="Exchange notice coverage">
+        <h3>{receipt.result.exchange} exchange notices</h3>
+        {!!receipt.result.unverified_dates?.length && <p>Unverified dates: {receipt.result.unverified_dates.join(", ")}</p>}
+        <ul>{receipt.result.notices?.map(notice => <li key={notice.notice_id + notice.session_date}>
+          <strong>{notice.session_date} · {notice.status.replaceAll("_", " ")}</strong> · {notice.session_scope}
+          {notice.opens_at && notice.closes_at && <span> · {notice.opens_at} to {notice.closes_at}</span>}
+          <p>Published {notice.published_on}, reviewed {notice.observed_on}. <a href={notice.source_url} target="_blank" rel="noreferrer">{notice.notice_id}</a>
+            {notice.reviewed_via_url && <> · <a href={notice.reviewed_via_url} target="_blank" rel="noreferrer">Reviewed reproduction</a></>}</p>
+        </li>)}</ul>
+      </section>}
       <AdapterReceipt provider={receipt.provider} runId={receipt.processing_run_id} observedAt={receipt.observed_at}
         status={"coverage" in receipt.result && typeof receipt.result.coverage === "string" ? receipt.result.coverage : execution.meta.status}
         documents={receipt.source_document_ids ?? []} warnings={[...new Set([...(receipt.warnings ?? []), ...execution.meta.warnings])]} result={receipt.result} />

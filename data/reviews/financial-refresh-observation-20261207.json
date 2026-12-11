@@ -1,0 +1,69 @@
+{
+  "monitor": "Weekday four-company financial refresh",
+  "scheduled_market_date": "2026-12-07",
+  "timezone": "America/New_York",
+  "worker_due_local": "07:00",
+  "monitor_due_local": "07:15",
+  "monitor_trigger_utc": "2026-12-07T17:27:39.410Z",
+  "observed_at_utc": "2026-12-07T17:29:18.739Z",
+  "inspection": {
+    "status": "unavailable",
+    "reason": "Docker engine socket unavailable; the installed checker could not start.",
+    "command": "docker exec market_intel_backend python backend/scripts/check_financial_refresh_acceptance.py --date 2026-12-07 --ticker AAPL --ticker NVDA --ticker META --ticker GOOGL",
+    "docker_cli_exit": 1,
+    "checker_exit": null,
+    "scheduled_run_outcome": "unknown",
+    "inspected_parent_or_child_receipts": false,
+    "provider_original_hash_quote_draft_and_duplicate_outcomes_verified": false,
+    "manual_retry_submitted": false
+  },
+  "example_portfolio": {
+    "basis": "Offline calculation from the frozen source closes, hypothetical ledger and stored cash. Subsequent installed price availability could not be inspected.",
+    "market_date": "2026-12-04",
+    "portfolio_id": 2,
+    "original_price_import_run_id": 297,
+    "snapshot_id": 25,
+    "original_capture_time": "2026-12-06 22:58:17.549571+00:00",
+    "closes": [
+      {
+        "ticker": "AAPL",
+        "market_date": "2026-12-04",
+        "close_usd": "345.87",
+        "price_id": 3823,
+        "quantity": "33.443350"
+      },
+      {
+        "ticker": "NVDA",
+        "market_date": "2026-12-04",
+        "close_usd": "138.81",
+        "price_id": 3824,
+        "quantity": "61.348049"
+      },
+      {
+        "ticker": "META",
+        "market_date": "2026-12-04",
+        "close_usd": "625.70",
+        "price_id": 3825,
+        "quantity": "18.765877"
+      },
+      {
+        "ticker": "GOOGL",
+        "market_date": "2026-12-04",
+        "close_usd": "285.39",
+        "price_id": 3826,
+        "quantity": "40.206475"
+      }
+    ],
+    "cash_usd": "0.000594",
+    "recalculated_nav_usd": "43299.10987934",
+    "snapshot_nav_usd": "43299.109879",
+    "same_basis_difference_usd": "0.000000",
+    "change_since_december_4_on_a_later_date_usd": null,
+    "new_capture_created": false,
+    "verified_input_sha256": {
+      "data/reviews/example-portfolio-reconciliation-20261206.json": "694cbcb0d66c01e89b4a02fda8aba98ba2591fba485954b05226be3df83e2396",
+      "data/reviews/example-portfolio-closes-20261204.csv": "282c353d45b03877bab64edb3ad7a9c62e5626cbe90fd13a94f1094c2b30f798"
+    }
+  },
+  "follow_up": "When the engine returns, check the December 7 scheduled date first. Record any scheduled, missing or partial result and original IDs separately from retries. Inspect new source dates before creating a later market-date snapshot."
+}

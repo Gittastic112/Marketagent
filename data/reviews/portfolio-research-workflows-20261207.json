@@ -1,0 +1,23 @@
+{
+  "scope": "Isolated signed-in production frontend, PostgreSQL and local calculation worker. Hypothetical portfolio with public closing prices. Personal holdings and transactions were not supplied.",
+  "market_dates": ["2026-12-03", "2026-12-04", "2026-12-07"],
+  "base_currency": "USD",
+  "nav": ["44341.408578", "43299.109879", "43492.385174"],
+  "price_rows": 12,
+  "intervals": 2,
+  "linked_period_return_percent": -1.9147416179,
+  "benchmark": "Unconfigured",
+  "qualification": {
+    "backend_regression_cases": 122,
+    "frontend_unit_cases": 435,
+    "signed_in_firefox_cases": 4,
+    "browser_workflows": [
+      "From portfolio detail, inspect original prices and NAV, save a report, download its hash-identified inputs and reload its dates",
+      "Hold retrospective opening weights until acknowledged, apply a 10 percent cap to one hypothetical equal-weight position, and run a retrospective simulation",
+      "Withhold account returns before the observations and captures existed",
+      "Lose the reply after the server saved a report and recover the original run ID on retry"
+    ],
+    "preservation": "All 234 original data rows in 117 tables matched the preceding stage database by row fingerprint. No schema migration."
+  },
+  "sources": ["data/reviews/portfolio-research-source-qualification-20261207.json", "data/reviews/owned-portfolio-saved-runs-20261207.json", "backend/tests/test_portfolio_history_runs.py", "frontend/e2e/portfolio-research-history.spec.ts"]
+}

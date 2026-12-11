@@ -1,6 +1,16 @@
 import type { MarketPrice } from "./api.ts";
+import type { PortfolioValuationHolding } from "./api/portfolio.ts";
 
 export type MarketPriceSourceTone = "default" | "success" | "warning";
+
+export function portfolioPriceDateLabel(basis: PortfolioValuationHolding["market_price_date_basis"]): string {
+  switch (basis) {
+    case "daily_observation": return "Daily price observation.";
+    case "provider_timestamp": return "Provider timestamp available.";
+    case "stored_date_only": return "Stored date only. Market time unverified.";
+    default: return "Date basis unavailable. Market time unverified.";
+  }
+}
 
 export function marketPriceSource(price: MarketPrice): {
   label: string;
