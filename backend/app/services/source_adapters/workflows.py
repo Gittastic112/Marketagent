@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from app.models import Company, DocumentAsset, FinancialExtractionCandidate, RawDocument, Source
 from app.models.company_setup import CompanySetupWorkflow
-from app.providers.extraction.jobs import dependency_version, run_extraction
+from app.providers.extraction.jobs import ANNUAL_PARSER_VERSION, run_extraction
 from app.providers.filings.india_metadata import assert_filing_identity, normalize_india_filing
 from app.providers.filings.sec_period_filing import fetch_period_filing
 from app.services.sec_ingestion import fetch_sec_filing_text
@@ -59,11 +59,16 @@ def _document(db: Session, *, adapter: str, company_id: int | None, record_id: s
     digest = hashlib.sha256(_json_bytes({"record_id": record_id, "payload": raw_payload})).hexdigest()
     payload_sha256 = hashlib.sha256(_json_bytes(raw_payload)).hexdigest()
     identity = f"source-adapter:{adapter}:{company_id}:{digest}"
-    existing = db.scalar(select(RawDocument).where(RawDocument.content_hash == identity))
+    # A parser upgrade does not create a new SEC disclosure. Reuse exact legacy
+    # snapshots and retain their original parser metadata and review history.
+    adapters = (adapter, "edgartools") if adapter == "sec_companyfacts" else (adapter,)
+    identities = [f"source-adapter:{name}:{company_id}:{digest}" for name in adapters]
+    existing = db.scalar(select(RawDocument).where(RawDocument.content_hash.in_(identities))
+                         .order_by(RawDocument.id.desc()).limit(1))
     if existing is not None:
         return existing, False
     previous = db.scalar(select(RawDocument).where(RawDocument.company_id == company_id,
-        RawDocument.raw_payload_json["adapter"].as_string() == adapter,
+        RawDocument.raw_payload_json["adapter"].as_string().in_(adapters),
         RawDocument.raw_payload_json["provider_record_id"].as_string() == record_id).order_by(RawDocument.id.desc()).limit(1))
     source = _source(db, adapter, url)
     document = RawDocument(company_id=company_id, source_id=source.id, document_type=kind,
@@ -87,6 +92,7 @@ def _document(db: Session, *, adapter: str, company_id: int | None, record_id: s
 def _audit_request(adapter: str, parameters: dict | None, company: Company | None) -> dict:
     allowed = {
         "sec_issuer_transcript": {"as_of", "overlap_days", "published_before", "replay"},
+        "sec_companyfacts": {"as_of", "max_years"},
         "edgartools": {"as_of", "max_years"},
         "sec_filing_period": {"as_of", "filing_period"},
         "camelot": {"adapter", "pages", "document_id"},
@@ -275,11 +281,12 @@ def ingest_fred_vintage(db: Session, request: FredVintageRequest, *, api_key: st
 
 def _store_candidates(db: Session, company: Company, document: RawDocument, data: dict,
                        adapter: str, payload_hash: str, *, include_existing=False) -> tuple[list[int], int]:
-    method = {"edgartools":"edgartools_companyfacts_v1","sec_filing_period":"sec_companyfacts_filing_period_v1"}.get(
-        adapter, f"pdf_{adapter}_adapter_v1")
+    method = {"sec_companyfacts": ANNUAL_PARSER_VERSION, "edgartools": "edgartools_companyfacts_v1",
+              "sec_filing_period": "sec_companyfacts_filing_period_v1"}.get(adapter, f"pdf_{adapter}_adapter_v1")
+    methods = (method, "edgartools_companyfacts_v1") if adapter == "sec_companyfacts" else (method,)
     existing = db.scalars(select(FinancialExtractionCandidate).where(
         FinancialExtractionCandidate.raw_document_id == document.id,
-        FinancialExtractionCandidate.extraction_method == method)).all()
+        FinancialExtractionCandidate.extraction_method.in_(methods))).all()
     existing_keys = {row.source_locator_json.get("adapter_candidate_hash"): row for row in existing}
     created_ids, duplicates = [], 0
     for item in data["candidates"]:
@@ -378,8 +385,6 @@ def _extract_filing_period(db, company, cik, selection, cutoff, user_agent):
 
 
 def extract_sec_facts(db: Session, company_id: int, request: SecFactsAdapterRequest, *, user_agent: str) -> SourceAdapterResult:
-    if not request.filing_period and not dependency_version("edgartools"):
-        raise SourceAdapterError("EXTRACTION_DEPENDENCY_MISSING", "The optional edgartools dependency is not installed.", 503)
     company = _company(db, company_id)
     cik = company_sec_cik(company)
     if not cik or company.market != "US":
@@ -392,15 +397,15 @@ def extract_sec_facts(db: Session, company_id: int, request: SecFactsAdapterRequ
     if request.filing_period:
         return _extract_filing_period(db, company, str(cik).zfill(10), request.filing_period, cutoff, user_agent)
     payload = fetch_company_facts(cik, user_agent=user_agent)
-    data = run_extraction("edgartools", _json_bytes(payload), options={"as_of": cutoff.isoformat(),
+    data = run_extraction("sec_companyfacts", _json_bytes(payload), options={"as_of": cutoff.isoformat(),
         "currency": company.currency.upper(), "max_years": request.max_years})
     now = datetime.now(UTC)
-    document, created = _document(db, adapter="edgartools", company_id=company_id, record_id=f"CIK{int(cik):010d}",
+    document, created = _document(db, adapter="sec_companyfacts", company_id=company_id, record_id=f"CIK{int(cik):010d}",
         title=f"{company.ticker} SEC company facts", kind="xbrl_facts", raw_payload=payload,
         metadata={"companyfacts": payload, "dependency_version": data["dependency_version"]}, observed_at=now,
         url=f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik):010d}.json")
-    ids, duplicates = _store_candidates(db, company, document, data, "edgartools", document.raw_payload_json["payload_sha256"])
-    return SourceAdapterResult(adapter="edgartools", raw_document_ids=[document.id], candidate_ids=ids,
+    ids, duplicates = _store_candidates(db, company, document, data, "sec_companyfacts", document.raw_payload_json["payload_sha256"])
+    return SourceAdapterResult(adapter="sec_companyfacts", raw_document_ids=[document.id], candidate_ids=ids,
         fetched_count=data["fetched_count"], created_count=len(ids), duplicate_count=duplicates, observed_at=now,
         warnings=data["warnings"], details={"source_created": created, "excluded_count": data["excluded_count"],
             "fiscal_years": data["fiscal_years"], "missing_core_metrics_by_year": data["missing_core_metrics_by_year"],

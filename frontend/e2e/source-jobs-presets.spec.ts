@@ -4,7 +4,7 @@ import { backendData, signIn } from "./helpers";
 test("queue and cancel an owned lookup through Research Lab", async ({ page }) => {
   await signIn(page);
   await page.goto("/research-lab");
-  await page.locator("summary").filter({ hasText: "Queued OpenFIGI lookups" }).click();
+  await page.getByRole("main").locator("summary:visible").filter({ hasText: "Queued OpenFIGI lookups" }).click();
   await page.getByLabel("Ticker to queue").fill("INFY");
   await page.getByLabel("Listing MIC (optional)").fill("XNYS");
   const submitted = page.waitForResponse(r => r.url().endsWith("/api/data-adapters/jobs/openfigi") && r.request().method() === "POST");
@@ -16,7 +16,7 @@ test("queue and cancel an owned lookup through Research Lab", async ({ page }) =
   await page.getByRole("button", { name: `Cancel job ${job.id}`, exact: true }).click();
   await expect(page.getByText(`Job #${job.id} · INFY · cancelled`)).toBeVisible();
   await page.reload();
-  await page.locator("summary").filter({ hasText: "Queued OpenFIGI lookups" }).click();
+  await page.getByRole("main").locator("summary:visible").filter({ hasText: "Queued OpenFIGI lookups" }).click();
   await expect(page.getByText(`Job #${job.id} · INFY · cancelled`)).toBeVisible();
 });
 
@@ -33,14 +33,14 @@ test("save a named preset, then replay the same inputs after reopening the app",
     }});
   const name = `Replay check ${original.run_id}`;
   await page.goto("/research-lab");
-  await page.locator("summary").filter({ hasText: "Saved research runs" }).click();
+  await page.getByRole("main").locator("summary:visible").filter({ hasText: "Saved research runs" }).click();
   await page.getByRole("button", { name: `Open run ${original.run_id}`, exact: true }).click();
-  await page.locator("summary").filter({ hasText: "Named research presets" }).click();
+  await page.getByRole("main").locator("summary:visible").filter({ hasText: "Named research presets" }).click();
   await page.getByLabel("New preset name").fill(name);
   await page.getByRole("button", { name: `Save run ${original.run_id} as a new preset` }).click();
   await expect(page.getByRole("button", {name: `Replay ${name} v1`, exact:true})).toBeVisible();
   await page.reload();
-  await page.locator("summary").filter({ hasText: "Named research presets" }).click();
+  await page.getByRole("main").locator("summary:visible").filter({ hasText: "Named research presets" }).click();
   await page.getByRole("button", {name: `Replay ${name} v1`, exact:true}).click();
   const comparison = page.getByRole("region", {name:"Preset replay comparison"});
   await expect(comparison.getByText(/Output hashes match/)).toBeVisible();

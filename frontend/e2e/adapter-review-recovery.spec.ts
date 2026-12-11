@@ -16,7 +16,7 @@ for (const width of [1440, 390]) {
   test(`provider choices, changed inputs and failed-attempt link at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await openLab(page);
-    await page.locator("summary").filter({ hasText: "Market, identity and calendar adapters" }).click();
+    await page.getByRole("main").locator("summary:visible").filter({ hasText: "Market, identity and calendar adapters" }).click();
     await page.getByLabel("Data action", { exact: true }).selectOption("corporate-actions");
     await expect(page.getByLabel("Explicit provider").locator("option")).toHaveText(["Massive", "Official NSE MCP"]);
     await page.getByLabel("Data action", { exact: true }).selectOption("dated-quote");
@@ -42,7 +42,7 @@ for (const width of [1440, 390]) {
   test(`filing drafts stay with their company and candidates have exact links at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await openLab(page);
-    await page.locator("summary").filter({ hasText: "Source and document adapters" }).click();
+    await page.getByRole("main").locator("summary:visible").filter({ hasText: "Source and document adapters" }).click();
     await page.getByLabel("Source action", { exact: true }).selectOption("india-filings");
     await page.getByLabel("Company for source evidence").selectOption("901");
     await page.getByLabel("Official filing metadata JSON", { exact: true }).fill('[{"title":"Mock Data A"}]');
@@ -81,7 +81,7 @@ for (const width of [1440, 390]) {
       } }, manifest: { adapter: "Mock Data", adapter_version: "1", created_at: "2025-01-02", source_assertion: "user_supplied", knowledge_policy: "unverified", input_sha256: "a".repeat(64), output_sha256: "b".repeat(64) },
     }) }));
     await page.reload();
-    await page.locator("summary").filter({ hasText: "Saved research runs" }).click();
+    await page.getByRole("main").locator("summary:visible").filter({ hasText: "Saved research runs" }).click();
     await page.getByRole("button", { name: "Older research runs", exact: true }).click();
     await expect(page.getByRole("link", { name: "Inspect processing history for run 1", exact: true })).toHaveAttribute("href", "/data-health");
     await page.getByRole("button", { name: "Open run 2", exact: true }).click();

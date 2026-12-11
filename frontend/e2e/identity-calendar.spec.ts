@@ -4,7 +4,7 @@ import { signIn } from "./helpers";
 test("read a corrected security symbol as known on two dates and trace a special session", async ({ page }) => {
   await signIn(page);
   await page.goto("/research-lab");
-  await page.locator("summary").filter({ hasText: "Historical security identity" }).click();
+  await page.getByRole("main").locator("summary:visible").filter({ hasText: "Historical security identity" }).click();
   await page.getByLabel("Security identifier", { exact: true }).fill("SEVCF");
   await page.getByLabel("Trading date").fill("2024-04-25");
   await page.getByLabel("Evidence public by").fill("2024-04-25");
@@ -19,7 +19,7 @@ test("read a corrected security symbol as known on two dates and trace a special
   await expect(identity.getByText(/SEVC · Venue unverified/)).toBeVisible();
   await expect(identity.getByRole("link").first()).toHaveAttribute("href", /sec\.gov/);
 
-  await page.locator("summary").filter({ hasText: "Market, identity and calendar adapters" }).click();
+  await page.getByRole("main").locator("summary:visible").filter({ hasText: "Market, identity and calendar adapters" }).click();
   await page.getByLabel("Data action").selectOption("calendar");
   await page.getByLabel("Exchange calendar", { exact: true }).selectOption("XNSE");
   await page.getByLabel("Requested start date").fill("2026-11-08");
@@ -39,7 +39,7 @@ test("separate same-symbol listings by venue at mobile width", async ({ page }) 
   await page.setViewportSize({ width: 390, height: 844 });
   await signIn(page);
   await page.goto("/research-lab");
-  await page.locator("summary").filter({ hasText: "Historical security identity" }).click();
+  await page.getByRole("main").locator("summary:visible").filter({ hasText: "Historical security identity" }).click();
   await page.getByLabel("Security identifier", { exact: true }).fill("INFY");
   await page.getByLabel("Trading date").fill("2026-12-07");
   await page.getByLabel("Evidence public by").fill("2026-12-07");

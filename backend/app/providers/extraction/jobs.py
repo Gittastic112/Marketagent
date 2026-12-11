@@ -13,7 +13,8 @@ import threading
 
 from app.providers.research_sources.errors import SourceAdapterError
 
-PACKAGES = {"edgartools": "edgartools", "camelot": "camelot-py", "docling": "docling", "marker": "marker-pdf"}
+ANNUAL_PARSER_VERSION = "sec_companyfacts_annual_v1"
+PACKAGES = {"camelot": "camelot-py", "docling": "docling", "marker": "marker-pdf"}
 MAX_INPUT = 40 * 1024 * 1024
 MAX_OUTPUT = 12 * 1024 * 1024
 WALL_SECONDS = 60
@@ -87,9 +88,9 @@ def extraction_dependency_conflict(adapter: str, python_executable: str | None =
 def run_extraction(adapter: str, content: bytes, *, pages: list[int] | None = None,
                    model_dir: str | None = None, options: dict | None = None,
                    python_executable: str | None = None) -> dict:
-    if adapter not in PACKAGES or not content or len(content) > MAX_INPUT:
+    if (adapter != "sec_companyfacts" and adapter not in PACKAGES) or not content or len(content) > MAX_INPUT:
         raise SourceAdapterError("EXTRACTION_INPUT_INVALID", "Invalid or oversized extraction input.")
-    version = dependency_version(adapter, python_executable)
+    version = ANNUAL_PARSER_VERSION if adapter == "sec_companyfacts" else dependency_version(adapter, python_executable)
     if not version:
         raise SourceAdapterError("EXTRACTION_DEPENDENCY_MISSING", f"The optional {adapter} dependency is not installed.", 503)
     conflict = extraction_dependency_conflict(adapter, python_executable)
@@ -102,7 +103,7 @@ def run_extraction(adapter: str, content: bytes, *, pages: list[int] | None = No
         if not model_dir or not Path(model_dir).is_dir():
             raise SourceAdapterError("EXTRACTION_MODELS_MISSING", "Local extraction model artifacts are not configured.", 503)
         artifact_path = str(Path(model_dir).resolve())
-    if adapter != "edgartools" and (not content.startswith(b"%PDF-") or not pages or len(pages) > 20 or any(p < 1 or p > 1000 for p in pages)):
+    if adapter != "sec_companyfacts" and (not content.startswith(b"%PDF-") or not pages or len(pages) > 20 or any(p < 1 or p > 1000 for p in pages)):
         raise SourceAdapterError("EXTRACTION_INPUT_INVALID", "Select at most 20 valid PDF pages.")
     if not SLOTS.acquire(blocking=False):
         raise SourceAdapterError("EXTRACTION_BUSY", "The extraction worker is busy.", 503, retryable=True)
@@ -141,7 +142,7 @@ def run_extraction(adapter: str, content: bytes, *, pages: list[int] | None = No
         if not isinstance(result.get("data"), dict):
             raise ValueError
         data = result["data"]
-        if adapter != "edgartools":
+        if adapter != "sec_companyfacts":
             from app.providers.extraction.pdf import map_pdf_tables
             data = map_pdf_tables(data, adapter=adapter, period_type=(options or {}).get("period_type", "unknown"))
         return {**data, "dependency_version": version}

@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 from app.api.dependencies import get_current_user
 from app.core.config import get_settings
 from app.db.session import get_db
-from app.providers.extraction.jobs import PACKAGES, dependency_version, extraction_dependency_conflict
+from app.providers.extraction.jobs import ANNUAL_PARSER_VERSION, PACKAGES, dependency_version, extraction_dependency_conflict
 from app.providers.research_sources.errors import SourceAdapterError
 from app.schemas.common import ApiErrorDetail, ApiMeta, ApiResponse
 from app.schemas.transcript_research import (TranscriptPoll, TranscriptResearchRead, TranscriptReviewInput,
@@ -63,6 +63,8 @@ def source_capabilities():
                   for name in ("india_nse", "india_bse"))
     result.append(SourceAdapterCapability(adapter="sec_issuer_transcript", available=True, status="qualified_issuer_archive",
         warnings=["Selected issuer-authored Bally prepared remarks and SEC amendments, 2006 and 2007."]))
+    result.append(SourceAdapterCapability(adapter="sec_companyfacts", available=True, status="ready_to_attempt",
+        dependency_version=ANNUAL_PARSER_VERSION, warnings=["Annual US-GAAP facts require review against the original filing."]))
     result.append(SourceAdapterCapability(adapter="sec_filing_period", available=True, status="ready_to_attempt",
         warnings=["Selected USD periods require an eligible SEC accession, the original inline filing and matching CompanyFacts observations."]))
     return ApiResponse(data=result)
@@ -71,7 +73,7 @@ def source_capabilities():
 @router.post("/api/companies/{company_id}/source-adapters/sec-facts", response_model=ApiResponse[SourceAdapterResult])
 def sec_facts(company_id: int, payload: SecFactsAdapterRequest, db: Session = Depends(get_db), user: dict = Depends(get_current_user)):
     payload = payload.model_copy(update={"as_of": payload.as_of or date.today()})
-    return _run(db, user, "sec_filing_period" if payload.filing_period else "edgartools", company_id,
+    return _run(db, user, "sec_filing_period" if payload.filing_period else "sec_companyfacts", company_id,
         lambda: extract_sec_facts(db, company_id, payload, user_agent=get_settings().sec_user_agent),
         request_context=payload.model_dump(mode="json"))
 

@@ -4,7 +4,7 @@ import {signIn} from "./helpers";
 test("dated issuer evidence separates split mechanics, dividends and the publication cutoff", async ({page}) => {
   await signIn(page);
   await page.goto("/research-lab");
-  await page.getByText("Issuer actions and market interruptions", {exact:true}).click();
+  await page.getByRole("main").getByText("Issuer actions and market interruptions", {exact:true}).filter({visible:true}).click();
   await page.getByLabel("Listing ticker", {exact:true}).fill("NVDA");
   await page.getByLabel("Listing MIC", {exact:true}).fill("XNAS");
   await page.getByLabel("Events from").fill("2024-06-01");
@@ -26,7 +26,7 @@ test("dated issuer evidence separates split mechanics, dividends and the publica
 test("market interruption retains halt and resumption within a trading session", async ({page}) => {
   await signIn(page);
   await page.goto("/research-lab");
-  await page.getByText("Issuer actions and market interruptions", {exact:true}).click();
+  await page.getByRole("main").getByText("Issuer actions and market interruptions", {exact:true}).filter({visible:true}).click();
   await page.getByLabel("Listing ticker", {exact:true}).fill("NVDA");
   await page.getByLabel("Listing MIC", {exact:true}).fill("XNAS");
   await page.getByLabel("Events from").fill("2013-08-22");

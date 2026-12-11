@@ -8,7 +8,7 @@ An adapter can retrieve or parse evidence. A review decision determines whether 
 
 | Area | Implementation | Current boundary |
 |---|---|---|
-| SEC financial facts | EdgarTools 6.3.0 maps eligible annual CompanyFacts. The native filing adapter checks an explicitly selected quarter, YTD, balance or transition period against the original SEC filing. | Eligible USD US-GAAP values enter review with their accession, dates and scope. The dated history preserves amendments. |
+| SEC financial facts | The built-in annual parser maps eligible SEC CompanyFacts inside a resource-limited worker. Existing EdgarTools receipts retain their original parser and review history. The native filing adapter checks an explicitly selected quarter, YTD, balance or transition period against the original SEC filing. | Eligible USD US-GAAP values enter review with their accession, dates and scope. The dated history preserves amendments. |
 | PDF tables | Camelot 2.0.0 extracts selected pages; Docling supports separately provisioned OCR dependencies/models; a Marker wrapper is present | Docling inference is unverified here. Marker 2.2.0 is blocked because its Surya dependency requires vulnerable Pillow/filelock versions. Original evidence and review rules remain authoritative |
 | FMP market data | US equity profile, quote and explicit dated history | Requires a configured key and suitable provider plan; split-adjusted close is not dividend-inclusive total return |
 | Massive | US security reference, last trade, dated daily aggregates, splits and dividends | Entitlements and upstream coverage remain provider-specific; no substitution of a prior close for a missing last trade |
@@ -51,7 +51,7 @@ The core Python 3.14 lock remains unchanged. The analysis and table-extraction p
 
 | Profile | Direct packages | Use |
 |---|---|---|
-| `backend/requirements-adapters.lock` | PyPortfolioOpt 1.6.0, SciPy 1.16.3, bt 1.4.1, QuantStats 0.0.86, pandas_market_calendars 5.6.1, EdgarTools 6.3.0 | Allocation, independent simulation check, report statistics, calendars and SEC parsing |
+| `backend/requirements-adapters.lock` | PyPortfolioOpt 1.6.0, SciPy 1.16.3, bt 1.4.1, QuantStats 0.0.86, pandas_market_calendars 5.6.1 | Allocation, independent simulation check, report statistics and calendars |
 | `backend/requirements-extraction.lock` | Camelot 2.0.0 | CPU PDF table extraction |
 | `backend/requirements-ocr.lock` | Docling 2.150.1, Pydantic 2.14.0, Pillow 13.0.0, filelock 4.3.1 and resolved dependencies | Separate optional OCR interpreter. The Linux ARM64 platform check is open. Marker is excluded because its published dependency requirements conflict with the selected versions |
 

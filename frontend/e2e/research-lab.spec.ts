@@ -47,7 +47,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await page.getByRole("button", { name: "Peer discovery", exact: true }).click();
       await expect(result).toHaveCount(0);
       await page.reload();
-      await page.locator("summary").filter({ hasText: "Saved research runs" }).click();
+      await page.getByRole("main").locator("summary:visible").filter({ hasText: "Saved research runs" }).click();
       await page.getByRole("button", { name: `Open run ${saved.run_id}`, exact: true }).click();
       await expect(simulation).toHaveAttribute("aria-pressed", "true");
       await expect(heading).toBeVisible();

@@ -74,7 +74,7 @@ US_GAAP_MAPPING = {
 }
 # These disclosures support review of a broader input. In particular, annual
 # compensation cost does not value outstanding awards. Keep them out of the
-# optional EdgarTools mapping and the SEC model-autofill extraction methods.
+# annual CompanyFacts adapter mapping and the SEC model-autofill extraction methods.
 COMPONENT_CONCEPTS = {
     "AccountsReceivableNetCurrent": "accounts_receivable_trade_net",
     "AccountsPayableCurrent": "accounts_payable_current",

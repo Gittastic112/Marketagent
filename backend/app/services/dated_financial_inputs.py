@@ -17,6 +17,15 @@ MAX_REVISIONS = 2000
 RESEARCH_ZONE = ZoneInfo("America/New_York")
 
 
+def _annual_parser(record):
+    if record.adapter == "edgartools" and record.extraction_method == "edgartools_companyfacts_v1":
+        return "edgartools"
+    # A later cutoff can expose a new amendment within an archived snapshot.
+    if record.adapter in {"sec_companyfacts", "edgartools"} and record.extraction_method == "sec_companyfacts_annual_v1":
+        return "sec_companyfacts"
+    return None
+
+
 def _source_publication(record):
     locator = record.source_locator_json or {}
     if record.document_type != "xbrl_facts":
@@ -24,8 +33,7 @@ def _source_publication(record):
     # A companyfacts snapshot contains different filings. Its retrieval or
     # document timestamp cannot stand in for a particular fact's availability.
     legacy = record.source_provider == "SEC EDGAR" and record.extraction_method.startswith("sec_xbrl_")
-    adapter = (record.source_kind == "source_adapter" and record.adapter == "edgartools"
-        and record.extraction_method == "edgartools_companyfacts_v1" and record.document_url
+    adapter = (record.source_kind == "source_adapter" and _annual_parser(record) and record.document_url
         and record.document_url == locator.get("source_url")
         and re.fullmatch(r"https://data\.sec\.gov/api/xbrl/companyfacts/CIK[0-9]{10}\.json", record.document_url)
         and locator.get("accession") and locator.get("adapter_candidate_hash"))
@@ -100,8 +108,8 @@ def dated_financial_inputs(db: Session, company_id: int, *, valuation_date: date
                 publication_date=r.publication_date, publication_precision=(
                     "timestamp" if r.published_at else "date" if r.publication_date else "unknown"),
                 recorded_at=r.observed_at, retrieved_at=r.ingested_at, availability=r.availability,
-                period=basis, locator={**(r.source_locator_json or {}), **({"source_provider": "SEC EDGAR", "parser": "edgartools"}
-                    if r.adapter == "edgartools" and r.extraction_method == "edgartools_companyfacts_v1" else {})}, passage=(r.source_text or "")[:2000]))
+                period=basis, locator={**(r.source_locator_json or {}), **({"source_provider": "SEC EDGAR", "parser": parser}
+                    if (parser := _annual_parser(r)) else {})}, passage=(r.source_text or "")[:2000]))
             if knowledge == "latest_recorded" or r.availability == "available_by_date":
                 eligible.append(r)
         chosen = None

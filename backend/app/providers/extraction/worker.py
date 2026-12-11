@@ -63,7 +63,7 @@ def main() -> None:
         if len(content) > 40 * 1024 * 1024:
             raise ValueError
         with redirect_stdout(sys.stderr):
-            if job["adapter"] == "edgartools":
+            if job["adapter"] == "sec_companyfacts":
                 from app.providers.extraction.edgar import parse_company_facts
                 result = parse_company_facts(json.loads(content), **job["options"])
             else:

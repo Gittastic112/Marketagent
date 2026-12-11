@@ -51,7 +51,7 @@ export function FinancialReviewPlanPanel({report, error, track, year}: {
       {!report ? <ErrorState message={error || "Financial review plan could not be loaded. Retry using Update review plan."} /> : <>
         <p className="muted">{report.basis} Sources stored: {report.source_document_count}. Generated {report.generated_at.slice(0, 10)}.</p>
         <div className="button-row">{report.actions.map(action => <Link key={action.href} className="secondary-button" href={action.href} title={action.reason}>{action.label}</Link>)}</div>
-        <p><Link href={filingSearch(report.company_id, "outlook")}>Find management outlook in this company’s documents</Link></p>
+        <p><Link className="inline-block min-h-[24px]" href={filingSearch(report.company_id, "outlook")}>Find management outlook in this company’s documents</Link></p>
         {changes.length > 0 && <section aria-label="New evidence for recorded inputs">
           <h3>New evidence for recorded inputs</h3>
           <ul>{changes.map(({year, field, next}) => <li key={year + field.metric}>

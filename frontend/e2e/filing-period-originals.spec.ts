@@ -12,7 +12,7 @@ test("Apple quarter is traceable from retained SEC extraction through review and
   test.skip(!company || !document, "Requires retained Apple FY2024 Q3 SEC originals in a disposable database.");
   await signIn(page);
   await page.goto("/research-lab");
-  await page.locator("summary").filter({hasText:"Source and document adapters"}).click();
+  await page.getByRole("main").locator("summary:visible").filter({hasText:"Source and document adapters"}).click();
   await page.getByLabel("Company for source evidence").selectOption(company!);
   await page.getByLabel("SEC reporting period").selectOption("quarterly");
   await page.getByLabel("SEC accession number").fill("0000320193-24-000081");
@@ -41,7 +41,7 @@ test("Apple quarter is traceable from retained SEC extraction through review and
     await page.getByRole("button", {name:"Promote Reviewed Candidates"}).click();
     await expect(page.getByText(/Successfully promoted [1-9]/)).toBeVisible();
   }
-  await page.locator("summary").filter({hasText:"Reviewed filing periods"}).click();
+  await page.getByRole("main").locator("summary:visible").filter({hasText:"Reviewed filing periods"}).click();
   const history = page.getByRole("region", {name:"Reviewed filing period revisions"});
   await expect(history.getByRole("link", {name:"Original filing 0000320193-24-000081"}).first()).toHaveAttribute("href", /sec\.gov\/Archives\/edgar\/data\/320193\//);
   await expect(history.getByText(/85,777,000,000 USD/)).toBeVisible();
@@ -79,7 +79,7 @@ test("continued ICICI cash flow statement can be checked against both PDF pages"
     doc = (await upload.json()).data.raw_document_id;
   }
   await page.goto("/research-lab");
-  await page.locator("summary").filter({hasText:"Source and document adapters"}).click();
+  await page.getByRole("main").locator("summary:visible").filter({hasText:"Source and document adapters"}).click();
   await page.getByLabel("Source action").selectOption("extract");
   await page.getByLabel("Company for source evidence").selectOption(company!);
   await page.getByLabel("Stored source document").selectOption(String(doc));

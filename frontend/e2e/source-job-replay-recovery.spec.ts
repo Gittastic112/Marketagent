@@ -19,7 +19,7 @@ test("retry a committed lookup after reloading and follow the open job to comple
   await page.goto("/research-lab");
   const attempts = await loseFirstReply(page, "**/api/data-adapters/jobs/openfigi", "idempotency_key", "id");
   const submit = async () => {
-    await page.locator("summary").filter({ hasText: "Queued OpenFIGI lookups" }).click();
+    await page.getByRole("main").locator("summary:visible").filter({ hasText: "Queued OpenFIGI lookups" }).click();
     await page.getByLabel("Ticker to queue").fill("INFY");
     await page.getByRole("button", { name: "Queue lookup" }).click();
   };
@@ -58,7 +58,7 @@ test("retry a committed preset replay after a reload without creating another ru
   const attempts = await loseFirstReply(page, `**/api/research-lab/presets/${preset.id}/replay`, "request_key", "run_id");
   await page.goto("/research-lab");
   const submit = async () => {
-    await page.locator("summary").filter({ hasText: "Named research presets" }).click();
+    await page.getByRole("main").locator("summary:visible").filter({ hasText: "Named research presets" }).click();
     await page.getByRole("button", { name: `Replay ${name} v1`, exact: true }).click();
   };
   await submit();

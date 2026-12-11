@@ -326,7 +326,7 @@ class LocalComposeTests(unittest.TestCase):
         self.assertIn("build postgres-e2e backend-e2e", (ROOT / "scripts/drill_backup_restore.sh").read_text())
 
     def test_security_snapshots_align_and_http_bootstrap_cannot_retry_vulnerable_apt(self):
-        snapshot = "20261206T180000Z"
+        snapshot = "20261211T000000Z"
         for name in ("backend/Dockerfile", "frontend/Dockerfile", "docker/postgres/Dockerfile"):
             source = (ROOT / name).read_text()
             with self.subTest(dockerfile=name):

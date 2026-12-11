@@ -288,13 +288,50 @@ def test_transcript_versions_and_provider_failure_are_audited(source_client, com
     assert db.get(ProcessingRun, failed.json()["errors"][0]["processing_run_id"]).status == "failed"
 
 
-def test_actual_edgartools_parser_and_bounded_worker():
-    if not dependency_version("edgartools"):
-        pytest.skip("optional edgartools not installed")
+def test_native_annual_parser_and_bounded_worker():
     original = parse_company_facts(facts(), as_of="2024-03-01", currency="USD")
     assert sorted(c["value"] for c in original["candidates"]) == [0, 100]
-    revised = run_extraction("edgartools", json.dumps(facts()).encode(), options={"as_of": "2024-07-01", "currency": "USD"})
+    assert (original["fetched_count"], original["excluded_count"]) == (5, 3)
+    revised = run_extraction("sec_companyfacts", json.dumps(facts()).encode(), options={"as_of": "2024-07-01", "currency": "USD"})
     assert sorted(c["value"] for c in revised["candidates"]) == [0, 110]
+
+
+@pytest.mark.parametrize("overrides", [
+    {"filed": "invalid"}, {"filed": "2023-12-01"}, {"accn": " "}, {"val": True},
+    {"val": float("nan")}, {"start": "2023-10-01"}, {"segment": "division"},
+])
+def test_annual_parser_excludes_ineligible_replacements_before_ranking(overrides):
+    payload = facts()
+    payload["facts"]["us-gaap"]["Revenues"]["units"]["USD"][1].update(overrides)
+    data = parse_company_facts(payload, as_of="2024-07-01", currency="USD")
+    assert sorted(c["value"] for c in data["candidates"]) == [0, 100]
+
+
+def test_native_parser_reuses_reviewed_legacy_snapshot(source_client, company, db, monkeypatch):
+    payload = facts()
+    monkeypatch.setattr(workflows, "fetch_company_facts", lambda *args, **kwargs: payload)
+    doc, _ = workflows._document(db, adapter="edgartools", company_id=company.id, record_id="CIK0000320193",
+        title="Mock Data SEC company facts", kind="xbrl_facts", raw_payload=payload,
+        metadata={"dependency_version": "6.3.0"}, observed_at=NOW,
+        url="https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json")
+    legacy = parse_company_facts(payload, as_of="2024-03-01", currency="USD")
+    legacy["dependency_version"] = "6.3.0"
+    ids, _ = workflows._store_candidates(db, company, doc, legacy, "edgartools", doc.raw_payload_json["payload_sha256"])
+    reviewed = next(row for row in db.scalars(select(FinancialExtractionCandidate)) if row.metric_code == "revenue")
+    # Frozen from the EdgarTools 6.3.0 fixture before the parser transition.
+    assert reviewed.source_locator_json["adapter_candidate_hash"] == "18b1ca7d5d8b1119f952db7bd774d7ff4eeaaac6ab42d6fc60ad39043c12fbb7"
+    reviewed.review_status = "reviewed"
+    db.commit()
+    url = f"/api/companies/{company.id}/source-adapters/sec-facts"
+    repeated = source_client.post(url, json={"as_of": "2024-03-02"}).json()["data"]
+    assert repeated["raw_document_ids"] == [doc.id]
+    assert (repeated["created_count"], repeated["duplicate_count"]) == (0, len(ids))
+    revised = source_client.post(url, json={"as_of": "2024-07-01"}).json()["data"]
+    assert revised["created_count"] == 1
+    amendment = db.get(FinancialExtractionCandidate, revised["candidate_ids"][0])
+    assert amendment.extraction_method == "sec_companyfacts_annual_v1" and amendment.review_status == "needs_review"
+    db.refresh(reviewed)
+    assert reviewed.review_status == "reviewed" and reviewed.extraction_method == "edgartools_companyfacts_v1"
 
 
 def test_actual_camelot_worker_preserves_original_page_and_period_guard():
@@ -321,13 +358,12 @@ def test_optional_model_absence_is_explicit(monkeypatch):
 
 
 def test_sec_api_creates_review_candidates_without_promoting_and_preserves_revision(source_client, company, db, monkeypatch):
-    if not dependency_version("edgartools"):
-        pytest.skip("optional edgartools not installed")
     monkeypatch.setattr(workflows, "fetch_company_facts", lambda *args, **kwargs: facts())
     url = f"/api/companies/{company.id}/source-adapters/sec-facts"
     first = source_client.post(url, json={"as_of": "2024-03-01"})
     assert first.status_code == 200, first.text
     assert first.json()["data"]["created_count"] == 2
+    assert first.json()["data"]["adapter"] == "sec_companyfacts"
     rows = list(db.scalars(select(FinancialExtractionCandidate)))
     assert all(row.review_status == "needs_review" and row.period_type == "annual" for row in rows)
     original = next(row for row in rows if row.metric_code == "revenue")
@@ -358,6 +394,7 @@ def test_sec_api_creates_review_candidates_without_promoting_and_preserves_revis
     selected = revenue(date(2024, 3, 1))
     assert selected["original_value"] == 100 and selected["original_unit"] == "USD"
     assert selected["sources"][0]["locator"]["source_provider"] == "SEC EDGAR"
+    assert selected["sources"][0]["locator"]["parser"] == "sec_companyfacts"
 
 
 def test_pdf_api_uses_original_bytes_and_never_rewrites_review(source_client, company, db, monkeypatch):

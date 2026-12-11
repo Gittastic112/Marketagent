@@ -84,6 +84,7 @@ from app.schemas.portfolio import (
 from app.schemas.common import ApiErrorDetail, ApiMeta, ApiResponse
 
 from app.schemas.operations import (
+    FredRevisionReviewRead,
     RuntimeReadinessRead,
     ProcessingRunRead,
     ProviderHealthRead,
