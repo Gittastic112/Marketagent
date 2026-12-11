@@ -317,7 +317,12 @@ test("local provider memo history verifies edition downloads and late model swit
   await expect(panel.getByRole("button", {name:"Download memo with evidence"})).toBeEnabled();
   await expect(panel.getByRole("button", {name:/Generate Memo/i})).toHaveCount(0);
   await page.getByRole("link", {name:"Return to latest version"}).click();
+  // The workspace remounts on a version change. Wait for the latest saved
+  // assumptions before selecting a section on the replacement workspace.
+  await expect(page).toHaveURL(first.path);
+  await expect(page.getByRole("button", {name:`Export exact saved version #${newer.id}`, exact:true})).toBeVisible();
   await showMemo();
+  await expect(panel).toContainText(`saved assumptions #${newer.id}, scenario Base`);
   let started!: () => void, release!: () => void, done!: () => void;
   const began = new Promise<void>(resolve => { started = resolve; });
   const wait = new Promise<void>(resolve => { release = resolve; });
@@ -334,6 +339,7 @@ test("local provider memo history verifies edition downloads and late model swit
   await page.getByRole("link", {name:/Back to Models/}).click();
   await page.getByRole("link", {name:"Mock Data switch destination", exact:true}).click();
   await expect(page).toHaveURL(second.path);
+  await expect(page.getByRole("button", {name:`Export exact saved version #${second.row.id}`, exact:true})).toBeVisible();
   await showMemo();
   await expect(panel.getByText(/No memo generated for this saved version/)).toBeVisible();
   release();
