@@ -107,6 +107,54 @@ def test_duplicate_periods_never_select_arbitrary_financials(db_session):
     assert report["periods"][0]["period_id"] is None
 
 
+def test_amendment_reopens_only_its_field_and_components_never_fill_a_total(db_session):
+    owner = company(db_session)
+    source = Source(name="Mock Data amended filing", source_type="sec")
+    db_session.add(source)
+    db_session.flush()
+    def candidate(code, value, accession, status):
+        doc = RawDocument(company_id=owner.id, source_id=source.id, title=accession,
+            document_type="xbrl_facts", content_hash=accession)
+        db_session.add(doc)
+        db_session.flush()
+        row = FinancialExtractionCandidate(company_id=owner.id, raw_document_id=doc.id,
+            metric_code=code, reported_label=code, value=value, unit="INR", fiscal_year=2025,
+            period_type="annual", source_text="Mock Data", review_status=status,
+            source_locator_json={"end": "2025-03-31", "accession": accession})
+        db_session.add(row)
+        db_session.flush()
+        return row
+
+    original = candidate("revenue", 100, "original", "reviewed")
+    assert promote_reviewed_candidates(db_session, owner.id) == 1
+    revised = candidate("revenue", 95, "amended", "needs_review")
+    tranche = candidate("long_term_debt_current", 12, "borrowing-note", "needs_review")
+    db_session.commit()
+    def plan():
+        return build_financial_review_plan(db_session, owner.id)
+
+    report = plan()
+    revenue = field(report, "revenue")
+    assert revenue["status"] == "candidate_review"
+    assert revenue["recorded_source"]["candidate_id"] == original.id
+    assert revenue["recorded_source"]["value"] == 100
+    assert revenue["source_links"][0]["candidate_id"] == revised.id
+    assert revenue["source_links"][0]["value"] == 95
+    assert report["periods"][0]["source_linked_count"] == 1
+    debt = field(report, "debt")
+    assert debt["status"] == "missing"
+    assert debt["candidate_count"] == 0
+    assert debt["component_sources"][0]["candidate_id"] == tranche.id
+    assert field(report, "preferred_stock")["component_sources"] == []
+    revised.review_status = "reviewed"
+    db_session.commit()
+    assert field(plan(), "revenue")["status"] == "promotion_review"
+    revised.review_status = "rejected"
+    db_session.commit()
+    assert field(plan(), "revenue")["status"] == "recorded_with_source"
+    assert db_session.scalar(select(FinancialMetric.value).where(FinancialMetric.metric_name == "revenue")) == 100
+
+
 def test_actual_promotion_remains_source_linked_and_missing_metric_requires_reconciliation(db_session):
     owner = company(db_session)
     source = Source(name="Mock Data promotion source", source_type="manual")

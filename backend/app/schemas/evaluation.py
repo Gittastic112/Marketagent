@@ -51,3 +51,19 @@ class EvaluationDocumentBasis(BaseModel):
     line_count: int
     extractor_version: str
     is_mock: bool
+
+
+class BriefEvaluationRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    expected_suite_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+
+
+class BriefEvaluationBasis(BaseModel):
+    suite_version: str
+    prompt_version: str
+    suite_sha256: str
+    workflow_sha256: str
+    case_counts: dict[str, int]
+    label_receipt: str
+    label_receipt_sha256: str
+    limitations: list[str]

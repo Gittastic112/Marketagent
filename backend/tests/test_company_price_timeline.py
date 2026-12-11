@@ -86,7 +86,7 @@ def test_pin_is_owned_retry_safe_and_retains_original_observation(db, client):
         db.flush()
         return row
     mine, theirs, wrong = thesis(TEST_USER_ID, issuer), thesis("other-user", issuer), thesis(TEST_USER_ID, other)
-    price = close(db, issuer, "2026-01-06", "95")
+    price = close(db, issuer, "2026-01-06", "95", price_type="close")
     db.commit()
     base = f"/companies/{issuer.id}/price-timeline"
     point = client.get(base).json()["data"]["points"][0]
@@ -154,3 +154,14 @@ def test_weekend_release_keeps_its_date_and_mock_series_cannot_displace_facts(db
     assert result["points"][1]["sources"][0]["context_date"] == "2026-01-04"
     last = result["points"][-1]
     assert last["gap_before"] and last["sources"] == [] and last["change_pct"] is None
+
+
+def test_typed_closes_keep_series_and_exclude_nav_quotes_and_adjusted_close(db, client):
+    issuer = company(db, "CLOSE")
+    valid = [close(db, issuer, f"2026-01-0{day}", "100", price_type=kind)
+             for day, kind in enumerate(("end_of_day", "close", "official_close", "manual_close"), start=1)]
+    for day, kind in enumerate(("nav", "quote", "adjusted_close", "unknown", "manual"), start=5):
+        close(db, issuer, f"2026-01-0{day}", "200", price_type=kind)
+    db.commit()
+    points = client.get(f"/companies/{issuer.id}/price-timeline").json()["data"]["points"]
+    assert [p["price_id"] for p in points] == [r.id for r in valid]

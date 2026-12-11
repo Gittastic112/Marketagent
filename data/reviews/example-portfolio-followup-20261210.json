@@ -1,0 +1,173 @@
+{
+  "checked_at_utc": "2026-12-10T21:57:31.823429+00:00",
+  "scope": "Mock Data portfolio 2. Four hypothetical USD positions with real sourced prices. Read-only repeatable-read transaction on installed PostgreSQL.",
+  "portfolio_id": 2,
+  "start_comparison": {
+    "2026-12-04": {
+      "snapshot_id": 25,
+      "unrounded_nav_usd": "43299.10987934"
+    },
+    "2026-12-07": {
+      "snapshot_id": 26,
+      "unrounded_nav_usd": "43492.385173610000",
+      "price_ids": {
+        "META": 3853,
+        "AAPL": 3851,
+        "GOOGL": 3854,
+        "NVDA": 3852
+      }
+    }
+  },
+  "ledger": {
+    "confirmed_transactions": 5,
+    "new_transactions_after_december_7": 0,
+    "quantities": {
+      "AAPL": "33.443350",
+      "NVDA": "61.348049",
+      "META": "18.765877",
+      "GOOGL": "40.206475"
+    },
+    "cash_usd": "0.000594"
+  },
+  "frozen_snapshots": {
+    "23": {
+      "date": "2026-11-06",
+      "stored_nav_usd": "45800.000183",
+      "sha256": "65586f425f55c08e1bbce151cd012a1d8ff0072c1339c6cee8bc8696ff78459f"
+    },
+    "24": {
+      "date": "2026-11-09",
+      "stored_nav_usd": "46531.966088",
+      "sha256": "5d06fe317c9712aeaf9091ab1d268b1251b2e0267f40a3c5f1cfd9e80387d30c"
+    },
+    "25": {
+      "date": "2026-12-04",
+      "stored_nav_usd": "43299.109879",
+      "sha256": "26e014f7a6e3537cec7d5fba59cc2ad0e604d9af3e7f7944ef2396be09bbd0c7"
+    },
+    "26": {
+      "date": "2026-12-07",
+      "stored_nav_usd": "43492.385174",
+      "sha256": "58b4fd93648e4c1bba4f0e0fa033f778953c7058c91c59103fa94c8a1d623a2a"
+    }
+  },
+  "later_session_calculations": [
+    {
+      "effective_session": "2026-12-08",
+      "sources": {
+        "AAPL": {
+          "id": 3857,
+          "usd": "354.049988",
+          "observed_at_utc": "2026-12-10T12:08:36.154658+00:00"
+        },
+        "GOOGL": {
+          "id": 3866,
+          "usd": "284.549988",
+          "observed_at_utc": "2026-12-10T12:59:16.868804+00:00"
+        },
+        "META": {
+          "id": 3863,
+          "usd": "660.619995",
+          "observed_at_utc": "2026-12-10T12:08:43.085575+00:00"
+        },
+        "NVDA": {
+          "id": 3860,
+          "usd": "129.860001",
+          "observed_at_utc": "2026-12-10T12:08:39.903399+00:00"
+        }
+      },
+      "calculated_nav_usd": "43645.141513350764",
+      "dated_route_matched_ids_and_nav_to_usd_0_000001": true,
+      "change_vs_december_4_capture_usd": "346.031634010764",
+      "change_vs_december_7_capture_usd": "152.756339740764"
+    },
+    {
+      "effective_session": "2026-12-09",
+      "sources": {
+        "AAPL": {
+          "id": 3868,
+          "usd": "352.269989",
+          "observed_at_utc": "2026-12-10T12:08:36.154658+00:00"
+        },
+        "GOOGL": {
+          "id": 3874,
+          "usd": "282.540009",
+          "observed_at_utc": "2026-12-10T12:59:16.868804+00:00"
+        },
+        "META": {
+          "id": 3872,
+          "usd": "651.169983",
+          "observed_at_utc": "2026-12-10T12:08:43.085575+00:00"
+        },
+        "NVDA": {
+          "id": 3870,
+          "usd": "132.820007",
+          "observed_at_utc": "2026-12-10T12:08:39.903399+00:00"
+        }
+      },
+      "calculated_nav_usd": "43509.051043667859",
+      "dated_route_matched_ids_and_nav_to_usd_0_000001": true,
+      "change_vs_december_4_capture_usd": "209.941164327859",
+      "change_vs_december_7_capture_usd": "16.665870057859"
+    }
+  ],
+  "december_7_later_provider_comparison": {
+    "effective_session": "2026-12-07",
+    "sources": {
+      "AAPL": {
+        "id": 3856,
+        "usd": "349.459991",
+        "observed_at_utc": "2026-12-10T12:08:36.154658+00:00",
+        "captured_price_usd": "349.460000"
+      },
+      "GOOGL": {
+        "id": 3865,
+        "usd": "287.750000",
+        "observed_at_utc": "2026-12-10T12:59:16.868804+00:00",
+        "captured_price_usd": "287.750000"
+      },
+      "META": {
+        "id": 3862,
+        "usd": "650.599976",
+        "observed_at_utc": "2026-12-10T12:08:43.085575+00:00",
+        "captured_price_usd": "650.600000"
+      },
+      "NVDA": {
+        "id": 3859,
+        "usd": "130.869995",
+        "observed_at_utc": "2026-12-10T12:08:39.903399+00:00",
+        "captured_price_usd": "130.840000"
+      }
+    },
+    "calculated_nav_usd": "43494.224556968557",
+    "dated_route_matched_ids_and_nav_to_usd_0_000001": true,
+    "change_vs_december_4_capture_usd": "195.114677628557",
+    "change_vs_december_7_capture_usd": "1.839383358557"
+  },
+  "source_basis": "The calculations use the installed yfinance_personal issuer-matched USD end_of_day Fact rows on an unadjusted basis. They were retrieved December 10. These rows have no provider-supplied timestamp or original URL. Their dates and prices do not establish what the installation held on December 8 or 9. The December 7 capture used its original four Stock Analysis prices.",
+  "latest_complete_installed_daily_close_session": "2026-12-09",
+  "december_10_excluded": {
+    "reason": "The four installed observations were collected before the New York regular session and have unknown price type and no source timestamp. No supported December 10 close was found for these securities.",
+    "price_ids": {
+      "AAPL": 3867,
+      "NVDA": 3869,
+      "META": 3871,
+      "GOOGL": 3873
+    }
+  },
+  "reconciliation": {
+    "script": "backend/scripts/check_example_portfolio_reconciliation.py",
+    "installed_script_sha256": "4e1530135316484faa92aff2a150293ec9c763ffdab8fe6a645e76d32b5c353a",
+    "dates": [
+      "2026-12-08",
+      "2026-12-09"
+    ],
+    "checks_passed": 642,
+    "failures": 0
+  },
+  "verification_boundary": "All four whole snapshot row hashes match prior recorded hashes. No account transactions, price imports or snapshot captures were performed. Price changes affect the hypothetical price-only portfolio. They do not constitute benchmarked or personal-account performance.",
+  "prior_receipt_sha256": {
+    "data/reviews/example-portfolio-monday-close-20261207.json": "80bd7a8924a3f333fce2770820b62274709e4f71bf5b668efe9b0275185c6b5d",
+    "data/reviews/example-portfolio-refresh-20261208.json": "16c1552d6d744ce0d26bea360a620a4c36b9bed12298e59e75c010b525a6750b"
+  }
+}

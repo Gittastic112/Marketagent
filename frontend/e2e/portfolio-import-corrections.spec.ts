@@ -41,10 +41,13 @@ test("portfolio evidence previews do not write; apply checks hashes, duplicates 
   await panel.getByRole("button", {name:"Apply 1 fact(s)", exact:true}).click();
   await expect(panel.getByText("Import completed.", {exact:true})).toBeVisible();
   expect((await prices()).filter(row => row.company_id === company.id)).toHaveLength(1);
-  await panel.getByLabel("Evidence CSV").setInputFiles(fixtureFile(content));
+  await panel.getByText("Paste CSV", {exact:true}).click();
+  await panel.getByLabel("CSV text including the header row").fill(content);
   await panel.getByRole("button", {name:"Preview evidence", exact:true}).click();
   await expect(panel.getByText("Already imported", {exact:true})).toBeVisible();
   await expect(panel.getByRole("button", {name:"Apply 0 fact(s)", exact:true})).toBeDisabled();
+  await panel.getByLabel("CSV text including the header row").fill(content + "\n");
+  await expect(panel.getByText("Already imported", {exact:true})).toHaveCount(0);
   const retry = await page.request.post(`/api/backend/portfolios/${portfolio.id}/evidence-bundle/apply`, {
     headers:{origin:new URL(page.url()).origin}, multipart:{file:fixtureFile(content), expected_sha256:createHash("sha256").update(content).digest("hex")},
   });

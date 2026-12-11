@@ -217,6 +217,7 @@ class PortfolioValuationHoldingRead(BaseModel):
     market_price_id: int | None = None
     market_price_provider: str | None = None
     market_price_as_of: date | None
+    market_price_date_basis: Literal["daily_observation", "provider_timestamp", "stored_date_only"] | None = None
     market_value: float | None
     total_cost: float
     unrealized_pnl: float | None

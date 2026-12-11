@@ -1,0 +1,66 @@
+{
+  "alembic_revision": "z8z8z8z8z8z8",
+  "all_candidate_ids_verified_against_captured_original": true,
+  "attempt_count": 1,
+  "created": 1,
+  "duplicate_submission_reused_id": true,
+  "duplicates": 0,
+  "environment": "Isolated PostgreSQL stage 2 database. A one-shot production worker entry point used an anonymous public OpenFIGI request, with no provider key or personal account configuration.",
+  "errors": 0,
+  "events": [
+    {
+      "at": "2026-12-07T23:40:04.026576+00:00",
+      "attempt": 1,
+      "event": "lookup_claimed"
+    },
+    {
+      "at": "2026-12-07T23:40:04.464698+00:00",
+      "attempt": 1,
+      "event": "response_checkpointed"
+    },
+    {
+      "at": "2026-12-07T23:40:04.560153+00:00",
+      "attempt": 1,
+      "event": "succeeded"
+    }
+  ],
+  "fetched": 1,
+  "finalization_attempts": 1,
+  "heartbeat_after": {
+    "checked_at": "2026-12-07T23:40:04.588721Z",
+    "last_seen_at": "2026-12-07T23:40:04.016318Z",
+    "stale_after_seconds": 90,
+    "status": "recent"
+  },
+  "heartbeat_before": {
+    "checked_at": "2026-12-07T23:40:04.009320Z",
+    "last_seen_at": null,
+    "stale_after_seconds": 90,
+    "status": "never_seen"
+  },
+  "job_id": 1,
+  "job_status": "succeeded",
+  "last_error_code": null,
+  "observed_at": "2026-12-07T23:40:04.450819+00:00",
+  "original_candidate_rows": 25,
+  "original_document_id": 1,
+  "processing_run_id": 5,
+  "request": {
+    "exchange_code": null,
+    "id_type": "TICKER",
+    "id_value": "INFY",
+    "include_unlisted_equities": false,
+    "mic_code": null
+  },
+  "request_hash": "5a219fcc9d0347406d15a961ccd3df6bcaa603def9e68f4f35d442b706d5b623",
+  "resolution": "ambiguous",
+  "response_text_sha256": "08eaba511df02383511cd2fa5ab48be0d3564e0c020bb664d44289aa0f869e8c",
+  "result_sha256": "447bf23913079377fc37556e77251cc1e223e2a2f0ee87d2b90e68e1e394bd91",
+  "run_status": "success",
+  "section": "MA-12 public OpenFIGI durable lookup",
+  "source_url": "https://api.openfigi.com/v3/mapping",
+  "started_at": "2026-12-07T23:40:03.609416+00:00",
+  "uniquely_returned_figis": 25,
+  "verified_at": "2026-12-07T23:40:04.588673+00:00",
+  "worker_invocations": 1
+}

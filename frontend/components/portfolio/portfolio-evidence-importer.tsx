@@ -20,6 +20,7 @@ function PortfolioEvidenceImportSession({ portfolioId }: { portfolioId: number }
   const inputId = useId();
   const fileInput = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
+  const [csvText, setCsvText] = useState("");
   const [preview, setPreview] = useState<EvidencePreview | null>(null);
   const [result, setResult] = useState<EvidenceApplyResult | null>(null);
   const [phase, setPhase] = useState<"idle" | "previewing" | "applying">("idle");
@@ -36,24 +37,30 @@ function PortfolioEvidenceImportSession({ portfolioId }: { portfolioId: number }
 
   function clearFile() {
     selectFile(null);
+    setCsvText("");
     if (fileInput.current) fileInput.current.value = "";
   }
 
   async function previewFile(event: React.FormEvent) {
     event.preventDefault();
-    if (!file || phase !== "idle") return;
-    if (file.size > 2 * 1024 * 1024) { setError("The evidence CSV exceeds the 2 MiB limit."); return; }
+    if (phase !== "idle") return;
+    const selected = file ?? (csvText ? new File([csvText], "pasted-evidence.csv", {type: "text/csv"}) : null);
+    if (!selected) return;
+    if (selected.size > 2 * 1024 * 1024) { setError("The evidence CSV exceeds the 2 MiB limit."); return; }
     const isCurrent = requests.current.begin();
     setPhase("previewing");
     setPreview(null);
     setResult(null);
     setError(null);
     try {
-      const data = await previewPortfolioEvidence(portfolioId, file);
+      const data = await previewPortfolioEvidence(portfolioId, selected);
       if (data.scope.portfolio_id !== portfolioId) {
         throw new Error("The returned preview belongs to another portfolio. Select the file and preview again.");
       }
-      if (isCurrent()) setPreview(data);
+      if (isCurrent()) {
+        setFile(selected);
+        setPreview(data);
+      }
     } catch (caught) {
       if (isCurrent()) setError(caught instanceof Error ? caught.message : "The evidence bundle could not be previewed.");
     } finally {
@@ -72,6 +79,7 @@ function PortfolioEvidenceImportSession({ portfolioId }: { portfolioId: number }
       if (data.content_sha256 !== preview.content_sha256) throw new Error("The returned receipt does not match the previewed file. Reload the portfolio before retrying.");
       setResult(data);
       setFile(null);
+      setCsvText("");
       setPreview(null);
       if (fileInput.current) fileInput.current.value = "";
       router.refresh();
@@ -107,13 +115,28 @@ function PortfolioEvidenceImportSession({ portfolioId }: { portfolioId: number }
             accept=".csv,text/csv"
             disabled={busy}
             id={inputId}
-            onChange={(event) => selectFile(event.target.files?.[0] || null)}
+            onChange={(event) => {
+              const upload = event.target.files?.[0];
+              if (upload) setCsvText("");
+              if (upload || !csvText) selectFile(upload || null);
+            }}
             ref={fileInput}
             type="file"
           />
         </div>
+        <details>
+          <summary>Paste CSV</summary>
+          <label className="field">
+            <span>CSV text including the header row</span>
+            <textarea rows={5} value={csvText} disabled={busy} spellCheck={false} onChange={event => {
+              setCsvText(event.target.value);
+              if (fileInput.current) fileInput.current.value = "";
+              selectFile(null);
+            }} />
+          </label>
+        </details>
         <div className="button-row">
-          <button disabled={!file || busy} type="submit">
+          <button disabled={(!file && !csvText) || busy} type="submit">
             {phase === "previewing" ? "Validating..." : "Preview evidence"}
           </button>
         </div>
@@ -133,8 +156,8 @@ function PortfolioEvidenceImportSession({ portfolioId }: { portfolioId: number }
         </div>
       ) : null}
 
-      {!file && !preview && !result && phase === "idle" ? (
-        <EmptyState label="No evidence file selected. Download the template, retain only genuine portfolio or benchmark facts, then preview it." />
+      {!file && !csvText && !preview && !result && phase === "idle" ? (
+        <EmptyState label="No evidence file selected. Choose a CSV or paste its text to preview the source rows." />
       ) : null}
 
       {preview ? (

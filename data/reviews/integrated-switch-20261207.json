@@ -1,0 +1,75 @@
+{
+  "scope": "Completed local maintenance switch from the December 6 portfolio release to the December 7 integrated release.",
+  "completed_at_utc": "2026-12-07T07:20:13Z",
+  "completed_at_new_york": "2026-12-07T02:20:13-05:00",
+  "timestamp_basis": "UTC timestamp recorded by the installer when archiving the validated journal after startup, readiness and worker checks.",
+  "journal_manifest_sha256": "28a321faa27ffcf0e039fb746c616b5e3938c5e11c8fd109e1582107d2a90d84",
+  "verified_journal_entries": 24,
+  "release": {
+    "record": "data/reviews/integrated-contrast-release-20261207.json",
+    "sha256": "6527cdec116aebf9d35e3bbd6c9720107d363588e82aeb1cdd0a0aecb71afe37",
+    "direction": "apply",
+    "from_selector_sha256": "773e0318bd0daed96afb284436c9c5f894fdf03432373777942c3ae9857bb2ff",
+    "to_selector_sha256": "87a91ba659d53fb5a7e87ea6a5170eea2cd256e350db499a76810b146f243e61",
+    "images": {
+      "postgres": {
+        "from": "sha256:ba023b77f84f85def321997ce68bf869bb0674e1bc71c674db2b0b0035dbfc8e",
+        "to": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4"
+      },
+      "backend": {
+        "from": "sha256:8eef1799ef4babd6e1405bc7c8a18868fb44649ac0232cce585335bea3b4cee5",
+        "to": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee"
+      },
+      "frontend": {
+        "from": "sha256:39a4bf06c1d067489d4c96dc89eb4a5a2c30ad48292205c590e87c219fe3d8fe",
+        "to": "sha256:a0e33a948c21421e37a3d817be7555a566361f32556e034ecd3fe37ae976d319"
+      }
+    },
+    "role_image_mapping": {
+      "postgres": "postgres",
+      "backend": "backend",
+      "frontend": "frontend",
+      "scheduler": "backend",
+      "source_scheduler": "backend"
+    },
+    "replaced_roles": 5,
+    "all_selected_image_pins_matched": true
+  },
+  "quiesced_database": {
+    "inventory_stages": [
+      "before recovery",
+      "rechecked after recovery",
+      "after image switch"
+    ],
+    "all_three_inventories_byte_identical": true,
+    "inventory_sha256": "e0f1a08ee8b8af7694808a8d15912e98a5bba28b107a8c8e1a562655bfeb0331",
+    "table_names_sha256": "ff068aa79d4b3d6f2f094af1b8032894c39f529e4e0fc7e9350f2a95bc48da25",
+    "table_count": 111,
+    "total_rows": 6521,
+    "asset_stores": [
+      {
+        "store": "brief_sources",
+        "assets": 0,
+        "bytes": 0
+      },
+      {
+        "store": "document_assets",
+        "assets": 1,
+        "bytes": 1858048
+      }
+    ],
+    "same_original_cluster": true,
+    "schema": "x6x6x6x6x6x6",
+    "postgresql_version_number": "160015",
+    "server_dump_restore_binary_hashes_matched": true,
+    "baseline_observation": "data/reviews/integrated-installed-preservation-20261206.json",
+    "baseline_observation_sha256": "ad10a5b63938478651a1a9c1ac8e581b78454bd5b51aa318d100846fe93437e3"
+  },
+  "at_completion": {
+    "matching_recovery_point_verified": true,
+    "postgres_database_ready": true,
+    "backend_and_frontend_ready": true,
+    "scheduler_and_source_scheduler_processes_running": true
+  },
+  "evidence_boundary": "These observations cover the switch and its immediate startup. Subsequent service health, reopening the saved portfolio, the independently scheduled financial run and final user acceptance have separate evidence."
+}

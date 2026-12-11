@@ -1,0 +1,827 @@
+{
+  "verified_at_utc": "2026-12-07T20:47:14.609944+00:00",
+  "classification": "Source Summary and Calculation",
+  "result": "The December 2 official release independently reproduces all 89 guarded differences and the other 11 returned dates. The earlier October 11 official vintage reproduces every one of the 92 previously held values in the common window. The Monday observation rows still match their original installed-window fingerprint.",
+  "previous_run_receipt": "data/reviews/financial-refresh-followup-20261207.json",
+  "previous_run_receipt_sha256": "36c88261a0105e5e1ffe790b428fe91274a80ab3de884418355516ccd1d9c85c",
+  "scheduled_run_id": 298,
+  "macro_child_id": 300,
+  "prior_observation_run_id": 22,
+  "prior_window_receipt": "data/reviews/financial-weekend-replay-20261206.json",
+  "prior_window_receipt_sha256": "8beeb1f7c472df98f3cb0a9c01a5a77b6fd94d9311b38e0b29be2974365cdddd",
+  "official": {
+    "provider": "Federal Reserve Bank of St. Louis FRED/ALFRED",
+    "publisher": "Federal Reserve Bank of Chicago",
+    "series": "NFCI",
+    "title": "Chicago Fed National Financial Conditions Index",
+    "source_links": [
+      "https://fred.stlouisfed.org/series/NFCI",
+      "https://alfred.stlouisfed.org/series?seid=NFCI",
+      "https://www.chicagofed.org/research/data/nfci/current-data"
+    ],
+    "observations_endpoint": "https://api.stlouisfed.org/fred/series/observations",
+    "metadata_endpoint": "https://api.stlouisfed.org/fred/series",
+    "request": {
+      "as_of": "2026-12-02",
+      "max_pages": 10,
+      "mode": "as_of",
+      "observation_end": "2026-11-27",
+      "observation_start": "2025-01-03",
+      "series_id": "NFCI"
+    },
+    "as_of_release_last_updated": "2026-12-02 07:36:30-06",
+    "basis": {
+      "frequency": "Weekly, Ending Friday",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "units": "Index"
+    },
+    "transformation": "lin",
+    "provider_method": "FredProvider.fetch_vintage_observations",
+    "retrieval_started_at_utc": "2026-12-07T20:47:10.588807+00:00",
+    "observations_response_pages": [
+      {
+        "offset": 0,
+        "count": 1000
+      },
+      {
+        "offset": 1000,
+        "count": 1000
+      },
+      {
+        "offset": 2000,
+        "count": 1000
+      },
+      {
+        "offset": 3000,
+        "count": 977
+      }
+    ],
+    "response_revision_count": 3977,
+    "reported_revision_count": 3977,
+    "complete": true,
+    "warnings": []
+  },
+  "retained_original": {
+    "path": "output/milestones/nfci-vintage-20261207/official-public-nfci-vintage-20261202.json.gz",
+    "format": "gzip of compact sorted-key ASCII JSON, grouping the four original decoded FRED response pages under raw_pages and the dated metadata response with its public request parameters under series_metadata. SHA-256 covers canonical response JSON before compression. HTTP transfer bytes and headers were unavailable from the adapter.",
+    "canonical_json_bytes": 395191,
+    "canonical_json_sha256": "7d7e8e39781ca1dc4ac2c829ce9ada0694079aca3690adf596654f500376f3f8",
+    "gzip_bytes": 24998,
+    "gzip_sha256": "d14240bc55828090052637f926e0ef53e631c2a6422b367029850d4b0af1db44"
+  },
+  "verified_counts": {
+    "dates_in_common_window": 100,
+    "retained_values_matching_october_11_vintage": 92,
+    "previously_held_values_changed_in_december_vintage": 89,
+    "previously_held_values_matching_december_vintage": 3,
+    "new_dates_matching_december_vintage": 8,
+    "positive_revisions": 16,
+    "negative_revisions": 73,
+    "min_revision_index_points": -0.003,
+    "max_revision_index_points": 0.008
+  },
+  "earlier_vintage": {
+    "as_of": "2026-10-11",
+    "method": "The prior eligible installation-wide NFCI run (22) finished on October 11. Select the unique returned real-time interval containing October 11 for each observation. Each of the 92 overlaps equals its installed value. Per-observation local ingestion timestamps and the run 22 raw HTTP response are unavailable.",
+    "scope": [
+      "2025-01-03",
+      "2026-10-02"
+    ],
+    "matched": 92,
+    "mismatched": 0
+  },
+  "reconciliation": {
+    "method": "Compare all 100 ascending weekly observation dates with the installed rows in a read-only repeatable-read transaction. Separately select the unique raw real-time interval containing December 2 for each date and verify the adapter selected that same value. Subtract stored from published using exact thousandths. The previous dated read ended October 2, which identifies the eight new dates.",
+    "retained_window_sha256": "fdd3ccdf78bfea47946b0d2759fb7e3f7634cb0c01e9fcfc6a7e186c48f9851e",
+    "published_window_sha256": "2db280bae6e2b8a16626aecf5ba126f2ca7f112731d1e67314f4491a1541a286",
+    "window_digest_format": "One ascending observation date, comma, original numeric text, LF; no header.",
+    "unchanged_preexisting_dates": [
+      "2026-04-10",
+      "2026-05-29",
+      "2026-06-05"
+    ],
+    "new_dates": [
+      "2026-10-09",
+      "2026-10-16",
+      "2026-10-23",
+      "2026-10-30",
+      "2026-11-06",
+      "2026-11-13",
+      "2026-11-20",
+      "2026-11-27"
+    ],
+    "first_revised_observation": "2025-01-03",
+    "last_revised_observation": "2026-10-02",
+    "pair_columns": [
+      "observation_date",
+      "installed_value",
+      "december_2_published_value",
+      "published_minus_installed",
+      "published_value_realtime_start"
+    ],
+    "pairs": [
+      [
+        "2025-01-03",
+        "-0.487",
+        "-0.49",
+        "-0.003",
+        "2026-12-02"
+      ],
+      [
+        "2025-01-10",
+        "-0.493",
+        "-0.496",
+        "-0.003",
+        "2026-12-02"
+      ],
+      [
+        "2025-01-17",
+        "-0.499",
+        "-0.502",
+        "-0.003",
+        "2026-12-02"
+      ],
+      [
+        "2025-01-24",
+        "-0.504",
+        "-0.507",
+        "-0.003",
+        "2026-12-02"
+      ],
+      [
+        "2025-01-31",
+        "-0.507",
+        "-0.509",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-02-07",
+        "-0.506",
+        "-0.508",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-02-14",
+        "-0.501",
+        "-0.504",
+        "-0.003",
+        "2026-12-02"
+      ],
+      [
+        "2025-02-21",
+        "-0.492",
+        "-0.494",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-02-28",
+        "-0.478",
+        "-0.481",
+        "-0.003",
+        "2026-12-02"
+      ],
+      [
+        "2025-03-07",
+        "-0.461",
+        "-0.464",
+        "-0.003",
+        "2026-12-02"
+      ],
+      [
+        "2025-03-14",
+        "-0.443",
+        "-0.445",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-03-21",
+        "-0.425",
+        "-0.427",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-03-28",
+        "-0.408",
+        "-0.41",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-04-04",
+        "-0.393",
+        "-0.395",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-04-11",
+        "-0.382",
+        "-0.385",
+        "-0.003",
+        "2026-12-02"
+      ],
+      [
+        "2025-04-18",
+        "-0.383",
+        "-0.385",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-04-25",
+        "-0.389",
+        "-0.392",
+        "-0.003",
+        "2026-12-02"
+      ],
+      [
+        "2025-05-02",
+        "-0.403",
+        "-0.405",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-05-09",
+        "-0.42",
+        "-0.422",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-05-16",
+        "-0.438",
+        "-0.439",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2025-05-23",
+        "-0.452",
+        "-0.454",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-05-30",
+        "-0.465",
+        "-0.467",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-06-06",
+        "-0.474",
+        "-0.476",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-06-13",
+        "-0.481",
+        "-0.484",
+        "-0.003",
+        "2026-12-02"
+      ],
+      [
+        "2025-06-20",
+        "-0.488",
+        "-0.49",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-06-27",
+        "-0.494",
+        "-0.497",
+        "-0.003",
+        "2026-12-02"
+      ],
+      [
+        "2025-07-04",
+        "-0.501",
+        "-0.503",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-07-11",
+        "-0.507",
+        "-0.509",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-07-18",
+        "-0.512",
+        "-0.514",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-07-25",
+        "-0.516",
+        "-0.518",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-08-01",
+        "-0.519",
+        "-0.521",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-08-08",
+        "-0.521",
+        "-0.523",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-08-15",
+        "-0.524",
+        "-0.525",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2025-08-22",
+        "-0.525",
+        "-0.526",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2025-08-29",
+        "-0.525",
+        "-0.527",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-09-05",
+        "-0.526",
+        "-0.527",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2025-09-12",
+        "-0.526",
+        "-0.527",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2025-09-19",
+        "-0.525",
+        "-0.526",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2025-09-26",
+        "-0.524",
+        "-0.525",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2025-10-03",
+        "-0.523",
+        "-0.524",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2025-10-10",
+        "-0.521",
+        "-0.523",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-10-17",
+        "-0.518",
+        "-0.52",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-10-24",
+        "-0.515",
+        "-0.517",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-10-31",
+        "-0.511",
+        "-0.513",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-11-07",
+        "-0.508",
+        "-0.51",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-11-14",
+        "-0.506",
+        "-0.508",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-11-21",
+        "-0.505",
+        "-0.507",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-11-28",
+        "-0.507",
+        "-0.509",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-12-05",
+        "-0.51",
+        "-0.512",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-12-12",
+        "-0.515",
+        "-0.517",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2025-12-19",
+        "-0.524",
+        "-0.525",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2025-12-26",
+        "-0.535",
+        "-0.537",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2026-01-02",
+        "-0.547",
+        "-0.548",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2026-01-09",
+        "-0.558",
+        "-0.559",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2026-01-16",
+        "-0.565",
+        "-0.566",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2026-01-23",
+        "-0.566",
+        "-0.568",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2026-01-30",
+        "-0.563",
+        "-0.564",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2026-02-06",
+        "-0.554",
+        "-0.556",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2026-02-13",
+        "-0.541",
+        "-0.543",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2026-02-20",
+        "-0.525",
+        "-0.526",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2026-02-27",
+        "-0.506",
+        "-0.507",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2026-03-06",
+        "-0.488",
+        "-0.489",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2026-03-13",
+        "-0.472",
+        "-0.473",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2026-03-20",
+        "-0.463",
+        "-0.464",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2026-03-27",
+        "-0.459",
+        "-0.46",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2026-04-03",
+        "-0.464",
+        "-0.465",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2026-04-10",
+        "-0.474",
+        "-0.474",
+        "0.000",
+        "2026-12-02"
+      ],
+      [
+        "2026-04-17",
+        "-0.485",
+        "-0.486",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2026-04-24",
+        "-0.495",
+        "-0.496",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2026-05-01",
+        "-0.502",
+        "-0.503",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2026-05-08",
+        "-0.507",
+        "-0.508",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2026-05-15",
+        "-0.508",
+        "-0.509",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2026-05-22",
+        "-0.507",
+        "-0.508",
+        "-0.001",
+        "2026-12-02"
+      ],
+      [
+        "2026-05-29",
+        "-0.506",
+        "-0.506",
+        "0.000",
+        "2026-12-02"
+      ],
+      [
+        "2026-06-05",
+        "-0.505",
+        "-0.505",
+        "0.000",
+        "2026-12-02"
+      ],
+      [
+        "2026-06-12",
+        "-0.505",
+        "-0.504",
+        "0.001",
+        "2026-12-02"
+      ],
+      [
+        "2026-06-19",
+        "-0.507",
+        "-0.505",
+        "0.002",
+        "2026-12-02"
+      ],
+      [
+        "2026-06-26",
+        "-0.51",
+        "-0.509",
+        "0.001",
+        "2026-12-02"
+      ],
+      [
+        "2026-07-03",
+        "-0.516",
+        "-0.514",
+        "0.002",
+        "2026-12-02"
+      ],
+      [
+        "2026-07-10",
+        "-0.522",
+        "-0.52",
+        "0.002",
+        "2026-12-02"
+      ],
+      [
+        "2026-07-17",
+        "-0.528",
+        "-0.526",
+        "0.002",
+        "2026-12-02"
+      ],
+      [
+        "2026-07-24",
+        "-0.535",
+        "-0.532",
+        "0.003",
+        "2026-12-02"
+      ],
+      [
+        "2026-07-31",
+        "-0.54",
+        "-0.537",
+        "0.003",
+        "2026-12-02"
+      ],
+      [
+        "2026-08-07",
+        "-0.545",
+        "-0.542",
+        "0.003",
+        "2026-12-02"
+      ],
+      [
+        "2026-08-14",
+        "-0.549",
+        "-0.545",
+        "0.004",
+        "2026-12-02"
+      ],
+      [
+        "2026-08-21",
+        "-0.551",
+        "-0.545",
+        "0.006",
+        "2026-12-02"
+      ],
+      [
+        "2026-08-28",
+        "-0.549",
+        "-0.543",
+        "0.006",
+        "2026-12-02"
+      ],
+      [
+        "2026-09-04",
+        "-0.545",
+        "-0.537",
+        "0.008",
+        "2026-12-02"
+      ],
+      [
+        "2026-09-11",
+        "-0.536",
+        "-0.529",
+        "0.007",
+        "2026-12-02"
+      ],
+      [
+        "2026-09-18",
+        "-0.524",
+        "-0.519",
+        "0.005",
+        "2026-12-02"
+      ],
+      [
+        "2026-09-25",
+        "-0.51",
+        "-0.508",
+        "0.002",
+        "2026-12-02"
+      ],
+      [
+        "2026-10-02",
+        "-0.494",
+        "-0.496",
+        "-0.002",
+        "2026-12-02"
+      ],
+      [
+        "2026-10-09",
+        "-0.486",
+        "-0.486",
+        "0.000",
+        "2026-12-02"
+      ],
+      [
+        "2026-10-16",
+        "-0.476",
+        "-0.476",
+        "0.000",
+        "2026-12-02"
+      ],
+      [
+        "2026-10-23",
+        "-0.466",
+        "-0.466",
+        "0.000",
+        "2026-11-25"
+      ],
+      [
+        "2026-10-30",
+        "-0.456",
+        "-0.456",
+        "0.000",
+        "2026-12-02"
+      ],
+      [
+        "2026-11-06",
+        "-0.446",
+        "-0.446",
+        "0.000",
+        "2026-12-02"
+      ],
+      [
+        "2026-11-13",
+        "-0.434",
+        "-0.434",
+        "0.000",
+        "2026-12-02"
+      ],
+      [
+        "2026-11-20",
+        "-0.42",
+        "-0.42",
+        "0.000",
+        "2026-12-02"
+      ],
+      [
+        "2026-11-27",
+        "-0.407",
+        "-0.407",
+        "0.000",
+        "2026-12-02"
+      ]
+    ]
+  },
+  "disposition": "The independent dated source comparison accounts for all 100 dates in child 300. Keep the historical vintages and the original partial run. No source observation was edited or promoted. The official range was bounded at December 2, so its reported interval end does not predict the next revision. Using a different vintage in future research remains a separate explicit choice.",
+  "read_only_verification": "One installed configured provider call retrieved the observation pages and dated series metadata from the official FRED endpoints. The PostgreSQL transaction used SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY and ended in rollback. The Research Lab persistence route and the scheduled ingestion were not invoked."
+}

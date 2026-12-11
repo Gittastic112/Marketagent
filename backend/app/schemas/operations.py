@@ -47,6 +47,16 @@ class RuntimeReadinessRead(BaseModel):
     recovery_steps: list[str] = Field(default_factory=list)
 
 
+class FredRevisionReviewRead(BaseModel):
+    series_id: str
+    reviewed_count: int
+    pending_count: int
+    total_count: int
+    status: str
+    reviewed_at: datetime | None = None
+    vintage_date: str | None = None
+
+
 class ProcessingRunRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -65,6 +75,7 @@ class ProcessingRunRead(BaseModel):
     error_count: int
     error_details_json: dict[str, Any] | None = None
     metadata_json: dict[str, Any] | None = None
+    revision_review: FredRevisionReviewRead | None = None
     created_at: datetime
 
 

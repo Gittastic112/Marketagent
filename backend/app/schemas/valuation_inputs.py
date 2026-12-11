@@ -4,6 +4,7 @@ from uuid import UUID
 from math import isfinite
 from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+from app.schemas.first_valuation import FinancialScenarioComparison
 
 
 class ValuationModelCreate(BaseModel):
@@ -185,9 +186,16 @@ class DcfAssumptionVersionWrite(DcfAssumptionSetWrite):
     preview_hash: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
     change_reason: str | None = Field(default=None, min_length=5, max_length=2000)
     valuation_date: date | None = None
+    financial_scenario: FinancialScenarioComparison | None = None
 
     @model_validator(mode="after")
     def validate_version_basis(self):
+        if self.financial_scenario:
+            if self.financial_scenario.valuation_date != self.valuation_date:
+                raise ValueError("The historical cutoff must match the model valuation date")
+            fields = [item.target_field for item in self.financial_scenario.inputs]
+            if len(set(fields)) != len(fields):
+                raise ValueError("Choose one scenario period per model input")
         if (self.base_assumption_set_id is None) != (self.base_assumption_set_updated_at is None):
             raise ValueError("A versioned save requires both the base assumption ID and timestamp")
         if self.preview_hash and (not self.submission_id or not (self.change_reason or "").strip() or not self.valuation_date):

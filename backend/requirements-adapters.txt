@@ -6,4 +6,3 @@ scipy==1.16.3
 bt==1.4.1
 quantstats==0.0.86
 pandas_market_calendars==5.6.1
-edgartools==6.3.0

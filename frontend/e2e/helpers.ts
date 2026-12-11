@@ -34,6 +34,16 @@ export async function signIn(page: Page): Promise<void> {
   authenticatedCookies = await page.context().cookies();
 }
 
+// Streamed markup can include an inactive copy of the same form. Keep every
+// interaction tied to the disclosure the user opened in the active main region.
+export async function openResearchPanel(page: Page, title: string) {
+  const summary = page.getByRole("main").locator("summary:visible").filter({ hasText: title });
+  await summary.click();
+  const panel = summary.locator("..");
+  await expect(panel).toHaveJSProperty("open", true);
+  return panel;
+}
+
 export async function backendData<T>(
   page: Page,
   path: string,

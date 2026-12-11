@@ -1,0 +1,36 @@
+{
+  "verified_at_utc": "2026-12-07T06:27:26.736Z",
+  "scope": "Differential check for the December 7 dropdown contrast release. Only the shared select CSS changed at runtime. The other two source changes are browser tests.",
+  "previous_frontend": "sha256:116bcd6b83a943b5d8b5f48fbd55c1b0edba5efae3f2d6d801f5a1c20887f1ff",
+  "frontend": "sha256:a0e33a948c21421e37a3d817be7555a566361f32556e034ecd3fe37ae976d319",
+  "backend": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee",
+  "postgresql": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4",
+  "frontend_source": {
+    "files": 416,
+    "previous_sha256": "f90c2001c02fa324f0098a29a982bb9c02a865029f3f5ce637d4ff3ec1ebdede",
+    "current_sha256": "c6b0afb251fc0c3424fc13bd22300cf9488894b944526034ba94a9e9e658eff3",
+    "changed_files": [
+      "e2e/accessibility-responsive.spec.ts",
+      "e2e/financial-review-recovery.spec.ts",
+      "styles/components.css"
+    ]
+  },
+  "runtime_dependencies": {
+    "method": "Ran each immutable local image with network disabled and a read-only root filesystem. Compared sorted Debian package, version and architecture rows, Node executable bytes, and paths, symlink targets and file contents under /app/node_modules.",
+    "os_packages": 91,
+    "os_packages_sha256": "e487eff3ba63dd97378fe6c96806e27cf5ec936ba5bb99869a6dbec3cae871e2",
+    "node": "v24.21.0",
+    "node_binary_sha256": "0f8949d1028f6d61506b2d5bc57e7e6fe893d7b1997509b7847294fc9c616584",
+    "installed_node_dependency_entries": 1121,
+    "installed_node_dependency_tree_sha256": "5d64805583271476b425d2d22912dc3d77e3b105122fbf54ce8e0ab1ad2f2f6a",
+    "all_measures_identical": true,
+    "matching_base_layers": 8,
+    "total_layers": 11,
+    "baseline_advisory_report": "output/security/integrated-20261206/repaired-image-2.json",
+    "baseline_report_sha256": "018f1bd3f213ced5f36e8f71fa7d2e9e2706f26e9e4a193700cf7993afc5d7f3",
+    "baseline_fix_available_high_critical": 0,
+    "baseline_advisory_record": "data/reviews/integrated-security-20261206.json",
+    "scope": "The same frozen advisory findings apply to the matched package inventory. No new advisory feed was queried. The backend and PostgreSQL image identities are unchanged."
+  },
+  "performance_basis": "The December 6 cold and warm timings apply to their recorded image. Use the December 7 responsive route matrix for timings of this rebuilt frontend."
+}

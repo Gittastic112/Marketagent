@@ -8,10 +8,31 @@ from app.schemas.common import ApiResponse
 from app.api.dependencies import get_current_user
 from app.db.session import get_db
 from app.models.evaluation import EvaluationRun
-from app.schemas.evaluation import EvaluationDocumentBasis, EvaluationRunRead, FinancialEvaluationCreate
+from app.schemas.evaluation import BriefEvaluationBasis, BriefEvaluationRequest, EvaluationDocumentBasis, EvaluationRunRead, FinancialEvaluationCreate
+from app.services.brief_evaluation.suite import EvaluationVersionChanged, InvalidEvaluationCorpus, save_offline_suite, suite_basis
 from app.services.extraction_evaluation import document_basis, execute_financial_evaluation
 
 router = APIRouter(prefix="/evaluations", tags=["evaluations"])
+
+
+@router.get("/ai/brief-source", response_model=ApiResponse[BriefEvaluationBasis])
+def read_brief_evaluation_suite(user: dict = Depends(get_current_user)):
+    try:
+        return ApiResponse(data=suite_basis(), meta={"source":"offline_brief_source_evaluation"})
+    except (InvalidEvaluationCorpus, OSError) as exc:
+        raise HTTPException(503, "The packaged evaluation corpus could not be verified.") from exc
+
+
+@router.post("/ai/brief-source/runs", response_model=ApiResponse[EvaluationRunRead], status_code=201)
+def run_brief_evaluation(payload: BriefEvaluationRequest, db: Session = Depends(get_db),
+                         user: dict = Depends(get_current_user)):
+    try:
+        run = save_offline_suite(db, user["id"], payload.expected_suite_sha256)
+    except EvaluationVersionChanged as exc:
+        raise HTTPException(409, detail=str(exc)) from exc
+    except (InvalidEvaluationCorpus, OSError) as exc:
+        raise HTTPException(503, "The packaged evaluation corpus could not be verified.") from exc
+    return ApiResponse(data=run, meta={"source":"offline_brief_source_evaluation"})
 
 
 @router.get("/runs", response_model=ApiResponse[list[EvaluationRunRead]])
@@ -26,7 +47,10 @@ def get_evaluation_run(run_id: int, db: Session = Depends(get_db), user: dict = 
     run = db.scalar(select(EvaluationRun).where(EvaluationRun.id == run_id, EvaluationRun.user_id == user["id"]))
     if run is None:
         raise HTTPException(404, "Evaluation run not found.")
-    return ApiResponse(data=run, meta={"is_mock": bool((run.report_json or {}).get("is_mock"))})
+    meta = {"is_mock": bool((run.report_json or {}).get("is_mock"))}
+    if run.evaluation_type == "brief_source_ai":
+        meta["source"] = "offline_brief_source_evaluation"
+    return ApiResponse(data=run, meta=meta)
 
 
 @router.get("/documents/{document_id}/basis", response_model=ApiResponse[EvaluationDocumentBasis])

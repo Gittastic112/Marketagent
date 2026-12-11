@@ -1,0 +1,140 @@
+{
+  "version": "2026-12-07.1",
+  "notices": [
+    {
+      "exchange": "XNYS",
+      "session_date": "2025-07-03",
+      "published_on": "2024-11-08",
+      "observed_on": "2026-12-07",
+      "notice_id": "NYSE 2025-2027 holiday calendar",
+      "source_url": "https://ir.theice.com/press/news-details/2024/NYSE-Group-Announces-2025-2026-and-2027-Holiday-and-Early-Closings-Calendar/default.aspx",
+      "status": "scheduled",
+      "session_scope": "Cash equity regular session, Independence Day early close",
+      "opens_at": "2025-07-03T09:30:00-04:00",
+      "closes_at": "2025-07-03T13:00:00-04:00"
+    },
+    {
+      "exchange": "XNYS",
+      "session_date": "2025-07-04",
+      "published_on": "2024-11-08",
+      "observed_on": "2026-12-07",
+      "notice_id": "NYSE 2025-2027 holiday calendar",
+      "source_url": "https://ir.theice.com/press/news-details/2024/NYSE-Group-Announces-2025-2026-and-2027-Holiday-and-Early-Closings-Calendar/default.aspx",
+      "status": "closed",
+      "session_scope": "Cash equity market closed for Independence Day"
+    },
+    {
+      "exchange": "XNYS",
+      "session_date": "2026-11-26",
+      "published_on": "2024-11-08",
+      "observed_on": "2026-12-07",
+      "notice_id": "NYSE 2025-2027 holiday calendar",
+      "source_url": "https://ir.theice.com/press/news-details/2024/NYSE-Group-Announces-2025-2026-and-2027-Holiday-and-Early-Closings-Calendar/default.aspx",
+      "status": "closed",
+      "session_scope": "Cash equity market closed for Thanksgiving"
+    },
+    {
+      "exchange": "XNYS",
+      "session_date": "2026-11-27",
+      "published_on": "2024-11-08",
+      "observed_on": "2026-12-07",
+      "notice_id": "NYSE 2025-2027 holiday calendar",
+      "source_url": "https://ir.theice.com/press/news-details/2024/NYSE-Group-Announces-2025-2026-and-2027-Holiday-and-Early-Closings-Calendar/default.aspx",
+      "status": "scheduled",
+      "session_scope": "Cash equity regular session, Thanksgiving early close",
+      "opens_at": "2026-11-27T09:30:00-05:00",
+      "closes_at": "2026-11-27T13:00:00-05:00"
+    },
+    {
+      "exchange": "XNAS",
+      "session_date": "2026-11-26",
+      "published_on": "2026-11-13",
+      "observed_on": "2026-12-07",
+      "notice_id": "ETA 2026-69",
+      "source_url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-69",
+      "status": "closed",
+      "session_scope": "US equity market closed for Thanksgiving"
+    },
+    {
+      "exchange": "XNAS",
+      "session_date": "2026-11-27",
+      "published_on": "2026-11-13",
+      "observed_on": "2026-12-07",
+      "notice_id": "ETA 2026-69",
+      "source_url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-69",
+      "status": "scheduled",
+      "session_scope": "US equity day session, Thanksgiving early close",
+      "opens_at": "2026-11-27T09:30:00-05:00",
+      "closes_at": "2026-11-27T13:00:00-05:00"
+    },
+    {
+      "exchange": "XNSE",
+      "session_date": "2025-10-21",
+      "published_on": "2025-09-22",
+      "observed_on": "2026-12-07",
+      "notice_id": "NSE/CMTR/70319",
+      "source_url": "https://nsearchives.nseindia.com/content/circulars/CMTR70319.pdf",
+      "status": "scheduled",
+      "session_scope": "Muhurat normal equity market",
+      "opens_at": "2025-10-21T13:45:00+05:30",
+      "closes_at": "2025-10-21T14:45:00+05:30"
+    },
+    {
+      "exchange": "XNSE",
+      "session_date": "2026-02-01",
+      "published_on": "2026-01-16",
+      "observed_on": "2026-12-07",
+      "notice_id": "NSE/CMTR/72349",
+      "source_url": "https://nsearchives.nseindia.com/content/circulars/CMTR72349.pdf",
+      "status": "scheduled",
+      "session_scope": "Union Budget Sunday normal equity market, excluding T+0",
+      "opens_at": "2026-02-01T09:15:00+05:30",
+      "closes_at": "2026-02-01T15:30:00+05:30"
+    },
+    {
+      "exchange": "XNSE",
+      "session_date": "2026-11-08",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-07",
+      "notice_id": "NSE/CMTR/71775",
+      "source_url": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+      "status": "times_pending",
+      "session_scope": "Sunday Muhurat cash equity session announced, hours pending"
+    },
+    {
+      "exchange": "XNSE",
+      "session_date": "2026-11-08",
+      "published_on": "2026-10-19",
+      "observed_on": "2026-12-07",
+      "notice_id": "NSE/CMTR/76941",
+      "source_url": "https://nsearchives.nseindia.com/content/circulars/CMTR76941.pdf",
+      "status": "scheduled",
+      "session_scope": "Cash equity continuous session for non-CAS securities. For closing-auction securities continuous trading ends at 15:15 IST, followed by a separate closing auction.",
+      "opens_at": "2026-11-08T14:20:00+05:30",
+      "closes_at": "2026-11-08T15:30:00+05:30"
+    },
+    {
+      "exchange": "XNSE",
+      "session_date": "2026-11-10",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-07",
+      "notice_id": "NSE/CMTR/71775",
+      "source_url": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+      "status": "closed",
+      "session_scope": "Capital market closed for Diwali Balipratipada"
+    },
+    {
+      "exchange": "XBOM",
+      "session_date": "2026-11-08",
+      "published_on": "2026-10-19",
+      "observed_on": "2026-12-07",
+      "notice_id": "BSE 20261019-9",
+      "source_url": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261019-9/20261019-9.pdf",
+      "reviewed_via_url": "https://noticeblue.com/circulars/fe6713f2-3314-419a-81ae-16051f0fea3d",
+      "status": "scheduled",
+      "session_scope": "Cash equity continuous session for non-CAS securities. For closing-auction securities continuous trading ends at 15:15 IST, followed by a separate closing auction.",
+      "opens_at": "2026-11-08T14:20:00+05:30",
+      "closes_at": "2026-11-08T15:30:00+05:30"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "checked_on": "2026-12-06",
+  "milestone": "M05",
+  "scope": [
+    "AAPL",
+    "NVDA",
+    "META",
+    "GOOGL"
+  ],
+  "scheduled_review": {
+    "application_collection": "07:00 America/New_York, Monday through Friday",
+    "build_chat_followup": "07:15 America/New_York, Monday through Friday",
+    "first_due_at": "2026-12-07T07:00:00-05:00",
+    "first_check_at": "2026-12-07T07:15:00-05:00",
+    "automation_status": "ACTIVE",
+    "stop": "Final acceptance, or no authorized step remains without user input. Temporary usage limits retain the checkpoint.",
+    "sunday_check": {
+      "connection": "Installed PostgreSQL, REPEATABLE READ, READ ONLY",
+      "result": "pending",
+      "exit_code": 2,
+      "eligible_company_ids": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "production_scheduled_outcome": "awaiting Monday"
+    }
+  },
+  "followup_release": {
+    "previous": "sha256:59d3d0f9a8988bb7ab0950d8227dd0282bf8635953f22c4429f166a4740417ce",
+    "tag": "market-intelligence-review-backend:20261206-financial-refresh-reliability-813690d65bb9",
+    "id": "sha256:8f3154a01046068d9877339cb361c9db3b9bc1ef3e03778aacc1d8066b40dda7",
+    "state_at_preflight": "staged",
+    "runtime_files_verified_sha256": {
+      "backend/app/services/valuation_source_refresh.py": "12b7370aa3ea80800f4872d9aad5fff556938789a1704cb1a040eb12f463cb12",
+      "backend/app/services/processing_runs.py": "50da3ac778d6c35b1f6eeb7448fb106ee1c25328cd71a4fbd9c6ebb7cb0dabad",
+      "backend/app/services/filing_guidance_passages.py": "81f009facba88bfde9b259f1639640ebdb780bed3803d8a2824115f95ff50eac",
+      "backend/app/services/market_data/ingestion.py": "16cd2ca764ea7dfa3daf124c20829fd12f9d2a1a0ca3bc048a7121aa43034446",
+      "backend/app/services/market_data/fmp.py": "3c6e3ced683cf5cf7d3f827cf94183e29ed947d32b01954dd95f3c4f52ea4cd6",
+      "backend/app/services/market_data/alpha_vantage.py": "3b677ab0e60a81830ad0445be2cb3d4034c667ed8b779a2709ed0ec692d70faa",
+      "backend/app/services/market_data/persistence.py": "7b5f6ad1b7ef28e9fbef86780e6b7dbf545af07911e6037b1ed2995e8a91e7bb",
+      "backend/app/schemas/data_adapters.py": "86a55cf760bee6f10c5dd95470b75bf4260d83a785dea7ad011c7e6c84a192f5",
+      "backend/scripts/check_financial_refresh_acceptance.py": "bda32c518bb53773b6a7df2af7908d0f67e66dae60501aa1f839306cef24d2e7"
+    },
+    "installation_command": "bash output/milestones/financial-refresh-reliability-20261206/activate.command --apply",
+    "installed": {
+      "checked_at": "2026-12-06T20:51:06Z",
+      "services_on_verified_image": [
+        "backend",
+        "source_scheduler",
+        "scheduler"
+      ],
+      "running_container_runtime_files_matched": 9,
+      "worker_restarts_at_check": 0,
+      "source_worker_started_at": "2026-12-06T20:50:20Z",
+      "postgres_container_started_at": "2026-12-06T03:23:35Z",
+      "frontend_container_started_at": "2026-12-06T20:27:35Z",
+      "current_migration_head": "x6x6x6x6x6x6",
+      "backend_and_frontend_readiness_http_status": 200,
+      "selected_override_sha256": "d30d17788c0edcd35a2392b63cc6edda6e9fa03657e88df27c32bca93a51fce8",
+      "financial_refresh_runs_at_check": 0,
+      "checker_run_from_installed_image": true
+    }
+  },
+  "filing_guidance_measurement": {
+    "input": "12 retained, original public SEC annual filings across four issuers (25,558,702 bytes). One different-content timing uses a simulated edit to a copy.",
+    "previous_code_sha256": "3a37a37a7f2e99147f6133ea4d08b635f97058f9cbd35738dcac6bac5e84a6e0",
+    "retained_cache_limit": 64,
+    "warm_repeat_median_seconds_before": 1.726672,
+    "warm_repeat_median_seconds_after": 0.056145,
+    "changed_one_seconds_before": 1.688009,
+    "changed_one_seconds_after": 0.161982,
+    "comparison": [
+      {
+        "stage": "first",
+        "seconds_before": 1.95044,
+        "seconds_after": 2.153539,
+        "parses_before": 12,
+        "parses_after": 12,
+        "response_sha256": "9954ef20925248be33e147ddd6db79a191945365cfa87193b466b1ffc6d0aef6"
+      },
+      {
+        "stage": "repeat-1",
+        "seconds_before": 1.716172,
+        "seconds_after": 0.056145,
+        "parses_before": 12,
+        "parses_after": 0,
+        "response_sha256": "9954ef20925248be33e147ddd6db79a191945365cfa87193b466b1ffc6d0aef6"
+      },
+      {
+        "stage": "repeat-2",
+        "seconds_before": 1.75657,
+        "seconds_after": 0.052154,
+        "parses_before": 12,
+        "parses_after": 0,
+        "response_sha256": "9954ef20925248be33e147ddd6db79a191945365cfa87193b466b1ffc6d0aef6"
+      },
+      {
+        "stage": "repeat-3",
+        "seconds_before": 1.726672,
+        "seconds_after": 0.057261,
+        "parses_before": 12,
+        "parses_after": 0,
+        "response_sha256": "9954ef20925248be33e147ddd6db79a191945365cfa87193b466b1ffc6d0aef6"
+      },
+      {
+        "stage": "single simulated in-place source change",
+        "seconds_before": 1.688009,
+        "seconds_after": 0.161982,
+        "parses_before": 12,
+        "parses_after": 1,
+        "response_sha256": "fd95e810fb3192cff096b0a621e4d755522e9fc624e67f793b5d68d4b46b76e5"
+      }
+    ],
+    "interpretation": "Collection network time is outside this measurement. Process restart clears the cache. The observed first parse took 1.950 s before and 2.154 s after."
+  },
+  "worker_checks": {
+    "idle_database_reads_sqlite": {
+      "before_due_before": 2,
+      "before_due_after": 1,
+      "already_scheduled_before": 3,
+      "already_scheduled_after": 1
+    },
+    "postgres_concurrency": "Two competing workers recorded one scheduled parent in a disposable database. Interruption recovery and lock exclusion also passed.",
+    "fmp_quote_and_history_transport_calls_per_issuer": {
+      "before": 4,
+      "after": 3,
+      "basis": "Instrumented adapter test with Mock Data. One validated listing per operation. No account use or live provider timing inferred."
+    },
+    "prices": "Quotes can have a trading date without a source timestamp. Quote-only refreshes are partial. Exact dated quotes and retained history ranges are checked for newer receipts. Legacy receipts explicitly identify their weaker linkage.",
+    "usage": "Temporary limits retain prior work; quota entitlements are external."
+  },
+  "verification": {
+    "integrated_backend_tests_passed": 272,
+    "optional_calendar_skips_in_base_test_image": 4,
+    "optional_profile_suite_passed": 5,
+    "optional_profile_note": "All four skipped calendar cases ran in the installed optional-dependency profile. The fifth is the common identity test.",
+    "postgres_concurrency_tests_passed": 2,
+    "backend_openapi_and_generated_types": "checked",
+    "scope": "No synthetic test run advances the actual research-day counter or the M05 scheduled gate.",
+    "isolated_candidate_boot": "Passed against an empty temporary PostgreSQL database at the expected migration head.",
+    "documentation_checker_tests_passed": 26,
+    "documentation_links_checked": 1624,
+    "documentation_link_limit": "One protected example file was invisible to the sandbox checker. Its regular-file directory entry and link target were independently confirmed.",
+    "frontend_typescript": "Passed using the matched frontend build environment and updated generated types."
+  }
+}

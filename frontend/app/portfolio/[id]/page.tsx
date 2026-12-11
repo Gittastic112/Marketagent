@@ -38,7 +38,8 @@ export default async function PortfolioDetailPage({
       <div className="breadcrumb"><Link href="/portfolio">Portfolios</Link><span>/</span><span>{portfolio.name}</span></div>
       <PageHeader eyebrow="Portfolio research" title={portfolio.name} status={portfolio.base_currency}
         description="Positions, performance and the evidence behind the numbers."
-        actions={<Link prefetch={false} className="secondary-button" href="/portfolio/manage">Manage holdings</Link>} />
+        actions={<div className="button-row"><Link prefetch={false} className="secondary-button" href={`/research-lab?portfolio_id=${portfolio.id}`}>Research portfolio history</Link>
+          <Link prefetch={false} className="secondary-button" href="/portfolio/manage">Manage holdings</Link></div>} />
       {portfolio.description && <p className="basis-note">{portfolio.description}</p>}
       <nav className="workspace-tabs" aria-label="Portfolio sections">
         {tabs.map(([key, label]) => <Link key={key} prefetch={false}

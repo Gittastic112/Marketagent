@@ -112,7 +112,7 @@ def report(request: ReportRequest) -> dict:
     }
 
 
-_PERCENT_METRICS = {"total_return", "annualized_return", "annualized_volatility", "max_drawdown", "win_rate", "tracking_error_annualized"}
+_PERCENT_METRICS = {"total_return", "period_return_difference", "annualized_return", "annualized_volatility", "max_drawdown", "win_rate", "tracking_error_annualized"}
 
 
 def _metric_table(metrics: dict, caption: str) -> str:
@@ -131,10 +131,30 @@ def _metric_table(metrics: dict, caption: str) -> str:
 def render_html(saved: dict) -> str:
     """Only our own escaped markup, no provider templates, scripts, or remote assets."""
     result, manifest = saved["result"], saved["manifest"]
+    owned_history = manifest.get("source_assertion") == "owned_portfolio_history"
+    basis = html.escape(result["basis"]) if owned_history else "Hypothetical research"
+    receipt_hash = (f"<p>Receipt SHA256 <code>{html.escape(saved['receipt_sha256'])}</code></p>"
+                    if owned_history and saved.get("receipt_sha256") else "")
     metrics = result.get("metrics", {})
     tables = _metric_table(metrics, "Saved calculation metrics")
     if isinstance(result.get("benchmark"), dict):
         tables += _metric_table(result["benchmark"], "Saved benchmark comparison")
+    if owned_history:
+        if result.get("hold_reasons"):
+            tables += "<h2>Withheld calculation</h2><ul>" + "".join(
+                f"<li>{html.escape(reason)}</li>" for reason in result["hold_reasons"]) + "</ul>"
+        if result.get("weights"):
+            tables += "<table><caption>Hypothetical target weights</caption><tr><th>Asset</th><th>Weight</th></tr>" + "".join(
+                f"<tr><th>{html.escape(key)}</th><td>{value:.2%}</td></tr>" for key,value in result["weights"].items()) + "</table>"
+        if result.get("composition"):
+            names=("start_date","end_date","start_nav","end_nav","net_external_flow","fees_base","dividends_base","taxes_base","net_investment_result_base")
+            def cell(value):
+                return html.escape(str(value)) if value is not None else "Unavailable"
+            tables += (f"<table><caption>Recorded account amounts ({html.escape(result['base_currency'])})</caption><tr>"
+                + "".join(f"<th>{name.replace('_',' ')}</th>" for name in names) + "<th>Opening holdings</th></tr>"
+                + "".join("<tr>"+"".join(f"<td>{cell(row.get(name))}</td>" for name in names)
+                    +"<td>"+", ".join(cell(a["ticker"])+" "+cell(a["quantity"]) for a in row["opening_assets"])+"</td></tr>"
+                    for row in result["composition"])+"</table>")
     warnings = "".join(
         f"<li>{html.escape(str(warning))}</li>" for warning in saved.get("warnings", [])
     )
@@ -148,15 +168,16 @@ def render_html(saved: dict) -> str:
             f"{20 + index * 760 / max(1, len(wealth) - 1):.2f},{210 - (value - low) / span * 180:.2f}"
             for index, value in enumerate(wealth)
         )
-        svg = f'<svg viewBox="0 0 800 240" role="img" aria-label="Hypothetical wealth index"><polyline fill="none" stroke="#3854d9" stroke-width="2" points="{points}"/></svg>'
+        chart_label="Recorded portfolio return index" if owned_history and saved["kind"]=="report" else "Hypothetical wealth index"
+        svg = f'<svg viewBox="0 0 800 240" role="img" aria-label="{chart_label}"><polyline fill="none" stroke="#3854d9" stroke-width="2" points="{points}"/></svg>'
     return (
         '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
         "<title>Marketagent research report</title><style>body{font:16px system-ui;max-width:960px;margin:40px auto;padding:24px;color:#202326}"
         "td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}table{width:100%;border-collapse:collapse}code{overflow-wrap:anywhere}svg{width:100%}</style><body>"
         f"<h1>{html.escape(result.get('title', 'Marketagent research report'))}</h1>"
-        f"<p>Run {int(saved['run_id'])}. Hypothetical research. Adapter {html.escape(manifest['adapter'])} {html.escape(manifest['adapter_version'])}.</p>"
+        f"<p>Run {int(saved['run_id'])}. {basis}. Adapter {html.escape(manifest['adapter'])} {html.escape(manifest['adapter_version'])}.</p>"
         f"{svg}{tables}<p>Returns, volatility, drawdown, win rate and tracking error are percentages. Ratios are unitless.</p><h2>Qualifications</h2><ul>{warnings}</ul>"
         f"<h2>Reproducibility</h2><p>Input SHA256 <code>{html.escape(manifest['input_sha256'])}</code></p>"
-        f"<p>Output SHA256 <code>{html.escape(manifest['output_sha256'])}</code></p>"
+        f"<p>Output SHA256 <code>{html.escape(manifest['output_sha256'])}</code></p>{receipt_hash}"
         f"<p>Saved at {html.escape(manifest['created_at'])}. Download the JSON export for the exact inputs and manifest.</p></body></html>"
     )

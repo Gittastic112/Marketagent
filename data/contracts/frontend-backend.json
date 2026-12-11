@@ -7516,6 +7516,325 @@
         ],
         "title": "DatedInputsRead",
         "type": "object"
+      },
+      "FinancialScenarioComparison": {
+        "$defs": {
+          "ConditionalInputComparison": {
+            "properties": {
+              "basis": {
+                "title": "Basis",
+                "type": "string"
+              },
+              "claim_type": {
+                "const": "User Assumption",
+                "default": "User Assumption",
+                "title": "Claim Type",
+                "type": "string"
+              },
+              "evidence_date": {
+                "format": "date",
+                "title": "Evidence Date",
+                "type": "string"
+              },
+              "provenance": {
+                "title": "Provenance",
+                "type": "string"
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Reason"
+              },
+              "status": {
+                "enum": [
+                  "conditional",
+                  "withheld"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Unit"
+              },
+              "uses_later_evidence": {
+                "title": "Uses Later Evidence",
+                "type": "boolean"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": [
+              "status",
+              "basis",
+              "provenance",
+              "evidence_date",
+              "uses_later_evidence"
+            ],
+            "title": "ConditionalInputComparison",
+            "type": "object"
+          },
+          "FinancialInputComparisonRow": {
+            "properties": {
+              "historical": {
+                "$ref": "#/$defs/HistoricalInputComparison"
+              },
+              "period_end": {
+                "format": "date",
+                "title": "Period End",
+                "type": "string"
+              },
+              "scenario": {
+                "$ref": "#/$defs/ConditionalInputComparison"
+              },
+              "target_field": {
+                "enum": [
+                  "starting_revenue",
+                  "net_income",
+                  "cash",
+                  "debt",
+                  "minority_interests",
+                  "preferred_stock",
+                  "employee_options_value",
+                  "change_in_nwc",
+                  "depreciation",
+                  "capex",
+                  "diluted_shares",
+                  "cross_holdings",
+                  "operating_leases"
+                ],
+                "title": "Target Field",
+                "type": "string"
+              }
+            },
+            "required": [
+              "target_field",
+              "period_end",
+              "historical",
+              "scenario"
+            ],
+            "title": "FinancialInputComparisonRow",
+            "type": "object"
+          },
+          "HistoricalInputComparison": {
+            "properties": {
+              "basis": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Basis"
+              },
+              "candidate_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Candidate Id"
+              },
+              "claim_type": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Fact",
+                      "Calculation"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Claim Type"
+              },
+              "document_hash": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Document Hash"
+              },
+              "document_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Document Id"
+              },
+              "publication_date": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Publication Date"
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Reason"
+              },
+              "revision_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Revision Id"
+              },
+              "source_href": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Source Href"
+              },
+              "status": {
+                "enum": [
+                  "available",
+                  "withheld"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Unit"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "title": "HistoricalInputComparison",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "company_id": {
+            "title": "Company Id",
+            "type": "integer"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/$defs/FinancialInputComparisonRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "scenario_as_of": {
+            "format": "date",
+            "title": "Scenario As Of",
+            "type": "string"
+          },
+          "valuation_date": {
+            "format": "date",
+            "title": "Valuation Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "company_id",
+          "valuation_date",
+          "scenario_as_of",
+          "rows",
+          "limitations"
+        ],
+        "title": "FinancialScenarioComparisonRead",
+        "type": "object"
       }
     },
     "documents": {
@@ -8252,6 +8571,54 @@
               "href": {
                 "title": "Href",
                 "type": "string"
+              },
+              "metric": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Metric"
+              },
+              "review_status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Review Status"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Unit"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Value"
               }
             },
             "required": [
@@ -8279,6 +8646,18 @@
             "title": "Candidate Ids",
             "type": "array"
           },
+          "component_count": {
+            "default": 0,
+            "title": "Component Count",
+            "type": "integer"
+          },
+          "component_sources": {
+            "items": {
+              "$ref": "#/$defs/FinancialReviewSourceLink"
+            },
+            "title": "Component Sources",
+            "type": "array"
+          },
           "label": {
             "title": "Label",
             "type": "string"
@@ -8293,6 +8672,17 @@
             },
             "title": "Recorded Metric Ids",
             "type": "array"
+          },
+          "recorded_source": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FinancialReviewSourceLink"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
           },
           "source_document_ids": {
             "items": {
@@ -8378,6 +8768,18 @@
                 "title": "Candidate Ids",
                 "type": "array"
               },
+              "component_count": {
+                "default": 0,
+                "title": "Component Count",
+                "type": "integer"
+              },
+              "component_sources": {
+                "items": {
+                  "$ref": "#/$defs/FinancialReviewSourceLink"
+                },
+                "title": "Component Sources",
+                "type": "array"
+              },
               "label": {
                 "title": "Label",
                 "type": "string"
@@ -8392,6 +8794,17 @@
                 },
                 "title": "Recorded Metric Ids",
                 "type": "array"
+              },
+              "recorded_source": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/FinancialReviewSourceLink"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
               },
               "source_document_ids": {
                 "items": {
@@ -8524,6 +8937,54 @@
               "href": {
                 "title": "Href",
                 "type": "string"
+              },
+              "metric": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Metric"
+              },
+              "review_status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Review Status"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Unit"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Value"
               }
             },
             "required": [
@@ -8891,7 +9352,9 @@
                   "change_in_nwc",
                   "depreciation",
                   "capex",
-                  "diluted_shares"
+                  "diluted_shares",
+                  "cross_holdings",
+                  "operating_leases"
                 ],
                 "title": "Target Field",
                 "type": "string"
@@ -9019,6 +9482,86 @@
               "status"
             ],
             "title": "BoundFinancialSource",
+            "type": "object"
+          },
+          "ConditionalInputComparison": {
+            "properties": {
+              "basis": {
+                "title": "Basis",
+                "type": "string"
+              },
+              "claim_type": {
+                "const": "User Assumption",
+                "default": "User Assumption",
+                "title": "Claim Type",
+                "type": "string"
+              },
+              "evidence_date": {
+                "format": "date",
+                "title": "Evidence Date",
+                "type": "string"
+              },
+              "provenance": {
+                "title": "Provenance",
+                "type": "string"
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Reason"
+              },
+              "status": {
+                "enum": [
+                  "conditional",
+                  "withheld"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Unit"
+              },
+              "uses_later_evidence": {
+                "title": "Uses Later Evidence",
+                "type": "boolean"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": [
+              "status",
+              "basis",
+              "provenance",
+              "evidence_date",
+              "uses_later_evidence"
+            ],
+            "title": "ConditionalInputComparison",
             "type": "object"
           },
           "DatedInputSource": {
@@ -9176,7 +9719,9 @@
                   "change_in_nwc",
                   "depreciation",
                   "capex",
-                  "diluted_shares"
+                  "diluted_shares",
+                  "cross_holdings",
+                  "operating_leases"
                 ],
                 "title": "Target Field",
                 "type": "string"
@@ -9188,6 +9733,243 @@
               "target_field"
             ],
             "title": "DraftSourceRef",
+            "type": "object"
+          },
+          "FinancialInputComparisonRow": {
+            "properties": {
+              "historical": {
+                "$ref": "#/$defs/HistoricalInputComparison"
+              },
+              "period_end": {
+                "format": "date",
+                "title": "Period End",
+                "type": "string"
+              },
+              "scenario": {
+                "$ref": "#/$defs/ConditionalInputComparison"
+              },
+              "target_field": {
+                "enum": [
+                  "starting_revenue",
+                  "net_income",
+                  "cash",
+                  "debt",
+                  "minority_interests",
+                  "preferred_stock",
+                  "employee_options_value",
+                  "change_in_nwc",
+                  "depreciation",
+                  "capex",
+                  "diluted_shares",
+                  "cross_holdings",
+                  "operating_leases"
+                ],
+                "title": "Target Field",
+                "type": "string"
+              }
+            },
+            "required": [
+              "target_field",
+              "period_end",
+              "historical",
+              "scenario"
+            ],
+            "title": "FinancialInputComparisonRow",
+            "type": "object"
+          },
+          "FinancialScenarioComparisonRead": {
+            "properties": {
+              "company_id": {
+                "title": "Company Id",
+                "type": "integer"
+              },
+              "limitations": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Limitations",
+                "type": "array"
+              },
+              "rows": {
+                "items": {
+                  "$ref": "#/$defs/FinancialInputComparisonRow"
+                },
+                "title": "Rows",
+                "type": "array"
+              },
+              "scenario_as_of": {
+                "format": "date",
+                "title": "Scenario As Of",
+                "type": "string"
+              },
+              "valuation_date": {
+                "format": "date",
+                "title": "Valuation Date",
+                "type": "string"
+              }
+            },
+            "required": [
+              "company_id",
+              "valuation_date",
+              "scenario_as_of",
+              "rows",
+              "limitations"
+            ],
+            "title": "FinancialScenarioComparisonRead",
+            "type": "object"
+          },
+          "HistoricalInputComparison": {
+            "properties": {
+              "basis": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Basis"
+              },
+              "candidate_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Candidate Id"
+              },
+              "claim_type": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Fact",
+                      "Calculation"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Claim Type"
+              },
+              "document_hash": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Document Hash"
+              },
+              "document_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Document Id"
+              },
+              "publication_date": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Publication Date"
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Reason"
+              },
+              "revision_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Revision Id"
+              },
+              "source_href": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Source Href"
+              },
+              "status": {
+                "enum": [
+                  "available",
+                  "withheld"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Unit"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "title": "HistoricalInputComparison",
             "type": "object"
           }
         },
@@ -9226,6 +10008,17 @@
           "draft_id": {
             "title": "Draft Id",
             "type": "integer"
+          },
+          "financial_scenario": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FinancialScenarioComparisonRead"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
           },
           "preview_hash": {
             "title": "Preview Hash",
@@ -9705,6 +10498,66 @@
     },
     "operations": {
       "ProcessingRun": {
+        "$defs": {
+          "FredRevisionReviewRead": {
+            "properties": {
+              "pending_count": {
+                "title": "Pending Count",
+                "type": "integer"
+              },
+              "reviewed_at": {
+                "anyOf": [
+                  {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Reviewed At"
+              },
+              "reviewed_count": {
+                "title": "Reviewed Count",
+                "type": "integer"
+              },
+              "series_id": {
+                "title": "Series Id",
+                "type": "string"
+              },
+              "status": {
+                "title": "Status",
+                "type": "string"
+              },
+              "total_count": {
+                "title": "Total Count",
+                "type": "integer"
+              },
+              "vintage_date": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Vintage Date"
+              }
+            },
+            "required": [
+              "series_id",
+              "reviewed_count",
+              "pending_count",
+              "total_count",
+              "status"
+            ],
+            "title": "FredRevisionReviewRead",
+            "type": "object"
+          }
+        },
         "properties": {
           "company_id": {
             "anyOf": [
@@ -9787,6 +10640,17 @@
             ],
             "default": null,
             "title": "Request Id"
+          },
+          "revision_review": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FredRevisionReviewRead"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
           },
           "run_type": {
             "title": "Run Type",
@@ -11410,6 +12274,325 @@
     },
     "valuation": {
       "SavedValuationExport": {
+        "$defs": {
+          "ConditionalInputComparison": {
+            "properties": {
+              "basis": {
+                "title": "Basis",
+                "type": "string"
+              },
+              "claim_type": {
+                "const": "User Assumption",
+                "default": "User Assumption",
+                "title": "Claim Type",
+                "type": "string"
+              },
+              "evidence_date": {
+                "format": "date",
+                "title": "Evidence Date",
+                "type": "string"
+              },
+              "provenance": {
+                "title": "Provenance",
+                "type": "string"
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Reason"
+              },
+              "status": {
+                "enum": [
+                  "conditional",
+                  "withheld"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Unit"
+              },
+              "uses_later_evidence": {
+                "title": "Uses Later Evidence",
+                "type": "boolean"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": [
+              "status",
+              "basis",
+              "provenance",
+              "evidence_date",
+              "uses_later_evidence"
+            ],
+            "title": "ConditionalInputComparison",
+            "type": "object"
+          },
+          "FinancialInputComparisonRow": {
+            "properties": {
+              "historical": {
+                "$ref": "#/$defs/HistoricalInputComparison"
+              },
+              "period_end": {
+                "format": "date",
+                "title": "Period End",
+                "type": "string"
+              },
+              "scenario": {
+                "$ref": "#/$defs/ConditionalInputComparison"
+              },
+              "target_field": {
+                "enum": [
+                  "starting_revenue",
+                  "net_income",
+                  "cash",
+                  "debt",
+                  "minority_interests",
+                  "preferred_stock",
+                  "employee_options_value",
+                  "change_in_nwc",
+                  "depreciation",
+                  "capex",
+                  "diluted_shares",
+                  "cross_holdings",
+                  "operating_leases"
+                ],
+                "title": "Target Field",
+                "type": "string"
+              }
+            },
+            "required": [
+              "target_field",
+              "period_end",
+              "historical",
+              "scenario"
+            ],
+            "title": "FinancialInputComparisonRow",
+            "type": "object"
+          },
+          "FinancialScenarioComparisonRead": {
+            "properties": {
+              "company_id": {
+                "title": "Company Id",
+                "type": "integer"
+              },
+              "limitations": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Limitations",
+                "type": "array"
+              },
+              "rows": {
+                "items": {
+                  "$ref": "#/$defs/FinancialInputComparisonRow"
+                },
+                "title": "Rows",
+                "type": "array"
+              },
+              "scenario_as_of": {
+                "format": "date",
+                "title": "Scenario As Of",
+                "type": "string"
+              },
+              "valuation_date": {
+                "format": "date",
+                "title": "Valuation Date",
+                "type": "string"
+              }
+            },
+            "required": [
+              "company_id",
+              "valuation_date",
+              "scenario_as_of",
+              "rows",
+              "limitations"
+            ],
+            "title": "FinancialScenarioComparisonRead",
+            "type": "object"
+          },
+          "HistoricalInputComparison": {
+            "properties": {
+              "basis": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Basis"
+              },
+              "candidate_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Candidate Id"
+              },
+              "claim_type": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Fact",
+                      "Calculation"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Claim Type"
+              },
+              "document_hash": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Document Hash"
+              },
+              "document_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Document Id"
+              },
+              "publication_date": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Publication Date"
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Reason"
+              },
+              "revision_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Revision Id"
+              },
+              "source_href": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Source Href"
+              },
+              "status": {
+                "enum": [
+                  "available",
+                  "withheld"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Unit"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "title": "HistoricalInputComparison",
+            "type": "object"
+          }
+        },
         "properties": {
           "assumption_set_id": {
             "title": "Assumption Set Id",
@@ -11427,6 +12610,17 @@
             "const": "raw_saved_valuation_v1",
             "title": "Export Kind",
             "type": "string"
+          },
+          "financial_scenario": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FinancialScenarioComparisonRead"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
           },
           "limitations": {
             "items": {
@@ -11460,6 +12654,86 @@
     "valuation-preview": {
       "ValuationPreview": {
         "$defs": {
+          "ConditionalInputComparison": {
+            "properties": {
+              "basis": {
+                "title": "Basis",
+                "type": "string"
+              },
+              "claim_type": {
+                "const": "User Assumption",
+                "default": "User Assumption",
+                "title": "Claim Type",
+                "type": "string"
+              },
+              "evidence_date": {
+                "format": "date",
+                "title": "Evidence Date",
+                "type": "string"
+              },
+              "provenance": {
+                "title": "Provenance",
+                "type": "string"
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Reason"
+              },
+              "status": {
+                "enum": [
+                  "conditional",
+                  "withheld"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Unit"
+              },
+              "uses_later_evidence": {
+                "title": "Uses Later Evidence",
+                "type": "boolean"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": [
+              "status",
+              "basis",
+              "provenance",
+              "evidence_date",
+              "uses_later_evidence"
+            ],
+            "title": "ConditionalInputComparison",
+            "type": "object"
+          },
           "DiagnosticWarning": {
             "properties": {
               "affectedAssumptions": {
@@ -11513,6 +12787,243 @@
               "message"
             ],
             "title": "DiagnosticWarning",
+            "type": "object"
+          },
+          "FinancialInputComparisonRow": {
+            "properties": {
+              "historical": {
+                "$ref": "#/$defs/HistoricalInputComparison"
+              },
+              "period_end": {
+                "format": "date",
+                "title": "Period End",
+                "type": "string"
+              },
+              "scenario": {
+                "$ref": "#/$defs/ConditionalInputComparison"
+              },
+              "target_field": {
+                "enum": [
+                  "starting_revenue",
+                  "net_income",
+                  "cash",
+                  "debt",
+                  "minority_interests",
+                  "preferred_stock",
+                  "employee_options_value",
+                  "change_in_nwc",
+                  "depreciation",
+                  "capex",
+                  "diluted_shares",
+                  "cross_holdings",
+                  "operating_leases"
+                ],
+                "title": "Target Field",
+                "type": "string"
+              }
+            },
+            "required": [
+              "target_field",
+              "period_end",
+              "historical",
+              "scenario"
+            ],
+            "title": "FinancialInputComparisonRow",
+            "type": "object"
+          },
+          "FinancialScenarioComparisonRead": {
+            "properties": {
+              "company_id": {
+                "title": "Company Id",
+                "type": "integer"
+              },
+              "limitations": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Limitations",
+                "type": "array"
+              },
+              "rows": {
+                "items": {
+                  "$ref": "#/$defs/FinancialInputComparisonRow"
+                },
+                "title": "Rows",
+                "type": "array"
+              },
+              "scenario_as_of": {
+                "format": "date",
+                "title": "Scenario As Of",
+                "type": "string"
+              },
+              "valuation_date": {
+                "format": "date",
+                "title": "Valuation Date",
+                "type": "string"
+              }
+            },
+            "required": [
+              "company_id",
+              "valuation_date",
+              "scenario_as_of",
+              "rows",
+              "limitations"
+            ],
+            "title": "FinancialScenarioComparisonRead",
+            "type": "object"
+          },
+          "HistoricalInputComparison": {
+            "properties": {
+              "basis": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Basis"
+              },
+              "candidate_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Candidate Id"
+              },
+              "claim_type": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Fact",
+                      "Calculation"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Claim Type"
+              },
+              "document_hash": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Document Hash"
+              },
+              "document_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Document Id"
+              },
+              "publication_date": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Publication Date"
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Reason"
+              },
+              "revision_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Revision Id"
+              },
+              "source_href": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Source Href"
+              },
+              "status": {
+                "enum": [
+                  "available",
+                  "withheld"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Unit"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "title": "HistoricalInputComparison",
             "type": "object"
           },
           "ValuationInputChange": {
@@ -11585,6 +13096,17 @@
             },
             "title": "Diagnostics",
             "type": "array"
+          },
+          "financial_scenario": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FinancialScenarioComparisonRead"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
           },
           "limitations": {
             "items": {
@@ -11744,6 +13266,86 @@
             "title": "BoundFinancialSource",
             "type": "object"
           },
+          "ConditionalInputComparison": {
+            "properties": {
+              "basis": {
+                "title": "Basis",
+                "type": "string"
+              },
+              "claim_type": {
+                "const": "User Assumption",
+                "default": "User Assumption",
+                "title": "Claim Type",
+                "type": "string"
+              },
+              "evidence_date": {
+                "format": "date",
+                "title": "Evidence Date",
+                "type": "string"
+              },
+              "provenance": {
+                "title": "Provenance",
+                "type": "string"
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Reason"
+              },
+              "status": {
+                "enum": [
+                  "conditional",
+                  "withheld"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Unit"
+              },
+              "uses_later_evidence": {
+                "title": "Uses Later Evidence",
+                "type": "boolean"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": [
+              "status",
+              "basis",
+              "provenance",
+              "evidence_date",
+              "uses_later_evidence"
+            ],
+            "title": "ConditionalInputComparison",
+            "type": "object"
+          },
           "DatedInputSource": {
             "properties": {
               "availability": {
@@ -11899,7 +13501,9 @@
                   "change_in_nwc",
                   "depreciation",
                   "capex",
-                  "diluted_shares"
+                  "diluted_shares",
+                  "cross_holdings",
+                  "operating_leases"
                 ],
                 "title": "Target Field",
                 "type": "string"
@@ -11911,6 +13515,243 @@
               "target_field"
             ],
             "title": "DraftSourceRef",
+            "type": "object"
+          },
+          "FinancialInputComparisonRow": {
+            "properties": {
+              "historical": {
+                "$ref": "#/$defs/HistoricalInputComparison"
+              },
+              "period_end": {
+                "format": "date",
+                "title": "Period End",
+                "type": "string"
+              },
+              "scenario": {
+                "$ref": "#/$defs/ConditionalInputComparison"
+              },
+              "target_field": {
+                "enum": [
+                  "starting_revenue",
+                  "net_income",
+                  "cash",
+                  "debt",
+                  "minority_interests",
+                  "preferred_stock",
+                  "employee_options_value",
+                  "change_in_nwc",
+                  "depreciation",
+                  "capex",
+                  "diluted_shares",
+                  "cross_holdings",
+                  "operating_leases"
+                ],
+                "title": "Target Field",
+                "type": "string"
+              }
+            },
+            "required": [
+              "target_field",
+              "period_end",
+              "historical",
+              "scenario"
+            ],
+            "title": "FinancialInputComparisonRow",
+            "type": "object"
+          },
+          "FinancialScenarioComparisonRead": {
+            "properties": {
+              "company_id": {
+                "title": "Company Id",
+                "type": "integer"
+              },
+              "limitations": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Limitations",
+                "type": "array"
+              },
+              "rows": {
+                "items": {
+                  "$ref": "#/$defs/FinancialInputComparisonRow"
+                },
+                "title": "Rows",
+                "type": "array"
+              },
+              "scenario_as_of": {
+                "format": "date",
+                "title": "Scenario As Of",
+                "type": "string"
+              },
+              "valuation_date": {
+                "format": "date",
+                "title": "Valuation Date",
+                "type": "string"
+              }
+            },
+            "required": [
+              "company_id",
+              "valuation_date",
+              "scenario_as_of",
+              "rows",
+              "limitations"
+            ],
+            "title": "FinancialScenarioComparisonRead",
+            "type": "object"
+          },
+          "HistoricalInputComparison": {
+            "properties": {
+              "basis": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Basis"
+              },
+              "candidate_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Candidate Id"
+              },
+              "claim_type": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Fact",
+                      "Calculation"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Claim Type"
+              },
+              "document_hash": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Document Hash"
+              },
+              "document_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Document Id"
+              },
+              "publication_date": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Publication Date"
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Reason"
+              },
+              "revision_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Revision Id"
+              },
+              "source_href": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Source Href"
+              },
+              "status": {
+                "enum": [
+                  "available",
+                  "withheld"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Unit"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "title": "HistoricalInputComparison",
             "type": "object"
           }
         },
@@ -11930,6 +13771,17 @@
             ],
             "default": null,
             "title": "Draft Id"
+          },
+          "financial_scenario": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FinancialScenarioComparisonRead"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
           },
           "preview_hash": {
             "anyOf": [

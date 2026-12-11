@@ -2,7 +2,7 @@
 
 Follow the [repository rules](../AGENTS.md). The [documentation index](README.md) routes readers to the current guide for their task.
 
-- Put the next action and release boundary in the [handoff](HANDOFF.md), dated observations in [current state](current-state.md), missing evidence in [limitations](limitations.md) and acceptance decisions in the [milestone board](roadmaps/completion-tracker.md#milestone-board). Link to the owner when another guide needs the same facts.
+- Keep the serial build order and section exit criteria in the [product roadmap](roadmaps/product-roadmap.md#immediate-delivery-order). Put the next action and release boundary in the [handoff](HANDOFF.md), dated observations in [current state](current-state.md), missing evidence in [limitations](limitations.md) and acceptance decisions in the [milestone board](roadmaps/completion-tracker.md#milestone-board). Link to the owner when another guide needs the same facts.
 - Use the [code map](code-map.md#route-a-domain-change) for implementation paths. The [runbook](execution-runbook.md) owns validation commands. [Operations](operations.md) owns runtime and recovery commands.
 - A new current guide needs a clickable path from the documentation index, either directly or through its section guide. Relink incoming references when a file moves. Keep widely used section anchors working.
 - Put superseded handoffs, plans and assessments in the matching [archive](archive/README.md) and link them from its index. Retain the original scope and date. Preserve the paths and contents of dated workstream receipts and private user documents.

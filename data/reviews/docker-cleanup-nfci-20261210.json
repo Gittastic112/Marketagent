@@ -1,0 +1,420 @@
+{
+  "local_date": "2026-12-10",
+  "scope": "Unused Marketagent build intermediates, nine December 7 qualification frontend outputs and the stopped expansion qualification stack on the installed Mac.",
+  "measurements": {
+    "opened_utc": "2026-12-11T00:11:27.803Z",
+    "closed_utc": "2026-12-11T00:17:49.868Z",
+    "image_layer_bytes_before": 15700492924,
+    "image_layer_bytes_after": 8027904170,
+    "net_image_layer_bytes_reclaimed": 7672588754,
+    "source": "Docker Engine /system/df LayersSize. A concurrent release build produced new images during measurement. The start-to-finish net change includes that activity.",
+    "writable_container_bytes_removed": 10395648,
+    "build_cache_entries_before": 0,
+    "build_cache_entries_after": 0,
+    "host_available_bytes_before": 67584000000,
+    "host_available_bytes_after": 75366400000,
+    "host_available_bytes_net_change": 7782400000,
+    "host_method": "Host statfs available blocks times block size. The measurement also includes concurrent activity and can move independently of Docker layer bytes.",
+    "phases": [
+      {
+        "purpose": "stopped stack and untagged builds",
+        "opened_utc": "2026-12-11T00:11:27.803Z",
+        "closed_utc": "2026-12-11T00:14:22.232Z",
+        "image_layer_bytes_before": 15700492924,
+        "image_layer_bytes_after": 8641568006,
+        "net_image_layer_bytes_reclaimed": 7058924918,
+        "host_available_bytes_before": 67584000000,
+        "host_available_bytes_after": 73728000000
+      },
+      {
+        "purpose": "December 7 named frontend qualification outputs and their exclusive build layers",
+        "opened_utc": "2026-12-11T00:17:13.716Z",
+        "closed_utc": "2026-12-11T00:17:49.868Z",
+        "image_layer_bytes_before": 8648415457,
+        "image_layer_bytes_after": 8027904170,
+        "net_image_layer_bytes_reclaimed": 620511287,
+        "host_available_bytes_before": 74547200000,
+        "host_available_bytes_after": 75366400000
+      }
+    ]
+  },
+  "removed": {
+    "build_images": {
+      "criteria": "The initial 38 untagged image IDs used project-specific builder, frontend or backend base layers and had no referencing container. From the newly exposed older Docker parent chains, each additional removed ID was untagged, outside every tagged image ancestry, and a dangling, unreferenced leaf when removed. No force or prune operation was used.",
+      "initial_image_ids": [
+        "sha256:074b1890a1309fe666bdf0d2d3aabd3034b47cd1fecfc78c00fd0e15bfb74a47",
+        "sha256:12af674cf4d0fa8ab4abbd45fffcfe8fe289e16ccce63435aa177a6c20ecb0e8",
+        "sha256:190fe9791e11529fb1290e1eed6f28b5cfd57a74b9127e4561240f12fd129415",
+        "sha256:1ef7748a83b5ec176a4c9dc8e9f845b743bbc067162f39b3e980711f072c25e2",
+        "sha256:268542e954f29a2edaf88893512a298156a89efb1765d328cb7a847e22805ff9",
+        "sha256:2b7cbcd0936c574d443019397db7179633e99920e962deab89e813845ada6869",
+        "sha256:3724fa1c88dc40372e340d520681fb1fe9e54b6354e8fadbf9eb5f304918151a",
+        "sha256:3905f70d4a1c1e6816381053198a892a90aab2ef1f93f66deae34dfbd84aa4aa",
+        "sha256:46acaf67bc5e744a3c93be051ba2d896f2bb6f24271bf755a8e364f73ada1459",
+        "sha256:5382c40a39af352c672aaced6ebcea0c2b4a9d4dc081c626f9bff7503e6ea33c",
+        "sha256:5803a06196d72e970577f36fd5767499d1e97c1ec5d565ca459c82b655b4e080",
+        "sha256:69a382d00e32329b7affacac4e48dc1aa85a489f9fa35e02f92bad73be89f9fd",
+        "sha256:6d2f0f6554f0d13ee848f2fd2086655270ee6cdfbcdd0821d3d74311ee047de3",
+        "sha256:76212c5b34d1c6787193552c1c2458a60772fd97c303ee672d5f7fe25c7eec27",
+        "sha256:7c087639d4de3e8e2a6f9710f87cc5a81d644cd9b654a2bb5113051239f02e29",
+        "sha256:820a191abf878f92e3e03f7baddc2a56a5bf1150041a0f74ffd9907958aa2407",
+        "sha256:8fb376f6e5a2306cdd45704fa91dc6a9038d326ac4183718dc5fa73f79981e7a",
+        "sha256:91558478543e0e33f8040b93fddb42c4f4eae718422ca52106b6ca216b8abe0f",
+        "sha256:948c2151edef447e2114a95851ca903e848d43e21c4672f20bdde01cfac830ac",
+        "sha256:9ca32ad8bc3fdf23797fda16cf9ff30dc3c15b4999244b100f07b62bd62599e6",
+        "sha256:a4c2bf4460aceeb10dd0ec59ad4cba35ddc5b7ae37a4651e1ffd7c05092cfc06",
+        "sha256:a723d03b3a33b3904c6930687ad5cb965c4853a3ab4ff3d32fddcb4d5d501b3b",
+        "sha256:a9714d6681fb507cf6c0c7f16e1d20295131d8bb564aecd82c5727bd097fa27d",
+        "sha256:ae1d92f845ce3d48b8050ce2ed1030a762150a665f4f1ff5561a21e57df1d57e",
+        "sha256:ae3195b5c10b94fa2997d5a967f9b27ccc905b94976b02dd1d5b7f1a3e6099d8",
+        "sha256:bbd166c035bf11981198a9534bb826518c87c52266b59d25216218af8742a69b",
+        "sha256:c0636700c57da45773c92f84b471ddb510e36c0b50adfafb189d233b380c2ea8",
+        "sha256:c371daf897eb19cd592ce6f465ac43ded9d18931587366cacc58fd829d8137e2",
+        "sha256:c61883e48bf818e25cb0845307662aca03c486c37029aac8b32dfaf8e4c088c9",
+        "sha256:c751f69116de7cba6a56234e1a0f91ef214c44a23eafaa5340338d2a75acff3d",
+        "sha256:d4c7ce4fb19d76ad688d3210cc2fc5c28ee3ad81e801cd456ea861e50e2cc52e",
+        "sha256:d4de7ec20187919fbef39d2bb0b7600880dc601f168b741cc2c584c53f679b4b",
+        "sha256:d9dc0f695781dc879544cdc18a810596304009a78cd7b66b205572db4e9a50fc",
+        "sha256:de70bca7bfb8155cf20fb6ebd8051d35585f621bf780bf131d9f28b92e5fcddf",
+        "sha256:e1846284e9f771d46c718f9c035031ca47b8c344bb32b253211c7826c52a34d8",
+        "sha256:e2f5bd61b277e4b21278f534368a811477785ce816e5989f02324d23e0ca0b08",
+        "sha256:e50b06329f1fccf9c5f7b2c1ca11fd560c0dd221169f21554a0e467baa06237e",
+        "sha256:f1df6a199e898966033626323ec1ce8323e1e11b734c6585fcbef01c11576c11"
+      ],
+      "intermediate_image_ids": [
+        "sha256:31457dceda32e9e21d0b611ccb2cc57483dab6632102a40c2cff8ebfa9f84878",
+        "sha256:d37bb093093f1bbe28aa1a4b099fc3702532732764abbb0b6e3bd2532bfb4bc3",
+        "sha256:c054389578fe779681b82317d3f5c1b33204fb77222e2db331373f3312d6e545",
+        "sha256:9df427306a8f6ae37b804a9c2bfbcc208436187049078942556bfdd6c099ef8c",
+        "sha256:e2bfdb7c57e165407c8017d3f3e6bdc568769670e6a39dc6f1254f0b7f59a1b7",
+        "sha256:efc7c736a9e78d9a82ab1f283429b1eef176448714485cb1ae9da9214d665e13",
+        "sha256:067c20f426e6a3b6577604f327fd9b11f70df4719839778040f986947230cd96",
+        "sha256:3d209d30605cab4a946079873611e5692bb15bc8b0833c076a09371d22cc7134",
+        "sha256:611658f7be22d3b1645b8e42a72a5a47b1f901c637ede26488505cd4691def11",
+        "sha256:b5360e280502b03f36c15dc8b95ae4ab462c432cbe04c43624ca583f59e4e989",
+        "sha256:4da4959ac65c14eeb8f8ec1b5649f2136c49092163b3575b0f7aa8665135346f",
+        "sha256:c6badda4b1f839fc51fbcbbf4fa43e8c2ca5df387015818f2b138cae90cf2b17",
+        "sha256:b34c9149e045cc3decbf67016246e11e541224b5165bed292dbbe133ab202b36",
+        "sha256:dc7732e2a181a6e440edb0bf22aa417110248aee12e5b9286455ecf4e293dae8",
+        "sha256:cb76ff400b3b49524892426a6134b58e2999ac728e7da4758070a04274327c2f",
+        "sha256:98cba3e8dd279b2a419fbb634b0acf9aa3ed9a1cba22c25cb6ddb8e061d0427f",
+        "sha256:7922ba9bd6009104fa51e531d6903cba2a6cc7ba677cd6effedc5f67edaa5587",
+        "sha256:db31d30e50ef406a7c6b2677781c7b087d47ac56d7f6bf721956245ca1bc9c6a",
+        "sha256:ee0eec1fa447722736c870ad4502725ef2a5a0dc61bcc8c943debf308eed1d88",
+        "sha256:97d45112a0a45f1776c758a8ef3504740cdad79308e8fbe36e4fca56e97c8c61",
+        "sha256:79110bf9c0ae1e26835cf93a5ef9901898c09c8f5427093af1f8c8cf3f8f578a",
+        "sha256:6d2e56c218b7b6e522506217bd3d62cdad09342d18c701985ad438b406a5ea21",
+        "sha256:c6a643074c350d72512aae111db9d38fc9a6f45f2d07139734ab702ff6bc3ea2",
+        "sha256:31dd495db5a13fb4c0386c294545f33ce6e2abefdd0a40c5b050f714d5b4bfaa",
+        "sha256:45e70c9d36bd7754caf7b60e65567ffbae47e6eb510b3a391b349deab55b1d2d",
+        "sha256:0757c68a6b948856ee6141b4367b35414772759f947e89cde2ef98519b80dcbd",
+        "sha256:848d68332148ef97d3a9ecbffddcddfe3f8b86c211f2896f717a4bc821649697",
+        "sha256:52a937691b4ae70489dcc4bd4380774e964292a56cecbbb2cccb5ad0182a2e1d",
+        "sha256:e3dd01ff7da3242e6cba0a789048e1afcb7c15b6584884e1bea603fd8ff47d82",
+        "sha256:bf98e370ae1409bddb41d7aea028a53067408f16efe41096d32602793e3a09ea",
+        "sha256:679478e089ad2d63b0e143faa9cce87348c197984ef0aaae210c888ca3e03897",
+        "sha256:51b777aa43311dea8be9d80de04e7a578bea0cd3c83a968fe85c54d0a040713f",
+        "sha256:24d1a0f095a99bdacf85a735712a48da0c73a9ffe5245acd2da13cecbe925177",
+        "sha256:8110e1ac7d7f193f253aa39c08711816ffec7b0e2124d3db91c8718ecf65e27a",
+        "sha256:cc12850fa15140bd65522e696e6e774847be444b168fa4f04875dff469d6fb92",
+        "sha256:55b6be92539ba7ec2edf056aacea1a270b8a3e39f357a2e3aec3bff38a697e46",
+        "sha256:482e5fe175161af2c78d76fb5e1cee80f16945b9bb8661631d0e9ee6769e0c8f",
+        "sha256:3f8fb82ec88224555801b02a6de9484de85ca18f6caac0acc201c490eeae58ff",
+        "sha256:eecb63742c4ec87a4129f4fc5701d1444a4a23955a1f02afd3a5eb7ffe227495",
+        "sha256:a381b70e7042aff6ce45114dca9b8e83a07318954445027982ac7cfb4f5471ff",
+        "sha256:719feac21e748477af4c5e68d116b7f2a7e1ba2240a9bab8e3c6fa7a8803adf8",
+        "sha256:1c13cec60250818832decc2a5f7afdd09b07f3b7ffd0c779aa0029e3bb5918f6",
+        "sha256:3173329543d0fd78b21d8e1143e9d377a56c8d98148483d802066db723cc6c78",
+        "sha256:a522db79d6c5dc4f8302ff7cca73f7cd98fafede287ad0a8617bfdae883097d7",
+        "sha256:d16db230e8e8d4a44de4a10836fec7a08a7288fa6d089f9542547f959963c358",
+        "sha256:f1aea389a610e63873e10890b3566577bdddc8e49a05e7359aa3f28a5fe4afcc",
+        "sha256:fb2cf5a10d027cfbdc8bb64f5510a3b14f16dea24d16c10dcbaec9c1ae52b616",
+        "sha256:b9a156dc99b78d06314539cacad55ad69b9e70810dbbcea4ad1790e8fb2cee70",
+        "sha256:061aceca050ea326d1120c201ba39615f254989251255676d1fe36b2ee3cbfbc",
+        "sha256:067ec6bda89db9a38571216c09d2fa7035fc9c0a51323ae6517a78d588487cd4",
+        "sha256:a4bf0bf06f14c1ea2711970155b25674032e5d7f898e3d7b121c5167033ed26e",
+        "sha256:b854de80053cf91cbae05d90197a8581c1f35cf38d1303948ab6f0e931627449",
+        "sha256:ebcda00359ef4491be8a013ef0e0c393f20d249bf3acadaa59122e19c6cbe9b7",
+        "sha256:c626e89dfd7a097fdc86c44b84b3ee778cc484cd24282e65e361b5e03de4cd0b",
+        "sha256:4c249105420e35c87632d3f7b02e3d69f46f49c4ba5b29ad10964cbdb188180e",
+        "sha256:e1f9ad9e7afa78e7c1745bf49859b933a401ff4c0126ae28bc0913effe48516d",
+        "sha256:157578c4bba54ca01fd6c1026329aaf2416628d2574103f5d40272c5b7f3877c",
+        "sha256:005a14f6ffce18f554677e9b20590a4c89fa52dd8eb4c8e13860b3d39346b51d",
+        "sha256:0eee092d82a73f8c5f23a592b6fa0b70d0c1828223c0da1c1178477256278c5b",
+        "sha256:56471835a2322c10db5f35df0ef4fbfc6216b3ce7ce86b398e47f50428226d52",
+        "sha256:bae4e2f751b5e8602c33ee81d170952f951ae6d24798f30057cf3dc541b7ecb6",
+        "sha256:cf2a546e8fdd7325ea1ea7f8cdccabed9ebe0334999f76e0ad460786a6322f19",
+        "sha256:f24992d484fb2f69cca431cbc00aab54fa826456ae4398a963e7ef744132e2c9",
+        "sha256:069260de4edf847ccb79e0804410a20c5572b5473aac008dfae18c4dd291a322",
+        "sha256:3c2b3ad7565088c88ee4acfb389255ea37dc2d4c87871d21694e23d78e5f1007",
+        "sha256:efab690f3f9604b1eac3bdcb17cec698eaab6bde40856412da25d91fa0d044a8",
+        "sha256:4831c4c74c89e694e498358ca0922e0c78d0f1d89a51215935d48b2d3c524083",
+        "sha256:3c23d30234a9f9913b1bd0177f30211da424fbdd7371b82891c49a9c35ec28c7",
+        "sha256:a0200c0bdd634ba465092a213414fa78ee0ac5a44224e851db4143a6c84937f2",
+        "sha256:47baa874941c62f5b57090d4d01995988b39c8205c759da8df56c213029e2fb6",
+        "sha256:94e665d3e3c4dc9b6f395026fb3c434fec7532c7623496ba3e5ae574eee182f6",
+        "sha256:84e848f8fcb4a77b5cb2acd79d57a91ec09b42308d37417829f3253254d35118",
+        "sha256:aca149b4e3bcd7b8f15e5a1a7a3345b39c988ceda3cf525cb40eb6ac4b6801e9",
+        "sha256:881436d436ec82ae618df9c7e0d5a405a22629344356fcaa9586be352b890b4a",
+        "sha256:fa219bafc25b321edc330fa5e5f7f3d85a8e67d930f7d046edf203a4f7a5675c",
+        "sha256:999ce42ca1bc0c5b0b2ce3d2ad6e35d3a28c1198ff68f4622da8fc0d9f5062d2",
+        "sha256:5227e43f9a13c78da146bba18f9b60f2a0e541de589f2d3551da6bd2d3d0dc97",
+        "sha256:985dacf691889865f433f93cde9b3571def9aa89046f81fa98f740a7ccd8c40a",
+        "sha256:b4921c6b4e3a5e9643bc4d68b382a98bcd27c9162c1d24b591cd2ccf038d8ae6",
+        "sha256:88749732e9be21d7b51d35a19c9c044b9deeb7ba9231a6ae394a16f2101d1f0d",
+        "sha256:211e207025f2bab8ded1a0d458d74e739c59211ca7331623388f82f8e6fbe73a",
+        "sha256:5db143bec16595dc1eff740b88204410f8ffb3ff2ca6b3fbecb1bf757da26d0d",
+        "sha256:88eb4ec7ad1d1f234eb4a090106a01b3838c625b6f22836757c6fe5a00289246",
+        "sha256:5bdef1364659fd1bf42b52578ad61858c1ccc0d449ff18781f194e1900324e7a",
+        "sha256:7b040e22529dcd83e8dda6eccdeb1873d62d202285f72ee8f8f353f07ffe6c6f",
+        "sha256:2dbd08a8f4fb14aa3093b0d16262c12a32b63050b5c399b3c02252456b408ac5",
+        "sha256:85089dbc666195b74293b823a8a3ea8974d37f50989065f3402a7c03bad03c0e",
+        "sha256:a81958a74a5138845a92814b87b722b514b220421f7968e11e734012ca0ff14b",
+        "sha256:d8bceb323179b9b4bbe4c37dde43f340bb328943bb1a5d428755ce9cebc8b1b9",
+        "sha256:e02c6a1aa65aa8b271aa037a32065ee232c741f953b7aa8f491499f3d45551a9",
+        "sha256:8878f97633ff69a215c7d0036cafd621c3a66ef463f19fca7a32a9b4e5dc663d",
+        "sha256:fc2078debf69b8c542745fd727cd8377f3938debaf9d5a7387e7b1a6b7cc13bf",
+        "sha256:3decad8c0f6f5fa2570b6f792705311cab8317022e7ca846c6dba4fac862f01f",
+        "sha256:7052447f2ef3bfb2b42891ebf174bd01d1d9cda2a1afff724de54c827e204709",
+        "sha256:9e4f9a1f9242fb51953cbe611dd1d4cee34cf7f1cb4ec930a00d21396a9960b3",
+        "sha256:0d13b14949f3087c9aacdb8bffcec6521a25c987e82a03fc94f92c616bc1dd3f",
+        "sha256:6772be565a690d82783c391e0478b2eb1f4fc874fd024f034f0755b3d70273ea",
+        "sha256:0e373dc6b815caa7f7fa0a342e9f6889c3fabdce6c9dda9b66883c78bc19a642",
+        "sha256:804dc84529e0bcee0bb517436c6327b2da67d86010d6a4740c38fdacb7a2ec41",
+        "sha256:08dc5e082f26957c139b7adbb5e7f24755aa5a59734253f42fa8c8bfdf469872",
+        "sha256:b5fb2d45639413b6ecbb82f034365828dcaccbd197b15edbdf34b1fb9673a365"
+      ],
+      "verified_project_build_base_ids": [
+        "sha256:57d4fc8c78c7d7ce284008b4d3547deee7b44d6247bd175105ca36503a763c56",
+        "sha256:a0e33a948c21421e37a3d817be7555a566361f32556e034ecd3fe37ae976d319",
+        "sha256:16c87fd6d06e8131a47fbf113f0bfac45e392f04115d414206e477ac122f9121"
+      ]
+    },
+    "containers": [
+      {
+        "id": "6bddf30e982151b997e3b1e0c4e34c5dfa22f9801e1139d89763778bc0d1a311",
+        "name": "ma-expansion-front7-20261207",
+        "state": "exited",
+        "image_id": "sha256:224778cf45443debd30773aad9c35dc2e19f7640b212f9b21dc632cf79bf6eb4",
+        "rw_bytes": 200704
+      },
+      {
+        "id": "27ebb3010a6d9006560ed65accc0624bfd8eeacf52cdcd9bdce35060aa97296e",
+        "name": "ma-expansion-front6-20261207",
+        "state": "exited",
+        "image_id": "sha256:bee472bd2d5faf21913481375b4803d271b60b1376ef020aa576995a6235f753",
+        "rw_bytes": 122880
+      },
+      {
+        "id": "f153afa51c63f54f4e97d4fd4b0068ff2b81d73d992d14da14d120ff404b82f4",
+        "name": "ma-expansion-back6-20261207",
+        "state": "exited",
+        "image_id": "sha256:16c87fd6d06e8131a47fbf113f0bfac45e392f04115d414206e477ac122f9121",
+        "rw_bytes": 9494528
+      },
+      {
+        "id": "2e637e3178f551920d4a19c03eaeb1945a880b48061cc84b181d2038d6eb33bd",
+        "name": "ma-expansion-front-20261207",
+        "state": "exited",
+        "image_id": "sha256:5a5514fee697b4cbadd6abd61a2b6b699cbb43cd712861e11a5413ddf38a8e5b",
+        "rw_bytes": 122880
+      },
+      {
+        "id": "6b838cd0c7c95f52a069e61dc090cf5b0596608a6b3995ddaa89f0d9da834e22",
+        "name": "ma-expansion-back5-20261207",
+        "state": "exited",
+        "image_id": "sha256:16c87fd6d06e8131a47fbf113f0bfac45e392f04115d414206e477ac122f9121",
+        "rw_bytes": 65536
+      },
+      {
+        "id": "c212beb8b0add20d3467ed79d8bd64a1e014047db58570b8b9602e80d055a299",
+        "name": "ma-expansion-back4-20261207",
+        "state": "exited",
+        "image_id": "sha256:16c87fd6d06e8131a47fbf113f0bfac45e392f04115d414206e477ac122f9121",
+        "rw_bytes": 315392
+      },
+      {
+        "id": "a89428585d87e201fe86303a76cf0c1f5f31c31c133f4bf4ffd14a8f6d184ee6",
+        "name": "ma-expansion-back3-20261207",
+        "state": "exited",
+        "image_id": "sha256:16c87fd6d06e8131a47fbf113f0bfac45e392f04115d414206e477ac122f9121",
+        "rw_bytes": 57344
+      },
+      {
+        "id": "e7b98a5329045ef036a4e10dd473830f8e2482676eef2f7ef7d6185c9f75dcd9",
+        "name": "ma-expansion-pg-20261207",
+        "state": "exited",
+        "image_id": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4",
+        "rw_bytes": 16384
+      }
+    ],
+    "container_checks": "All eight had exited on December 7 New York with restart policy no and no writable asset mounts. Frontend writable files were generated route caches. The PostgreSQL data path was tmpfs. Backend container diff and content checks found 23 public-source and test files staged in /tmp. All 23 had exact SHA-256 matches in the workspace or among retained public SEC files in /private/tmp/ma-sec-bally-evidence. Mount placeholders were read-only workspace references.",
+    "network": {
+      "id": "65f884269d3ce84d13bbd011d4479d806f341e932a4eb5f925b063ec4a0a59f8",
+      "name": "ma-expansion-20261207",
+      "endpoint_count": 0
+    },
+    "qualification_frontend_outputs": {
+      "criteria": "Nine December 7 QA image tags were absent from all containers, current build inputs and other named image ancestry. The installed release and its evidence remain available. Every removed intermediate belonged to these branches, had no tag or container and was a dangling leaf immediately before removal.",
+      "retained_shared_frontend_parent_id": "sha256:a0e33a948c21421e37a3d817be7555a566361f32556e034ecd3fe37ae976d319",
+      "outputs": [
+        {
+          "tag": "ma-expansion-filings-ui:links",
+          "image_id": "sha256:19c3916a3ef21762821a5a61e86773223ccf149828d2d7087e99c3f01eb10e20",
+          "removed_exclusive_intermediates": [
+            "sha256:11e88e17c77e2e519cd2523fc2a7a6e1aa4dfae0564c89848abba240c80dab40",
+            "sha256:e9782b0fb1ff3e6f2090474903d35815c9668d415908c0c879d183560170bbf1"
+          ]
+        },
+        {
+          "tag": "ma-expansion-market-ui:verified",
+          "image_id": "sha256:25ac4b6470e326dfe929006cd3f8d08eed8e68272706b1c529db7f04d21b7139",
+          "removed_exclusive_intermediates": [
+            "sha256:7d0748e9f9415f21025bd6b0975603a549976ee7fd2616f11f8126d672927e16",
+            "sha256:67630188b6b95ffcc4fbed676a3c102f9f33a075dfed3e6353004c8cba6a89cc"
+          ]
+        },
+        {
+          "tag": "ma-expansion-workspace-ui:verified",
+          "image_id": "sha256:4a025fcc0546d9d88517641ce3507139f9ef239c57664094c8e9ddafebd061b6",
+          "removed_exclusive_intermediates": [
+            "sha256:2363f13a8cc4ad5f5cbfcea24217891130bb919d98970eb65d43744720bd3d67",
+            "sha256:9a9957ac8f9c6aa30bbded401e84780578bdcf1d23ec2775ea99431a6de8114b"
+          ]
+        },
+        {
+          "tag": "ma-expansion-workspace-ui:integration",
+          "image_id": "sha256:5a5514fee697b4cbadd6abd61a2b6b699cbb43cd712861e11a5413ddf38a8e5b",
+          "removed_exclusive_intermediates": [
+            "sha256:530e884e2d267b606de2b6d83010632ef999e31924c37751c940824099ebd2b8",
+            "sha256:c5418e3edb49652f422965087b7f792ec59b30afc2552689defda581d741d5da"
+          ]
+        },
+        {
+          "tag": "ma-expansion-identity-ui:final",
+          "image_id": "sha256:5f1ac21b5fb493c9a3a90556e984957575c7ac426775989e1f58662fdd70c9dc",
+          "removed_exclusive_intermediates": [
+            "sha256:03e0b05aa8ea0e5760346f6f014e1c74acfc9c346a770a4626657311dabecef8",
+            "sha256:43695bd9fe712b90cbedb5bda2c574497c689c3a414e5005e4b6d4f14e819357"
+          ]
+        },
+        {
+          "tag": "ma-expansion-portfolio-ui:verified",
+          "image_id": "sha256:757164e7e21e8875614dc9482f8fb00af5b691c15f70144b41ff84c4768f5df0",
+          "removed_exclusive_intermediates": [
+            "sha256:21f5b09b05f7424ae78a444f5dfd02a3ca97e62b3152a30827c4ee17447338c2",
+            "sha256:e45ce65034ab12e27bb22cc202d70435b67d6847a21dcad92e4f83d8382b45d5"
+          ]
+        },
+        {
+          "tag": "ma-expansion-evaluation-ui:integration",
+          "image_id": "sha256:9981d2f27d1efcb0fccb2198137cc8c6dadcc5f2d7c91bfce68fdf783311c526",
+          "removed_exclusive_intermediates": [
+            "sha256:80f7578c41bb2f271563e41248f564e449f0c14e7ea67ac5d157335163d1e08c",
+            "sha256:68a7e1a9ed854432002f93367874528a6821c435f79e3fbf8b41fe9f46578916"
+          ]
+        },
+        {
+          "tag": "ma-expansion-workspace-ui:release",
+          "image_id": "sha256:bee472bd2d5faf21913481375b4803d271b60b1376ef020aa576995a6235f753",
+          "removed_exclusive_intermediates": [
+            "sha256:cc462c573afee663e400bf026b3a699ed5714f66d931ed1f21736689b626e55f",
+            "sha256:97019144e183bc9f99f97b2cbf148671f3b03f1ff419e636e5952a7cfd885bc3"
+          ]
+        },
+        {
+          "tag": "ma-expansion-jobs-ui:recovery",
+          "image_id": "sha256:d06cb84adde35e5e89039080234e130c0c300dc9518f74b9240e863ab535cc9e",
+          "removed_exclusive_intermediates": [
+            "sha256:56255c250f7a2c2763955644acc0db7a55de92134e5362ea49ddee5519a80fc7",
+            "sha256:edc19fdb3f98be57346511c8b21c5cdce73c640e515f8266100bdd7de50ae410"
+          ]
+        }
+      ]
+    }
+  },
+  "retained": {
+    "services": [
+      {
+        "role": "market_intel_backend",
+        "id": "5bc6f6272378fbffe25d5a04428cd86cb7f658786d03db67ebfa08a015347f5a",
+        "image": "sha256:5106e2813a7905e7949148627df7a3d16b50a23ed21a42e8b119b688312632ab",
+        "state": "running",
+        "status": "running (healthy)",
+        "volumes": []
+      },
+      {
+        "role": "market_intel_frontend",
+        "id": "efa6baf5a21dfc475c9d322cd187db7d52e7ac2ce95a8393ebaa35c967e8fc61",
+        "image": "sha256:8f13f97d7372d1fc2e532bc643319447ecea4bd2afaa6716e9a5e5fd204c9009",
+        "state": "running",
+        "status": "running (healthy)",
+        "volumes": []
+      },
+      {
+        "role": "market_intel_postgres",
+        "id": "d579812d2d7409632d8b271663f6dbe1c452778914b3700b2e83159369e122ae",
+        "image": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4",
+        "state": "running",
+        "status": "running (healthy)",
+        "volumes": [
+          "market-intelligence-md-filescopy_marketintel_postgres_data"
+        ]
+      },
+      {
+        "role": "market_intel_scheduler",
+        "id": "301fc92052c7db3997dc20d414515d7d5b4fbf7c06def4a5dca9473ddda038bd",
+        "image": "sha256:72ff34056b75647a284a60036188605ef5e0716644636f3d67b618b1d2d9001a",
+        "state": "running",
+        "status": "running ",
+        "volumes": []
+      },
+      {
+        "role": "market_intel_source_scheduler",
+        "id": "8ea63e7e3c697da0ab229edc35bc637b0233dac7ebce07facf4dc38e6d3359d9",
+        "image": "sha256:72ff34056b75647a284a60036188605ef5e0716644636f3d67b618b1d2d9001a",
+        "state": "running",
+        "status": "running ",
+        "volumes": []
+      }
+    ],
+    "volumes": [
+      {
+        "name": "bb0769eb2d4134fd84a56d8b844c24999afcd8abe0133a329c2ad674d42a0882",
+        "bytes": 167936
+      },
+      {
+        "name": "ma-m09-preserved-fixture-iz4pwi",
+        "bytes": 76285190
+      },
+      {
+        "name": "market-intelligence-md-filescopy_marketintel_postgres_data",
+        "bytes": 200477430
+      }
+    ],
+    "volume_roles": "Live cluster, previously preserved M09 fixture and historical administration volume. All volumes retained the same size and name across both snapshots.",
+    "tools_and_release_roles": "The active and rollback images, all supported release build parents, the frontend dependency image, Firefox and repository tools were preserved. The nine retired frontend images were qualification outputs."
+  },
+  "postcheck": {
+    "original_five_services_same_ids_and_images": true,
+    "all_volume_names_and_bytes_matched": true,
+    "frontend_auth_readiness_http": 200,
+    "backend_readiness_http": 200,
+    "checksums_before_and_after_match": {
+      "portfolio_2_snapshot_sha256": {
+        "23": "65586f425f55c08e1bbce151cd012a1d8ff0072c1339c6cee8bc8696ff78459f",
+        "24": "5d06fe317c9712aeaf9091ab1d268b1251b2e0267f40a3c5f1cfd9e80387d30c",
+        "25": "26e014f7a6e3537cec7d5fba59cc2ad0e604d9af3e7f7944ef2396be09bbd0c7",
+        "26": "58b4fd93648e4c1bba4f0e0fa033f778953c7058c91c59103fa94c8a1d623a2a",
+        "27": "4fb8a8bf611df2d0c8dacba8f31f9ccc8cbacd24a02e5f8992d3d7605ce22d69"
+      },
+      "nfci_document_65_payload_sha256": "52e317f808039fdf02613cb1d4bdb68d661458f9b690e9d40b1972e4f9a0e146"
+    }
+  },
+  "prior_release_evidence": [
+    "data/reviews/research-expansion-installed-20261207.json",
+    "data/reviews/passage-search-installed-20261210.json",
+    "data/reviews/nfci-observation-review-20261210.json",
+    "data/reviews/docker-storage-cleanup-20261206.json"
+  ]
+}

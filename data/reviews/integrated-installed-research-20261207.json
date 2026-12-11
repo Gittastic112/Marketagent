@@ -1,0 +1,205 @@
+{
+  "verified_at_utc": "2026-12-07T20:31:19.544Z",
+  "release_record": "data/reviews/integrated-contrast-release-20261207.json",
+  "role_image_ids": {
+    "backend": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee",
+    "frontend": "sha256:a0e33a948c21421e37a3d817be7555a566361f32556e034ecd3fe37ae976d319",
+    "postgres": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4",
+    "scheduler": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee",
+    "source_scheduler": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee"
+  },
+  "all_five_service_ids_stable": true,
+  "source_sha256": {
+    "example-portfolio-reconciliation-20261206.json": "694cbcb0d66c01e89b4a02fda8aba98ba2591fba485954b05226be3df83e2396",
+    "issuer-valuation-scenarios-20261206.json": "4c836f66eb17c4ba0d6a6d7588aa72af8002fe8a27df274463899fcee671cfa6",
+    "example-portfolio-closes-20261204.csv": "282c353d45b03877bab64edb3ad7a9c62e5626cbe90fd13a94f1094c2b30f798"
+  },
+  "portfolio": {
+    "basis": "Installed PostgreSQL, owned hypothetical USD example, repeatable-read read-only transaction. Processing run and issuer links checked with read-only SQL. No provider refresh was requested.",
+    "id": 2,
+    "checks_passed": 731,
+    "failures": [],
+    "prior_review_date_check_count": 787,
+    "count_basis": "The December 6 run also checked its current-day view. The later replay checks valuations dated through December 6. The verifier omits the current-day branch when that date has passed.",
+    "unchanged": [
+      "All reconciled snapshot fields, including capture IDs and timestamps, cash, cost basis, per-holding values, NAV and original market-price references",
+      "Five ledger entries and all period, attribution and eligible saved Base model results",
+      "All 13 previously used price rows and both November effective-date calculations"
+    ],
+    "saved_snapshots": [
+      {
+        "date": "2026-11-06",
+        "id": 23,
+        "nav_usd": "45800.000183",
+        "price_ids": {
+          "AAPL": 3063,
+          "GOOGL": 3816,
+          "META": 3565,
+          "NVDA": 3314
+        }
+      },
+      {
+        "date": "2026-11-09",
+        "id": 24,
+        "nav_usd": "46531.966088",
+        "price_ids": {
+          "AAPL": 2813,
+          "GOOGL": 3566,
+          "META": 3315,
+          "NVDA": 3064
+        }
+      },
+      {
+        "date": "2026-12-04",
+        "id": 25,
+        "nav_usd": "43299.109879",
+        "price_ids": {
+          "AAPL": 3823,
+          "GOOGL": 3826,
+          "META": 3825,
+          "NVDA": 3824
+        }
+      }
+    ],
+    "original_import_run": {
+      "id": 297,
+      "type": "portfolio_evidence_import",
+      "status": "completed",
+      "created": 4,
+      "errors": 0
+    },
+    "source_price_to_original_import": {
+      "3823": 297,
+      "3824": 297,
+      "3825": 297,
+      "3826": 297
+    },
+    "retrospective_recalculation": {
+      "market_date": "2026-12-04",
+      "basis": "Latest eligible stored closes for December 4 when replayed on December 7. Four unadjusted end-of-day observations were first retrieved after the original capture. The provider supplies no intraday source timestamp for these observations.",
+      "old_price_ids": {
+        "AAPL": 3823,
+        "GOOGL": 3826,
+        "META": 3825,
+        "NVDA": 3824
+      },
+      "reselected_prices": [
+        {
+          "adjustment": "unadjusted",
+          "amount": "345.869995",
+          "claim_type": "Fact",
+          "currency": "USD",
+          "effective_date": "2026-12-04",
+          "id": 3832,
+          "observed_at": "2026-12-07 18:42:37.855461+00:00",
+          "price_type": "end_of_day",
+          "provider": "yfinance_personal",
+          "source_timestamp": null,
+          "symbol": "AAPL"
+        },
+        {
+          "adjustment": "unadjusted",
+          "amount": "138.809998",
+          "claim_type": "Fact",
+          "currency": "USD",
+          "effective_date": "2026-12-04",
+          "id": 3838,
+          "observed_at": "2026-12-07 18:42:49.301177+00:00",
+          "price_type": "end_of_day",
+          "provider": "yfinance_personal",
+          "source_timestamp": null,
+          "symbol": "NVDA"
+        },
+        {
+          "adjustment": "unadjusted",
+          "amount": "625.700012",
+          "claim_type": "Fact",
+          "currency": "USD",
+          "effective_date": "2026-12-04",
+          "id": 3844,
+          "observed_at": "2026-12-07 18:42:55.751239+00:00",
+          "price_type": "end_of_day",
+          "provider": "yfinance_personal",
+          "source_timestamp": null,
+          "symbol": "META"
+        },
+        {
+          "adjustment": "unadjusted",
+          "amount": "285.390015",
+          "claim_type": "Fact",
+          "currency": "USD",
+          "effective_date": "2026-12-04",
+          "id": 3850,
+          "observed_at": "2026-12-07 18:43:05.254038+00:00",
+          "price_type": "end_of_day",
+          "provider": "yfinance_personal",
+          "source_timestamp": null,
+          "symbol": "GOOGL"
+        }
+      ],
+      "original_unrounded_nav_usd": "43299.109879340000",
+      "recomputed_nav_usd": "43299.110417714801",
+      "delta_against_original_unrounded_nav_usd": "0.000538374801",
+      "arithmetic": "Independently summed the four ledger quantities times the stored six-decimal prices and the unchanged cash balance using integer fixed-point arithmetic. The December 6 effective-date replay selected the same four replacement rows."
+    }
+  },
+  "installed_valuation_inventory": {
+    "basis": "Counted distinct models, Base assumption versions and Base outputs for the local owner directly in read-only PostgreSQL. These counts refer to records actually stored for this owner.",
+    "issuers": {
+      "AAPL": {
+        "models": 1,
+        "base_assumption_versions": 1,
+        "base_outputs": 1
+      },
+      "GOOGL": {
+        "models": 0,
+        "base_assumption_versions": 0,
+        "base_outputs": 0
+      },
+      "META": {
+        "models": 0,
+        "base_assumption_versions": 0,
+        "base_outputs": 0
+      },
+      "NVDA": {
+        "models": 0,
+        "base_assumption_versions": 0,
+        "base_outputs": 0
+      }
+    }
+  },
+  "conditional_scenario_replay": {
+    "basis": "The installed backend replayed the frozen public sources and explicit historical-cutoff assumptions through its in-process API using an isolated in-memory SQLite database. Each issuer's complete returned result matched the frozen December 6 result. These test saves did not create models for the installed owner.",
+    "historical_cutoff": "2026-11-12",
+    "issuers": {
+      "AAPL": {
+        "strict_status": "withheld",
+        "conditional_per_share_usd": 115.88665172198624,
+        "saved_reopened_exported": true,
+        "projection_years_checked": 10,
+        "sensitivity_cells_checked": 25
+      },
+      "NVDA": {
+        "strict_status": "withheld",
+        "conditional_per_share_usd": 60.32555610047122,
+        "saved_reopened_exported": true,
+        "projection_years_checked": 10,
+        "sensitivity_cells_checked": 25
+      },
+      "META": {
+        "strict_status": "withheld",
+        "conditional_per_share_usd": 329.8425422194056,
+        "saved_reopened_exported": true,
+        "projection_years_checked": 10,
+        "sensitivity_cells_checked": 25
+      },
+      "GOOGL": {
+        "strict_status": "withheld",
+        "conditional_per_share_usd": 108.49399173363375,
+        "saved_reopened_exported": true,
+        "projection_years_checked": 10,
+        "sensitivity_cells_checked": 25
+      }
+    }
+  }
+}

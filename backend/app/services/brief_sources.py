@@ -18,6 +18,7 @@ from app.schemas.brief_sources import (
 from app.services.ai_citations import validate_ai_citations
 from app.services.ai_contract import AIExecutionError, AIProvenance, execute_ai_generation, require_privacy_disclosure
 from app.services.brief_source_extraction import extract_brief_pdf
+from app.services.brief_interpretation_review import review_brief_interpretation
 from app.services.pdf_financial_extraction import validate_pdf_source_url
 from app.services.processing_runs import complete_processing_run, fail_processing_run, start_processing_run
 
@@ -49,7 +50,9 @@ def source_read(db: Session, source: BriefSource) -> BriefSourceRead:
         warnings.append(REVIEW_WARNING)
     if source.analysis_status == "scanning":
         warnings.append("Scan in progress. If interrupted, retry is available after two minutes.")
-    if source.analysis_status == "failed":
+    if source.analysis_status == "failed" and output and output.failure_code == "BRIEF_INTERPRETATION_REVIEW":
+        warnings.append("An affirmative causal or durability claim extends beyond its quoted evidence. The interpretation is withheld for source review.")
+    elif source.analysis_status == "failed":
         warnings.append("Scan failed or could not be verified. No usable analysis was published. Retry explicitly.")
     return BriefSourceRead(
         id=source.id, company_id=source.company_id, company_name=company.name, ticker=company.ticker,
@@ -158,7 +161,7 @@ def _response_schema() -> dict:
     return expand(BriefAnalysis.model_json_schema())
 
 
-def analyze_source(db: Session, user_id: str, source_id: int, disclosure_version: str) -> BriefSource:
+def analyze_source(db: Session, user_id: str, source_id: int, disclosure_version: str, *, provider_factory=None) -> BriefSource:
     source = owned_source(db, source_id, user_id)
     require_privacy_disclosure(disclosure_version)
     if source.archived_at:
@@ -205,6 +208,7 @@ def analyze_source(db: Session, user_id: str, source_id: int, disclosure_version
     run = start_processing_run(db, run_type="brief_source_ai_scan", source_type="private_upload",
         fetched_count=1, metadata={"user_id": user_id, "brief_source_id": source.id, "prompt_version": PROMPT_VERSION})
     output = None
+    scope_review = None
     # The timestamp is the attempt token; lifecycle version also prevents an
     # archive/restore cycle from reviving the original request's authority.
     attempt = (BriefSource.id == source_id, BriefSource.user_id == user_id,
@@ -216,7 +220,8 @@ def analyze_source(db: Session, user_id: str, source_id: int, disclosure_version
             source_ids=(source_id_marker,), source_scope="owned_brief_source",
             external_data_classes=("selected_source_text", "source_date", "public_company_identity", "valuation_field_names"),
             action_key="private_source_scan", privacy_disclosure_version=disclosure_version),
-            generate=lambda provider: provider.generate_structured_response(prompt, _response_schema()))
+            generate=lambda provider: provider.generate_structured_response(prompt, _response_schema()),
+            **({"provider_factory": provider_factory} if provider_factory is not None else {}))
         if len(output.output_text) > 30_000:
             raise ValueError("Oversized response")
         analysis = BriefAnalysis.model_validate_json(output.output_text)
@@ -226,6 +231,10 @@ def analyze_source(db: Session, user_id: str, source_id: int, disclosure_version
             {"source_id": source_id_marker, "quote": finding.quote} for finding in analysis.findings])
         if status != "valid" or output.is_blocked:
             raise ValueError("Unverified analysis")
+        analysis, scope_review = review_brief_interpretation(analysis)
+        if scope_review["withheld"]:
+            raise ValueError("Source interpretation requires review.")
+        output.evaluation_json = {**(output.evaluation_json or {}), "brief_scope_review":scope_review}
         result = analysis.model_dump()
         for finding, citation in zip(result["findings"], citations):
             finding["start_char"], finding["end_char"] = citation["start_char"], citation["end_char"]
@@ -254,12 +263,17 @@ def analyze_source(db: Session, user_id: str, source_id: int, disclosure_version
             output.is_blocked = True
             if output.execution_status == "success":
                 output.failure_code = "BRIEF_ANALYSIS_SUPERSEDED" if finished.rowcount != 1 else "BRIEF_ANALYSIS_UNVERIFIED"
+                if finished.rowcount == 1 and scope_review and scope_review["withheld"]:
+                    output.failure_code = "BRIEF_INTERPRETATION_REVIEW"
+                    output.evaluation_json = {**(output.evaluation_json or {}), "brief_scope_review":scope_review}
         db.commit()
         fail_processing_run(db, run, error_type="BRIEF_SOURCE_SCAN_FAILED", message="No verified analysis was published.")
         if finished.rowcount != 1:
             raise HTTPException(409, "This scan was superseded. Reload to see the current source state.") from None
         if isinstance(exc, AIExecutionError):
             raise
+        if scope_review and scope_review["withheld"]:
+            raise HTTPException(422, "The interpretation extends beyond its quoted evidence. Review the source before using this analysis.") from None
         if isinstance(exc, (ValueError, ValidationError)):
             raise HTTPException(422, "AI output did not pass source and format checks. Nothing was applied. You may retry.") from None
         raise

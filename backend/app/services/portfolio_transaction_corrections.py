@@ -1,4 +1,5 @@
 """Atomic corrections from a reconciled recorded ledger, never inferred openings."""
+from datetime import UTC, datetime
 from decimal import ROUND_HALF_UP
 from types import SimpleNamespace
 
@@ -22,7 +23,8 @@ def correct_transaction(db, transaction, changes: dict | None, *, inserting: boo
             setattr(transaction, key, value)
         return
     portfolio_ids = sorted({transaction.portfolio_id, (changes or {}).get("portfolio_id") or transaction.portfolio_id})
-    db.execute(select(Portfolio.id).where(Portfolio.id.in_(portfolio_ids)).order_by(Portfolio.id).with_for_update()).all()
+    portfolios = list(db.scalars(select(Portfolio).where(Portfolio.id.in_(portfolio_ids))
+                                 .order_by(Portfolio.id).with_for_update()))
     db.refresh(transaction)
     replacement = transaction if inserting else None
     if changes is not None:
@@ -69,6 +71,10 @@ def correct_transaction(db, transaction, changes: dict | None, *, inserting: boo
             _conflict("the correction leaves an unfunded trade, unsupported action or sale without a position")
         plans.append((portfolio_id, by_key, by_currency, proposed, positions, cash))
     # No mutation occurs until both source and destination plans are verified.
+    if not inserting:
+        # Moving, editing or deleting a posted transaction destroys its earlier financial version.
+        for portfolio in portfolios:
+            portfolio.updated_at = datetime.now(UTC)
     for portfolio_id, holdings, balances, records, positions, cash in plans:
         final_date = max((row.transaction_date for row in records), default=transaction.transaction_date)
         for key in set(holdings) | set(positions):

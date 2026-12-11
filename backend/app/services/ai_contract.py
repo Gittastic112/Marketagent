@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.core.hashing import sha256_text
 from app.models.ai import AiOutput
-from app.providers.ai_provider import DEFAULT_GEMINI_MODEL, GeminiAIProvider
+from app.providers.ai_provider import DEFAULT_GEMINI_MODEL, GeminiAIProvider, GeminiRefusal
 from app.providers.base import AIProviderResult, BaseAIProvider
 from app.providers.mock_provider import MockAIProvider
 from app.services.ai_consent import ConsentPolicyError, authorize_external_call, disclosure_version
@@ -176,9 +176,10 @@ def execute_ai_generation(
     provenance: AIProvenance,
     generate: Callable[[BaseAIProvider], AIProviderResult],
     provider: BaseAIProvider | None = None,
+    provider_factory: Callable[[], BaseAIProvider] | None = None,
 ) -> AiOutput:
     try:
-        selected_provider = provider or select_ai_provider()
+        selected_provider = provider or (provider_factory or select_ai_provider)()
     except AIProviderNotConfigured as exc:
         persist_ai_output(
             db,
@@ -246,11 +247,13 @@ def execute_ai_generation(
         attempt = db.get(AiOutput, attempt_id)
         logger.error("AI provider execution failed", extra={
             "provider": selected_provider.provider_name, "exception_type": type(exc).__name__})
-        error = AIProviderFailed(selected_provider.provider_name)
+        refused = isinstance(exc, GeminiRefusal)
+        error = AIExecutionError(code="AI_PROVIDER_REFUSED", message="The AI provider declined to generate this output.",
+            status_code=422, retryable=False, provider_name=selected_provider.provider_name) if refused else AIProviderFailed(selected_provider.provider_name)
         attempt.execution_status = "failed"
         attempt.failure_code = error.code
-        attempt.limitations = error.message + " Remote delivery may have occurred; no automatic retry was made."
-        attempt.transmission_scope = "none" if is_mock else "unknown"
+        attempt.limitations = error.message if refused else error.message + " Remote delivery may have occurred; no automatic retry was made."
+        attempt.transmission_scope = "none" if is_mock else ("external_provider" if refused else "unknown")
         attempt.evaluation_json = {**(attempt.evaluation_json or {}), "execution": {
             **(attempt.evaluation_json or {}).get("execution", {}), "finished_at": datetime.now(UTC).isoformat()}}
         db.commit()
@@ -263,7 +266,8 @@ def execute_ai_generation(
     attempt.execution_status = "success"
     attempt.transmission_scope = "none" if is_mock else "external_provider"
     attempt.evaluation_json = {**(attempt.evaluation_json or {}), "execution": {
-        **(attempt.evaluation_json or {}).get("execution", {}), "finished_at": datetime.now(UTC).isoformat()}}
+        **(attempt.evaluation_json or {}).get("execution", {}), "finished_at": datetime.now(UTC).isoformat(),
+        **({"memo_text_sha256": sha256_text(result.output_text)} if provenance.action_key == "valuation_memo" else {})}}
     db.commit()
     db.refresh(attempt)
     return attempt

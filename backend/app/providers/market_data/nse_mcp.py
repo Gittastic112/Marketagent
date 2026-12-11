@@ -175,7 +175,7 @@ class NSEMarketProvider(MarketDataProvider):
                           "Public availability time is unknown; action evidence is not applied to holdings."]))
         partial = bool(data.get("warning"))
         return AdapterActionsResult(actions=actions, coverage="partial" if partial else "complete" if actions else "empty",
-            gaps=[AdapterCoverageGap(code="PROVIDER_ACTION_WARNING")] if partial else [],
+            gaps=[AdapterCoverageGap(code="PROVIDER_ACTION_WARNING", scope="actions")] if partial else [],
             warnings=["Provider reported incomplete corporate-action coverage."] if partial else [])
 
     async def get_history(self, request: AdapterHistoryRequest) -> AdapterHistoryResult:
@@ -192,9 +192,12 @@ class NSEMarketProvider(MarketDataProvider):
             action_result = await self.get_actions(AdapterActionRequest(**request.model_dump(exclude={"adjustment"})))
             if action_result.coverage == "partial":
                 warnings.append("Corporate-action coverage is incomplete.")
+                gaps.extend(action_result.gaps)
             if action_result.actions:
                 warnings.append(f"The requested range has {len(action_result.actions)} corporate-action records; raw prices remain unadjusted.")
-        except MarketDataProviderError:
+        except MarketDataProviderError as exc:
+            gaps.append(AdapterCoverageGap(start_date=request.start_date, end_date=request.end_date,
+                                           code=exc.code, retryable=exc.retryable, scope="actions"))
             warnings.append("Corporate-action lookup was unavailable; discontinuities remain unverified.")
         end = request.end_date
         for _ in range(22):
@@ -207,14 +210,22 @@ class NSEMarketProvider(MarketDataProvider):
                 window_end = iso_date(data.get("to_date"), self.provider_name)
                 if window_start > window_end or window_end > end:
                     fail(self.provider_name, "PROVIDER_DATE_MISMATCH")
+                if window_end < end:
+                    gaps.append(AdapterCoverageGap(start_date=max(request.start_date, window_end + timedelta(days=1)),
+                                                   end_date=end, code="PROVIDER_TRUNCATED_WINDOW"))
                 for row in data["data"]:
                     if not isinstance(row, dict) or row.get("symbol") != request.ticker:
                         fail(self.provider_name, "PROVIDER_IDENTITY_MISMATCH")
                     day = iso_date(row.get("date"), self.provider_name)
+                    if not window_start <= day <= window_end:
+                        fail(self.provider_name, "PROVIDER_DATE_MISMATCH")
                     if not request.start_date <= day <= request.end_date:
                         continue
                     if row.get("series") != "EQ":
-                        gaps.append(AdapterCoverageGap(start_date=day, end_date=day, code="PROVIDER_UNSUPPORTED_SERIES"))
+                        reported = row.get("series")
+                        series = reported if isinstance(reported, str) and re.fullmatch(r"[A-Z0-9]{1,4}", reported) else None
+                        gaps.append(AdapterCoverageGap(start_date=day, end_date=day, code="PROVIDER_UNSUPPORTED_SERIES",
+                                                       reported_series=series))
                         continue
                     points.append(MarketHistoryResult(provider_name=self.provider_name, provider_symbol=request.ticker,
                         market="IN", exchange=exchange, ticker=request.ticker, currency=currency, date=day,
@@ -249,7 +260,9 @@ class NSEMarketProvider(MarketDataProvider):
         point = result.points[-1]
         # A skipped newer series or failed newest chunk would make the selected
         # previous session unknowable. Do not silently choose an older close.
-        if any(g.end_date is None or g.end_date >= point.date for g in result.gaps):
+        if any(g.scope == "prices" and (g.end_date is None or g.end_date >= point.date)
+               and not (g.code == "PROVIDER_UNSUPPORTED_SERIES" and g.end_date == point.date and g.reported_series)
+               for g in result.gaps):
             fail(self.provider_name, "PROVIDER_DATE_UNRESOLVED")
         return AdapterDatedQuoteResult(requested_date=request.requested_date, actual_date=point.date,
             point=point, previous_session_substitution=point.date != request.requested_date)

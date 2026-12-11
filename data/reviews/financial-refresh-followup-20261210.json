@@ -1,0 +1,347 @@
+{
+  "checked_at_utc": "2026-12-10T21:57:48.163385+00:00",
+  "scope": "Original installed weekday financial refresh receipts and any subsequent valuation_source_refresh parents for the same configured owner, December 8 through the December 10 check, America/New_York.",
+  "verification": "Installed check_financial_refresh_acceptance.py with all four expected tickers, followed by PostgreSQL read-only queries for times, revision pairs and the recorded SEC error type. Each checker exited 1.",
+  "prior_observations": [
+    "data/reviews/fred-child-comparison-20261208.json",
+    "data/reviews/example-portfolio-refresh-20261208.json"
+  ],
+  "parent_ids_in_scope": [
+    314,
+    329
+  ],
+  "application_writes": 0,
+  "provider_calls": 0,
+  "dated_results": [
+    {
+      "date": "2026-12-08",
+      "due_at": "2026-12-08T07:00:00-05:00",
+      "status": "missing",
+      "parent_id": null,
+      "assessment": "No scheduled parent for the configured owner and date. No child or issuer outcome can be verified. The earlier December 8 observation records the engine being unavailable at the time of that check."
+    },
+    {
+      "date": "2026-12-09",
+      "due_at": "2026-12-09T07:00:00-05:00",
+      "status": "review_required",
+      "parent_id": 314,
+      "parent_status": "partial_success",
+      "started_at": "2026-12-09T16:51:11.312652-05:00",
+      "finished_at": "2026-12-09T16:51:50.489779-05:00",
+      "minutes_after_due_at_start": 591.2,
+      "duration_seconds": 39.2,
+      "financial_evidence": "verified",
+      "verified_issuers": 4,
+      "annual_filing_duplicates": 17,
+      "annual_fact_duplicates": 528,
+      "macro": [
+        {
+          "series": "DGS10",
+          "child_id": 315,
+          "status": "verified",
+          "fetched": 100,
+          "created": 3,
+          "duplicates": 93,
+          "missing": 4
+        },
+        {
+          "series": "NFCI",
+          "child_id": 316,
+          "status": "review_required",
+          "fetched": 100,
+          "created": 1,
+          "duplicates": 7,
+          "missing": 0,
+          "reason": "historical_values_differ",
+          "held_changes": {
+            "count": 92,
+            "first_observation": "2025-01-10",
+            "last_observation": "2026-11-27",
+            "pairs_sha256": "b515567c7fd0be12946ccea83858c28cb7cb4394fae8561c0430f81637c43161"
+          }
+        }
+      ],
+      "issuers": [
+        {
+          "ticker": "AAPL",
+          "sec_filings": {
+            "child_id": 317,
+            "status": "verified",
+            "verified_originals": 6
+          },
+          "sec_annual_facts": {
+            "child_id": 318,
+            "status": "verified",
+            "observations_fetched": 145,
+            "duplicates": 145,
+            "snapshot_id": 21,
+            "payload_sha256": "318ec41504bbfc17c05a974991cb9c56e3f5958c11b8ad083a2f6085d324f45f"
+          },
+          "prices": {
+            "child_id": 319,
+            "status": "verified",
+            "provider": "yfinance_personal",
+            "quote_record_id": 3855,
+            "quote_source_date": null,
+            "latest_daily_bar": "2026-12-08",
+            "daily_bar_age_days_at_run": 1
+          },
+          "owned_draft": {
+            "id": 14,
+            "status": "verified"
+          }
+        },
+        {
+          "ticker": "NVDA",
+          "sec_filings": {
+            "child_id": 320,
+            "status": "verified",
+            "verified_originals": 6
+          },
+          "sec_annual_facts": {
+            "child_id": 321,
+            "status": "verified",
+            "observations_fetched": 142,
+            "duplicates": 142,
+            "snapshot_id": 64,
+            "payload_sha256": "b93da2633157d5cde587f4a26052e017fbdd6779643533231d3a77fc0453294c"
+          },
+          "prices": {
+            "child_id": 322,
+            "status": "verified",
+            "provider": "yfinance_personal",
+            "quote_record_id": 3858,
+            "quote_source_date": null,
+            "latest_daily_bar": "2026-12-08",
+            "daily_bar_age_days_at_run": 1
+          },
+          "owned_draft": {
+            "id": 15,
+            "status": "verified"
+          }
+        },
+        {
+          "ticker": "META",
+          "sec_filings": {
+            "child_id": 323,
+            "status": "verified",
+            "verified_originals": 2
+          },
+          "sec_annual_facts": {
+            "child_id": 324,
+            "status": "verified",
+            "observations_fetched": 121,
+            "duplicates": 121,
+            "snapshot_id": 29,
+            "payload_sha256": "bf3e14729040f61769bf8bd0961e990ee916030b8bae23265d5df37c2d87d808"
+          },
+          "prices": {
+            "child_id": 325,
+            "status": "verified",
+            "provider": "yfinance_personal",
+            "quote_record_id": 3861,
+            "quote_source_date": null,
+            "latest_daily_bar": "2026-12-08",
+            "daily_bar_age_days_at_run": 1
+          },
+          "owned_draft": {
+            "id": 16,
+            "status": "verified"
+          }
+        },
+        {
+          "ticker": "GOOGL",
+          "sec_filings": {
+            "child_id": 326,
+            "status": "verified",
+            "verified_originals": 3
+          },
+          "sec_annual_facts": {
+            "child_id": 327,
+            "status": "verified",
+            "observations_fetched": 120,
+            "duplicates": 120,
+            "snapshot_id": 63,
+            "payload_sha256": "208020a8b9f4e36d2193b73fd8a908e5f8f5a49b1d140b65fa9092dc5bff7c8d"
+          },
+          "prices": {
+            "child_id": 328,
+            "status": "verified",
+            "provider": "yfinance_personal",
+            "quote_record_id": 3864,
+            "quote_source_date": null,
+            "latest_daily_bar": "2026-12-08",
+            "daily_bar_age_days_at_run": 1
+          },
+          "owned_draft": {
+            "id": 17,
+            "status": "verified"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "due_at": "2026-12-10T07:00:00-05:00",
+      "status": "provider_error",
+      "parent_id": 329,
+      "parent_status": "partial_success",
+      "started_at": "2026-12-10T07:08:29.509337-05:00",
+      "finished_at": "2026-12-10T07:59:17.066538-05:00",
+      "minutes_after_due_at_start": 8.5,
+      "duration_seconds": 3047.6,
+      "financial_evidence": "incomplete",
+      "verified_issuers": 3,
+      "annual_filing_duplicates": 17,
+      "annual_fact_duplicates": 408,
+      "macro": [
+        {
+          "series": "DGS10",
+          "child_id": 330,
+          "status": "verified",
+          "fetched": 100,
+          "created": 0,
+          "duplicates": 96,
+          "missing": 4
+        },
+        {
+          "series": "NFCI",
+          "child_id": 331,
+          "status": "review_required",
+          "fetched": 100,
+          "created": 0,
+          "duplicates": 8,
+          "missing": 0,
+          "reason": "historical_values_differ",
+          "held_changes": {
+            "count": 92,
+            "first_observation": "2025-01-10",
+            "last_observation": "2026-11-27",
+            "pairs_sha256": "b515567c7fd0be12946ccea83858c28cb7cb4394fae8561c0430f81637c43161"
+          }
+        }
+      ],
+      "issuers": [
+        {
+          "ticker": "AAPL",
+          "sec_filings": {
+            "child_id": 332,
+            "status": "verified",
+            "verified_originals": 6
+          },
+          "sec_annual_facts": {
+            "child_id": 333,
+            "status": "verified",
+            "observations_fetched": 145,
+            "duplicates": 145,
+            "snapshot_id": 21,
+            "payload_sha256": "318ec41504bbfc17c05a974991cb9c56e3f5958c11b8ad083a2f6085d324f45f"
+          },
+          "prices": {
+            "child_id": 334,
+            "status": "verified",
+            "provider": "yfinance_personal",
+            "quote_record_id": 3867,
+            "quote_source_date": null,
+            "latest_daily_bar": "2026-12-09",
+            "daily_bar_age_days_at_run": 1
+          },
+          "owned_draft": {
+            "id": 14,
+            "status": "verified"
+          }
+        },
+        {
+          "ticker": "NVDA",
+          "sec_filings": {
+            "child_id": 335,
+            "status": "verified",
+            "verified_originals": 6
+          },
+          "sec_annual_facts": {
+            "child_id": 336,
+            "status": "verified",
+            "observations_fetched": 142,
+            "duplicates": 142,
+            "snapshot_id": 64,
+            "payload_sha256": "b93da2633157d5cde587f4a26052e017fbdd6779643533231d3a77fc0453294c"
+          },
+          "prices": {
+            "child_id": 337,
+            "status": "verified",
+            "provider": "yfinance_personal",
+            "quote_record_id": 3869,
+            "quote_source_date": null,
+            "latest_daily_bar": "2026-12-09",
+            "daily_bar_age_days_at_run": 1
+          },
+          "owned_draft": {
+            "id": 15,
+            "status": "verified"
+          }
+        },
+        {
+          "ticker": "META",
+          "sec_filings": {
+            "child_id": 338,
+            "status": "verified",
+            "verified_originals": 2
+          },
+          "sec_annual_facts": {
+            "child_id": 339,
+            "status": "verified",
+            "observations_fetched": 121,
+            "duplicates": 121,
+            "snapshot_id": 29,
+            "payload_sha256": "bf3e14729040f61769bf8bd0961e990ee916030b8bae23265d5df37c2d87d808"
+          },
+          "prices": {
+            "child_id": 340,
+            "status": "verified",
+            "provider": "yfinance_personal",
+            "quote_record_id": 3871,
+            "quote_source_date": null,
+            "latest_daily_bar": "2026-12-09",
+            "daily_bar_age_days_at_run": 1
+          },
+          "owned_draft": {
+            "id": 16,
+            "status": "verified"
+          }
+        },
+        {
+          "ticker": "GOOGL",
+          "sec_filings": {
+            "child_id": 341,
+            "status": "verified",
+            "verified_originals": 3
+          },
+          "sec_annual_facts": {
+            "child_id": 342,
+            "status": "provider_error",
+            "observations_fetched": 0,
+            "duplicates": 0,
+            "recorded_error": "source_refresh_failed",
+            "duration_seconds": 3030.7,
+            "detail": "The receipt gives a generic refresh failure. It contains no upstream HTTP status or specific cause."
+          },
+          "prices": {
+            "child_id": 343,
+            "status": "verified",
+            "provider": "yfinance_personal",
+            "quote_record_id": 3873,
+            "quote_source_date": null,
+            "latest_daily_bar": "2026-12-09",
+            "daily_bar_age_days_at_run": 1
+          },
+          "owned_draft": {
+            "id": 17,
+            "status": "verified"
+          }
+        }
+      ]
+    }
+  ],
+  "revision_pair_comparison": "The 92 stored-versus-incoming date/value pairs match exactly between child 316 and child 331. Each SHA-256 covers UTF-8 compact JSON arrays [date, retained value, incoming value] sorted by observation date. The December 7 comparison covers an earlier set of 89 differences.",
+  "price_dates": "Daily bar ages are calendar days from the original scheduled date. The market-data children retained daily bars through the prior date and did not identify an original quote trading date."
+}

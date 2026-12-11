@@ -1,0 +1,1576 @@
+{
+  "recorded_at_utc": "2026-12-07T00:34:26.382Z",
+  "status": "The repaired images pass the repository threshold of zero HIGH or CRITICAL Debian package findings with a distribution fix. Exact installed Python and locked browser dependency checks returned zero advisories. All Debian severities and remaining findings are retained in the complete reports.",
+  "stage": "Package advisories and all six complete OS archive scans verified.",
+  "npm": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 177,
+      "dev": 79,
+      "optional": 68,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 294
+    }
+  },
+  "python": {
+    "runtime": {
+      "packages": 66,
+      "skipped": 0,
+      "affected": []
+    },
+    "test": {
+      "packages": 70,
+      "skipped": 0,
+      "affected": []
+    },
+    "adapters": {
+      "packages": 89,
+      "skipped": 0,
+      "affected": [
+        {
+          "package": "filelock",
+          "version": "4.2.12",
+          "advisories": [
+            {
+              "id": "CVE-2026-144352",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-v72p-9mx4-gh3c"
+              ]
+            },
+            {
+              "id": "CVE-2026-144336",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-qg3h-xpfc-449f"
+              ]
+            },
+            {
+              "id": "CVE-2026-144404",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-qhq2-c99f-cqjv"
+              ]
+            },
+            {
+              "id": "CVE-2026-144391",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-q5j8-xrw5-8mhf"
+              ]
+            },
+            {
+              "id": "CVE-2026-144393",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-jw9g-h6rh-jp8v"
+              ]
+            },
+            {
+              "id": "CVE-2026-144386",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-x3f4-g3q6-f985"
+              ]
+            },
+            {
+              "id": "CVE-2026-144341",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-x9cq-qqfm-8972"
+              ]
+            },
+            {
+              "id": "CVE-2026-144385",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-vggp-mrgc-7g8j"
+              ]
+            },
+            {
+              "id": "CVE-2026-144333",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-f65c-c2qh-wf3m"
+              ]
+            },
+            {
+              "id": "CVE-2026-144382",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-7mx6-8qvh-pvc4"
+              ]
+            },
+            {
+              "id": "CVE-2026-144335",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-cx2x-xp53-fq3w"
+              ]
+            },
+            {
+              "id": "CVE-2026-144342",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-jcqr-c9r9-vgjh"
+              ]
+            },
+            {
+              "id": "CVE-2026-144350",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-gvhc-qmqx-22pq"
+              ]
+            },
+            {
+              "id": "CVE-2026-144395",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-22wc-j8c9-7gxg"
+              ]
+            },
+            {
+              "id": "CVE-2026-144403",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-6w8w-m5rc-xhvp"
+              ]
+            },
+            {
+              "id": "CVE-2026-144353",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-hjx8-83j4-9x3q"
+              ]
+            },
+            {
+              "id": "CVE-2026-144340",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-c7vg-7rqj-fjhq"
+              ]
+            },
+            {
+              "id": "CVE-2026-144394",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-fff3-xpx8-wvvv"
+              ]
+            },
+            {
+              "id": "CVE-2026-144349",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-jcf5-mpj4-xfg8"
+              ]
+            },
+            {
+              "id": "CVE-2026-144387",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-j77v-qg7h-37qr"
+              ]
+            },
+            {
+              "id": "CVE-2026-144383",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-8gxc-gmm5-cjc4"
+              ]
+            },
+            {
+              "id": "CVE-2026-144384",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-h4mc-mqxc-5vrm"
+              ]
+            },
+            {
+              "id": "CVE-2026-144389",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-6hxh-7x44-pwfg"
+              ]
+            },
+            {
+              "id": "CVE-2026-144392",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-f37p-fqrx-f498"
+              ]
+            },
+            {
+              "id": "CVE-2026-144351",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-69rv-9gxw-r2jh"
+              ]
+            },
+            {
+              "id": "CVE-2026-144339",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-57mc-wxv7-332q"
+              ]
+            },
+            {
+              "id": "CVE-2026-144334",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-fmp2-7mgr-gp5h"
+              ]
+            },
+            {
+              "id": "CVE-2026-144338",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-5qxg-3g64-7g62"
+              ]
+            },
+            {
+              "id": "CVE-2026-144381",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-gqj6-5294-r46r"
+              ]
+            },
+            {
+              "id": "CVE-2026-144388",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-8f2v-28m2-26xx"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "extraction": {
+      "packages": 16,
+      "skipped": 0,
+      "affected": []
+    },
+    "ocr": {
+      "packages": 122,
+      "skipped": 0,
+      "affected": [
+        {
+          "package": "filelock",
+          "version": "4.2.12",
+          "advisories": [
+            {
+              "id": "CVE-2026-144352",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-v72p-9mx4-gh3c"
+              ]
+            },
+            {
+              "id": "CVE-2026-144336",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-qg3h-xpfc-449f"
+              ]
+            },
+            {
+              "id": "CVE-2026-144404",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-qhq2-c99f-cqjv"
+              ]
+            },
+            {
+              "id": "CVE-2026-144391",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-q5j8-xrw5-8mhf"
+              ]
+            },
+            {
+              "id": "CVE-2026-144393",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-jw9g-h6rh-jp8v"
+              ]
+            },
+            {
+              "id": "CVE-2026-144386",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-x3f4-g3q6-f985"
+              ]
+            },
+            {
+              "id": "CVE-2026-144341",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-x9cq-qqfm-8972"
+              ]
+            },
+            {
+              "id": "CVE-2026-144385",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-vggp-mrgc-7g8j"
+              ]
+            },
+            {
+              "id": "CVE-2026-144333",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-f65c-c2qh-wf3m"
+              ]
+            },
+            {
+              "id": "CVE-2026-144382",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-7mx6-8qvh-pvc4"
+              ]
+            },
+            {
+              "id": "CVE-2026-144335",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-cx2x-xp53-fq3w"
+              ]
+            },
+            {
+              "id": "CVE-2026-144342",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-jcqr-c9r9-vgjh"
+              ]
+            },
+            {
+              "id": "CVE-2026-144350",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-gvhc-qmqx-22pq"
+              ]
+            },
+            {
+              "id": "CVE-2026-144395",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-22wc-j8c9-7gxg"
+              ]
+            },
+            {
+              "id": "CVE-2026-144403",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-6w8w-m5rc-xhvp"
+              ]
+            },
+            {
+              "id": "CVE-2026-144353",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-hjx8-83j4-9x3q"
+              ]
+            },
+            {
+              "id": "CVE-2026-144340",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-c7vg-7rqj-fjhq"
+              ]
+            },
+            {
+              "id": "CVE-2026-144394",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-fff3-xpx8-wvvv"
+              ]
+            },
+            {
+              "id": "CVE-2026-144349",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-jcf5-mpj4-xfg8"
+              ]
+            },
+            {
+              "id": "CVE-2026-144387",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-j77v-qg7h-37qr"
+              ]
+            },
+            {
+              "id": "CVE-2026-144383",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-8gxc-gmm5-cjc4"
+              ]
+            },
+            {
+              "id": "CVE-2026-144384",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-h4mc-mqxc-5vrm"
+              ]
+            },
+            {
+              "id": "CVE-2026-144389",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-6hxh-7x44-pwfg"
+              ]
+            },
+            {
+              "id": "CVE-2026-144392",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-f37p-fqrx-f498"
+              ]
+            },
+            {
+              "id": "CVE-2026-144351",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-69rv-9gxw-r2jh"
+              ]
+            },
+            {
+              "id": "CVE-2026-144339",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-57mc-wxv7-332q"
+              ]
+            },
+            {
+              "id": "CVE-2026-144334",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-fmp2-7mgr-gp5h"
+              ]
+            },
+            {
+              "id": "CVE-2026-144338",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-5qxg-3g64-7g62"
+              ]
+            },
+            {
+              "id": "CVE-2026-144381",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-gqj6-5294-r46r"
+              ]
+            },
+            {
+              "id": "CVE-2026-144388",
+              "fix_versions": [
+                "4.3.0"
+              ],
+              "aliases": [
+                "GHSA-8f2v-28m2-26xx"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "scanner": {
+    "reference": "aquasec/trivy:0.75.0@sha256:af6acf9a6b85dfe389a1941505c0ce9efef52a4719635e1a962f022a3d855daa",
+    "db": {
+      "Version": 2,
+      "NextUpdate": "2026-12-07T18:54:25.887264713Z",
+      "UpdatedAt": "2026-12-06T18:54:25.887265023Z",
+      "DownloadedAt": "2026-12-06T23:45:39.065556508Z"
+    }
+  },
+  "candidate_debian_os_inventory": {
+    "backend": {
+      "image": "sha256:bd4f44c89f6186c3ee91100b2bf57026d4203b3c577cadea30ac33d00d4bed13",
+      "os": {
+        "Family": "debian",
+        "Name": "13.7"
+      },
+      "packages": 87,
+      "reported_package_advisories": 265,
+      "fixable_severe": [
+        {
+          "package": "libssl3t64",
+          "installed": "3.5.7-1~deb13u3",
+          "advisory": "CVE-2026-107494",
+          "severity": "HIGH",
+          "fixed_in": "3.5.10-1~deb13u1"
+        },
+        {
+          "package": "libssl3t64",
+          "installed": "3.5.7-1~deb13u3",
+          "advisory": "CVE-2026-124709",
+          "severity": "HIGH",
+          "fixed_in": "3.5.10-1~deb13u1"
+        },
+        {
+          "package": "libzstd1",
+          "installed": "1.5.7+dfsg-1",
+          "advisory": "CVE-2026-124851",
+          "severity": "HIGH",
+          "fixed_in": "1.5.7+dfsg-1+deb13u1"
+        },
+        {
+          "package": "openssl",
+          "installed": "3.5.7-1~deb13u3",
+          "advisory": "CVE-2026-107494",
+          "severity": "HIGH",
+          "fixed_in": "3.5.10-1~deb13u1"
+        },
+        {
+          "package": "openssl",
+          "installed": "3.5.7-1~deb13u3",
+          "advisory": "CVE-2026-124709",
+          "severity": "HIGH",
+          "fixed_in": "3.5.10-1~deb13u1"
+        },
+        {
+          "package": "openssl-provider-legacy",
+          "installed": "3.5.7-1~deb13u3",
+          "advisory": "CVE-2026-107494",
+          "severity": "HIGH",
+          "fixed_in": "3.5.10-1~deb13u1"
+        },
+        {
+          "package": "openssl-provider-legacy",
+          "installed": "3.5.7-1~deb13u3",
+          "advisory": "CVE-2026-124709",
+          "severity": "HIGH",
+          "fixed_in": "3.5.10-1~deb13u1"
+        }
+      ]
+    },
+    "frontend": {
+      "image": "sha256:b5934f040a6dfadf9f98bd3ae9b85e0e21818da6344d85b3d2f8cd38353e3035",
+      "os": {
+        "Family": "debian",
+        "Name": "12.15"
+      },
+      "packages": 91,
+      "reported_package_advisories": 261,
+      "fixable_severe": [
+        {
+          "package": "libpam-modules",
+          "installed": "1.5.2-6+deb12u2",
+          "advisory": "CVE-2025-6020",
+          "severity": "HIGH",
+          "fixed_in": "1.5.2-6+deb12u3"
+        },
+        {
+          "package": "libpam-modules-bin",
+          "installed": "1.5.2-6+deb12u2",
+          "advisory": "CVE-2025-6020",
+          "severity": "HIGH",
+          "fixed_in": "1.5.2-6+deb12u3"
+        },
+        {
+          "package": "libpam-runtime",
+          "installed": "1.5.2-6+deb12u2",
+          "advisory": "CVE-2025-6020",
+          "severity": "HIGH",
+          "fixed_in": "1.5.2-6+deb12u3"
+        },
+        {
+          "package": "libpam0g",
+          "installed": "1.5.2-6+deb12u2",
+          "advisory": "CVE-2025-6020",
+          "severity": "HIGH",
+          "fixed_in": "1.5.2-6+deb12u3"
+        },
+        {
+          "package": "libzstd1",
+          "installed": "1.5.4+dfsg2-5",
+          "advisory": "CVE-2026-124851",
+          "severity": "HIGH",
+          "fixed_in": "1.5.4+dfsg2-5+deb12u1"
+        },
+        {
+          "package": "zlib1g",
+          "installed": "1:1.2.13.dfsg-1",
+          "advisory": "CVE-2026-85091",
+          "severity": "HIGH",
+          "fixed_in": "1:1.2.13.dfsg-1+deb12u1"
+        }
+      ]
+    },
+    "postgres": {
+      "image": "sha256:ba023b77f84f85def321997ce68bf869bb0674e1bc71c674db2b0b0035dbfc8e",
+      "os": {
+        "Family": "debian",
+        "Name": "13.7"
+      },
+      "packages": 143,
+      "reported_package_advisories": 513,
+      "fixable_severe": [
+        {
+          "package": "libgssapi-krb5-2",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-107364",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libgssapi-krb5-2",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112315",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libgssapi-krb5-2",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112316",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libgssapi-krb5-2",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112317",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libgssapi-krb5-2",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112318",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libgssapi-krb5-2",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112319",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libgssapi-krb5-2",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112320",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libgssapi-krb5-2",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112321",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libgssapi-krb5-2",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112322",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libgssapi-krb5-2",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112323",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libgssapi-krb5-2",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-118380",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libgssapi-krb5-2",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-119079",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libgssapi-krb5-2",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-71199",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libgssapi-krb5-2",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-71200",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libk5crypto3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-107364",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libk5crypto3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112315",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libk5crypto3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112316",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libk5crypto3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112317",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libk5crypto3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112318",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libk5crypto3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112319",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libk5crypto3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112320",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libk5crypto3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112321",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libk5crypto3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112322",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libk5crypto3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112323",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libk5crypto3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-118380",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libk5crypto3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-119079",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libk5crypto3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-71199",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libk5crypto3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-71200",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5-3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-107364",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5-3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112315",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5-3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112316",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5-3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112317",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5-3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112318",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5-3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112319",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5-3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112320",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5-3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112321",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5-3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112322",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5-3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112323",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5-3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-118380",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5-3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-119079",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5-3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-71199",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5-3",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-71200",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5support0",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-107364",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5support0",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112315",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5support0",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112316",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5support0",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112317",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5support0",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112318",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5support0",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112319",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5support0",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112320",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5support0",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112321",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5support0",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112322",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5support0",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-112323",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5support0",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-118380",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5support0",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-119079",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5support0",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-71199",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libkrb5support0",
+          "installed": "1.21.3-5+deb13u1",
+          "advisory": "CVE-2026-71200",
+          "severity": "HIGH",
+          "fixed_in": "1.21.3-5+deb13u2"
+        },
+        {
+          "package": "libssl3t64",
+          "installed": "3.5.7-1~deb13u3",
+          "advisory": "CVE-2026-107494",
+          "severity": "HIGH",
+          "fixed_in": "3.5.10-1~deb13u1"
+        },
+        {
+          "package": "libssl3t64",
+          "installed": "3.5.7-1~deb13u3",
+          "advisory": "CVE-2026-124709",
+          "severity": "HIGH",
+          "fixed_in": "3.5.10-1~deb13u1"
+        },
+        {
+          "package": "libzstd1",
+          "installed": "1.5.7+dfsg-1",
+          "advisory": "CVE-2026-124851",
+          "severity": "HIGH",
+          "fixed_in": "1.5.7+dfsg-1+deb13u1"
+        },
+        {
+          "package": "openssl",
+          "installed": "3.5.7-1~deb13u3",
+          "advisory": "CVE-2026-107494",
+          "severity": "HIGH",
+          "fixed_in": "3.5.10-1~deb13u1"
+        },
+        {
+          "package": "openssl",
+          "installed": "3.5.7-1~deb13u3",
+          "advisory": "CVE-2026-124709",
+          "severity": "HIGH",
+          "fixed_in": "3.5.10-1~deb13u1"
+        },
+        {
+          "package": "openssl-provider-legacy",
+          "installed": "3.5.7-1~deb13u3",
+          "advisory": "CVE-2026-107494",
+          "severity": "HIGH",
+          "fixed_in": "3.5.10-1~deb13u1"
+        },
+        {
+          "package": "openssl-provider-legacy",
+          "installed": "3.5.7-1~deb13u3",
+          "advisory": "CVE-2026-124709",
+          "severity": "HIGH",
+          "fixed_in": "3.5.10-1~deb13u1"
+        },
+        {
+          "package": "zstd",
+          "installed": "1.5.7+dfsg-1",
+          "advisory": "CVE-2026-124851",
+          "severity": "HIGH",
+          "fixed_in": "1.5.7+dfsg-1+deb13u1"
+        }
+      ]
+    }
+  },
+  "method": "Exact Docker image IDs, /etc/os-release, /etc/debian_version and /var/lib/dpkg/status read in network-disabled scratch containers. Scan the package metadata using the pinned Trivy binary and locally downloaded database; compare each package count with a separate dpkg-query inventory. The complete archive scans are recorded separately.",
+  "previous_evidence": "November 14 audited the byte-identical core and test lock. The October OS reports cover different image IDs and database dates.",
+  "python_repair": {
+    "affected_profile": {
+      "adapters": 89,
+      "ocr": 122
+    },
+    "old": "4.2.12",
+    "fixed": "4.3.1",
+    "original_affected_records": 30,
+    "same_upstream_advisories_on_both_profiles": true,
+    "upstream_release": "https://pypi.org/pypi/filelock/4.3.1/json",
+    "registry_files": {
+      "filelock-4.3.1-py3-none-any.whl": "79e43df8e9fe509cd83a3899a7c186c8077cbbe4d200a1ed3705c2f3bb6bc487",
+      "filelock-4.3.1.tar.gz": "4c5ee627c401f1863ac6a0de9a14a28d3bb5f8c730b45e2fd6e5dbc79cf34b9e"
+    },
+    "earliest_advisory_fix": "4.3.0",
+    "constraint_check": {
+      "installed": "4.2.12",
+      "edgartools": "6.3.0",
+      "constraints": [
+        [
+          "httpxthrottlecache",
+          "filelock>=3.18.0"
+        ],
+        [
+          "setuptools",
+          "filelock>=3.4.0; extra == \"test\""
+        ],
+        [
+          "pyrate-limiter",
+          "filelock>=3.0; extra == \"all\""
+        ],
+        [
+          "pyrate-limiter",
+          "filelock>=3.0; extra == \"filelock\""
+        ]
+      ]
+    },
+    "changed_locks_sha256": {
+      "requirements-adapters.lock": "f48915999bcea44c64525752176d7a3913517c567d1a8072a93342f7b985e5cd",
+      "requirements-ocr.lock": "2679e3d5928e80f4732afeb6888ba3e5d6232c72c7c9deaaabadf53a280e9af1",
+      "requirements-ocr.txt": "c9f858797df9b92760e51d3923bb403adc812d73a782fd88b8297a398782fec1"
+    },
+    "clean_reaudit": {
+      "adapters": {
+        "total": 89,
+        "skipped": 0,
+        "returned_advisories": 0
+      },
+      "ocr": {
+        "total": 122,
+        "skipped": 0,
+        "returned_advisories": 0
+      }
+    },
+    "optional_ocr_on_linux_arm64": {
+      "lock_packages": 122,
+      "compatible_hash_matched_filenames": 122,
+      "resolved_declared_python_dependencies": true,
+      "compressed_wheel_bytes": 3387366074,
+      "installed_all_locked_packages": true,
+      "pip_check": "nvidia-cusparselt-cu13 0.8.1 is not supported on this platform",
+      "wheel": {
+        "filename": "nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_aarch64.whl",
+        "internal_tag": "py3-none-manylinux2014_sbsa",
+        "sha256": "4dca476c50bf4780d46cd0bfbd82e2bc10a08e4fef7950917ce8d7578d22a23f",
+        "torch_requirement": "nvidia-cusparselt-cu13==0.8.1; platform_system == \"Linux\"",
+        "upstream": "https://pypi.org/pypi/nvidia-cusparselt-cu13/0.8.1/json"
+      },
+      "isolated_filelock_check": {
+        "version": "4.3.1",
+        "separate_process_contention": "blocked then acquired after release"
+      },
+      "ocr_model_inference": false,
+      "model_assets_downloaded": false,
+      "optional_profile_disposition": "The Linux ARM64 optional OCR profile remains unqualified for inference. The GPU wheel filename and its internal wheel tag disagree. The locked PyTorch release requires that precise version on Linux. The financial filing path and the separately configured research adapters use the application interpreter."
+    },
+    "build_lock_tests": 3
+  },
+  "previous_release_hold": "The original local candidate guard rejected --apply before reading the installed selector. The installed fallback was retained.",
+  "baseline_full_image_scans": {
+    "backend": {
+      "manifest": "sha256:bd4f44c89f6186c3ee91100b2bf57026d4203b3c577cadea30ac33d00d4bed13",
+      "config": "sha256:f7589441b6c7376853b344efd5c6535024029fbbe23fcbb89070ccb82bb25ad3",
+      "rootfs_layer_hashes_verified": 23,
+      "distribution": {
+        "Family": "debian",
+        "Name": "13.7"
+      },
+      "packages": 87,
+      "package_advisory_records": 265,
+      "severity": {
+        "HIGH": 54,
+        "LOW": 91,
+        "MEDIUM": 108,
+        "UNKNOWN": 12
+      },
+      "fix_available_high_critical": 7,
+      "complete_package_and_advisory_report": "output/security/integrated-20261206/baseline-image-1.json",
+      "report_sha256": "fc7b546a2ea4a83e1628782121438ab4b3d6951739ba46da2d107040b99f5eb4"
+    },
+    "frontend": {
+      "manifest": "sha256:b5934f040a6dfadf9f98bd3ae9b85e0e21818da6344d85b3d2f8cd38353e3035",
+      "config": "sha256:54d6180bc12547edd699138074897a6edd9e01947748841b2908b3adc8eba050",
+      "rootfs_layer_hashes_verified": 11,
+      "distribution": {
+        "Family": "debian",
+        "Name": "12.15"
+      },
+      "packages": 91,
+      "package_advisory_records": 261,
+      "severity": {
+        "CRITICAL": 1,
+        "HIGH": 22,
+        "LOW": 107,
+        "MEDIUM": 121,
+        "UNKNOWN": 10
+      },
+      "fix_available_high_critical": 6,
+      "complete_package_and_advisory_report": "output/security/integrated-20261206/baseline-image-2.json",
+      "report_sha256": "e48d90ddad8895f437e54a2247ff6f00b7a58e1ca3e15b527382ba8ae3a75804"
+    },
+    "postgres": {
+      "manifest": "sha256:ba023b77f84f85def321997ce68bf869bb0674e1bc71c674db2b0b0035dbfc8e",
+      "config": "sha256:a3eb991ca7f13fa499ed6557c848e0129b5bcf36b60917aab241af2a545944af",
+      "rootfs_layer_hashes_verified": 15,
+      "distribution": {
+        "Family": "debian",
+        "Name": "13.7"
+      },
+      "packages": 143,
+      "package_advisory_records": 513,
+      "severity": {
+        "CRITICAL": 1,
+        "HIGH": 127,
+        "LOW": 169,
+        "MEDIUM": 201,
+        "UNKNOWN": 15
+      },
+      "fix_available_high_critical": 64,
+      "complete_package_and_advisory_report": "output/security/integrated-20261206/baseline-image-3.json",
+      "report_sha256": "128370e6cdf4559b05cdc166a3cbb2f7e267bbd44ad2ac94b22806cfce53a913"
+    }
+  },
+  "python_actual_original": {
+    "distributions": 127,
+    "with_advisories": [
+      {
+        "name": "filelock",
+        "version": "4.2.12",
+        "advisory_count": 30
+      }
+    ],
+    "skips": 0
+  },
+  "repaired_full_image_scans": {
+    "backend": {
+      "manifest": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee",
+      "config": "sha256:06ada957189e6259c19c4338986264574d07969a2d913ae7346fffda42b3b3a3",
+      "rootfs_layer_hashes_verified": 19,
+      "distribution": {
+        "Family": "debian",
+        "Name": "13.8"
+      },
+      "packages": 87,
+      "package_advisory_records": 195,
+      "severity": {
+        "HIGH": 47,
+        "LOW": 72,
+        "MEDIUM": 64,
+        "UNKNOWN": 12
+      },
+      "fix_available_high_critical": 0,
+      "complete_package_and_advisory_report": "output/security/integrated-20261206/repaired-image-1.json",
+      "report_sha256": "3694c88f79bbd2923c0f562d65b66f548c25c32c286103e9bd9294da74857fb0"
+    },
+    "frontend": {
+      "manifest": "sha256:116bcd6b83a943b5d8b5f48fbd55c1b0edba5efae3f2d6d801f5a1c20887f1ff",
+      "config": "sha256:e4a531c0fd280f1e9eecd16a6721f938ec23f458135f06d73e03741d95e6d1f5",
+      "rootfs_layer_hashes_verified": 11,
+      "distribution": {
+        "Family": "debian",
+        "Name": "12.15"
+      },
+      "packages": 91,
+      "package_advisory_records": 250,
+      "severity": {
+        "CRITICAL": 1,
+        "HIGH": 16,
+        "LOW": 107,
+        "MEDIUM": 116,
+        "UNKNOWN": 10
+      },
+      "fix_available_high_critical": 0,
+      "complete_package_and_advisory_report": "output/security/integrated-20261206/repaired-image-2.json",
+      "report_sha256": "018f1bd3f213ced5f36e8f71fa7d2e9e2706f26e9e4a193700cf7993afc5d7f3"
+    },
+    "postgres": {
+      "manifest": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4",
+      "config": "sha256:722badb122441fed76bbbe2841d9808ef1995c9ad8ff0764d838e309586239df",
+      "rootfs_layer_hashes_verified": 15,
+      "distribution": {
+        "Family": "debian",
+        "Name": "13.8"
+      },
+      "packages": 143,
+      "package_advisory_records": 342,
+      "severity": {
+        "CRITICAL": 1,
+        "HIGH": 63,
+        "LOW": 148,
+        "MEDIUM": 115,
+        "UNKNOWN": 15
+      },
+      "fix_available_high_critical": 0,
+      "complete_package_and_advisory_report": "output/security/integrated-20261206/repaired-image-3.json",
+      "report_sha256": "c83051139bc288524735c8c942ba9da39660625a302e58d4e78a3bceb7131cbe"
+    }
+  },
+  "python_actual_repaired": {
+    "image": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee",
+    "packages": 127,
+    "skipped": 0,
+    "advisories": 0,
+    "edgartools": "6.3.0",
+    "filelock": "4.3.1",
+    "changed_from_original": [
+      "filelock"
+    ],
+    "dependency_consistency": "No broken requirements found.",
+    "process_test": {
+      "version": "4.3.1",
+      "separate_process_contention": "blocked then acquired after release"
+    }
+  },
+  "repaired_package_floors": {
+    "backend": [
+      {
+        "name": "libssl3t64",
+        "installed": "3.5.10-1~deb13u1",
+        "advisory_floor": "3.5.10-1~deb13u1"
+      },
+      {
+        "name": "libzstd1",
+        "installed": "1.5.7+dfsg-1+deb13u1",
+        "advisory_floor": "1.5.7+dfsg-1+deb13u1"
+      },
+      {
+        "name": "openssl",
+        "installed": "3.5.10-1~deb13u1",
+        "advisory_floor": "3.5.10-1~deb13u1"
+      },
+      {
+        "name": "openssl-provider-legacy",
+        "installed": "3.5.10-1~deb13u1",
+        "advisory_floor": "3.5.10-1~deb13u1"
+      }
+    ],
+    "frontend": [
+      {
+        "name": "libpam-modules",
+        "installed": "1.5.2-6+deb12u3",
+        "advisory_floor": "1.5.2-6+deb12u3"
+      },
+      {
+        "name": "libpam-modules-bin",
+        "installed": "1.5.2-6+deb12u3",
+        "advisory_floor": "1.5.2-6+deb12u3"
+      },
+      {
+        "name": "libpam-runtime",
+        "installed": "1.5.2-6+deb12u3",
+        "advisory_floor": "1.5.2-6+deb12u3"
+      },
+      {
+        "name": "libpam0g",
+        "installed": "1.5.2-6+deb12u3",
+        "advisory_floor": "1.5.2-6+deb12u3"
+      },
+      {
+        "name": "libzstd1",
+        "installed": "1.5.4+dfsg2-5+deb12u1",
+        "advisory_floor": "1.5.4+dfsg2-5+deb12u1"
+      },
+      {
+        "name": "zlib1g",
+        "installed": "1:1.2.13.dfsg-1+deb12u1",
+        "advisory_floor": "1:1.2.13.dfsg-1+deb12u1"
+      }
+    ],
+    "postgres": [
+      {
+        "name": "libgssapi-krb5-2",
+        "installed": "1.21.3-5+deb13u2",
+        "advisory_floor": "1.21.3-5+deb13u2"
+      },
+      {
+        "name": "libk5crypto3",
+        "installed": "1.21.3-5+deb13u2",
+        "advisory_floor": "1.21.3-5+deb13u2"
+      },
+      {
+        "name": "libkrb5-3",
+        "installed": "1.21.3-5+deb13u2",
+        "advisory_floor": "1.21.3-5+deb13u2"
+      },
+      {
+        "name": "libkrb5support0",
+        "installed": "1.21.3-5+deb13u2",
+        "advisory_floor": "1.21.3-5+deb13u2"
+      },
+      {
+        "name": "libssl3t64",
+        "installed": "3.5.10-1~deb13u1",
+        "advisory_floor": "3.5.10-1~deb13u1"
+      },
+      {
+        "name": "libzstd1",
+        "installed": "1.5.7+dfsg-1+deb13u1",
+        "advisory_floor": "1.5.7+dfsg-1+deb13u1"
+      },
+      {
+        "name": "openssl",
+        "installed": "3.5.10-1~deb13u1",
+        "advisory_floor": "3.5.10-1~deb13u1"
+      },
+      {
+        "name": "openssl-provider-legacy",
+        "installed": "3.5.10-1~deb13u1",
+        "advisory_floor": "3.5.10-1~deb13u1"
+      },
+      {
+        "name": "zstd",
+        "installed": "1.5.7+dfsg-1+deb13u1",
+        "advisory_floor": "1.5.7+dfsg-1+deb13u1"
+      }
+    ]
+  },
+  "repaired_gate": {
+    "all_three_reports_passed": true,
+    "snapshot_utc": "20261206T180000Z",
+    "original_fixable_severe_package_records": 77,
+    "repaired_fixable_severe_package_records": 0,
+    "gate": "scripts/check_container_scan.py"
+  },
+  "qualification_boundary": "Trivy Debian advisories cover exact OS layers, npm covers locked app dependencies, and pip-audit covers retained lock profiles and all distributions actually installed in the application interpreter. Optional Linux ARM64 OCR inference remains outside this release.",
+  "residual_critical_review": {
+    "as_of_utc": "2026-12-07T00:35:16.332Z",
+    "threshold": "The repository fails on HIGH or CRITICAL OS records with an available distribution package fix. Both reviewed records lack a fixed package for the image suite.",
+    "frontend": {
+      "advisory": "CVE-2023-45853",
+      "package": "zlib1g",
+      "version": "1:1.2.13.dfsg-1+deb12u1",
+      "severity": "CRITICAL (NVD)",
+      "scanner_status": "will_not_fix",
+      "debian_suite": "bookworm",
+      "vendor_disposition": "The Debian security tracker ignores the Bookworm zlib source entry because this version does not build the affected contrib/minizip binary from that source.",
+      "installed_debian_packages_named_minizip": [],
+      "debian_fix_for_installed_zlib1g": null,
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2023-45853"
+    },
+    "postgres": {
+      "advisory": "CVE-2026-6653",
+      "package": "libxml2",
+      "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+      "severity": "CRITICAL (NVD)",
+      "scanner_status": "affected",
+      "debian_suite": "trixie",
+      "vendor_disposition": "Debian lists the installed version as vulnerable and classifies it as a minor issue with no dedicated Debian Security Advisory. Untrusted XML parsing can result in a denial of service. Current Trixie packages have no listed fix.",
+      "debian_fix_for_installed_suite": null,
+      "reference": "https://security-tracker.debian.org/tracker/CVE-2026-6653"
+    },
+    "follow_up": "Rerun the repository container scan with an updated database and a newer signed Debian snapshot when a stable fix becomes available, and requalify affected images before enabling any broader exposure. All lower-severity or unfixed records remain in individual reports."
+  },
+  "temporary_scan_cache_cleanup": {
+    "removed_at_utc": "2026-12-07T04:13:34.146Z",
+    "scope": "Only the disposable local Trivy database and its small metadata file used for these six exact Docker image scans.",
+    "path": "/private/tmp/marketagent-integrated-qualification.F8uZ9W21/advisories/cache",
+    "allocated_bytes_before": 1929908224,
+    "allocated_bytes_after": 0,
+    "apfs_available_bytes_change_observed": 1930321920,
+    "scanner_db_updated_at": "2026-12-06T18:54:25.887265023Z",
+    "db_sha256": "731b06b2d92c103ca5c81570e995b0d1139b73ea278b94e9730506f64b0546e6",
+    "database_file_bytes": 1929826304,
+    "actual_open_regular_file_handles": 0,
+    "container_bind_mounts": 0,
+    "retained_reports_with_hash_verified": 6
+  }
+}

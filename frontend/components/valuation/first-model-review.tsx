@@ -6,16 +6,21 @@ import { chooseDraftSources, previewFirstModel, confirmFirstModel, type DraftSou
 import type { ValuationSetupDraft } from "@/lib/api/valuation-drafts";
 import { formatNumber } from "@/lib/formatting";
 
+import { FinancialScenarioResults } from "../financial-scenario-comparison";
+import { FirstModelScenario, readScenarioInputs, type ScenarioEntry } from "./first-model-scenario";
+
 const fields: Record<string, string> = { revenue: "starting_revenue", net_income: "net_income", debt: "debt", cash: "cash",
   minority_interests: "minority_interests", preferred_stock: "preferred_stock", employee_options_value: "employee_options_value",
   change_in_nwc: "change_in_nwc", depreciation: "depreciation", capex: "capex", diluted_shares: "diluted_shares" };
-type Props = { companyId: number; draftId: number; modelType: string; formEpoch: number;
+type Props = { companyId: number; currency: string | null; draftId: number; modelType: string; formEpoch: number;
   initialDay?: string; busy: boolean; setBusy: (value: boolean) => void;
   persist: () => Promise<ValuationSetupDraft>; accept: (draft: ValuationSetupDraft) => void;
   proposal?: ValuationSetupDraft["source_metadata_json"]["dated_source_proposal"] };
 
-export function FirstModelReview({companyId, draftId, modelType, formEpoch, initialDay, proposal, busy, setBusy, persist, accept}: Props) {
+export function FirstModelReview({companyId, currency, draftId, modelType, formEpoch, initialDay, proposal, busy, setBusy, persist, accept}: Props) {
   const [day, setDay] = useState(initialDay || proposal?.valuation_date || new Intl.DateTimeFormat("sv-SE", {timeZone:"America/New_York"}).format(new Date()));
+  const [entries, setEntries] = useState<ScenarioEntry[]>([]);
+  const [scenarioDay, setScenarioDay] = useState<string | null>(null);
   const [report, setReport] = useState<DatedInputs | null>(null);
   const [selected, setSelected] = useState<DraftSource[]>(proposal?.selections ?? []);
   const [reason, setReason] = useState("");
@@ -43,8 +48,17 @@ export function FirstModelReview({companyId, draftId, modelType, formEpoch, init
     const description = form.querySelector<HTMLInputElement>('[name="description"]')?.value.trim() || null;
     if (!name || !day) { setMessage("Enter a model name and research date."); return; }
     setReady(null);
+    const financialInputs = readScenarioInputs(entries);
+    if (financialInputs.some(input => selected.some(ref => ref.target_field === input.target_field))) {
+      setMessage("Choose one basis per input. Clear its dated source selection before using a scenario amount."); return;
+    }
+    const knowledgeDay = scenarioDay ?? day;
+    if (financialInputs.length && (!knowledgeDay || knowledgeDay < day || financialInputs.some(input => input.period_end > day))) {
+      setMessage("Check the dates. The period must end by the research date and the scenario knowledge date must be on or after it."); return;
+    }
     const saved = await persist();
-    const command = {name, description, valuation_date: day, model_type: modelType, expected_updated_at: saved.updated_at};
+    const command = {name, description, valuation_date: day, model_type: modelType, expected_updated_at: saved.updated_at,
+      ...(financialInputs.length ? {financial_scenario: {valuation_date: day, scenario_as_of: knowledgeDay, inputs: financialInputs}} : {})};
     const result = await previewFirstModel(draftId, command);
     setReady({result, command, id:crypto.randomUUID(), epoch:formEpoch, reason:reason.trim()});
   }
@@ -56,7 +70,9 @@ export function FirstModelReview({companyId, draftId, modelType, formEpoch, init
       submission_id:ready.id, reason:ready.reason});
     window.location.assign(`/companies/${companyId}/valuation/${saved.model_id}`);
   }
-  const unapplied = JSON.stringify(selected) !== JSON.stringify(proposal?.selections ?? []);
+  const applied = proposal?.selections ?? [];
+  const unapplied = selected.length !== applied.length || selected.some(ref => !applied.some(saved =>
+    saved.kind === ref.kind && saved.target_field === ref.target_field && saved.id === ref.id));
   return <section className="panel panel-content" ref={formRef} aria-label="First valuation preview">
     <h2>Preview your first valuation</h2>
     <label>Research date<input type="date" value={day} disabled={busy} onChange={e=>{setDay(e.target.value);setReport(null);setReady(null);}} /></label>
@@ -74,11 +90,14 @@ export function FirstModelReview({companyId, draftId, modelType, formEpoch, init
       {(report || unapplied) && <button type="button" disabled={busy || !day} onClick={()=>run(apply)}>Apply source selection</button>}
       {proposal?.bindings.map(b=><p key={b.ref.target_field}>{b.ref.target_field.replaceAll("_"," ")} · {b.reason || b.conversion} {b.source && <a href={b.source.href}>Inspect original revision {b.source.revision_number}</a>}</p>)}
     </details>
+    <FirstModelScenario entries={entries} currency={currency} day={day} asOf={scenarioDay ?? day} busy={busy}
+      onAsOf={value => {setScenarioDay(value); setReady(null);}} onChange={value => {setEntries(value); setReady(null);}} />
     <label>Reason for this first version<input value={reason} maxLength={2000} disabled={busy} onChange={e=>{setReason(e.target.value);setReady(null);}} /></label>
     <button type="button" className="secondary-button" disabled={busy || unapplied || !day} onClick={()=>run(preview)}>Preview first valuation</button>
     {ready && unchanged && <div role="status">{ready.result.proposed_output ? <dl>
       {Object.entries(ready.result.proposed_output).slice(0,3).map(([key,value])=><div key={key}><dt>{key.replaceAll("_"," ")}</dt><dd>{value == null ? "Unavailable" : `${ready.result.currency ?? ""} ${formatNumber(value,2)}`}</dd></div>)}
     </dl> : <ul>{ready.result.blockers.map(x=><li key={x}>{x.replaceAll("_"," ")}</li>)}</ul>}
+      {ready.result.financial_scenario && <><h3>Assumption-based valuation</h3><FinancialScenarioResults result={ready.result.financial_scenario} /></>}
       {ready.result.diagnostics.map((w,i)=><p key={i}>{typeof w.message === "string" ? w.message : "Review diagnostic"}</p>)}</div>}
     <button type="button" className="primary-button" disabled={busy || !unchanged || !ready?.result.ready || !reason.trim()} onClick={()=>run(confirm)}>Confirm and Create Model</button>
     <p role="status">{message}</p>

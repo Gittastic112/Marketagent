@@ -1,4 +1,5 @@
 import {ChartReturnLinks,type ChartReturnQuery} from "@/components/chart-return-links";
+import {researchReturn} from "@/lib/research-return";
 import { RetainedActionForm } from "@/components/retained-action-form";
 import { triggerParseFilingSections } from "@/app/actions";
 import { EmptyState, ErrorState, PageHeader, Panel } from "@/components/page";
@@ -115,13 +116,13 @@ export default async function DocumentSectionsPage({ params, searchParams }: Pag
 
     return (
       <>
-        <ChartReturnLinks companyId={documentRes.data.company_id} query={query} />
+        <ChartReturnLinks companyId={documentRes.data.company_id} query={query} sourceDate={documentRes.data.published_at} />
         <div style={{ marginBottom: "1rem" }}>
           <Link href="/documents" style={{ color: "var(--brand-primary)", textDecoration: "none" }}>
             &larr; Back to Documents
           </Link>
         </div>
-        <p><Link href="/">Return to Today</Link>{document?.company_id && <> · <Link href={`/companies/${document.company_id}/fundamentals#dated-inputs`}>Review this company’s dated financial inputs</Link> · <Link href={`/companies/${document.company_id}/valuation`}>Saved models remain unchanged</Link></>}</p>
+        <p className="button-row">{!researchReturn(query.return_to) && <Link href="/">Return to Today</Link>}{document?.company_id && <><Link href={`/companies/${document.company_id}/fundamentals#dated-inputs`}>Review this company’s dated financial inputs</Link><Link href={`/companies/${document.company_id}/valuation`}>Saved models remain unchanged</Link></>}</p>
         <PageHeader
           eyebrow={`Document ${document?.id}`}
           title={document?.title || "Unknown"}

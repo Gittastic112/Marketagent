@@ -39,7 +39,7 @@ def _series(provider, symbol, currency, market, exchange, adjustment, claim_type
 def _eligible(company_id: int):
     factual = and_(P.claim_type == "Fact", ~P.provider_name.ilike("%mock%"), ~P.provider_name.ilike("%sample%"),
                    ~P.provider_name.ilike("%fixture%"))
-    return (P.company_id == company_id, P.price_type == "end_of_day", P.price > 0,
+    return (P.company_id == company_id, P.price_type.in_(("end_of_day", "close", "official_close", "manual_close")), P.price > 0,
             or_(factual, P.claim_type == "Mock Data"))
 
 

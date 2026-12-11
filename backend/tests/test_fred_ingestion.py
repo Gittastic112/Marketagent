@@ -1,5 +1,6 @@
-from datetime import date
+from datetime import UTC, date, datetime
 
+import pytest
 from sqlalchemy import select
 
 from app.core.config import get_settings
@@ -7,6 +8,7 @@ from app.models import ProcessingRun
 from app.models.macro import MacroObservation, MacroSeries
 from app.providers.fred_provider import FredProvider
 from app.services.macro_ingestion import ingest_fred_series, normalize_fred_series_id
+from app.services.valuation_source_refresh import RUN_TYPE, _source_step
 
 
 SERIES_INFO = {
@@ -85,6 +87,71 @@ def test_fred_malformed_future_and_revision_rows_remain_visible_without_rewritin
     assert result.error_count == 4
     assert "FRED_OBSERVATION_REVISION_REQUIRES_REVIEW" in result.errors
     assert db.scalar(select(MacroObservation).where(MacroObservation.date_recorded == date(2026, 8, 21))).value == -0.42
+
+
+@pytest.mark.parametrize("entry", ["manual", "worker"])
+def test_fred_receipt_keeps_held_pairs_and_their_original_basis(client, db, monkeypatch, entry):
+    monkeypatch.setenv("FRED_API_KEY", "test-key")
+    get_settings.cache_clear()
+    _stub_fred(monkeypatch)
+    ingest_fred_series(db, "NFCI", api_key="test-key")
+    original = db.scalar(select(MacroObservation).where(MacroObservation.date_recorded == date(2026, 8, 21)))
+    monkeypatch.setattr(FredProvider, "fetch_observations", lambda *args: [
+        {"date": "2026-08-21", "value": "-0.91", "realtime_start": "2026-08-25", "realtime_end": "9999-12-31"},
+        {"date": "2026-08-14", "value": "-0.3500"},
+        {"date": "2026-08-07", "value": "0.1"},
+        {"date": "2026-08-07", "value": "0.2", "realtime_start": "invalid provider text"},
+    ])
+
+    if entry == "manual":
+        response = client.post("/ingest/fred-series", json={"series_id": "nfci"})
+        assert response.status_code == 201
+        run_id = response.json()["data"]["processing_run_id"]
+    else:
+        parent = ProcessingRun(run_type=RUN_TYPE, status="running", started_at=datetime.now(UTC),
+                               metadata_json={"user_id": "admin_user_id_fallback"})
+        db.add(parent)
+        db.commit()
+        step = _source_step(db, parent, "FRED NFCI", lambda: ingest_fred_series(db, "NFCI", api_key="test-key"),
+                            run_type="fred_ingestion", metadata={"series_id": "NFCI"})
+        run_id = step["run_id"]
+
+    db.expire_all()
+    run = db.get(ProcessingRun, run_id)
+    assert run.status == "partial_success"
+    assert (run.fetched_count, run.created_count, run.skipped_duplicate_count, run.error_count) == (4, 1, 1, 2)
+    assert run.error_details_json == {"errors": ["FRED_OBSERVATION_REVISION_REQUIRES_REVIEW"] * 2}
+    assert run.metadata_json["series_id"] == "NFCI"
+    assert run.metadata_json["revision_evidence"] == {
+        "total_count": 2, "truncated": False, "observations": [
+            {"observation_date": "2026-08-21", "retained_basis": "stored_observation",
+             "stored_observation_id": original.id, "retained_value": -0.42, "incoming_value": -0.91,
+             "reported_realtime_start": "2026-08-25", "reported_realtime_end": "9999-12-31"},
+            {"observation_date": "2026-08-07", "retained_basis": "earlier_in_response",
+             "stored_observation_id": None, "retained_value": 0.1, "incoming_value": 0.2,
+             "reported_realtime_start": None, "reported_realtime_end": None},
+        ],
+    }
+    assert original.value == -0.42
+    assert db.scalar(select(MacroObservation.value).where(MacroObservation.date_recorded == date(2026, 8, 7))) == 0.1
+    listed = client.get("/processing-runs")
+    assert listed.status_code == 200
+    receipt = next(item for item in listed.json()["data"] if item["id"] == run_id)
+    assert receipt["metadata_json"]["revision_evidence"] == run.metadata_json["revision_evidence"]
+
+
+def test_fred_revision_evidence_marks_omitted_rows_and_preserves_all_counts(db, monkeypatch):
+    _stub_fred(monkeypatch)
+    ingest_fred_series(db, "NFCI", api_key="test-key")
+    monkeypatch.setattr(FredProvider, "fetch_observations", lambda *args: [
+        {"date": "2026-08-21", "value": str(n)} for n in range(104)
+    ])
+    result = ingest_fred_series(db, "NFCI", api_key="test-key")
+    evidence = result.revision_evidence
+    assert evidence["total_count"] == result.error_count == 104
+    assert evidence["truncated"] is True
+    assert [row["incoming_value"] for row in evidence["observations"]] == list(range(100))
+    assert db.scalar(select(MacroObservation.value).where(MacroObservation.date_recorded == date(2026, 8, 21))) == -0.42
 
 
 def test_fred_api_records_successful_processing_run(client, db, monkeypatch) -> None:

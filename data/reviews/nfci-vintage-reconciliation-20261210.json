@@ -1,0 +1,99 @@
+{
+  "checked_at_utc": "2026-12-10T22:01:10.827Z",
+  "scope": "Read-only check of original NFCI child runs against the official ALFRED observation vintages. Both processing runs retain their original status and all stored observation values.",
+  "database_transaction_utc": "2026-12-10 21:59:36.077211+00:00",
+  "official": {
+    "publisher": "Federal Reserve Bank of Chicago",
+    "distributor": "Federal Reserve Bank of St. Louis FRED/ALFRED",
+    "series": "NFCI",
+    "series_url": "https://alfred.stlouisfed.org/series?seid=NFCI",
+    "metadata_endpoint": "https://api.stlouisfed.org/fred/series",
+    "observations_endpoint": "https://api.stlouisfed.org/fred/series/observations",
+    "request": {
+      "as_of": "2026-12-09",
+      "observation_start": "2025-01-10",
+      "observation_end": "2026-12-04",
+      "units": "lin",
+      "output_type": 1
+    },
+    "units": "Index",
+    "frequency": "Weekly, Ending Friday",
+    "seasonal_adjustment": "Not Seasonally Adjusted",
+    "release_last_updated": "2026-12-09 09:58:28-06",
+    "response_pages": [
+      {
+        "offset": 0,
+        "rows": 1000
+      },
+      {
+        "offset": 1000,
+        "rows": 1000
+      },
+      {
+        "offset": 2000,
+        "rows": 1000
+      },
+      {
+        "offset": 3000,
+        "rows": 917
+      }
+    ],
+    "revision_rows": 3917,
+    "selected_dates": 100
+  },
+  "original_children": [
+    {
+      "id": 316,
+      "parent": 314,
+      "status": "partial_success",
+      "started_at_utc": "2026-12-09T21:51:12.810797+00:00",
+      "fetched_count": 100,
+      "created": 1,
+      "duplicates": 7
+    },
+    {
+      "id": 331,
+      "parent": 329,
+      "status": "partial_success",
+      "started_at_utc": "2026-12-10T12:08:31.045932+00:00",
+      "fetched_count": 100,
+      "created": 0,
+      "duplicates": 8
+    }
+  ],
+  "verification": {
+    "conflicts_per_child": 92,
+    "distinct_revision_pairs": 92,
+    "retained_conflicts_matching_prior_vintage": {
+      "2026-10-11": 85,
+      "2026-12-02": 7
+    },
+    "incoming_conflicts_matching_december_9_vintage": 92,
+    "stored_id_and_value_matches": 92,
+    "other_values_also_matching_release": 8,
+    "increased": 21,
+    "decreased": 71
+  },
+  "method": "For every observation date, selected the unique official interval containing each relevant as-of date. Compared exact thousandths. Retained observations through October 2 match the archived October 11 vintage. The following eight retained observations match the December 2 vintage. The new December 4 observation matches the December 9 release. Both child receipts contain identical untruncated evidence, including stored observation IDs and a reported December 9 real-time date.",
+  "december_4_observation": "-0.422",
+  "first_conflict": "2025-01-10",
+  "last_conflict": "2026-11-27",
+  "ascending_pair_sha256": "b515567c7fd0be12946ccea83858c28cb7cb4394fae8561c0430f81637c43161",
+  "pair_digest_format": "Compact UTF-8 JSON array of [observation_date, retained numeric value, incoming numeric value], ascending by observation date.",
+  "prior_official_archive": {
+    "receipt": "data/reviews/nfci-vintage-reconciliation-20261207.json",
+    "receipt_sha256": "0fc5a018a7136fa0a93e33b6949d762a83721efb87dd89165cac1d4f36136b64",
+    "path": "output/milestones/nfci-vintage-20261207/official-public-nfci-vintage-20261202.json.gz",
+    "decoded_sha256": "7d7e8e39781ca1dc4ac2c829ce9ada0694079aca3690adf596654f500376f3f8"
+  },
+  "december_9_official_archive": {
+    "path": "output/milestones/nfci-vintage-20261210/official-public-nfci-vintage-20261209.json.gz",
+    "decoded_sha256": "7289f64f9f4253adbd7186560bb62701462699983778f03541adaf125c76dce2",
+    "gzip_sha256": "59298abca3ef3143e0981b1091d1d775729473dfcc49f2f2934f815b7aac0151",
+    "canonical_json_bytes": 389207,
+    "gzip_bytes": 24684,
+    "format": "Sorted-key compact UTF-8 JSON with the four decoded original response pages and dated series metadata. No HTTP wire headers are retained."
+  },
+  "installed_writes": 0,
+  "job_retries": 0
+}

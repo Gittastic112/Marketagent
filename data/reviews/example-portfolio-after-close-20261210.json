@@ -1,0 +1,220 @@
+{
+  "classification": "Calculation on Mock Data holdings using sourced regular-session closing prices.",
+  "checked_at_utc": "2026-12-10 22:03:21.365117+00:00",
+  "portfolio_id": 2,
+  "csv": "data/reviews/example-portfolio-closes-20261210.csv",
+  "import_receipt": {
+    "run_id": 344,
+    "status": "completed",
+    "finished_at_utc": "2026-12-10 22:01:01.357055+00:00",
+    "source_rows": 4,
+    "created": 4,
+    "errors": 0,
+    "csv_sha256": "371c4a089433b709cc6e42f2ab0afdd1d4b8ba7aabc9e67a83c90ecb52e51f86"
+  },
+  "snapshot": {
+    "id": 27,
+    "effective_date": "2026-12-10",
+    "saved_at_utc": "2026-12-10 22:01:05.907341+00:00",
+    "calculation_status": "complete",
+    "cash_usd": "0.000594",
+    "stored_nav_usd": "42242.829739",
+    "independent_nav_usd": "42242.829739110000",
+    "positions": {
+      "AAPL": {
+        "id": 3875,
+        "usd": "341.430000",
+        "quantity": "33.443350",
+        "market_value_usd": "11418.562990500000",
+        "provider": "Stock Analysis",
+        "source_url": "https://stockanalysis.com/stocks/aapl/history/",
+        "source_time": "2026-12-10 21:00:00+00:00",
+        "observed_at_utc": "2026-12-10 22:01:01.352858+00:00",
+        "adjustment_state": "not_applicable"
+      },
+      "GOOGL": {
+        "id": 3878,
+        "usd": "271.980000",
+        "quantity": "40.206475",
+        "market_value_usd": "10935.357070500000",
+        "provider": "Stock Analysis",
+        "source_url": "https://stockanalysis.com/stocks/googl/history/",
+        "source_time": "2026-12-10 21:00:00+00:00",
+        "observed_at_utc": "2026-12-10 22:01:01.352861+00:00",
+        "adjustment_state": "not_applicable"
+      },
+      "META": {
+        "id": 3877,
+        "usd": "649.340000",
+        "quantity": "18.765877",
+        "market_value_usd": "12185.434571180000",
+        "provider": "Stock Analysis",
+        "source_url": "https://stockanalysis.com/stocks/meta/history/",
+        "source_time": "2026-12-10 21:00:00+00:00",
+        "observed_at_utc": "2026-12-10 22:01:01.352860+00:00",
+        "adjustment_state": "not_applicable"
+      },
+      "NVDA": {
+        "id": 3876,
+        "usd": "125.570000",
+        "quantity": "61.348049",
+        "market_value_usd": "7703.474512930000",
+        "provider": "Stock Analysis",
+        "source_url": "https://stockanalysis.com/stocks/nvda/history/",
+        "source_time": "2026-12-10 21:00:00+00:00",
+        "observed_at_utc": "2026-12-10 22:01:01.352860+00:00",
+        "adjustment_state": "not_applicable"
+      }
+    },
+    "ledger_transactions": 5,
+    "transactions_after_december_7": 0
+  },
+  "comparison_with_december_7": {
+    "basis": "Original saved snapshot 26 and its frozen price IDs. Zero external cash flows.",
+    "opening_nav_usd_unrounded": "43492.385173610000",
+    "unrounded_change_usd": "-1249.555434500000",
+    "unrounded_price_return": "-0.0287304416511558983243348115",
+    "stored_performance": {
+      "snapshot_ids": [
+        26,
+        27
+      ],
+      "twr": -0.02873044166239458,
+      "attribution_usd": -1249.555435,
+      "price_movement_usd": -1249.5554344999987,
+      "residual_usd": -5.000009792865967e-7,
+      "benchmark_status": "not_configured"
+    },
+    "external_cash_flow_usd": 0,
+    "asset_contributions": {
+      "AAPL": -268.55010049999873,
+      "NVDA": -323.3042182300005,
+      "META": -23.6450050200001,
+      "GOOGL": -634.0561107499998
+    }
+  },
+  "comparison_with_december_9": {
+    "basis": "Read-only Dec 9 reconstructed value using four yfinance_personal unadjusted end-of-day rows. No Dec 9 snapshot exists. The Dec 10 closing marks come from Stock Analysis.",
+    "opening_nav_usd_unrounded": "43509.051043667859",
+    "end_of_day_price_ids": {
+      "AAPL": 3868,
+      "GOOGL": 3874,
+      "META": 3872,
+      "NVDA": 3870
+    },
+    "unrounded_change_usd": "-1266.221304557859",
+    "unrounded_price_return": "-0.0291024803847598512320583841",
+    "app_snapshot_twr": null
+  },
+  "snapshot_hashes": {
+    "23": {
+      "date": "2026-11-06",
+      "stored_nav_usd": "45800.000183",
+      "sha256": "65586f425f55c08e1bbce151cd012a1d8ff0072c1339c6cee8bc8696ff78459f"
+    },
+    "24": {
+      "date": "2026-11-09",
+      "stored_nav_usd": "46531.966088",
+      "sha256": "5d06fe317c9712aeaf9091ab1d268b1251b2e0267f40a3c5f1cfd9e80387d30c"
+    },
+    "25": {
+      "date": "2026-12-04",
+      "stored_nav_usd": "43299.109879",
+      "sha256": "26e014f7a6e3537cec7d5fba59cc2ad0e604d9af3e7f7944ef2396be09bbd0c7"
+    },
+    "26": {
+      "date": "2026-12-07",
+      "stored_nav_usd": "43492.385174",
+      "sha256": "58b4fd93648e4c1bba4f0e0fa033f778953c7058c91c59103fa94c8a1d623a2a"
+    },
+    "27": {
+      "date": "2026-12-10",
+      "stored_nav_usd": "42242.829739",
+      "sha256": "4fb8a8bf611df2d0c8dacba8f31f9ccc8cbacd24a02e5f8992d3d7605ce22d69"
+    }
+  },
+  "installed_reconciliation": {
+    "script": "backend/scripts/check_example_portfolio_reconciliation.py",
+    "installed_script_sha256": "4e1530135316484faa92aff2a150293ec9c763ffdab8fe6a645e76d32b5c353a",
+    "december_9_to_10": {
+      "checks": 765,
+      "failures": []
+    },
+    "december_7_to_10": {
+      "checks": 870,
+      "failures": [
+        {
+          "check": "2026-11-09/2026-12-07 TWR sources",
+          "actual": [
+            24,
+            25,
+            26
+          ],
+          "expected": [
+            24,
+            26
+          ]
+        }
+      ],
+      "scope": "All checks on the December 7 to 10 performance interval passed. A separate November 9 to December 7 source-list assertion in the installed checker omits the valid interior snapshot 25."
+    }
+  },
+  "qualification_writes": 0,
+  "prior_receipt": {
+    "path": "data/reviews/example-portfolio-followup-20261210.json",
+    "sha256": "f8fc6ad6e5c49417ebce3ae10e742ad86be3cb428a2e0796f6eff3d5f974274b",
+    "unchanged_snapshot_ids": [
+      23,
+      24,
+      25,
+      26
+    ]
+  },
+  "source_validation": "Verified the CSV byte hash against import 344 and matched every symbol, amount, currency, source URL, provider, source timestamp, price type and session to the source rows used by snapshot 27. Both independent decimal arithmetic and scaled-integer multiplication matched the value before rounding.",
+  "workspace_reconciliation": {
+    "source_sha256": "bc8afdcce79fc1c974420e927d681e740d4ffb11e46f6b30f02bf3f5202a8df1",
+    "environment": "Workspace script executed from stdin with the installed backend and a read-only, repeatable-read PostgreSQL transaction. The installed checker file remains at the earlier digest.",
+    "tests": "Eight source-mounted SQLite cases passed, covering example constraints, intervening and ineligible snapshots, and time-weighted performance.",
+    "date_pairs": [
+      {
+        "start": "2026-12-07",
+        "end": "2026-12-10",
+        "checks_passed": 870,
+        "failures": 0
+      },
+      {
+        "start": "2026-12-09",
+        "end": "2026-12-10",
+        "checks_passed": 766,
+        "failures": 0
+      },
+      {
+        "start": "2026-12-08",
+        "end": "2026-12-09",
+        "checks_passed": 643,
+        "failures": 0
+      },
+      {
+        "start": "2026-12-04",
+        "end": "2026-12-07",
+        "checks_passed": 814,
+        "failures": 0
+      }
+    ],
+    "reconciled_november_9_to_december_7": {
+      "period": [
+        "2026-11-09",
+        "2026-12-07"
+      ],
+      "twr": [
+        24,
+        25,
+        26
+      ],
+      "attribution": [
+        24,
+        26
+      ]
+    }
+  }
+}

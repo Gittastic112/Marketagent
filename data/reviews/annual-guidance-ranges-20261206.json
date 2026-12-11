@@ -1,0 +1,133 @@
+{
+  "checked_on": "2026-12-06",
+  "scope": "Twelve retained original annual SEC filings, three per issuer. The annual filing scanner returned 31 candidate passages. The range parser recognized three, all for Meta. All three retained their fiscal target, unit, original quote offsets and review state.",
+  "range_parser_version": "annual-outlook-range-v1",
+  "method": "Replayed stored public originals in an isolated read-only SQLite session without provider access. Matched normalized original content hashes and source offsets and repeated the pass for equality. The remaining 28 passages provide no supported numerical range under these rules.",
+  "issuer_results": {
+    "AAPL": {
+      "status": "candidates_found",
+      "scanned": 3,
+      "requested": 3,
+      "truncated": false,
+      "matches": []
+    },
+    "GOOGL": {
+      "status": "candidates_found",
+      "scanned": 3,
+      "requested": 3,
+      "truncated": true,
+      "matches": []
+    },
+    "META": {
+      "status": "candidates_found",
+      "scanned": 3,
+      "requested": 3,
+      "truncated": true,
+      "matches": [
+        {
+          "href": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+          "publication_date": "2026-01-29",
+          "start": 336937,
+          "end": 337063,
+          "cleaned_text_sha256": "646fd0db0428c43c0e2bd5c0682a8ed5d2f5b985cbaa0e5f245fcaa4eae1e0ab",
+          "metric_labels": [
+            "Taxes"
+          ],
+          "annual_range": {
+            "metric": "effective_tax_rate",
+            "lower": 13,
+            "upper": 16,
+            "unit": "percent",
+            "target_year": 2026,
+            "condition": "Absent any changes to our tax landscape",
+            "approximate": false,
+            "claim_type": "Source Summary"
+          }
+        },
+        {
+          "href": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+          "publication_date": "2026-01-29",
+          "start": 340799,
+          "end": 340939,
+          "cleaned_text_sha256": "646fd0db0428c43c0e2bd5c0682a8ed5d2f5b985cbaa0e5f245fcaa4eae1e0ab",
+          "metric_labels": [
+            "Capital expenditure"
+          ],
+          "annual_range": {
+            "metric": "capital_expenditures",
+            "lower": 115000,
+            "upper": 135000,
+            "unit": "million dollars as quoted",
+            "target_year": 2026,
+            "condition": null,
+            "approximate": true,
+            "claim_type": "Source Summary"
+          }
+        },
+        {
+          "href": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+          "publication_date": "2025-01-30",
+          "start": 339207,
+          "end": 339404,
+          "cleaned_text_sha256": "7218fd2d8b915d08682d018491bca0bcaa47d792f760bd423e3e6477dd83b414",
+          "metric_labels": [
+            "Taxes"
+          ],
+          "annual_range": {
+            "metric": "effective_tax_rate",
+            "lower": 12,
+            "upper": 15,
+            "unit": "percent",
+            "target_year": 2025,
+            "condition": "If our stock price remains constant to the January 24, 2025 price, and absent any changes to our tax landscape",
+            "approximate": false,
+            "claim_type": "Source Summary"
+          }
+        }
+      ]
+    },
+    "NVDA": {
+      "status": "candidates_found",
+      "scanned": 3,
+      "requested": 3,
+      "truncated": false,
+      "matches": []
+    }
+  },
+  "revision_example": {
+    "issuer": "META",
+    "target_year": 2026,
+    "measure": "capital expenditures including principal payments on finance leases",
+    "original_annual_range_billion": [
+      115,
+      135
+    ],
+    "subsequent_issuer_ranges": [
+      {
+        "period": "Q1 2026 release",
+        "range_billion": [
+          125,
+          145
+        ],
+        "original": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026028364/meta-03312026xexhibit991.htm"
+      },
+      {
+        "period": "Q2 2026 release",
+        "range_billion": [
+          130,
+          145
+        ],
+        "original": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026050596/meta-06302026xexhibit991.htm"
+      },
+      {
+        "period": "Q3 2026 release",
+        "range_billion": [
+          135,
+          145
+        ],
+        "original": "https://s21.q4cdn.com/399680738/files/content_files/Meta-09-30-2026-Exhibit-99-1_FINAL.pdf"
+      }
+    ],
+    "basis": "Public issuer releases checked separately from the annual-only scanner. The January annual outlook was superseded before November 12. These dated ranges are management guidance. They are not realized investment or automatic FCFF inputs."
+  }
+}

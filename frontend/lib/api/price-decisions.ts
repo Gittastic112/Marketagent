@@ -5,7 +5,7 @@ export type DecisionChoices = { assumptions: {id:number; label:string}[]; origin
   revisions: {id:number; document_id:number; label:string}[]; versions:{id:number; label:string}[]; partial:boolean };
 export type DecisionDraft = {assumption_id:number; original: {kind:"raw_document"; id:number; event_id:number|null; revision_id:number|null}|null;
   valuation_version_id:number|null; decision:"no_change"|"propose_change"|"blocked"; reason:string };
-export type DecisionContext = {anchor:PricePin["anchor"]; assumption:{description:string}; original: {id:number; title:string; temporal_scope:string;
+export type DecisionContext = {pin_id?:number; anchor:PricePin["anchor"]; assumption:{description:string}; original: {id:number; title:string; temporal_scope:string;
   published:string|null; revision:{id:number; candidate_id:number; number:number}|null}|null; reason:string; decision:string;
   valuation_version:{id:number;model_id:number}|null};
 const path=(note:number,pin:number)=>`/thesis-notes/${note}/price-pins/${pin}`;

@@ -646,5 +646,19 @@
 .memo-markdown h3 { font-size: 1rem; }
 .memo-markdown pre { max-width: 100%; overflow-x: auto; padding: 0.75rem; background: var(--surface); }
 .memo-markdown blockquote { margin-inline: 0; padding-left: 1rem; border-left: 2px solid var(--line); color: var(--text-secondary); }
-.memo-markdown .table-wrap { max-width: 100%; margin-block: 0.75rem; }
+.memo-markdown .table-wrap { max-width: 100%; max-height: 30rem; overflow: auto; margin-block: 0.75rem; }
+.memo-markdown .table-wrap th { position: sticky; top: 0; background: var(--surface); }
+.valuation-memo-history, .valuation-memo-history label, .valuation-memo-history select { min-width: 0; max-width: 100%; }
 .memo-unresolved-link { text-decoration: underline dotted; color: var(--text-secondary); }
+.model-research-workspace summary { cursor: pointer; font-weight: 600; }
+.model-pane-sizes { display: flex; flex-wrap: wrap; gap: 1rem; margin-block: 1rem; }
+.model-pane-sizes label, .model-research-panes label { display: grid; gap: .35rem; }
+.model-research-panes { display: grid; grid-template-columns: minmax(0,var(--model-width)) minmax(0,var(--peer-width)) minmax(0,var(--source-width)); gap: 1rem; }
+.model-research-panes > section { min-width: 0; overflow-wrap: anywhere; padding: .75rem; border: 1px solid var(--line); }
+.model-research-panes select, .model-research-panes input { max-width: 100%; min-width: 0; }
+.model-research-panes dd { margin: .25rem 0 .75rem; font-variant-numeric: tabular-nums; }
+.model-research-panes details { margin-block: .75rem; }
+@media (max-width: 850px) {
+  .model-research-panes { grid-template-columns: minmax(0,1fr); }
+  .model-pane-sizes { display: none; }
+}

@@ -27,6 +27,7 @@ def start_processing_run(
     company_id: int | None = None,
     fetched_count: int = 0,
     metadata: dict[str, Any] | None = None,
+    commit: bool = True,
 ) -> ProcessingRun:
     run = ProcessingRun(
         run_type=run_type,
@@ -39,8 +40,12 @@ def start_processing_run(
         metadata_json=metadata,
     )
     db.add(run)
-    db.commit()
-    db.refresh(run)
+    if commit:
+        db.commit()
+        db.refresh(run)
+    else:
+        # The caller reserves its idempotency key in the same transaction.
+        db.flush()
     logger.info(
         "Processing run started",
         extra={
@@ -62,6 +67,7 @@ def complete_processing_run(
     error_count: int = 0,
     errors: list[str] | tuple[str, ...] | None = None,
     metadata_patch: dict[str, Any] | None = None,
+    usable_count: int | None = None,
 ) -> ProcessingRun:
     persisted = db.get(ProcessingRun, run.id)
     if persisted is None:
@@ -73,7 +79,12 @@ def complete_processing_run(
     persisted.error_count = error_count
     persisted.error_details_json = {"errors": list(errors)} if errors else None
     persisted.metadata_json = {**(persisted.metadata_json or {}), **(metadata_patch or {})} or None
-    persisted.status = _status_for_counts(error_count=error_count, created_count=created_count)
+    # Some source checks verify existing rows or complete missing source text.
+    # Those are useful results even when no new database rows were created.
+    persisted.status = _status_for_counts(error_count=error_count,
+        created_count=created_count if usable_count is None else usable_count)
+    if usable_count == 0 and error_count == 0:
+        persisted.status = "no_data"
     persisted.finished_at = datetime.now(UTC)
     db.commit()
     db.refresh(persisted)

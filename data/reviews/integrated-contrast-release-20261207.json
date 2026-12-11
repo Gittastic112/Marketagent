@@ -1,0 +1,175 @@
+{
+  "prepared_at_utc": "2026-12-07T06:26:33.066Z",
+  "status": "M09 technical qualification passed. The M10 operator can apply the verified local release. Installed preservation and final human acceptance remain pending.",
+  "scope": "Local M10 release. The guarded switch starts from the installed M07 pool, takes a quiesced inventory on its existing data volume and preserves its image pins for rollback.",
+  "backend": {
+    "tag": "market-intelligence-review-backend:20261206-integrated-repaired-445fd98e9977",
+    "id": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee",
+    "rollback_tag": "market-intelligence-review-backend:20261206-portfolio-reconciliation-dc7eeda900f1",
+    "rollback_id": "sha256:8eef1799ef4babd6e1405bc7c8a18868fb44649ac0232cce585335bea3b4cee5",
+    "source_manifest_sha256": "445fd98e9977777d52a4f9513351658ffa3c982e088d34d987d7f36a473d1bad"
+  },
+  "frontend": {
+    "tag": "market-intelligence-review-frontend:20261207-integrated-contrast-c6b0afb251fc",
+    "id": "sha256:a0e33a948c21421e37a3d817be7555a566361f32556e034ecd3fe37ae976d319",
+    "rollback_tag": "market-intelligence-review-frontend:20261206-portfolio-reconciliation-50b1d9ae0bf3",
+    "rollback_id": "sha256:39a4bf06c1d067489d4c96dc89eb4a5a2c30ad48292205c590e87c219fe3d8fe",
+    "source_manifest_sha256": "c6b0afb251fc0c3424fc13bd22300cf9488894b944526034ba94a9e9e658eff3"
+  },
+  "postgres": {
+    "tag": "market-intelligence-review-postgres:20261206-integrated-repaired-0f9612659940",
+    "id": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4",
+    "rollback_tag": "market-intelligence-review-postgres:20261107-security-r2",
+    "rollback_id": "sha256:ba023b77f84f85def321997ce68bf869bb0674e1bc71c674db2b0b0035dbfc8e",
+    "source_manifest_sha256": "0f96126599405fad6c2088a78bcfd040d89063d85997ca40271ce10381d35af5"
+  },
+  "rollback_selector_sha256": "773e0318bd0daed96afb284436c9c5f894fdf03432373777942c3ae9857bb2ff",
+  "selector_sha256": "87a91ba659d53fb5a7e87ea6a5170eea2cd256e350db499a76810b146f243e61",
+  "guard_sha256": "15ac72aac62642820565bc957384ba002a12505698bceadeb43a22de5b0ae45f",
+  "helper_sha256": "03f60e5bbb766fcd8c396f92d7dca3557bdcf5982e385f6a7b7058c5413602f0",
+  "operator_command": "bash output/milestones/integrated-local-contrast-20261207/activate.command --apply",
+  "rollback_command": "bash output/milestones/integrated-local-contrast-20261207/activate.command --rollback",
+  "supersedes": "data/reviews/integrated-repaired-release-20261206.json",
+  "checks": {
+    "prior_candidate_browser": {
+      "receipt": "data/reviews/production-browser-matrix-20261206.json",
+      "frontend_image": "sha256:116bcd6b83a943b5d8b5f48fbd55c1b0edba5efae3f2d6d801f5a1c20887f1ff",
+      "case_list_sha256": "4b128a22d5c88691f0e8a9bbfe995482b559f518eeab3e0c101b9f6d93d768e4",
+      "ordinary_unique_passed": 112,
+      "gated_unique_passed": 3,
+      "total_unique_passed": 115,
+      "manual_follow_up": "The former dropdown indicator was too pale and disappeared on keyboard focus."
+    },
+    "unchanged_backend_and_postgres": {
+      "same_immutable_images": true,
+      "qualification_receipt": "data/reviews/backend-integration-20261206.json",
+      "source_performance_receipt": "data/reviews/integrated-source-performance-20261206.json",
+      "previous_candidate": "data/reviews/integrated-repaired-release-20261206.json"
+    },
+    "maintenance_helper": {
+      "unchanged_postgres_engine_bytes": [
+        "a3b0418538ae54f287fe31f3a5ca78a0b506e897617cd55731cd4e036dce4915  /usr/lib/postgresql/16/bin/postgres",
+        "cf40fbfecf9dcbaf8fddd47289b9729146b33c7f6b46ee5e409649da271cddc0  /usr/lib/postgresql/16/bin/pg_dump",
+        "7831a506282d19fa0a89e020c8a522aa493692e6738fe022e114809b3c0abce2  /usr/lib/postgresql/16/bin/pg_restore"
+      ],
+      "engine_version": "postgres (PostgreSQL) 16.15 (Debian 16.15-1.pgdg13+2)",
+      "current_guard_qualification": {
+        "current_guard_sha256": "15ac72aac62642820565bc957384ba002a12505698bceadeb43a22de5b0ae45f",
+        "current_helper_sha256": "03f60e5bbb766fcd8c396f92d7dca3557bdcf5982e385f6a7b7058c5413602f0",
+        "fixtures_sha256": {
+          "test-postcheck.mjs": "aec788d9d1dd4e4c7fa3e1980ed61632fed72c8f5ee8f862c01675847bf467d1",
+          "guard-tests/harness.sh": "dd43f17e09478f8db17452076e751761a9fc91fed5ff89f0086e8b5af02e5c35",
+          "guard-tests/run.sh": "a83271d6b7e930a670207ded1f316795cc9750cc45330a8140fe3b7be66d8989",
+          "test-postcheck-lock.mjs": "a2058df04431d91512ba29e856cc9b04a01da859a8d5d350989dc190575f8fa5"
+        },
+        "verified_at_utc": "2026-12-07T06:39:10.168Z",
+        "installed_read_only_preflight": "The final guard passed on the running M07 pool using a blank Docker client configuration, the original named volume, candidate and rollback image pins, source digests, worker processes, both endpoints and scheduler quiet-window checks.",
+        "negative_controls": [
+          "Candidate selector modification rejected before Docker access.",
+          "Maintenance helper modification rejected before Docker access."
+        ],
+        "original_guard_fixture_replay": {
+          "command": "bash output/milestones/integrated-local-contrast-20261207/guard-tests/run.sh",
+          "invocations": 18,
+          "passed": 18,
+          "verified_manifest_entries": 24,
+          "case_scope": "Backup, quiesce and switch failures, wrong cluster or volume, changed schema, bytes or original role, dirty recovery state, safe retries and no-op."
+        },
+        "postcheck_fixtures": {
+          "command": "node --test output/milestones/integrated-local-contrast-20261207/test-postcheck.mjs output/milestones/integrated-local-contrast-20261207/test-postcheck-lock.mjs",
+          "passed": 33,
+          "scope": "Successful and failed publication, subsequent writes, stale, rolled-back, ambiguous or active journals, missing evidence, live pins and readiness, legitimate and concurrent recreation, failure followed by retry, no-op and reapply.",
+          "maintenance_exclusion": "Both collision directions exercised the unmodified installer on a mock switch. The verifier releases its own file marker. PID information identifies a hard-interrupted owner. A stale verifier cannot publish or clear a replacement verifier marker or installer directory."
+        },
+        "final_operator_preflight": {
+          "checked_at_utc": "2026-12-07T06:59:25.720Z",
+          "running_release": "Original M07 installation",
+          "final_candidate_images_and_manifests": true,
+          "named_volume_and_services_ready": true,
+          "quiet_window": true,
+          "negative_controls_rejected": 2,
+          "activated": false
+        }
+      }
+    },
+    "runtime_dependency_comparison": {
+      "receipt": "data/reviews/integrated-contrast-runtime-20261207.json",
+      "same_os_package_rows": 91,
+      "identical_installed_node_dependency_entries": 1121,
+      "identical_node_binary": true,
+      "advisories_basis": "The dated December 6 advisory report was checked against the identical package inventory. The existing residual operating-system findings retain their original date."
+    },
+    "current_frontend_browser": {
+      "receipt": "data/reviews/production-browser-matrix-20261206.json",
+      "section": "contrast_repaired_browser_qualification_20261207",
+      "completed_at_utc": "2026-12-07T06:57:42.860Z",
+      "frontend": "sha256:a0e33a948c21421e37a3d817be7555a566361f32556e034ecd3fe37ae976d319",
+      "distinct_affected_workflows_passed": 65,
+      "case_list_sha256": "5ca019636f49391ff4219a9f6a02fdf625b0f6135acafb79594c647994d2accf",
+      "route_evidence_sha256": "c3f3c65c0b3c438894b3e0ed1fd4dede5bcfb12eb7ff3332a9c5a30cab6b108a",
+      "routes_per_width": 52,
+      "views": 110,
+      "widths": [
+        {
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "width": 390,
+          "height": 844
+        }
+      ],
+      "contrast_samples": 360,
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "control_states": [
+        "normal",
+        "focused"
+      ],
+      "automated_axe_violations": 0,
+      "horizontal_overflow_failures": 0,
+      "scope": "Every checked-in browser specification using selectOption or a combobox role, together with the static and detail route inventories at both widths. The separate 115-case suite above belongs to the preceding frontend.",
+      "trial_limits": "Signed-in, isolated Mock Data. The first Alerts trial exceeded the 15-second budget, later passing within it. Five cases were replayed on clean fixed-identifier fixtures; one timed out on its first clean profile and passed on the last. The browser receipt retains all attempts, traces, timing and replay conditions.",
+      "prior_workflow_evidence": "The 115 distinct passes on the prior frontend are recorded separately."
+    }
+  },
+  "installation": {
+    "state": "pending",
+    "post_check": "node output/milestones/integrated-local-contrast-20261207/check-preservation.mjs --verify",
+    "reviewed_schema_table_names_sha256": "ff068aa79d4b3d6f2f094af1b8032894c39f529e4e0fc7e9350f2a95bc48da25",
+    "historical_receipt": "data/reviews/integrated-installed-preservation-20261206.json",
+    "postcheck_file_sha256": {
+      "check-preservation.mjs": "5a39fc80eaa594cf0664492c4e84360abdb6f7ac07cd0568d869c48e568f4a63",
+      "preservation-journal.mjs": "776c96f91c45c8257e733e204d0857f0a1683466d0668267518bb7a83b026fd3",
+      "verify-installed.mjs": "909f3a4df223a96d75896b9b11b02786005005f961a2d99db241ed20446399c5",
+      "postcheck-lock.mjs": "3dcacede9ee6108002f8ab4516719f404bf8308df5f10d32e6119a7bfa924738"
+    },
+    "postcheck_receipt": "data/reviews/integrated-installed-preservation-<completed maintenance UTC stamp>-<process id>.json",
+    "preservation_basis": "The December 6 inventory is retained as historical context. The postcheck compares the completed switch's three quiesced inventories, checks the original cluster and five installed container identities against current readiness, and publishes a separate write-once receipt for each successful switch. A later container recreation requires separate installation evidence.",
+    "operator_staging": {
+      "source": "docker/releases/integrated-local/",
+      "stage_command": "node docker/releases/integrated-local/stage.mjs",
+      "check_command": "node docker/releases/integrated-local/stage.mjs --check",
+      "requires": "The reviewed source checkout and Node 24 reproduce the public stage. Activation uses the local M07 installation, its original named volume, and the six pinned Docker images.",
+      "clean_checkout_proof": {
+        "public_files_recreated": 18,
+        "public_files_verified": 18,
+        "source_inputs": {
+          "backend": 545,
+          "frontend": 416
+        },
+        "private_settings_used": false,
+        "private_baseline_required": false,
+        "previous_output_required": false,
+        "images_used_to_stage": false,
+        "postcheck_fixture_passes": 33,
+        "guard_fixture_invocations": 18,
+        "cli_without_completed_journal": "Failed before any Docker observation or receipt publication.",
+        "staging_retry": "Removed public file recreated byte-for-byte on retry; a modified selector was rejected and retained."
+      }
+    },
+    "final_acceptance": "Pending operator installation on the original local M07 volume, successful journal and live-pool postcheck, and the user's acceptance of the scoped workflow and limits."
+  }
+}

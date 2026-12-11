@@ -1,0 +1,24 @@
+{
+  "qualification_date_new_york": "2026-12-07",
+  "environment": "Isolated production frontend and PostgreSQL; verified public sources and owned test reviews",
+  "market_evidence": "market-source-qualification-20261207.json",
+  "macro_evidence": "macro-source-qualification-20261207.json",
+  "transcript_evidence": "issuer-transcript-corrections-20261207.json",
+  "market": "Reviewed listing-bound issuer actions, separate announcement, record, distribution, payment and trading dates; explicit exchange interruptions and settlement exclusions.",
+  "macro": "Retained, owner-authorized FRED observations reproduce the initial GDP release, its revision, an empty pre-release interval, an explicitly missing Treasury observation and partial or complete NFCI history. A historical regime read excludes undated imports and later entries.",
+  "transcripts": "Two first-party Bally prepared-remarks calls and both corrected SEC exhibits, repeat collection, stable passage anchors, date-specific viewing, cross-call comparison, private versioned reviews and opt-in local polling.",
+  "preservation": {
+    "parent_head": "aa01periodv2",
+    "head": "ab02transcript",
+    "preexisting_tables": 115,
+    "preexisting_rows": 144,
+    "changed_table_fingerprints": 0,
+    "added_tables": ["transcript_passage_reviews", "transcript_poll_schedules"]
+  },
+  "scope_limits": [
+    "The FMP and Massive paid feed checks recorded unconfigured status. Their live entitlements were not certified.",
+    "Commercial transcript feeds, additional issuers and complete call Q&A were outside the verified first-party source set.",
+    "The existing liquidity score lacks a calibrated mapping from OFR funding stress and remains manual.",
+    "Verification used disposable local databases. The installed four-company monitor has its own release evidence."
+  ]
+}

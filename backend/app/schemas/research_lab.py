@@ -5,6 +5,7 @@ from math import isclose
 from typing import Annotated, Any, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, model_validator
+from app.schemas.research_presets import ResearchReplayEvidence
 
 
 AssetKey = Annotated[
@@ -240,12 +241,12 @@ class ResearchRunManifest(ResearchContract):
     adapter: str
     adapter_version: str
     dependencies: dict[str, str]
-    source_assertion: Literal["user_supplied_unverified", "pinned_reference_snapshot"]
+    source_assertion: Literal["user_supplied_unverified", "pinned_reference_snapshot", "owned_portfolio_history"]
     valuation_as_of: date | None = None
     public_information_cutoff: datetime | None = None
     application_observed_cutoff: datetime | None = None
     snapshot_created_at: datetime
-    knowledge_policy: Literal["unverified_research", "reference_snapshot"]
+    knowledge_policy: Literal["unverified_research", "reference_snapshot", "portfolio_history_cutoff"]
     deterministic_seed: int = 0
 
 
@@ -256,6 +257,8 @@ class ResearchRunResult(ResearchContract):
     manifest: ResearchRunManifest
     result: dict[str, Any]
     warnings: list[str] = Field(default_factory=list)
+    replay: ResearchReplayEvidence | None = None
+    receipt_sha256: str | None = None
 
 
 class ResearchRunSummary(ResearchContract):

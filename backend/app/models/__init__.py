@@ -22,9 +22,11 @@ from app.models.portfolio import (
     PortfolioTransaction,
 )
 from app.models.processing_run import ProcessingRun
+from app.models.research_preset import ResearchPresetRevision, ResearchReplayRequest
 from app.models.raw_document import RawDocument
 from app.models.source import Source
 from app.models.source_fact_revision import SourceFactRevision
+from app.models.financial_period_revision import FinancialPeriodRevision
 from app.models.thesis_note import ThesisNote, ThesisAssumption, ThesisChange
 from app.models.financial import (
     FinancialExtractionCandidate,
@@ -55,6 +57,7 @@ from app.models.research import ResearchSession, ResearchMessage
 from app.models.variant_perception import VariantPerception
 from app.models.damodaran import DamodaranDatasetFile
 from app.models.user import User
+from app.models.source_job import SourceJob
 from app.models.damodaran_fundamentals import (
     DamodaranMarginBenchmark,
     DamodaranCapexBenchmark,
@@ -181,3 +184,6 @@ from .peer_valuation import (
 )
 from .entity_score import EntityScore
 from .decision_readiness import DecisionReadiness
+
+from .transcript_research import TranscriptPassageReview, TranscriptPollSchedule
+from .research_list import CompanyResearchList, CompanyResearchListMember

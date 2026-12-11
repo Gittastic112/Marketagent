@@ -1,0 +1,241 @@
+{
+  "verified_at_utc": "2026-12-11T00:20:57.988661+00:00",
+  "staged_source_sha256": {
+    "services/fred_revision_review.py": "37cdb538ce4785347020bbceb551729d5919cee8bb7954438ddbd048598c47bc",
+    "services/reviewed_nfci_revisions.json": "c018234b8bce41b89fd09585bd8603e8b4a48dc3ec8d4298798b569f36d8238f",
+    "services/macro_ingestion.py": "2c9785ac8a354b30891541021737f985c9e1beb9ce20b5ad01612d3ab244e5ea",
+    "services/source_retry_scope.py": "6218827a72d92cae089000af27947207a50582d0897acae7ccfde1ffdf4fbe91",
+    "services/provider_health.py": "c729e579216453d3291915974a5ebd87a92282201110b1abc020a1ede5b16430",
+    "services/valuation_source_refresh.py": "b4768127acad46d53ccde283e06f56aaeee4886ddbd711059cedbc506fceb6ad",
+    "services/review_queue.py": "9d04ef9f10f93414d0fe563a682ec5029719196ef7209fa204b31e010c0719ff",
+    "api/routers/processing_runs.py": "5abfc4eee729c91286009371aa14819039045f3850cbc33fff81464becb77836",
+    "schemas/operations.py": "77a50b17627f92364e6d15d0f429d3dc48f548cbb04322f7ed4205bb72f1638f"
+  },
+  "installed_runs": [
+    {
+      "id": 300,
+      "parent_id": 298,
+      "historical_child_status": "partial_success",
+      "historical_parent_status": "partial_success",
+      "historical_step_status": "partial_success",
+      "fetched": 100,
+      "created": 8,
+      "duplicates": 3,
+      "historical_errors": 89,
+      "row_evidence_count": 0,
+      "distinct_retained_ids": 0,
+      "retained_id_digest": null,
+      "review": {
+        "series_id": "NFCI",
+        "status": "pending",
+        "total_count": 89,
+        "reviewed_count": 0,
+        "pending_count": 89,
+        "clears_pending": false,
+        "reviewed_at": "2026-12-10T23:46:40.033Z",
+        "vintage_date": "2026-12-09",
+        "evidence_path": "data/reviews/nfci-observation-review-20261210.json"
+      }
+    },
+    {
+      "id": 316,
+      "parent_id": 314,
+      "historical_child_status": "partial_success",
+      "historical_parent_status": "partial_success",
+      "historical_step_status": "partial_success",
+      "fetched": 100,
+      "created": 1,
+      "duplicates": 7,
+      "historical_errors": 92,
+      "row_evidence_count": 92,
+      "distinct_retained_ids": 92,
+      "retained_id_digest": "87806cf639fceae73ce3df5ad3ea9618d2bcf99501bda226f514b9dcf8b2598d",
+      "review": {
+        "series_id": "NFCI",
+        "status": "reviewed",
+        "total_count": 92,
+        "reviewed_count": 92,
+        "pending_count": 0,
+        "clears_pending": true,
+        "reviewed_at": "2026-12-10T23:46:40.033Z",
+        "vintage_date": "2026-12-09",
+        "evidence_path": "data/reviews/nfci-observation-review-20261210.json"
+      }
+    },
+    {
+      "id": 331,
+      "parent_id": 329,
+      "historical_child_status": "partial_success",
+      "historical_parent_status": "partial_success",
+      "historical_step_status": "partial_success",
+      "fetched": 100,
+      "created": 0,
+      "duplicates": 8,
+      "historical_errors": 92,
+      "row_evidence_count": 92,
+      "distinct_retained_ids": 92,
+      "retained_id_digest": "87806cf639fceae73ce3df5ad3ea9618d2bcf99501bda226f514b9dcf8b2598d",
+      "review": {
+        "series_id": "NFCI",
+        "status": "reviewed",
+        "total_count": 92,
+        "reviewed_count": 92,
+        "pending_count": 0,
+        "clears_pending": true,
+        "reviewed_at": "2026-12-10T23:46:40.033Z",
+        "vintage_date": "2026-12-09",
+        "evidence_path": "data/reviews/nfci-observation-review-20261210.json"
+      }
+    },
+    {
+      "id": 348,
+      "parent_id": 346,
+      "historical_child_status": "partial_success",
+      "historical_parent_status": "partial_success",
+      "historical_step_status": "partial_success",
+      "fetched": 100,
+      "created": 0,
+      "duplicates": 8,
+      "historical_errors": 92,
+      "row_evidence_count": 92,
+      "distinct_retained_ids": 92,
+      "retained_id_digest": "87806cf639fceae73ce3df5ad3ea9618d2bcf99501bda226f514b9dcf8b2598d",
+      "review": {
+        "series_id": "NFCI",
+        "status": "reviewed",
+        "total_count": 92,
+        "reviewed_count": 92,
+        "pending_count": 0,
+        "clears_pending": true,
+        "reviewed_at": "2026-12-10T23:46:40.033Z",
+        "vintage_date": "2026-12-09",
+        "evidence_path": "data/reviews/nfci-observation-review-20261210.json"
+      }
+    }
+  ],
+  "original_processing_run_row_sha256": {
+    "298": "fc73f97cb6ad47880f817ae03202e11dbdbe47981692f9cde6a5e2fefd9d496c",
+    "300": "40c809b11f8bb873e084d92aa3413f376179b5b437e987d658bb80614dc96d8e",
+    "314": "4fc9e952c9d96b1481f08b73600d47e26f0fb074889b5e81c59ae08a7de0349e",
+    "316": "15515bbc1017b39019ff5733304c9bafb8194a664a185a686766da40a503f77b",
+    "329": "527fb73916e169886a26fe55cb99475749e1d1ac1c1b3b464252cf7c02d1e945",
+    "331": "e5a4acbfd4fc1a2b7dbbb54d2c797bd3e81e41c52488c1d7273e27b5ae6de12c",
+    "346": "6f73563d6e237f791e065ff11c26963c69ecd048d5c9a028a0e69317d00e9a5e",
+    "348": "2e692399492f2e596a44e1adfd7fda7679463284ad6b187acad6aced6b915a3a"
+  },
+  "postgres_read_only_and_run_rows_equal_after_projection": true,
+  "queue": {
+    "read_only": true,
+    "as_of_utc": "2026-12-11T00:20:57.988661+00:00",
+    "before_review_cutoff_utc": "2026-12-10T23:46:40.032999+00:00",
+    "source_run_ids_before_review": [
+      300,
+      316,
+      331,
+      348
+    ],
+    "source_run_ids_after_review": [
+      300
+    ],
+    "current_queue_counts": {
+      "needs_review": 296,
+      "waiting_for_source": 1,
+      "in_progress": 4,
+      "new_source": 32
+    },
+    "current_state_total": 1,
+    "current_state_returned": 1
+  },
+  "retained_observations": {
+    "series_id": 2,
+    "all_series_row_count": 109,
+    "all_id_day_value_sha256": "0442393ebdfb4985028b1ef7c202e2a31f5ab25dbdda9f9769677147ef1039ff",
+    "rows_unchanged_after_read_projection": true
+  },
+  "public_source": {
+    "raw_document_id": 65,
+    "provider_payload_sha256_recomputed_and_verified": "52e317f808039fdf02613cb1d4bdb68d661458f9b690e9d40b1972e4f9a0e146",
+    "as_of": "2026-12-09",
+    "raw_pages": 4,
+    "raw_observations": 3917,
+    "interval_matched_unique_dates": 100,
+    "selected_day_exact_value_sha256": "8cdef44dfbe0fe7338be73c0234649b80ad65da9afb28400fceea2e7c441cbee"
+  },
+  "candidate": {
+    "tag": "market-intelligence-review-backend:expansion-20261207-67386bf88299",
+    "image_id": "sha256:ae9156e9afd2bb9640efcb3ec6c7ae1324f03a5afcbe0d3acccb60cfe030a215"
+  },
+  "audit_receipt_sha256": "b7d1d8ae792c5a96a72dd98b3f88b9c65209154d95822baaee93d37879be1d0d",
+  "audit_conflict_pairs_sha256": "b515567c7fd0be12946ccea83858c28cb7cb4394fae8561c0430f81637c43161",
+  "method": "The installed PostgreSQL read ran at repeatable-read isolation with both transaction and process defaults set read-only. A temporary process loaded the staged application modules independently of the installed API server. The candidate then evaluated captured source records with a surrogate owner ID, read-only filesystem, no mounts or network, and an in-memory SQLite database. Neither process called a provider.",
+  "candidate_sqlite_replay": {
+    "network": "none",
+    "installed_credentials_passed": false,
+    "connection": "sqlite+pysqlite:///:memory:",
+    "installed_row_identity_checks_passed": true,
+    "original_run_classifier_and_parent_step_matched_postgres": true,
+    "all_historical_conflict_pair_digests_match_review_receipt": true,
+    "ordinary_response_basis": "Selected the unique public interval for each of 100 dates directly from the four stored ALFRED response pages. Used the original December 9 values with December 9 ordinary-response real-time bounds. Only the two explicitly controlled cases alter a public value.",
+    "scenarios": [
+      {
+        "scenario": "Archived December 9 observation values",
+        "status": "success",
+        "fetched": 100,
+        "created": 0,
+        "duplicates": 8,
+        "error_count": 0,
+        "error_codes": [],
+        "total_revision_count": 92,
+        "reviewed_count": 92,
+        "pending_count": 0,
+        "appears_as_pending_source_run": false,
+        "count_only_historical_run_300_still_pending": true,
+        "all_stored_id_day_values_equal_to_installed_snapshot": true
+      },
+      {
+        "scenario": "Controlled change to one previously reviewed pair",
+        "status": "partial_success",
+        "fetched": 100,
+        "created": 0,
+        "duplicates": 8,
+        "error_count": 1,
+        "error_codes": [
+          "FRED_OBSERVATION_REVISION_REQUIRES_REVIEW"
+        ],
+        "total_revision_count": 92,
+        "reviewed_count": 91,
+        "pending_count": 1,
+        "appears_as_pending_source_run": true,
+        "count_only_historical_run_300_still_pending": true,
+        "all_stored_id_day_values_equal_to_installed_snapshot": true,
+        "controlled_change": {
+          "date": "2026-11-27",
+          "public_value": "-0.423",
+          "test_only_value": "-0.424"
+        }
+      },
+      {
+        "scenario": "Controlled change to one previously matching observation",
+        "status": "partial_success",
+        "fetched": 100,
+        "created": 0,
+        "duplicates": 7,
+        "error_count": 1,
+        "error_codes": [
+          "FRED_OBSERVATION_REVISION_REQUIRES_REVIEW"
+        ],
+        "total_revision_count": 93,
+        "reviewed_count": 92,
+        "pending_count": 1,
+        "appears_as_pending_source_run": true,
+        "count_only_historical_run_300_still_pending": true,
+        "all_stored_id_day_values_equal_to_installed_snapshot": true,
+        "controlled_change": {
+          "date": "2026-12-04",
+          "public_value": "-0.422",
+          "test_only_value": "-0.423"
+        }
+      }
+    ]
+  }
+}

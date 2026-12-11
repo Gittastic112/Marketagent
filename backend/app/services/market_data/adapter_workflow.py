@@ -25,7 +25,7 @@ from app.services.market_data.factory import get_market_data_provider
 from app.services.processing_runs import start_processing_run
 
 
-def _preserve(db: Session, provider: str, captures) -> tuple[list[int], int]:
+def preserve_adapter_captures(db: Session, provider: str, captures, *, exact_text: bool = False) -> tuple[list[int], int]:
     if not captures:
         return [], 0
     source_name = f"Official {provider} adapter responses"
@@ -42,8 +42,11 @@ def _preserve(db: Session, provider: str, captures) -> tuple[list[int], int]:
                 raise
     ids, created = [], 0
     for capture in captures:
-        identity = canonical_json({"provider": provider, "endpoint": capture.endpoint,
-            "request": capture.request, "response_sha256": capture.sha256})
+        fields = {"provider": provider, "endpoint": capture.endpoint,
+            "request": capture.request, "response_sha256": capture.sha256}
+        if exact_text:
+            fields["raw_text_sha256"] = hashlib.sha256(capture.raw_text.encode()).hexdigest()
+        identity = canonical_json(fields)
         digest = hashlib.sha256(identity.encode()).hexdigest()
         document = db.scalar(select(RawDocument).where(RawDocument.content_hash == digest))
         if document is None:
@@ -94,12 +97,18 @@ async def execute_data_adapter(db: Session, *, user_id: str, provider: str, oper
                         "The selected adapter does not implement this capability.", status=422)
                 result = await method(request)
         captures = getattr(adapter, "captures", [])
-        ids, created = _preserve(db, provider, captures)
+        ids, created = preserve_adapter_captures(db, provider, captures)
         snapshot = result.model_dump(mode="json")
         warnings = list(getattr(result, "warnings", []))
         gaps = list(getattr(result, "gaps", []))
         run.status = "partial_success" if getattr(result, "coverage", None) == "partial" else "success"
-        run.fetched_count = len(captures) if adapter is not None else len(result.sessions)
+        if adapter is None:
+            # A venue's confirmed closure is an observed date even though it has no session row.
+            calendar_dates = {session.date for session in result.sessions}
+            calendar_dates.update(notice.session_date for notice in result.notices)
+            run.fetched_count = len(calendar_dates)
+        else:
+            run.fetched_count = len(captures)
         run.created_count = created
         run.skipped_duplicate_count = len(captures) - created
         run.error_count = len(gaps)

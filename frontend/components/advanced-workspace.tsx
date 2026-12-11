@@ -3,12 +3,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createRequestGate } from "@/lib/latest-request";
 import { useRouter } from "next/navigation";
+import {useModelDraft} from "./valuation/use-model-draft";
 import type { DcfAssumptionSet, ValuationCompanyContext, ValuationModel } from "@/lib/api/valuation";
 import { ReverseDcfPanel } from "@/components/valuation/reverse-dcf-panel";
 import { SelectField, TextField, TextAreaField } from "@/components/form-fields";
 import { buildDcfAssumptionSetPayload } from "@/lib/form-payloads";
 import { previewValuationVersion, saveReviewedValuationVersion } from "@/lib/api/valuation-preview";
-import type { ValuationPreview } from "@/lib/api/valuation-preview";
+import { FirstModelScenario, readScenarioInputs, savedScenarioEntries } from "@/components/valuation/first-model-scenario";
+import type { ValuationPreview, ValuationVersionReceipt } from "@/lib/api/valuation-preview";
 import { ProposedValuationChanges } from "@/components/valuation/proposed-changes";
 import { buildCurrencyConsistencyCheck } from "@/lib/valuation-context";
 import { CurrencyConsistencyWarning } from "@/components/valuation/currency-consistency-warning";
@@ -99,6 +101,7 @@ export function AdvancedWorkspace({
   companyId,
   latestAssumptionSet,
   valuationContext,
+  versionReceipt,
   readOnly = false
 }: {
   model?: ValuationModel;
@@ -106,9 +109,26 @@ export function AdvancedWorkspace({
   companyId: number;
   latestAssumptionSet?: DcfAssumptionSet;
   valuationContext?: ValuationCompanyContext;
+  versionReceipt?: ValuationVersionReceipt;
   readOnly?: boolean;
 }) {
   const router = useRouter();
+  const savedScenario = versionReceipt?.financial_scenario;
+  const savedDate = versionReceipt?.valuation_date || new Intl.DateTimeFormat("sv-SE", {timeZone:"America/New_York"}).format(new Date());
+  const [valuationDate, setValuationDate] = useState(savedDate);
+  const [scenarioDate, setScenarioDate] = useState(savedScenario?.scenario_as_of ?? savedDate);
+  const [scenarioEntries, setScenarioEntries] = useState(() => savedScenarioEntries(savedScenario));
+  const [scenarioEdited, setScenarioEdited] = useState(false);
+  const versionKey = `${latestAssumptionSet?.id ?? "new"}:${versionReceipt?.assumption_set_id ?? "pending"}`;
+  const editingVersion = useRef(versionKey);
+  useEffect(() => {
+    if (editingVersion.current === versionKey) return;
+    editingVersion.current = versionKey;
+    setValuationDate(savedDate);
+    setScenarioDate(savedScenario?.scenario_as_of ?? savedDate);
+    setScenarioEntries(savedScenarioEntries(savedScenario));
+    setScenarioEdited(false);
+  }, [versionKey, savedDate, savedScenario]);
   const [activeSection, setActiveSection] = useState<Section>("setup");
   const [isPending, setIsPending] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -132,6 +152,14 @@ export function AdvancedWorkspace({
     setPreview(null); reviewedSave.current = null;
   }, [latestAssumptionSet, valuationContext]);
 
+  const draft = useModelDraft(modelId, versionKey + ":" + (latestAssumptionSet?.updated_at ?? ""), readOnly, ({fields,scenario}) => {
+    if (fields.valuation_date !== undefined) setValuationDate(fields.valuation_date);
+    if (fields.cash_flow_currency !== undefined) setCashFlowCurrency(fields.cash_flow_currency);
+    if (fields.discount_rate_currency !== undefined) setDiscountRateCurrency(fields.discount_rate_currency);
+    if (fields.currency_override_note !== undefined) setOverrideNote(fields.currency_override_note);
+    if (scenario) {setScenarioEntries(scenario.entries); setScenarioDate(scenario.date); setScenarioEdited(true);}
+  });
+
   const currencyCheck = buildCurrencyConsistencyCheck({
     companyMarket: valuationContext?.market,
     companyCurrency: valuationContext?.default_currency,
@@ -142,7 +170,7 @@ export function AdvancedWorkspace({
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (saving.current || readOnly) return;
+    if (saving.current || readOnly || !draft.ready) return;
     if (!valuationContext || !currencyCheck.canSave) {
       return;
     }
@@ -169,7 +197,16 @@ export function AdvancedWorkspace({
         formData.set("base_assumption_set_id", String(latestAssumptionSet.id));
         formData.set("base_assumption_set_updated_at", latestAssumptionSet.updated_at);
       }
-      const payload = { ...buildDcfAssumptionSetPayload(formData),
+      const values = buildDcfAssumptionSetPayload(formData);
+      const inputs = scenarioEdited ? readScenarioInputs(scenarioEntries) : [];
+      if (scenarioEdited) {
+        for (const old of savedScenario?.rows ?? []) {
+          if (!inputs.some(row => row.target_field === old.target_field)) values[old.target_field] = null;
+        }
+        for (const input of inputs) values[input.target_field] = input.value;
+      }
+      const payload = { ...values,
+        ...(scenarioEdited ? {financial_scenario: inputs.length ? {valuation_date: valuationDate, scenario_as_of: scenarioDate, inputs} : null} : {}),
         valuation_date: String(formData.get("valuation_date") || ""),
         change_reason: String(formData.get("change_reason") || "") };
       const result = await previewValuationVersion(modelId, payload);
@@ -191,6 +228,7 @@ export function AdvancedWorkspace({
       await saveReviewedValuationVersion(modelId, reviewedSave.current);
       if (!current()) return;
       setSaveSuccess("Reviewed version saved. Previous versions are unchanged.");
+      draft.clear();
       setPreview(null); reviewedSave.current = null; router.refresh();
     } catch (error) {
       if (current()) setSaveError(error instanceof Error ? error.message : "Save failed. Your proposed inputs remain here for retry.");
@@ -211,13 +249,14 @@ export function AdvancedWorkspace({
   };
 
   function applyNarrativeAssumptions(updates: Partial<DcfAssumptionSet>) {
-    if (readOnly) return;
+    if (readOnly || !draft.ready) return;
     const form = document.getElementById("advanced-dcf-form") as HTMLFormElement | null;
     if (!form) return;
     for (const [name, rawValue] of Object.entries(updates)) {
       const field = form.elements.namedItem(name);
       if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) continue;
       field.value = typeof rawValue === "object" ? JSON.stringify(rawValue) : String(rawValue ?? "");
+      draft.record(field);
       field.dispatchEvent(new Event("input", { bubbles: true }));
     }
     setSaveSuccess(null);
@@ -260,10 +299,10 @@ export function AdvancedWorkspace({
       </nav>
 
       {/* MAIN CONTENT AREA */}
-      <form key={latestAssumptionSet?.id ?? "new"} id="advanced-dcf-form" className="valuation-workspace-main" onSubmit={handleSubmit} noValidate
-        onChange={() => { setSaveSuccess(null); setPreview(null); reviewedSave.current = null; }}
-        style={{ display: activeSection === "real_options" || activeSection === "reverse_dcf" ? "none" : undefined }}>
-        <fieldset disabled={isPending || readOnly} style={{display: "contents"}}>
+      <form key={latestAssumptionSet?.id ?? "new"} id="advanced-dcf-form" ref={draft.form} className="valuation-workspace-main" onSubmit={handleSubmit} noValidate
+        onChange={event => { draft.record(event.target); setSaveSuccess(null); setPreview(null); reviewedSave.current = null; }}
+        style={{ display: ["real_options","reverse_dcf","valuation_memo"].includes(activeSection) ? "none" : undefined }}>
+        <fieldset disabled={isPending || readOnly || !draft.ready} style={{display: "contents"}}>
         <legend className="sr-only">Saved valuation inputs and analysis</legend>
         <input type="hidden" name="valuation_model_id" value={modelId} />
         <input type="hidden" name="reinvestment_method" value={latestAssumptionSet?.reinvestment_method || "sales_to_capital"} />
@@ -276,9 +315,17 @@ export function AdvancedWorkspace({
         </div>
 
         {readOnly ? <p role="status">Historical version. Inputs and outputs are read-only. Return to the latest version to make a new proposal.</p> : <div className="form-grid">
-          <label>Valuation date<input type="date" name="valuation_date" defaultValue={new Date().toISOString().slice(0, 10)} required /></label>
+          <label>Valuation date<input type="date" name="valuation_date" value={valuationDate} onChange={event => setValuationDate(event.target.value)} required /></label>
           <label>Reason for this version<input name="change_reason" minLength={5} maxLength={2000} required placeholder="What changed and why?" /></label>
         </div>}
+        {draft.notice && <p role="status">{draft.notice} <button type="button" className="secondary-button" onClick={() => {draft.clear(); window.location.reload();}}>Discard unsaved changes</button></p>}
+        {!readOnly && <><FirstModelScenario entries={scenarioEntries} currency={cashFlowCurrency} day={valuationDate} asOf={scenarioDate} busy={isPending}
+          onAsOf={day => {draft.scenario(scenarioEntries,day); setScenarioDate(day); setScenarioEdited(true); setPreview(null); reviewedSave.current = null;}}
+          onChange={rows => {draft.scenario(rows,scenarioDate); setScenarioEntries(rows); setScenarioEdited(true); setPreview(null); reviewedSave.current = null;}} />
+          {savedScenario && !scenarioEdited && valuationDate !== savedDate && <button type="button" className="secondary-button"
+            onClick={() => {draft.scenario(scenarioEntries,valuationDate); setScenarioEdited(true); setScenarioDate(valuationDate); setPreview(null); reviewedSave.current = null;}}>
+            Reassess these assumptions at the new research date
+          </button>}</>}
         {preview && <ProposedValuationChanges preview={preview} pending={isPending} onSave={() => void savePreview()} />}
 
         {saveError ? <div className="inline-error" role="alert">{saveError}</div> : null}
@@ -542,18 +589,20 @@ export function AdvancedWorkspace({
           {assumptionNotice ? <p role="status">{assumptionNotice}</p> : null}
         </div>
 
-        <div style={{ display: activeSection === "valuation_memo" ? "block" : "none" }}>
+        </fieldset>
+      </form>
+
+      {activeSection === "valuation_memo" && <div className="valuation-workspace-main valuation-standalone-analysis">
           {latestAssumptionSet ? (
             <ValuationMemoPanel
               key={`${latestAssumptionSet.id}:${latestAssumptionSet.updated_at}`}
               valuationId={modelId}
               assumptions={latestAssumptionSet}
+              historical={readOnly}
               blocked={outputTrustBlocked || Boolean(latestAssumptionSet.is_stale)}
             />
           ) : <NotConfiguredState title="Valuation memo unavailable" description="Save and calculate the first assumption set before generating a memo." />}
-        </div>
-        </fieldset>
-      </form>
+        </div>}
 
       <div className="valuation-workspace-main valuation-standalone-analysis" style={{ display: activeSection === "real_options" ? "block" : "none" }}>
         {activeSection === "real_options" && latestAssumptionSet ? (

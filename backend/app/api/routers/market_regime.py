@@ -1,3 +1,4 @@
+from datetime import date
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from app.api.errors import PublicApiError
@@ -24,10 +25,13 @@ router = APIRouter(prefix="/market-regime", tags=["market-regime"])
 def get_current_regime(
     db: Session = Depends(get_db),
     _current_user: dict = Depends(get_current_user),
+    as_of: date | None = None,
 ):
     """Returns the most recent or newly calculated market regime score."""
     engine = MarketRegimeEngine(db)
-    score = engine.get_current_regime()
+    if as_of is not None and as_of > date.today():
+        raise PublicApiError(status_code=422, code="REGIME_FUTURE_DATE", message="The regime cutoff cannot be future dated.")
+    score = engine.get_current_regime(as_of)
     return ApiResponse(
         data=score,
         meta=ApiMeta(

@@ -110,6 +110,8 @@ def review_output(
     output = _owned_output(db, output_id, current_user["id"])
     evaluation = evaluate_ai_output(output)
     if payload.status == "approved" and not evaluation["passed"]:
+        if (evaluation.get("brief_scope_review") or {}).get("withheld"):
+            raise HTTPException(409, "The interpretation extends beyond its cited evidence and cannot be approved.")
         raise HTTPException(
             status_code=409,
             detail="AI output cannot be approved until execution, citation, and recommendation-language checks pass",

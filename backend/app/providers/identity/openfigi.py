@@ -1,6 +1,6 @@
 """OpenFIGI mapping returns candidates, never an automatic identity merge."""
 from app.providers.market_data.parsing import fail
-from app.providers.market_data.transport import AdapterTransport, provider_error
+from app.providers.market_data.transport import AdapterTransport, WireResponse, provider_error
 from app.schemas.data_adapters import IdentityCandidate, IdentityMappingRequest, IdentityMappingResult
 
 
@@ -16,14 +16,19 @@ class OpenFIGIProvider:
         return self.transport.captures
 
     async def map_identity(self, request: IdentityMappingRequest) -> IdentityMappingResult:
+        return self.parse_mapping(request, await self.fetch_mapping(request))
+
+    async def fetch_mapping(self, request: IdentityMappingRequest) -> WireResponse:
         job = {"idType": request.id_type, "idValue": request.id_value,
                "includeUnlistedEquities": request.include_unlisted_equities}
         if request.exchange_code:
             job["exchCode"] = request.exchange_code.upper()
         if request.mic_code:
             job["micCode"] = request.mic_code.upper()
-        response = await self.transport.request("https://api.openfigi.com/v3/mapping", payload=[job],
+        return await self.transport.request("https://api.openfigi.com/v3/mapping", payload=[job],
             headers={"X-OPENFIGI-APIKEY": self.api_key} if self.api_key else {})
+
+    def parse_mapping(self, request: IdentityMappingRequest, response: WireResponse) -> IdentityMappingResult:
         rows = response.payload
         if not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict):
             fail(self.provider_name)

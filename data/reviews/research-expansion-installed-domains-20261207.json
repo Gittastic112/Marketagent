@@ -1,0 +1,108 @@
+{
+  "checked_at_utc": "2026-12-08 02:40:09.016556+00:00",
+  "installation": {
+    "activation_completed_at_utc": "2026-12-08T02:39:08.926Z",
+    "migration_head": "ad04jobcount",
+    "backend_readiness": "ready",
+    "verification": "Read-only installed packaged commands. No source refresh or capture was requested."
+  },
+  "scheduled_financials": {
+    "date": "2026-12-07",
+    "run_id": 298,
+    "parent_status": "partial_success",
+    "checker_status": "review_required",
+    "checker_exit": 1,
+    "companies": [
+      {
+        "ticker": "AAPL",
+        "filing_child": 301,
+        "facts_child": 302,
+        "price_child": 303,
+        "owned_draft": 14,
+        "checks_verified": 4
+      },
+      {
+        "ticker": "NVDA",
+        "filing_child": 304,
+        "facts_child": 305,
+        "price_child": 306,
+        "owned_draft": 15,
+        "checks_verified": 4
+      },
+      {
+        "ticker": "META",
+        "filing_child": 307,
+        "facts_child": 308,
+        "price_child": 309,
+        "owned_draft": 16,
+        "checks_verified": 4
+      },
+      {
+        "ticker": "GOOGL",
+        "filing_child": 310,
+        "facts_child": 311,
+        "price_child": 312,
+        "owned_draft": 17,
+        "checks_verified": 4
+      }
+    ],
+    "annual_filings": {
+      "created_count": 6,
+      "fetched_count": 17,
+      "skipped_duplicate_count": 11
+    },
+    "companyfacts": {
+      "created_count": 80,
+      "fetched_count": 528,
+      "skipped_duplicate_count": 448
+    },
+    "macro_hold": {
+      "series": "NFCI",
+      "child_id": 300,
+      "count": 89,
+      "disposition": "All 89 guarded changes matched the official December 2 vintage in the linked reconciliation."
+    }
+  },
+  "example_portfolio": {
+    "classification": "Mock Data USD technology example. Four hypothetical purchases and one deposit.",
+    "portfolio_id": 2,
+    "checks": 814,
+    "failures": [],
+    "checker_exit": 0,
+    "snapshots": [
+      {
+        "market_date": "2026-12-04",
+        "id": 25,
+        "stored_nav_usd": "43299.109879"
+      },
+      {
+        "market_date": "2026-12-07",
+        "id": 26,
+        "stored_nav_usd": "43492.385174"
+      }
+    ],
+    "price_only_change_usd": "193.28",
+    "external_cash_flow_usd": "0.00",
+    "prior_snapshots_compared": 3
+  },
+  "comparison": {
+    "restored_financial_report_matches_in_full": true,
+    "restored_portfolio_report_matches_except_execution_timestamp": true,
+    "financial_report_sha256": "d11055d0feb70e0f8370a6490b3966e4621e94b9b88a5051e9add11235a34b4f",
+    "portfolio_report_excluding_execution_timestamp_sha256": "bcbad0ea0e8582cf4e2f4d3e7557f3ab3c46d18159383c272964b362fa25a1e7",
+    "source_receipts": [
+      {
+        "file": "data/reviews/financial-refresh-followup-20261207.json",
+        "sha256": "36c88261a0105e5e1ffe790b428fe91274a80ab3de884418355516ccd1d9c85c"
+      },
+      {
+        "file": "data/reviews/example-portfolio-monday-close-20261207.json",
+        "sha256": "80bd7a8924a3f333fce2770820b62274709e4f71bf5b668efe9b0275185c6b5d"
+      },
+      {
+        "file": "data/reviews/nfci-vintage-reconciliation-20261207.json",
+        "sha256": "0fc5a018a7136fa0a93e33b6949d762a83721efb87dd89165cac1d4f36136b64"
+      }
+    ]
+  }
+}

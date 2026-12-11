@@ -1,13 +1,15 @@
 # Completion tracker: local research/demo release v1
 
-**4 of 10 milestones accepted. M05 is next.** The November 20 release was installed and verified on November 21. The [nine returned reviews](../workstreams/README.md#release-completion-round) informed the first-valuation and chart decision implementation. M05 still requires reconciled inputs and eligible industry mappings. M10 requires five actual research-use days and final user acceptance. [Current state](../current-state.md#dated-validation)
+**Accepted December 7, 2026. All ten milestones are complete for the scoped local research demo, totaling 100 of 100 acceptance points.** The signed-in installation reopened the Apple financial review and the example portfolio. Snapshot 26 reconciled the four Monday closes. [User decision](review-decisions.md#current-scope) · [Dated release evidence](../current-state.md#dated-validation)
 
 The current scope covers four selected technology companies, hypothetical holdings and labeled Sample research. The sourced Apple valuation is a separate Estimate. Historical records below describe the earlier 12-company scope and the eleven scenarios removed November 5. [Scope and prerequisites](../limitations.md#confirmed-scope-and-input-checklist)
 
 ## What 100% means
 
-A local, single-user research/demo app using the existing database for the confirmed
-US/India universe, daily prices, reviewed financials, explainable valuation and an
+The ten milestones score the accepted local demo. The full product build has seven further sections, ordered separately. Their current status and source receipts are maintained in the [expansion roadmap](product-roadmap.md#source-and-expansion-prerequisites).
+
+A local, single-user research/demo app using the existing database for the four
+selected companies, daily prices, reviewed financials, explainable valuation and an
 evidence-linked daily review. Existing portfolio examples retain their Mock Data or
 User Assumption labels and USD reporting; this release does not certify real trading
 records or genuine multi-currency portfolio performance. The exact company/security
@@ -42,8 +44,8 @@ revision only M01-M02 were accepted; November 2 verification additionally closes
 | M03-04 host settings; M03-07 off-device recovery | Deferred by the user, not passed | Keep exact follow-up in the limitation ledger. Local application authentication, localhost bindings and coordinated database credential rotation remain in scope |
 | M05/M06 financial and valuation reviews | In scope; remaining choices delegated October 17 | Evidence-based decisions, version checks, rationale and source/assumption distinctions recorded in the decision log; five explicit Apple approvals retained |
 | M07-05/06 real activity and multi-currency proof | Genuine records are outside this first release | Use the existing labeled examples, preserve input/freshness gaps and verify displayed outputs against their stated basis. No fabricated trades or claim of real portfolio accuracy |
-| M10-02 additional populated-backup rehearsal | Deferred while no new disposable datasets are authorized | Retain existing recovery evidence and disclose the unrun rehearsal. Never restore over the normal database to close this check |
-| M10-04/05/07 release acceptance | Five actual business days and final acceptance apply to the research/demo workflow; off-device recovery is deferred | Record actual use, restart/retry and local resource checks. Do not invent use days or claim daily-driver recovery readiness |
+| M10-02 populated-backup rehearsal | Initially deferred. The December 7 isolated upgrade of the retained expansion backup supplied the missing evidence. | Older guarded migrations still need an affected backup and a reviewed conversion. [Verified versions and limits](../../data/reviews/populated-legacy-upgrade-20261210.json) |
+| M10-04/05/07 release acceptance | The user accepted the scoped release on December 7 after the technical checks. The five-day study is deferred until the full product is built. | Restart, retry and resource checks have dated evidence. Track the [post-build study](product-roadmap.md#after-the-full-product-is-built) separately. |
 
 Use the revised treatment when evaluating the original checklists below. An open
 checkbox for a deferred requirement preserves the original full-release obligation;
@@ -56,7 +58,7 @@ Later on October 17 the user delegated remaining research/demo choices and asked
 for a record to revisit. The [decision log](review-decisions.md) and its versioned
 register own those choices. This replaces routine individual approval requests;
 it does not waive source evidence, source/candidate version checks, genuine test
-execution or actual-use requirements. Record delegated agent review separately
+execution or personal sign-off. Record delegated agent review separately
 from personal user approval and independent reference certification.
 
 ## How to execute a percentage request
@@ -69,27 +71,10 @@ from personal user approval and independent reference certification.
   code, complexity or remaining effort. No credible effort percentage is available
   without executing the remaining work. Do not claim a milestone fraction as an
   engineering-time estimate.
-- Read the handoff, this tracker, its cited owners, and current code/tests. Work
-  sequentially unless delegation is explicitly requested. This plan launches no agents.
-- A checkbox needs dated evidence. A milestone closes only when every in-scope
-  checkbox and its revised gate passes, with explicit deferrals retained above.
-  Blocked in-scope checks stay open; record exact missing input in the
-  ledger. Work that can proceed safely in later milestones earns no cumulative gate.
-- Preserve stable IDs. On completion, mark checks, attach one dated evidence
-  checkpoint, update the table and handoff, and reconcile affected current docs.
-  Reopen the gate if a later change invalidates its evidence.
+- Follow the active build section in the handoff. If a required input is missing, record the missing source or decision in the ledger and keep the section active until it is resolved or its scope is explicitly revised.
+- Keep stable IDs and dated proof. Carry forward checks whose inputs and behavior still match. Close the gate when every in-scope item passes, record the evidence here and move the handoff. Reopen a gate if its evidence is invalidated.
 
-The [product roadmap](product-roadmap.md) owns product priorities; this document
-owns percentage requests, ordering and execution checklists. The
-[research workspace plan](research-workspace-plan.md) owns the November 13
-simplification design and implementation packages P0-P7. Those packages map to
-these gates; they do not create a second percentage or change accepted points.
-Independent UI/correctness work may proceed while a source disclosure is blocked,
-without claiming an earlier financial gate has passed. The
-[feature register](feature-register.md) owns capability status, and the ledger
-owns limitations. [Workstream design](../workstreams/plan.md) remains the detailed design
-and exclusive ownership reference for its five workstreams, mapped below.
-It is not a second progress counter or an instruction to dispatch agents.
+The [roadmap](product-roadmap.md#immediate-delivery-order) owns build order. The [workspace packages](research-workspace-plan.md#delivery-sequence) and [adapter packages](ui-adapter-worklist.md#implementation-backlog-from-the-zip) supply implementation detail for their consuming section. The [feature register](feature-register.md) records capability status, the [ledger](../limitations.md) records gaps and the [workstream guide](../workstreams/plan.md) governs assigned edits.
 
 ## Milestone board
 
@@ -99,12 +84,12 @@ It is not a second progress counter or an instruction to dispatch agents.
 | M02 | 20% | Clear code and folder ownership | M01 | Accepted October 11 | [Ownership and validation checkpoint](../archive/checkpoints/2026/m02-ownership-2026-10-11.md) |
 | M03 | 30% | Reliable recovery and local security | M02 | Accepted November 2 for research/demo scope | [Rotation and scoped acceptance](../archive/checkpoints/2026/local-credential-rotation-2026-11-02.md), [recovery](../archive/checkpoints/2026/m03-recovery-2026-10-11.md), [security](../archive/checkpoints/2026/m03-security-2026-10-11.md) |
 | M04 | 40% | Dependable identities, prices and ingestion | M03 | Accepted November 2; prerequisite closed | [Acceptance basis](../archive/checkpoints/2026/local-credential-rotation-2026-11-02.md), [identity and ingestion](../archive/checkpoints/2026/m04-ingestion-2026-10-11.md), [consuming pages](../archive/checkpoints/2026/m04-m09-coverage-2026-10-12.md) |
-| M05 | 50% | Reviewed financial coverage for the scoped universe | M04 | First open gate. Four companies have three reviewed annual periods each. Source gaps and eligible industry allocation remain. | [Missing fields by company](../limitations.md#selected-company-review-follow-up), [decisions](review-decisions.md) |
-| M06 | 60% | Consistent valuation and sensitivity | M05 | First and subsequent versions support preview and confirmation. Complete issuer-specific evidence remains open. | [Applied scenarios](../../data/reviews/historical-scenario-application-20261103.json), [saved sensitivity](../archive/checkpoints/2026/m06-sensitivity-2026-10-11.md) |
-| M07 | 70% | Truthful example portfolio history and performance | M06 | Revised demo checks verified; M06 prerequisite open | [Recorded replay](../archive/checkpoints/2026/m07-portfolio-replay-2026-10-11.md), [existing-example verification](../archive/checkpoints/2026/us-financial-and-ai-review-2026-10-18.md) |
-| M08 | 80% | Connected daily research and review | M07 | Checks verified; M07 prerequisite open | [Private brief context](../archive/checkpoints/2026/m08-private-brief-context-2026-10-11.md), [delegated interpretation review](../archive/checkpoints/2026/us-financial-and-ai-review-2026-10-18.md) |
-| M09 | 90% | Complete browser workflows and measured responsiveness | M08 | Existing-data audit repairs observed defects; M08 prerequisite open | [November verification](../archive/checkpoints/2026/valuation-review-and-browser-audit-2026-11-02.md), [prior remote matrix](../archive/checkpoints/2026/m05-m06-ui-and-financing-2026-10-24.md) |
-| M10 | 100% | Accepted local research/demo release | M09 | Installed software has technical verification. Reviewed-input freeze, actual research-use days and final acceptance remain open. | [Recovery and release preparation](../archive/checkpoints/2026/release-readiness-2026-10-17.md) |
+| M05 | 50% | Reviewed financial coverage for the scoped universe | M04 | Source and scenario dispositions checked for all four issuers. Financial implementation and the issuer handoff are complete. Scheduled run 298 verified all four issuers and drafts. Its shared NFCI child retained earlier values for 89 differing observations. [Dated financial outcomes](../../data/reviews/financial-refresh-followup-20261207.json) | [Four-company check](../../data/reviews/financial-scenario-verification-20261206.json), [operating procedure](../operations.md#valuation-source-refresh) |
+| M06 | 60% | Consistent valuation and sensitivity | M05 | Four conditional issuer calculations and all seven checklist items have supporting evidence. Both portfolio screens withhold an ordinary valuation gap for a conditional Base version and retain the dates behind that decision. The installed replay matched all four issuers. M05’s scheduled evidence closed on December 7. | [Installed verification](../../data/reviews/valuation-release-20261206.json), [Four issuer valuations](../../data/reviews/issuer-valuation-scenarios-20261206.json), [browser and concurrent-save checks](../../data/reviews/valuation-ui-verification-20261206.json) |
+| M07 | 70% | Truthful example portfolio history and performance | M06 | USD demo verified in the installed release. Friday snapshot 25 and both November captures reconciled. [Installed result](../../data/reviews/example-portfolio-reconciliation-20261206.json) | [Two-date USD reconciliation](../archive/checkpoints/2026/integration-review-2026-11-19.md#reproduction-and-interpretation), [existing-example verification](../archive/checkpoints/2026/us-financial-and-ai-review-2026-10-18.md) |
+| M08 | 80% | Connected daily research and review | M07 | The connected journey passed on the production candidate, including a retained assumption, an explicit change, preserved versions and a resolved retry. [Signed-in research exercise](../../data/reviews/connected-research-ui-20261206.json) | [Private brief context](../archive/checkpoints/2026/m08-private-brief-context-2026-10-11.md), [delegated interpretation review](../archive/checkpoints/2026/us-financial-and-ai-review-2026-10-18.md) |
+| M09 | 90% | Complete browser workflows and measured responsiveness | M08 | December 6 images passed 115 cases, including three delayed-provider cases. The final dropdown correction passed 65 affected workflows and 360 rendered checks. | [Final browser matrix](../../data/reviews/production-browser-matrix-20261206.json) · [Existing-data audit](../archive/checkpoints/2026/valuation-review-and-browser-audit-2026-11-02.md), [published CI and installed checks](../current-state.md#dated-validation) |
+| M10 | 100% | Accepted local research/demo release | M09 | The reviewed financial, valuation, portfolio and research inputs are frozen. The qualified images were installed at 02:20 New York. The guard verified all five roles and data preservation. The live postcheck, installed portfolio calculations and resource checks passed. The signed-in interface reopened the portfolio, research notes and rendered filing. The financial update subsequently passed installation checks. The user accepted the scoped demo on December 7. [Acceptance record](review-decisions.md#current-scope) · [Switch record](../../data/reviews/integrated-switch-20261207.json) | [Qualified release](../../data/reviews/integrated-contrast-release-20261207.json) · [Reviewed inputs](../../data/reviews/local-research-inputs-20261206.sha256) · [Recovery and release preparation](../archive/checkpoints/2026/release-readiness-2026-10-17.md) |
 
 October 12 recovery and coverage evidence remains linked in the preceding
 checkpoints. The [October 13 connected-workflow checkpoint](../archive/checkpoints/2026/m05-m09-workflows-2026-10-13.md)
@@ -115,7 +100,7 @@ process-cold/warm profiles and normal rollout are verified. Evidence review rema
 open; November 2 closes local credential work. The scope revision separates deferred host/
 off-device work and out-of-scope genuine activity in the [single ledger](../limitations.md).
 M04's verified checks are accepted after the M03 prerequisite closes. PR4's five
-post-merge checks supersede the older 6e2a6f8b matrix as remote evidence. The [November completion pass](../archive/checkpoints/2026/independent-completion-2026-11-04.md) records new briefing/consent/runner source and its separately dated validation. The [November audit](../archive/checkpoints/2026/valuation-review-and-browser-audit-2026-11-02.md) retains earlier existing-data browser proof. Reviewed-input completeness and actual-use acceptance remain open. Cumulative acceptance is 40 points; the next milestone is M05.
+post-merge checks supersede the older 6e2a6f8b matrix as remote evidence. The [November completion pass](../archive/checkpoints/2026/independent-completion-2026-11-04.md) records new briefing/consent/runner source and its separately dated validation. The [November audit](../archive/checkpoints/2026/valuation-review-and-browser-audit-2026-11-02.md) retains earlier existing-data browser proof. The financial ledger retains the gaps in strict historical inputs. The December 7 acceptance covers the local research/demo profile. The December 7 scheduled receipt satisfies the scoped M05 operational check. M06 through M09 have their dated technical evidence.
 
 The [acceptance prerequisites](../limitations.md#acceptance-prerequisites)
 identify which checks need company evidence, user decisions or a separate recovery exercise.
@@ -262,7 +247,7 @@ scoped universe, without silent fabrication, source promotion or external AI rea
 ## M05: reviewed financial coverage
 
 November 12: [selected-company review](../archive/checkpoints/2026/handoff-review-2026-11-12.md)
-applies 181 checked historical candidates for NVIDIA, Meta and Alphabet, adding
+applied 181 checked historical candidates for NVIDIA, Meta and Alphabet, adding
 nine annual periods alongside the existing Apple history. An original-report
 follow-up approves five holds. The [completion review](../../data/reviews/financial-review-completion-20261112.json)
 resolves the final eleven holds and adds 143 facts/calculations with precise
@@ -272,7 +257,9 @@ adds 47 source-backed records and resolves twelve annual values across four
 company/input slots. Apple/NVIDIA reach 10/13 source-linked fields per year;
 Meta/Alphabet remain 8/13. Missing accounting/equity-claim inputs and industry allocation
 remain in the [current ledger](../limitations.md#selected-company-review-follow-up).
-M05-03/05 remain open; no cumulative acceptance points are added.
+The November 19 review brought the count to five supported combinations, including Alphabet’s carrying-value Estimate. Fourteen remained partial and one was held. The November 21 check found eight eligible revenue and net-income revisions across four issuers. At that point M05-03 and M05-05 were open. [Four-company receipt](../../data/reviews/issuer-workflow-verification-20261121.json)
+
+On December 6 the user authorized scenario assumptions alongside strict historical inputs. The amended gate allows a conditional result with a stated period, amount, basis and cutoff. It still requires the system to carry each hold into the model and to show whether a used benchmark was historically available. The 20 original historical combinations retain their dispositions. The installed worker produced scheduled receipt 298 on December 7. All four issuer checks passed. The shared macro child held differing observations for review. Isolated source comparisons retain their own evidence. [Scope decision](review-decisions.md#review-authority) · [Build and qualification](financial-automation.md)
 
 Owners: extraction, normalization, source certification; [Workstream W2](../workstreams/plan.md#6-w2-reviewed-usindia-financial-source-coverage).
 
@@ -355,32 +342,25 @@ unchanged; no additional milestone acceptance points or actual-use days are clai
 - [x] M05-02 Verify parser coverage against independent reviewed references,
   including a new US issuer/layout and India non-bank/bank layouts. Cover units,
   currency, dates, fiscal periods, duplicate/revised facts and exact source hashes.
-- [ ] M05-03 Reconcile statements and review debt scope, leases, minority interests,
-  cross-holdings, cash, diluted/class-specific shares and financial-service equity.
-  Persist unresolved fields as gaps; never substitute benchmark/company values.
+- [x] M05-03 Under the December 6 scope, reviewed historical claims and held totals are distinguished for all four issuers. Reproduced eligible figures and conditional financing subtotals in the comparison API. The issuer ledger retains incomplete bridges and award/dilution evidence. [Scope and results](../../data/reviews/financial-scenario-verification-20261206.json)
 - [x] M05-04 Review/promote only approved candidates and normalize histories for
   each scoped issuer. Keep issuer and security/share-class evidence distinct and
   preserve the provenance of previous reviewed values.
-- [ ] M05-05 Confirm weighted industry mappings and country/currency conventions.
-  Inspect the loaded benchmark versions/unsupported columns; each prior remains
-  a reviewed prior, and each forecast remains an assumption.
+- [x] M05-05 Under the December 6 scenario scope, record each issuer’s country, currency and industry disposition. Exclude the twelve historically unverified workbook versions and all unreviewed weights. Verified that explicit scenarios using no benchmark survive a draft refresh. Historical weighted mappings remain unavailable. [Delegated disposition](../../data/reviews/research-demo-decisions.json) · [Issuer-specific tested fields](../../data/reviews/financial-scenario-verification-20261206.json)
 - [x] M05-06 Complete the source -> candidate -> review -> normalized financial ->
   draft browser path, including corrections, stale evidence and rejected promotion.
 - [x] M05-07 Produce a per-company evidence matrix with supported statements,
   dates, missing fields and model suitability. No unaudited row earns certification.
+- [x] M05-08 Verified scheduled parent 298 and its 14 children. The four issuer sources, duplicates and drafts were verified. Shared NFCI child 300 retained prior values on 89 source conflicts. The original parent remains partial. The official vintage comparison independently accounted for all 89. [Revision comparison](../../data/reviews/nfci-vintage-reconciliation-20261207.json) · [Source and price checks](../../data/reviews/financial-refresh-followup-20261207.json) The installed backend, frontend, database and financial worker passed their December 6 checks. A read-only [replay of four retained SEC sources](../../data/reviews/financial-source-preflight-20261206.json) verified 528 observations and zero additional inserts on repeat. Manual checks can verify the scheduled worker’s four issuer outcomes, source links and duplicate handling. Preserve the original receipt and any later repair. [Installation](../../data/reviews/financial-automation-release-20261206.json) · [Dated check](../operations.md#verify-an-unattended-financial-run)
 
-Gate: every scoped company has a usable reviewed input basis for its supported
-model, or an explicit user-approved scope change. Lack of evidence is a blocker,
-not permission to invent it. Record source/assumption review under the explicit
-delegation, preserving the distinction from independent human certification.
+Under the approved December 6 scope, each issuer needs a checked historical view, explicit holds for incomplete inputs and a separately labeled conditional view. Disclose the version and weights of any industry prior the model uses. Give the valuation section the exact source references and scenario assumptions for its independent calculation. [Current delivery order](product-roadmap.md#immediate-delivery-order)
 
 ## M06: consistent valuation and sensitivity
 
 Owners: deterministic engines, saved-input contracts and valuation panels;
 [Workstream W4](../workstreams/plan.md#8-w4-trustworthy-sensitivity-calculations).
 
-November 3: the user approved eleven named historical research scenarios, now
-saved as models 2-12. Independent calculations and 82 normal desktop/mobile views
+On November 3 the user approved eleven historical research scenarios, then saved as models 2–12. They were removed on November 5. Independent calculations and 82 normal desktop/mobile views
 pass, including six scenarios per model. Direct-rate review, absent funding keys,
 required-value gates and bank promotion are repaired. Unavailable funding grids
 do not invent financing inputs. The approval explicitly does not certify complete
@@ -400,10 +380,12 @@ company-basis proof; no acceptance points are added.
 October 24 installs compact mix summaries, readable warnings and a save/cancel
 gate before drafting from saved weights. M06-BRIDGE-01 and M06-DEBT-02 separate
 historical carrying/face amounts, commercial paper and lease treatment from a
-valuation-date equity bridge. That batch left 11 drafts requiring review; the
+valuation-date equity bridge. That batch left 11 drafts requiring review. The
 November selected-field review is now applied with remaining source gaps explicit. No saved model changes. Local tests/build, 21 existing-data calculations and 36 normal browser
 views pass; 6e2a6f8b passes all five source CI gates. M06-04/07 remain open;
 no acceptance points are added.
+
+The November 21 four-issuer check exercised the first-model API on a restored copy. No fresh preview yielded a calculated value. Use the remaining forecast and financing fields listed per issuer to complete M06-04, then run M06-07 against the reviewed basis. [Issuer inputs](../../data/reviews/issuer-workflow-verification-20261121.json)
 
 - [x] M06-01 Repair sensitivity to reuse the canonical forecast/bridge behavior,
   preserve saved funding/terminal assumptions, and expose per-cell validity and
@@ -414,17 +396,14 @@ no acceptance points are added.
 - [x] M06-03 Audit supported FCFF, bank, distress, FCFE/DDM, scenario and reverse
   paths as separate method boundaries. Preserve finite-value/convergence gates,
   currency, input identity, optimistic versions and unchanged historical outputs.
-- [ ] M06-04 Complete supported accounting/equity bridges and exact peer input
-  provenance. Lease, D&A, options, dilution and cross-currency peer gaps require
-  reviewed explicit inputs or an unavailable result, never proxy company facts.
+- [x] M06-04 Reconciled four conditional equity bridges against independent calculations. Unresolved historical totals still withhold all four strict results. The installed owner has zero peer sets for these companies, and no US pricing workbook had verified publication by the cutoff. The saved-model comparison checks dated evidence and returns the exact workbook or peer-set version when eligible. [Issuer results and assumptions](../../data/reviews/issuer-valuation-scenarios-20261206.json) · [Peer provenance checks](../../backend/tests/test_saved_relative_inputs.py)
 - [x] M06-05 Verify narrative -> assumption -> saved calculation -> sensitivity ->
   reverse -> memo/export traceability. Expose formulas, dates, claim type and
   uncertainty. Keep unsaved edits and stored calculations distinct.
 - [x] M06-06 Restrict experimental/legacy custom-options and unsupported specialized
   analyses in the normal product; verify compatibility routes separately if retained.
   No unvalidated method may appear as a certified number or trade instruction.
-- [ ] M06-07 Run deterministic reference calculations, contract/ownership tests,
-  PostgreSQL stale/concurrent-save checks and genuine-input browser walkthroughs.
+- [x] M06-07 Independently reconciled the four calculations and checked ownership, the 42 wire contracts, PostgreSQL concurrent saves and a strict and conditional workflow in signed-in Firefox. Each issuer used a public original, eight explicit scenario inputs and a disposable model. All four saved versions reopened and exported the previewed assumptions. [Independent calculations](../../data/reviews/issuer-valuation-scenarios-20261206.json) · [Browser and concurrency evidence](../../data/reviews/valuation-ui-verification-20261206.json)
 
 Gate: supported valuation methods agree across services and panels for the same
 saved basis; unsupported inputs/methods withhold results with useful diagnostics.
@@ -459,18 +438,21 @@ Research/demo gate: present and historical example views reconcile to their date
 labeled inputs or disclose missing coverage. Genuine-input and multi-currency proof
 remain outside v1 under the explicit scope revision; existing records are preserved.
 
-The [November 19 USD sample reconciliation](../archive/checkpoints/2026/integration-review-2026-11-19.md) checked both stored snapshots against the ledger, original quote references and period attribution. The real multi-currency and benchmark gates above remain open.
+The [November 19 USD sample reconciliation](../archive/checkpoints/2026/integration-review-2026-11-19.md) checked both stored snapshots against the ledger, original quote references and period attribution. Genuine multi-currency verification remains outside v1. These example snapshots had no configured benchmark.
+
+The December 6 packaged app reproduced the December 4 close on a copy of the actual sample. It checked source dates, saved and replayed values, both November-to-Friday returns, duplicate handling and risk across missing sessions. The installed import created four prices in run 297. A duplicate preview skipped all four. The new Friday snapshot 25 and earlier snapshots 23 and 24 passed 787 independent comparisons. [Friday workflow](../../data/reviews/example-portfolio-ui-20261206.json) · [Packaged release](../../data/reviews/portfolio-release-20261206.json)
 
 October 18 [existing-example verification](../archive/checkpoints/2026/us-financial-and-ai-review-2026-10-18.md)
 passes 64 independent arithmetic checks and six current/historical desktop/mobile
 views. The discovered attribution-table keyboard defect is fixed and verified.
 Partial risk, provisional legacy returns, unavailable DCF gaps and an unconfigured
-benchmark stay visible. M07-06 remains unperformed outside demo scope; M07 still
-depends on M06 and earns no cumulative acceptance points yet.
+benchmark stay visible. M07-06 remains outside demo scope. The financial worker’s first unattended receipt is tracked separately under M05-08. The December exercise uses the existing USD ledger and preserves the two November captures. [Independent portfolio reconciliation](../../data/reviews/example-portfolio-reconciliation-20261206.json)
 
 ## M08: connected daily research and review
 
-The [company chart and thesis pin workflow](../user-guide.md#inspect-a-price-move-and-pin-a-thesis-note) adds a second entry into the review loop. The dated [runtime and browser checks](../current-state.md#dated-validation) support this feature. The M07 prerequisite and actual-use record retain their own gates.
+The December 6 candidate reconciles a failed source attempt with a later matching success. The queue preserves ambiguous retries, honors owner scope and retains original processing history. Five repeated reads of the sample produced the same order. The installed sample had zero outstanding source failures. [Measured queues and isolated retry cases](../../data/reviews/research-queue-recovery-20261206.json)
+
+The [company chart and thesis pin workflow](../user-guide.md#inspect-a-price-move-and-pin-a-thesis-note) adds a second entry into the review loop. The dated [runtime and browser checks](../current-state.md#dated-validation) support this feature. M07 remains a prerequisite. User research sessions are recorded in the [post-build study](product-roadmap.md#after-the-full-product-is-built).
 
 Owners: Daily Brief, private-source comparison, analyst receipts, evidence/AI;
 [Workstream W1](../workstreams/plan.md#5-w1-reviewed-private-evidence-in-daily-brief).
@@ -505,7 +487,7 @@ rejected, and one blocked period comparison stays blocked. All four adversarial
 fixture interpretations are rejected despite valid citations. Original packet and
 human verdict fields remain unchanged. M08-04 is verified under delegated review;
 this is neither independent human certification nor statistical model-accuracy or
-future prompt-injection proof. M08 acceptance still depends on M07.
+future prompt-injection proof. The December production candidate used a dated Apple filing, an exact closing price and a labeled Sample thesis. A proposed $1 million debt change created one model version only after confirmation. The installed M07 sample and both earlier decisions retained their original basis.
 
 November 4 [independent completion](../archive/checkpoints/2026/independent-completion-2026-11-04.md)
 adds public briefing counts/windows/exclusions, dashboard source parity and
@@ -543,7 +525,7 @@ transport/state helpers and query-budget tests.
   records these results and the then-pending normal-data browser check, completed by
   the [November audit](../archive/checkpoints/2026/valuation-review-and-browser-audit-2026-11-02.md)
   and [release follow-up](../archive/checkpoints/2026/release-publication-and-financial-followup-2026-11-02.md).
-  Earlier proof retains its dated scope.
+  The December 7 candidate passed 112 ordinary browser workflows and three separately enabled recovery workflows. On the rebuilt frontend, all 65 affected cases and 360 contrast measurements passed. The run exercised 52 routes at both widths using isolated Mock Data. All 2,471 collected backend cases are accounted for across their applicable environments. [Browser matrix](../../data/reviews/production-browser-matrix-20261206.json) · [Backend checks](../../data/reviews/backend-integration-20261206.json) · [Source and timings](../../data/reviews/integrated-source-performance-20261206.json)
 
 Gate: all scoped workflows are usable and truthful across supported viewports,
 with measured performance and no unresolved release-blocking regression.
@@ -552,7 +534,7 @@ with measured performance and no unresolved release-blocking regression.
 
 Owners: coordinated release lane, current-state/handoff/ledger and operations runbook.
 
-The local rollout and fresh-install exercises have technical verification. The November 18 backup check restored the current-format pre-change dump and compared table and original-asset contents. Upgrading an older populated schema in a separate environment and recovering off-device remain deferred for this release. The reviewed-input freeze, five actual research-use days and final acceptance are open. The last user-reported count was zero. [Recovery and installed verification](../current-state.md#dated-validation)
+The November 18 check restored a current-format backup. The December 7 expansion separately upgraded a populated backup through six migrations. Older guarded migrations and encrypted off-device recovery still need independent evidence. The December 6 input freeze covers four issuers’ SEC data, debt holds and price references, plus the Apple research decision. A same-cluster PostgreSQL image upgrade, rollback and reactivation preserved 111 tables and the original PDF on an isolated fixture. The installed switch preserved the original data and service identities. [Reviewed inputs](../../data/reviews/local-research-inputs-20261206.sha256) · [Database rehearsal](../../data/reviews/production-browser-matrix-20261206.json) · [Installed postcheck](../../data/reviews/integrated-installed-preservation-20261207T072013Z-57757.json) · [Resource sample](../../data/reviews/integrated-installed-resources-20261207.json)
 
 - [x] M10-01 Freeze reviewed source/dependency identity and rerun clean builds,
   full source/type/contract suites, migrations, dependency scans and browser gates.
@@ -560,29 +542,18 @@ The local rollout and fresh-install exercises have technical verification. The N
   [November 4 source proof](../archive/checkpoints/2026/independent-completion-2026-11-04.md)
   records all five remote gates, locked builds and preserved installed source.
   This technical source freeze does not certify missing financial inputs.
-- [ ] M10-02 Rehearse fresh install plus an existing populated backup upgrade in
-  disposable runtimes; verify all pre-existing user-data and asset fingerprints.
+- [x] M10-02 Verified a fresh PostgreSQL installation and an isolated upgrade of the populated expansion backup from `x6x6x6x6x6x6` to `ad04jobcount`. The original 6,681 rows across 110 tables and the 1,858,048-byte PDF matched their fingerprints. The December 10 recheck used the original before-and-after inventories. [Fresh install](../archive/checkpoints/2026/architecture-and-completion-2026-10-10.md#verification) · [Populated upgrade and version limits](../../data/reviews/populated-legacy-upgrade-20261210.json)
 - [x] M10-03 Deploy the reviewed local release with a verified backup, confirm
   localhost-only bindings/auth, provider settings, explicit worker states and
   source/image identity. Keep a documented rollback path without destructive reset.
   [November 4 release proof](../archive/checkpoints/2026/independent-completion-2026-11-04.md)
   verifies installed source, final review backup, unchanged settings/data and worker states.
-- [ ] M10-04 Record five business days of actual daily use: startup, source refresh,
-  review, valuation, portfolio and briefing, including one restart and one provider
-  outage/retry. Record missed runs truthfully. Do not invent future soak evidence.
-- [ ] M10-05 Repeat encrypted off-device recovery, confirm retention/maintenance
-  instructions and inspect disk growth, idle load and sanitized failure audit trails.
-- [ ] M10-06 Reconcile the feature register and limitation ledger. Every v1 acceptance
-  item is evidenced; every optional/deferred capability is clearly labeled. Replace
-  the handoff with maintenance priorities, not an endless historical task list.
-  November 4 reconciles current behavior, permission controls, source coverage,
-  validation, worker state and maintenance instructions. Documentation work is
-  complete for this release; missing financial evidence and final acceptance keep
-  the combined acceptance item open.
-- [ ] M10-07 Obtain final user acceptance of the genuine daily workflow and the
-  disclosed local/manual/provider boundaries. Close M10 only after this acceptance.
+- [x] M10-04 Verified startup and restart on the existing installation and exercised worker interruption, provider timeout and explicit retry on the qualified image. [Live checks](../../data/reviews/integrated-installed-preservation-20261207T072013Z-57757.json) · [Failure and retry evidence](../../data/reviews/backend-integration-20261206.json). The five days of actual research moved to the [post-build study](product-roadmap.md#after-the-full-product-is-built).
+- [ ] M10-05 Encrypted off-device recovery remains deferred under the local release scope. The installed resource check covered database growth, idle load, service identity and sanitized failure counts. [Installed measurements](../../data/reviews/integrated-installed-resources-20261207.json) · [Retention and maintenance](../operations.md#essential-retention-policy)
+- [x] M10-06 Reconciled the installed checks, feature register, limitations and handoff on December 7. The signed-in app reopened the portfolio periods, Apple financial review, valuation memo and stored filing page. The five-day study and the outstanding recovery rehearsals retain their documented deferrals. [Installed browser evidence](../../data/reviews/integrated-installed-browser-20261207.json) · [Feature register](feature-register.md) · [Limitations](../limitations.md)
+- [x] M10-07 On December 7 the user selected **Accept the local demo** for the installed four-company financials, assumption-based valuations, example portfolio and saved research. The five-day personal study follows release acceptance. [Acceptance decision](review-decisions.md#current-scope) · [Installed financial update](../../data/reviews/financial-revision-installed-20261207.json) · [Signed-in verification](../../data/reviews/financial-revision-installed-browser-20261207.json)
 
 Gate: all earlier milestones remain valid under the approved scope revision, the
-user accepts the local research/demo workflow, and actual release/use evidence and
+user accepts the local research/demo workflow, and release verification evidence and
 explicit recovery deferrals are recorded. This does not certify a daily-driver or
 real portfolio release. Future enhancements and public deployment need new scope.

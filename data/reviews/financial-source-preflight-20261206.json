@@ -1,0 +1,554 @@
+{
+  "schema_version": 1,
+  "scope": "Sunday preparation for the December 7 scheduled financial run. Only public CompanyFacts originals retained in the installed database were used.",
+  "valuation_cutoff": "2026-11-12",
+  "method": "A read-only connection supplied retained sources. The cold replay ran the native importer twice in an empty in-memory database per issuer. The independent seeded replay copied installed native observation identities and their decisions into isolated storage, then ran the same importer twice. Neither operation accessed a provider or wrote to the installation.",
+  "cold_replay_at": "2026-12-06T21:15:54.049791+00:00",
+  "seeded_replay_at": "2026-12-06T21:15:53.757623+00:00",
+  "extractor_sha256_at_measurement": "9e5818215fd9fd26644d2c9ea5c19f7c664917304ebad940a259cee1bdcbdec7",
+  "command_file": "backend/scripts/replay_financial_companyfacts.py",
+  "command_file_sha256": "86538fcd67ab82cc3f3b612496f41cb6d380bb31ba3a9ab7bfbb20e9a9965969",
+  "totals": {
+    "selected": 528,
+    "cold_repeat_created": 0,
+    "cold_repeat_duplicates": 528,
+    "matched_installed": 448,
+    "matched_review_counts": {
+      "promoted": 266,
+      "needs_review": 179,
+      "rejected": 3
+    },
+    "additional_needing_review_with_these_payloads": 80,
+    "seeded_repeat_created": 0
+  },
+  "issuers": {
+    "AAPL": {
+      "company_id": 13,
+      "cik": "0000320193",
+      "original_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+      "retained_document_id": 21,
+      "retrieved_at": "2026-11-09T15:20:24.256099+00:00",
+      "canonical_bytes": 3859360,
+      "payload_sha256": "318ec41504bbfc17c05a974991cb9c56e3f5958c11b8ad083a2f6085d324f45f",
+      "selected_fiscal_years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "missing_core_metrics_by_year": {
+        "2022": [
+          "debt"
+        ],
+        "2023": [
+          "debt"
+        ],
+        "2024": [
+          "debt"
+        ],
+        "2025": [
+          "debt"
+        ],
+        "2026": [
+          "debt"
+        ]
+      },
+      "first_created": 145,
+      "repeat_created": 0,
+      "repeat_duplicates": 145,
+      "installed_identity_comparison": {
+        "installed_eligible_rows": 122,
+        "installed_unique_identities": 122,
+        "selected_identities": 145,
+        "matched_installed": 122,
+        "new": 23,
+        "installed_outside_selection": 0,
+        "installed_overrides_with_original": 0,
+        "selected_matches_requiring_override_original": 0,
+        "matched_reviews_by_status": {
+          "needs_review": 50,
+          "promoted": 72
+        },
+        "new_by_metric_and_fiscal_year": {
+          "accounts_payable_current": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ],
+          "accounts_receivable_trade_net": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ],
+          "intangible_amortization": [
+            2024,
+            2025,
+            2026
+          ],
+          "inventory_net": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ],
+          "share_compensation_expense": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "outside_selection_by_metric": {},
+        "repeat_created": 0
+      }
+    },
+    "NVDA": {
+      "company_id": 14,
+      "cik": "0001045810",
+      "original_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+      "retained_document_id": 26,
+      "retrieved_at": "2026-11-12T18:27:57.211303+00:00",
+      "canonical_bytes": 4092966,
+      "payload_sha256": "c8d2deb79257bf637db44c1166c78aa5f344a138d9e9071ba49c532054ee6e6f",
+      "selected_fiscal_years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "missing_core_metrics_by_year": {
+        "2022": [
+          "debt"
+        ],
+        "2023": [
+          "debt"
+        ],
+        "2024": [
+          "debt"
+        ],
+        "2025": [
+          "debt"
+        ],
+        "2026": [
+          "debt"
+        ]
+      },
+      "first_created": 142,
+      "repeat_created": 0,
+      "repeat_duplicates": 142,
+      "installed_identity_comparison": {
+        "installed_eligible_rows": 117,
+        "installed_unique_identities": 117,
+        "selected_identities": 142,
+        "matched_installed": 117,
+        "new": 25,
+        "installed_outside_selection": 0,
+        "installed_overrides_with_original": 0,
+        "selected_matches_requiring_override_original": 0,
+        "matched_reviews_by_status": {
+          "needs_review": 48,
+          "promoted": 69
+        },
+        "new_by_metric_and_fiscal_year": {
+          "accounts_payable_current": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ],
+          "accounts_receivable_trade_net": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ],
+          "intangible_amortization": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ],
+          "inventory_net": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ],
+          "share_compensation_expense": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        "outside_selection_by_metric": {},
+        "repeat_created": 0
+      }
+    },
+    "META": {
+      "company_id": 15,
+      "cik": "0001326801",
+      "original_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+      "retained_document_id": 29,
+      "retrieved_at": "2026-11-12T18:28:00.227622+00:00",
+      "canonical_bytes": 2810664,
+      "payload_sha256": "bf3e14729040f61769bf8bd0961e990ee916030b8bae23265d5df37c2d87d808",
+      "selected_fiscal_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "missing_core_metrics_by_year": {
+        "2021": [
+          "debt"
+        ],
+        "2022": [
+          "debt"
+        ],
+        "2023": [
+          "debt"
+        ],
+        "2024": [
+          "debt"
+        ],
+        "2025": [
+          "debt"
+        ]
+      },
+      "first_created": 121,
+      "repeat_created": 0,
+      "repeat_duplicates": 121,
+      "installed_identity_comparison": {
+        "installed_eligible_rows": 106,
+        "installed_unique_identities": 106,
+        "selected_identities": 121,
+        "matched_installed": 106,
+        "new": 15,
+        "installed_outside_selection": 0,
+        "installed_overrides_with_original": 0,
+        "selected_matches_requiring_override_original": 0,
+        "matched_reviews_by_status": {
+          "needs_review": 42,
+          "promoted": 64
+        },
+        "new_by_metric_and_fiscal_year": {
+          "accounts_receivable_trade_net": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "intangible_amortization": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "share_compensation_expense": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "outside_selection_by_metric": {},
+        "repeat_created": 0
+      }
+    },
+    "GOOGL": {
+      "company_id": 16,
+      "cik": "0001652044",
+      "original_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+      "retained_document_id": 32,
+      "retrieved_at": "2026-11-12T18:28:02.913759+00:00",
+      "canonical_bytes": 3250837,
+      "payload_sha256": "a2a32b65d22f488794d01a886600f19a0eafa50bc17c82aaacd90d5549ed2cc6",
+      "selected_fiscal_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "missing_core_metrics_by_year": {
+        "2021": [
+          "debt",
+          "diluted_shares"
+        ],
+        "2022": [
+          "debt"
+        ],
+        "2023": [
+          "debt"
+        ],
+        "2024": [
+          "debt"
+        ],
+        "2025": [
+          "debt"
+        ]
+      },
+      "first_created": 120,
+      "repeat_created": 0,
+      "repeat_duplicates": 120,
+      "installed_identity_comparison": {
+        "installed_eligible_rows": 103,
+        "installed_unique_identities": 103,
+        "selected_identities": 120,
+        "matched_installed": 103,
+        "new": 17,
+        "installed_outside_selection": 0,
+        "installed_overrides_with_original": 0,
+        "selected_matches_requiring_override_original": 0,
+        "matched_reviews_by_status": {
+          "needs_review": 39,
+          "promoted": 61,
+          "rejected": 3
+        },
+        "new_by_metric_and_fiscal_year": {
+          "accounts_payable_current": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "accounts_receivable_trade_net": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ],
+          "inventory_net": [
+            2021,
+            2022
+          ],
+          "share_compensation_expense": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
+          ]
+        },
+        "outside_selection_by_metric": {},
+        "repeat_created": 0
+      }
+    }
+  },
+  "operational_scope": "A live manual rehearsal was stopped before any refresh was submitted. One additional Apple valuation setup draft had been created. The scheduled run and its provider, draft and market-price outcomes require their own dated receipt.",
+  "related_evidence": [
+    "data/reviews/financial-candidate-backlog-20261206.json",
+    "data/reviews/financial-working-capital-components-20261206.json",
+    "data/reviews/financial-refresh-reliability-20261206.json"
+  ],
+  "exact_source_check": {
+    "probe": "actual checkout companyfacts_source exact pinned branch over installed PostgreSQL",
+    "as_of_utc": "2026-12-06T21:23:48.166873+00:00",
+    "database_transaction_read_only": true,
+    "child_context": "constructed in memory from stored public document identity; no stored child or actual refresh",
+    "source_sha256": {
+      "backend/app/services/sec_xbrl_extractor.py": "19205f36e89704172f1f16ad219a8835a31b4ac233e5dc2fcbf2c9093a185ce6",
+      "backend/scripts/check_financial_refresh_acceptance.py": "bd7be4d60d827cac6903436da7f126af67fc2244a098edab2ae0d74bd5c0b709"
+    },
+    "duration_ms_including_negative_controls_and_queries": 1642,
+    "rows": [
+      {
+        "ticker": "AAPL",
+        "raw_document_id": 21,
+        "payload_sha256": "318ec41504bbfc17c05a974991cb9c56e3f5958c11b8ad083a2f6085d324f45f",
+        "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+        "linkage": "run_pinned_snapshot",
+        "checker_ms": 303.5,
+        "wrong_digest_rejected": true
+      },
+      {
+        "ticker": "NVDA",
+        "raw_document_id": 26,
+        "payload_sha256": "c8d2deb79257bf637db44c1166c78aa5f344a138d9e9071ba49c532054ee6e6f",
+        "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+        "linkage": "run_pinned_snapshot",
+        "checker_ms": 342.6,
+        "wrong_digest_rejected": true
+      },
+      {
+        "ticker": "META",
+        "raw_document_id": 29,
+        "payload_sha256": "bf3e14729040f61769bf8bd0961e990ee916030b8bae23265d5df37c2d87d808",
+        "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+        "linkage": "run_pinned_snapshot",
+        "checker_ms": 187.8,
+        "wrong_digest_rejected": true
+      },
+      {
+        "ticker": "GOOGL",
+        "raw_document_id": 32,
+        "payload_sha256": "a2a32b65d22f488794d01a886600f19a0eafa50bc17c82aaacd90d5549ed2cc6",
+        "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+        "linkage": "run_pinned_snapshot",
+        "checker_ms": 213.1,
+        "wrong_digest_rejected": true
+      }
+    ]
+  },
+  "source_receipt_release": {
+    "tag": "market-intelligence-review-backend:20261206-financial-source-lineage-ac1213eb5a6f",
+    "image": "sha256:276e6315d5001ac7dc0e8436d8bc71541810d8969fbeb919ccbd0027d96afb00",
+    "baseID": "sha256:8f3154a01046068d9877339cb361c9db3b9bc1ef3e03778aacc1d8066b40dda7",
+    "context_files": 3,
+    "manifest_sha256": "ac1213eb5a6f09489299ae6ba1ff640eac037a804e55bca392a4131acdb820f3",
+    "base_selector_sha256": "d30d17788c0edcd35a2392b63cc6edda6e9fa03657e88df27c32bca93a51fce8",
+    "candidate_selector_sha256": "808a17c893061fc97925ad58b82ac079b2566cd2885a1ab8eae17913d8119f27",
+    "base_layers": 18,
+    "candidate_layers": 19,
+    "previous_python_files": 407,
+    "candidate_python_files": 408,
+    "changed_python_paths": [
+      "backend/app/services/sec_xbrl_extractor.py",
+      "backend/scripts/check_financial_refresh_acceptance.py",
+      "backend/scripts/replay_financial_companyfacts.py"
+    ],
+    "verified_files": {
+      "backend/app/services/sec_xbrl_extractor.py": "19205f36e89704172f1f16ad219a8835a31b4ac233e5dc2fcbf2c9093a185ce6",
+      "backend/scripts/check_financial_refresh_acceptance.py": "bd7be4d60d827cac6903436da7f126af67fc2244a098edab2ae0d74bd5c0b709",
+      "backend/scripts/replay_financial_companyfacts.py": "86538fcd67ab82cc3f3b612496f41cb6d380bb31ba3a9ab7bfbb20e9a9965969"
+    },
+    "verified_at": "2026-12-06T21:24:21.766Z",
+    "status": "staged_and_verified",
+    "services_to_recreate": [
+      "backend",
+      "scheduler",
+      "source_scheduler"
+    ],
+    "installed_mutations": 0,
+    "positive_checks": [
+      "Candidate image/rollback tags and full IDs, parent layer prefix, source-manifest label, Python syntax and SHA-256 of all three selected files, and root-owned mode 0644",
+      "All app and script Python files compared across parent and candidate",
+      "Packaged acceptance and replay CLIs imported successfully",
+      "Separate internal network and disposable tmpfs PostgreSQL database reached API readiness at migration x6x6x6x6x6x6. No host port published",
+      "Read-only guard checked public staged selectors, running roles, process identity, DB volume/schema, owner, four issuers, installed readiness and schedule window",
+      "Modified selector in a disposable copy refused before activation"
+    ],
+    "guard_sha256": "50513aefe067555f7b58a049d9b05c78c289ce9086df474d8cedc8696c19b7dd",
+    "activation_performed": false,
+    "temporary_boot_resources_remaining": 0,
+    "status_at_package_verification": "staged_and_verified",
+    "installed_at_package_verification": "sha256:8f3154a01046068d9877339cb361c9db3b9bc1ef3e03778aacc1d8066b40dda7",
+    "operator_command": "bash output/milestones/financial-source-lineage-20261206/activate.command --apply",
+    "technical_test_counts": {
+      "focus_passed": 75,
+      "broader_passed": 288,
+      "broader_skipped_in_base_test_profile": 4,
+      "optional_calendar_profile_passed": 5,
+      "unique_broader_cases_passed_across_profiles": 292,
+      "docs_checker_unit_tests_passed": 26
+    }
+  },
+  "installation_at_last_check": {
+    "checked_at_utc": "2026-12-06T21:27:34.604Z",
+    "backend_and_both_workers": "sha256:276e6315d5001ac7dc0e8436d8bc71541810d8969fbeb919ccbd0027d96afb00",
+    "monday_due": "2026-12-07T07:00:00-05:00",
+    "monitor": "Weekdays at 07:15 America/New_York",
+    "eligible_tickers": [
+      "AAPL",
+      "NVDA",
+      "META",
+      "GOOGL"
+    ],
+    "scheduled_check_status": "pending",
+    "observed_source_refresh_parent_rows": 0,
+    "roles": {
+      "market_intel_backend": {
+        "container_id": "2d0f9f613ed733843feb9f379407d64cdb6d6b597f8a635210c7afe10ed3d0a1",
+        "image": "sha256:276e6315d5001ac7dc0e8436d8bc71541810d8969fbeb919ccbd0027d96afb00",
+        "status": "running",
+        "restart": "unless-stopped",
+        "ports": {
+          "8000/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "8000"
+            }
+          ]
+        }
+      },
+      "market_intel_scheduler": {
+        "container_id": "c6bcdc96ee4d9baca1fd86551528fdaddaf49cd11541fa0c885afe29ae18f1e9",
+        "image": "sha256:276e6315d5001ac7dc0e8436d8bc71541810d8969fbeb919ccbd0027d96afb00",
+        "status": "running",
+        "restart": "unless-stopped",
+        "ports": {}
+      },
+      "market_intel_source_scheduler": {
+        "container_id": "8b85344dfb8c4b6633a4dcc0093233eec716c7114ea3487a258d26d676a9d819",
+        "image": "sha256:276e6315d5001ac7dc0e8436d8bc71541810d8969fbeb919ccbd0027d96afb00",
+        "status": "running",
+        "restart": "unless-stopped",
+        "ports": {}
+      },
+      "market_intel_frontend": {
+        "container_id": "2fc01aee9be7617aad443884718e2e2db7448abf3c880cfbd21a0656e5100c6f",
+        "image": "sha256:3977b10c32a4b4ecce02f491d5a80f3f87bc5a426865d7c5e5e91bed41a4da57",
+        "status": "running",
+        "restart": "unless-stopped",
+        "ports": {
+          "3000/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "3000"
+            }
+          ]
+        }
+      },
+      "market_intel_postgres": {
+        "container_id": "2e7314405f4e7c7b2d551e5e30c3db9d8239a8a5cee89cbdb76bc6f828cbbdc5",
+        "image": "sha256:ba023b77f84f85def321997ce68bf869bb0674e1bc71c674db2b0b0035dbfc8e",
+        "status": "running",
+        "restart": "unless-stopped",
+        "ports": {
+          "5432/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "5432"
+            }
+          ]
+        }
+      }
+    },
+    "backend_ready": true,
+    "database_ready": true,
+    "schema_ready": true,
+    "schema_head": "x6x6x6x6x6x6",
+    "frontend_http_after_redirect": 200,
+    "operator_guard_check": "passed",
+    "installed_replay_at": "2026-12-06T21:26:48.474081+00:00",
+    "installed_replay_matches_all_prior_issuer_results": true,
+    "scheduled_check_exit": 2
+  },
+  "docs_verification": {
+    "markdown_links_checked": 1649,
+    "unresolved_in_restricted_checker": [
+      "docs/code-map.md references the root .env.example template. The checker cannot access protected environment paths. A name-only directory listing confirmed this regular file exists."
+    ],
+    "unit_tests_passed": 26
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "checked_at_utc": "2026-12-07 21:19:53.450301+00:00",
+  "classification": "Calculation on a Mock Data portfolio with sourced closing prices",
+  "portfolio_id": 2,
+  "portfolio_basis": "Four hypothetical USD stock purchases and one deposit dated November 6. The sourced prices apply to the real securities. Both dated snapshots use the same holdings and cash.",
+  "previous_portfolio_reconciliation": "data/reviews/example-portfolio-reconciliation-20261206.json",
+  "previous_portfolio_reconciliation_sha256": "694cbcb0d66c01e89b4a02fda8aba98ba2591fba485954b05226be3df83e2396",
+  "earlier_same_day_observation": "data/reviews/financial-postinstall-verification-20261207.json",
+  "prepared_source_csv": "data/reviews/example-portfolio-closes-20261207.csv",
+  "source_csv_sha256": "97d8963a5e924c3878945fb9b172e8d6bf92f1b43a7dadae99cd8cfe8268de05",
+  "source_basis": "The four Stock Analysis pages identified below showed the regular-session closing time as December 7, 2026 at 4:00 p.m. EST (21:00 UTC). Apple used the statistics page; NVIDIA, Meta and Alphabet used the history pages. The amounts are the displayed regular closes. The stored import field for adjustment state is not_applicable.",
+  "before_action": {
+    "observed_at_utc": "2026-12-07T21:18:24.718848+00:00",
+    "snapshots": 3,
+    "december_7_snapshots": 0,
+    "eligible_december_7_closes": 0
+  },
+  "observed_import": {
+    "id": 313,
+    "run_type": "portfolio_evidence_import",
+    "status": "completed",
+    "fetched_count": 4,
+    "created_count": 4,
+    "skipped_duplicate_count": 0,
+    "error_count": 0,
+    "started_at": "2026-12-07 21:18:33.161681+00:00",
+    "finished_at": "2026-12-07 21:18:33.213521+00:00"
+  },
+  "portfolio_snapshot": {
+    "id": 26,
+    "market_date": "2026-12-07",
+    "created_at_utc": "2026-12-07 21:18:41.821311+00:00",
+    "source_transaction_ids": [
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "priced_holdings": 4,
+    "total_holdings": 4,
+    "status": "complete",
+    "stored_market_value_usd": "43492.384580",
+    "stored_total_cash_usd": "0.000594",
+    "stored_total_value_usd": "43492.385174",
+    "stored_cost_basis_usd": "45799.999407",
+    "stored_snapshot_sha256": "58b4fd93648e4c1bba4f0e0fa033f778953c7058c91c59103fa94c8a1d623a2a"
+  },
+  "independent_arithmetic": {
+    "method": "Used the earlier verified sample quantities and USD 0.000594 cash with the two official-session close files. Multiplied quantities (six fractional digits) by quoted prices (two digits) using integer arithmetic. Matched each dated source URL, amount, symbol and USD unit, regular close timestamp, fact label, import run ID, and stored price ID; every price was observed before the new capture.",
+    "positions": [
+      {
+        "ticker": "AAPL",
+        "frozen_quantity": "33.443350",
+        "december_4_unit_close_usd": "345.87",
+        "december_7_unit_close_usd": "349.46",
+        "market_value_usd": "11687.11309100",
+        "friday_to_monday_price_change_usd": "120.06162650",
+        "price_id": 3851,
+        "source_url": "https://stockanalysis.com/stocks/aapl/statistics/",
+        "import_observed_at_utc": "2026-12-07 21:18:33.207633+00:00",
+        "stored_price_type": "close",
+        "stored_adjustment_state": "not_applicable"
+      },
+      {
+        "ticker": "NVDA",
+        "frozen_quantity": "61.348049",
+        "december_4_unit_close_usd": "138.81",
+        "december_7_unit_close_usd": "130.84",
+        "market_value_usd": "8026.77873116",
+        "friday_to_monday_price_change_usd": "-488.94395053",
+        "price_id": 3852,
+        "source_url": "https://stockanalysis.com/stocks/nvda/history/",
+        "import_observed_at_utc": "2026-12-07 21:18:33.207635+00:00",
+        "stored_price_type": "close",
+        "stored_adjustment_state": "not_applicable"
+      },
+      {
+        "ticker": "META",
+        "frozen_quantity": "18.765877",
+        "december_4_unit_close_usd": "625.70",
+        "december_7_unit_close_usd": "650.60",
+        "market_value_usd": "12209.07957620",
+        "friday_to_monday_price_change_usd": "467.27033730",
+        "price_id": 3853,
+        "source_url": "https://stockanalysis.com/stocks/meta/history/",
+        "import_observed_at_utc": "2026-12-07 21:18:33.207635+00:00",
+        "stored_price_type": "close",
+        "stored_adjustment_state": "not_applicable"
+      },
+      {
+        "ticker": "GOOGL",
+        "frozen_quantity": "40.206475",
+        "december_4_unit_close_usd": "285.39",
+        "december_7_unit_close_usd": "287.75",
+        "market_value_usd": "11569.41318125",
+        "friday_to_monday_price_change_usd": "94.88728100",
+        "price_id": 3854,
+        "source_url": "https://stockanalysis.com/stocks/googl/history/",
+        "import_observed_at_utc": "2026-12-07 21:18:33.207636+00:00",
+        "stored_price_type": "close",
+        "stored_adjustment_state": "not_applicable"
+      }
+    ],
+    "exact_friday_nav_usd": "43299.10987934",
+    "exact_monday_nav_usd": "43492.38517361",
+    "exact_monday_security_value_usd": "43492.38457961",
+    "exact_change_usd": "193.27529427",
+    "exact_nav_based_change_percent": 0.44637244231715845,
+    "displayed_change_usd": "193.28",
+    "displayed_change_percent": "0.45",
+    "transactions_during_period": {
+      "transactions": 0,
+      "external_flows": 0,
+      "dividend_rows": 0
+    },
+    "independently_replayed_price_ids": {
+      "AAPL": 3851,
+      "NVDA": 3852,
+      "META": 3853,
+      "GOOGL": 3854
+    }
+  },
+  "normal_workflow": {
+    "verification": "Coordinator observed the authenticated local evidence import and one capture, then reopened December 4 to 7 Performance. Separate read-only database and application checks corroborated its stored result and sources.",
+    "captures_after": 4,
+    "performance_boundaries": [
+      25,
+      26
+    ],
+    "reported_twr_decimal": 0.004463724440066041,
+    "reported_change_usd_at_stored_precision": "193.275295",
+    "reported_price_movement_usd": 193.27529426999934,
+    "unexplained_attribution_usd": 7.300009912114547e-7,
+    "rounding": "Six-decimal saved NAVs differ by USD 193.275295. Unrounded closing-price arithmetic differs by USD 193.27529427. The residual rounds to USD 0.00 in the interface.",
+    "saved_and_replayed_value_usd_to_cents": "43492.39",
+    "benchmark": "not_configured"
+  },
+  "prior_snapshot_preservation": {
+    "method": "SHA-256 over UTF-8 PostgreSQL to_jsonb(snapshot)::text for each whole sample snapshot row, in separate read-only transactions before import and after capture. Also compared snapshot IDs, stored NAVs and price IDs to the December 6 independent receipt.",
+    "rows": [
+      {
+        "id": 23,
+        "date": "2026-11-06",
+        "frozen_nav_usd": "45800.000183",
+        "price_ids": {
+          "META": 3565,
+          "GOOGL": 3816,
+          "NVDA": 3314,
+          "AAPL": 3063
+        },
+        "pre_and_post_row_sha256": "65586f425f55c08e1bbce151cd012a1d8ff0072c1339c6cee8bc8696ff78459f"
+      },
+      {
+        "id": 24,
+        "date": "2026-11-09",
+        "frozen_nav_usd": "46531.966088",
+        "price_ids": {
+          "META": 3315,
+          "GOOGL": 3566,
+          "AAPL": 2813,
+          "NVDA": 3064
+        },
+        "pre_and_post_row_sha256": "5d06fe317c9712aeaf9091ab1d268b1251b2e0267f40a3c5f1cfd9e80387d30c"
+      },
+      {
+        "id": 25,
+        "date": "2026-12-04",
+        "frozen_nav_usd": "43299.109879",
+        "price_ids": {
+          "META": 3825,
+          "AAPL": 3823,
+          "GOOGL": 3826,
+          "NVDA": 3824
+        },
+        "pre_and_post_row_sha256": "26e014f7a6e3537cec7d5fba59cc2ad0e604d9af3e7f7944ef2396be09bbd0c7"
+      }
+    ]
+  },
+  "checks": {
+    "implementation": "backend/scripts/check_example_portfolio_reconciliation.py",
+    "sha256": "4e1530135316484faa92aff2a150293ec9c763ffdab8fe6a645e76d32b5c353a",
+    "scope": "Ran the repository verifier against the installed application and PostgreSQL database using READ ONLY and REPEATABLE READ. Checked both November anchors and December 4 and 7, including saved values, replay, risk and attribution.",
+    "passed": true,
+    "assertions": 870,
+    "failures": 0
+  },
+  "limits": [
+    "The December 4 to 7 change is price movement plus unchanged cash. The sample ledger had zero dividend rows and zero other transactions during that interval.",
+    "Alphabet declared a USD 0.22 per common share dividend for holders of record on December 7, payable December 14. On the hypothetical 40.206475 shares that is USD 8.84542450 gross before any entitlement or tax adjustment. The saved December 7 cash and return include no dividend receivable or payment."
+  ],
+  "dividend_source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm"
+}

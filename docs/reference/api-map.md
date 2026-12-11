@@ -1,6 +1,6 @@
 # Backend API map
 
-61 HTTP router modules. This inventory maps source ownership; capability
+63 HTTP router modules. This inventory maps source ownership; capability
 status remains in the [feature register](../roadmaps/feature-register.md).
 
 [Route registration](../../backend/app/api/routes.py) assembles the authenticated
@@ -12,6 +12,8 @@ health/readiness endpoints outside those groups. The
 Use the owning router's schema and service imports for request/response contracts
 and implementation. The [code map](../code-map.md#route-a-domain-change) connects
 common changes to calculation, persistence, frontend, and test owners.
+
+The authenticated `POST /api/companies/{company_id}/dated-inputs/scenario` compares up to twelve explicit financial assumptions with the reviewed evidence for their exact periods. Send the historical date, scenario date, value in full units, basis, provenance and evidence date. The response gives two statuses per input and a hold reason where applicable. It performs no write. [Request and response](../../backend/app/schemas/first_valuation.py) · [Four-issuer check](../../data/reviews/financial-scenario-verification-20261206.json)
 
 ### Company price history contracts
 
@@ -45,6 +47,7 @@ common changes to calculation, persistence, frontend, and test owners.
 | Daily brief schedule | [daily_brief_schedule.py](../../backend/app/api/routers/daily_brief_schedule.py) |
 | Dashboard | [dashboard.py](../../backend/app/api/routers/dashboard.py) |
 | Data adapters | [data_adapters.py](../../backend/app/api/routers/data_adapters.py) |
+| Durable source jobs and worker status | [source_jobs.py](../../backend/app/api/routers/source_jobs.py) |
 | Data transfer | [data_transfer.py](../../backend/app/api/routers/data_transfer.py) |
 | Decisions | [decisions.py](../../backend/app/api/routers/decisions.py) |
 | Evaluation | [evaluation.py](../../backend/app/api/routers/evaluation.py) |
@@ -75,6 +78,7 @@ common changes to calculation, persistence, frontend, and test owners.
 | Relative valuation | [relative_valuation.py](../../backend/app/api/routers/relative_valuation.py) |
 | Research | [research.py](../../backend/app/api/routers/research.py) |
 | Research lab | [research_lab.py](../../backend/app/api/routers/research_lab.py) |
+| Named company research lists | [research_lists.py](../../backend/app/api/routers/research_lists.py) |
 | Scoring config | [scoring_config.py](../../backend/app/api/routers/scoring_config.py) |
 | Search | [search.py](../../backend/app/api/routers/search.py) |
 | Social | [social.py](../../backend/app/api/routers/social.py) |

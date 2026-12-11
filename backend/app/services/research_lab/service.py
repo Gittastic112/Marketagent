@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.models.processing_run import ProcessingRun
+from app.schemas.portfolio_history_runs import FrozenPortfolioHistory
 from app.schemas.research_lab import (
     AdapterCapability,
     ResearchCapabilities,
@@ -17,6 +18,7 @@ from app.schemas.research_lab import (
     ResearchRunResult,
     ResearchRunSummary,
 )
+from app.schemas.research_presets import ResearchReplayEvidence, ResearchVersionChange
 from app.services.processing_runs import (
     complete_processing_run,
     fail_processing_run,
@@ -96,23 +98,48 @@ def capabilities() -> ResearchCapabilities:
     )
 
 
-def execute(
-    db: Session, user_id: str, kind: Kind, request: BaseModel
-) -> ResearchRunResult:
-    inputs = request.model_dump(mode="json")
-    input_hash = digest(inputs)
-    run = start_processing_run(
+def start_research_run(
+    db: Session, user_id: str, kind: Kind, inputs: dict, *,
+    origin: dict | None = None, commit: bool = True,
+) -> ProcessingRun:
+    return start_processing_run(
         db,
         run_type=f"research_lab_{kind}",
-        source_type="user_research_input",
+        source_type="owned_portfolio_history" if "portfolio_history_version" in inputs else "user_research_input",
         metadata={
             "user_id": user_id,
             "research_lab_version": "v1",
             "kind": kind,
-            "input_sha256": input_hash,
+            "input_sha256": digest(inputs),
             "input": inputs,
+            **({"portfolio_id": inputs["snapshot"]["portfolio_id"]} if "portfolio_history_version" in inputs else {}),
+            **({"preset_origin": origin} if origin else {}),
         },
+        commit=commit,
     )
+
+
+def _versions(manifest: dict, output: dict) -> dict[str, str]:
+    versions = {
+        "adapter": manifest["adapter"],
+        "adapter_version": manifest["adapter_version"],
+        **{f"dependency.{name}": value for name, value in manifest["dependencies"].items()},
+    }
+    if manifest["source_assertion"] == "pinned_reference_snapshot":
+        snapshot = output.get("snapshot", {})
+        for name in ("revision", "sha256"):
+            if isinstance(snapshot.get(name), str):
+                versions[f"snapshot.{name}"] = snapshot[name]
+    return versions
+
+
+def execute(
+    db: Session, user_id: str, kind: Kind, request: BaseModel, *,
+    reserved_run: ProcessingRun | None = None, replay_source: dict | None = None,
+) -> ResearchRunResult:
+    inputs = request.model_dump(mode="json")
+    input_hash = digest(inputs)
+    run = reserved_run or start_research_run(db, user_id, kind, inputs)
     try:
         if kind == "peers":
             result = run_bounded(
@@ -126,6 +153,8 @@ def execute(
         last_day = None
         if "dataset" in inputs:
             last_day = inputs["dataset"]["observations"][-1]["end_date"]
+        elif isinstance(request, FrozenPortfolioHistory):
+            last_day = request.selection.end_date
         elif kind == "report":
             last_day = inputs["returns"][-1]["date"]
         manifest = ResearchRunManifest(
@@ -139,12 +168,13 @@ def execute(
             },
             source_assertion="pinned_reference_snapshot"
             if kind == "peers"
-            else "user_supplied_unverified",
+            else "owned_portfolio_history" if isinstance(request, FrozenPortfolioHistory) else "user_supplied_unverified",
             valuation_as_of=last_day,
+            application_observed_cutoff=request.selection.known_at if isinstance(request, FrozenPortfolioHistory) else None,
             snapshot_created_at=now,
             knowledge_policy="reference_snapshot"
             if kind == "peers"
-            else "unverified_research",
+            else "portfolio_history_cutoff" if isinstance(request, FrozenPortfolioHistory) else "unverified_research",
         )
         saved = ResearchRunResult(
             run_id=run.id,
@@ -153,11 +183,31 @@ def execute(
             result=result,
             warnings=result.get("warnings", []),
         )
+        if replay_source is not None:
+            previous = _versions(replay_source["manifest"], replay_source["result"])
+            current = _versions(manifest.model_dump(mode="json"), result)
+            saved.replay = ResearchReplayEvidence(
+                **run.metadata_json["preset_origin"],
+                output_matches=manifest.output_sha256 == replay_source["manifest"]["output_sha256"],
+                changes=[
+                    ResearchVersionChange(component=key, before=previous.get(key), after=current.get(key))
+                    for key in sorted(previous.keys() | current.keys())
+                    if previous.get(key) != current.get(key)
+                ],
+            )
+        receipt = saved.model_dump(mode="json")
+        receipt.pop("receipt_sha256")
+        if saved.replay is None:
+            # Keep the original export shape for directly submitted runs.
+            receipt.pop("replay")
+        if isinstance(request, FrozenPortfolioHistory):
+            saved.receipt_sha256 = digest({"input": inputs, **receipt})
+            receipt["receipt_sha256"] = saved.receipt_sha256
         complete_processing_run(
             db,
             run,
             created_count=1,
-            metadata_patch={"research_result": saved.model_dump(mode="json")},
+            metadata_patch={"research_result": receipt},
         )
         return saved
     except ResearchAdapterError as exc:
@@ -237,6 +287,28 @@ def saved_run(db: Session, user_id: str, run_id: int) -> dict:
             or parsed.manifest.adapter_version != parsed.result.get("adapter_version")
         ):
             raise ValueError("Receipt identity is inconsistent")
+        origin = metadata.get("preset_origin")
+        if "portfolio_history_version" in metadata["input"] or parsed.manifest.source_assertion == "owned_portfolio_history":
+            frozen=FrozenPortfolioHistory.model_validate(metadata["input"])
+            if (parsed.manifest.source_assertion != "owned_portfolio_history"
+                    or parsed.manifest.knowledge_policy != "portfolio_history_cutoff"
+                    or parsed.manifest.application_observed_cutoff != frozen.snapshot.known_at
+                    or parsed.manifest.valuation_as_of != frozen.snapshot.end_date
+                    or parsed.kind != frozen.selection.operation
+                    or parsed.result.get("dataset_sha256") != frozen.snapshot.input_sha256
+                    or metadata.get("portfolio_id") != frozen.snapshot.portfolio_id):
+                raise ValueError("The portfolio history receipt does not match its pinned source")
+            expected_receipt=digest({"input":metadata["input"],**{k:v for k,v in saved.items() if k!="receipt_sha256"}})
+            if parsed.receipt_sha256!=expected_receipt:
+                raise ValueError("The portfolio history receipt hash does not match")
+        if origin is not None or parsed.replay is not None:
+            if parsed.replay is None or not isinstance(origin, dict):
+                raise ValueError("Replay origin is missing")
+            provenance = parsed.replay.model_dump(exclude={"output_matches", "changes"})
+            if provenance != origin or parsed.replay.output_matches != (
+                parsed.manifest.output_sha256 == parsed.replay.source_output_sha256
+            ):
+                raise ValueError("Replay origin does not match the saved preset reference")
         input_hash, output_hash = digest(metadata["input"]), digest(saved["result"])
     except (ValidationError, KeyError, TypeError, ValueError, OverflowError):
         raise ResearchAdapterError(

@@ -1,2 +1,4 @@
 -r requirements.txt
 pytest==9.0.3
+# Portfolio and peer history tests verify trading sessions against this calendar.
+pandas_market_calendars==5.6.1

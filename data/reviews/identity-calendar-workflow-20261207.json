@@ -1,0 +1,79 @@
+{
+  "section": "MA-15 security identities and trading calendars",
+  "verified_at": "2026-12-07T23:31:07.636Z",
+  "environment": "Disposable PostgreSQL database and internal-only Docker network. Isolated signed-in Firefox with production frontend. Backend source mounted read-only over the accepted local release image. The personal installation and its weekday schedule were outside this qualification.",
+  "frontend_image": "sha256:5f1ac21b5fb493c9a3a90556e984957575c7ac426775989e1f58662fdd70c9dc",
+  "backend_base": "sha256:16c87fd6d06e8131a47fbf113f0bfac45e392f04115d414206e477ac122f9121",
+  "pytest": {
+    "passed": 114,
+    "warnings": 260,
+    "scope": [
+      "adapters_market",
+      "test_route_security_inventory",
+      "test_portfolio_risk_return",
+      "test_company_market_identity",
+      "test_schema_boundaries"
+    ]
+  },
+  "browser": {
+    "passed": 2,
+    "outcomes": [
+      "Corrected OTC symbol absent before publication and present on correction date, with original and amended sources.",
+      "NSE Muhurat published with hours pending, then exact exchange timetable.",
+      "Mobile Infosys lookup returns three venue choices. Restricting to XNYS returns one match without horizontal overflow."
+    ]
+  },
+  "source_receipts": [
+    {
+      "path": "data/reviews/security-identity-sources-20261207.json",
+      "sha256": "2fd7a3861addb800f7e86c34043be597b3b8e815e84445ae2313a51075026ec3"
+    },
+    {
+      "path": "data/reviews/exchange-calendar-notices-20261207.json",
+      "sha256": "0c7344e557ade5a325204b0c7216efd7b5cc02cc41e2d44e6aa511181550bf32"
+    }
+  ],
+  "verified_files": [
+    {
+      "path": "backend/app/providers/identity/history.py",
+      "sha256": "1970725b929addc4e67e747a843dfeb1043fa2c211f4a69ff98b7afc0d38790a"
+    },
+    {
+      "path": "backend/app/schemas/identity_history.py",
+      "sha256": "bd71dc8f7fbefca83f3c45e53dfe032c14a226f1272ba38986a4600c7925583c"
+    },
+    {
+      "path": "backend/app/api/routers/data_adapters.py",
+      "sha256": "4ca31921a136f238e4f49f860a82fa1277cd25b5a29690581cb29afabd97aa4c"
+    },
+    {
+      "path": "backend/app/providers/calendars/exchange_calendar.py",
+      "sha256": "b121559424412f06dd74c6ff19457f40223714885e45231feadba9cf37dd9ff1"
+    },
+    {
+      "path": "backend/app/providers/calendars/exchange_notices.py",
+      "sha256": "bdfc836b61a98ba4915079f80d08b43cdaea7a551bedce566ee47a490bb8e685"
+    },
+    {
+      "path": "backend/app/schemas/data_adapters.py",
+      "sha256": "4f98d1e4671c2768c9f3b6b3720b83cab607cad99c83cc4919ab669349ce3a2a"
+    },
+    {
+      "path": "backend/app/services/market_data/adapter_workflow.py",
+      "sha256": "18bd10c3eeddde24410919f824999ef286183a37e30be3dada99842649564032"
+    },
+    {
+      "path": "frontend/e2e/identity-calendar.spec.ts",
+      "sha256": "6c39f8c53eb6794410c6b7475bafcca677c0184466f184d1e9684b3ce9a6bf22"
+    },
+    {
+      "path": "frontend/lib/api/generated/adapters.openapi.json",
+      "sha256": "c4d9e2b10e7a0c04b7f1a5614e0c43534a8968274a4671d5e793679fbf6427fc"
+    }
+  ],
+  "limits": [
+    "Source coverage is bounded by reviewed records and dates.",
+    "BSE reproduction yields partial coverage.",
+    "No changes to stored company IDs, portfolio records or the personal database."
+  ]
+}

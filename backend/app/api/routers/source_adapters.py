@@ -4,14 +4,18 @@ from pathlib import Path
 
 from fastapi import APIRouter, Depends
 from fastapi.responses import JSONResponse
+from pydantic import AwareDatetime
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_current_user
 from app.core.config import get_settings
 from app.db.session import get_db
-from app.providers.extraction.jobs import PACKAGES, dependency_version, extraction_dependency_conflict
+from app.providers.extraction.jobs import ANNUAL_PARSER_VERSION, PACKAGES, dependency_version, extraction_dependency_conflict
 from app.providers.research_sources.errors import SourceAdapterError
 from app.schemas.common import ApiErrorDetail, ApiMeta, ApiResponse
+from app.schemas.transcript_research import (TranscriptPoll, TranscriptResearchRead, TranscriptReviewInput,
+    TranscriptReviewRead, TranscriptScheduleInput, TranscriptScheduleRead)
+from app.services import transcript_research
 from app.schemas.source_adapters import (DocumentExtractionRequest, FredVintageRequest, IndiaFilingsRequest,
     SecFactsAdapterRequest, SourceAdapterCapability, SourceAdapterResult, TranscriptRequest)
 from app.services.source_adapters.workflows import (audited_action, extract_sec_facts, extract_stored_pdf,
@@ -57,13 +61,19 @@ def source_capabilities():
             status="configured_not_live_verified" if configured else "not_configured"))
     result.extend(SourceAdapterCapability(adapter=name, available=True, status="offline_metadata_intake")
                   for name in ("india_nse", "india_bse"))
+    result.append(SourceAdapterCapability(adapter="sec_issuer_transcript", available=True, status="qualified_issuer_archive",
+        warnings=["Selected issuer-authored Bally prepared remarks and SEC amendments, 2006 and 2007."]))
+    result.append(SourceAdapterCapability(adapter="sec_companyfacts", available=True, status="ready_to_attempt",
+        dependency_version=ANNUAL_PARSER_VERSION, warnings=["Annual US-GAAP facts require review against the original filing."]))
+    result.append(SourceAdapterCapability(adapter="sec_filing_period", available=True, status="ready_to_attempt",
+        warnings=["Selected USD periods require an eligible SEC accession, the original inline filing and matching CompanyFacts observations."]))
     return ApiResponse(data=result)
 
 
 @router.post("/api/companies/{company_id}/source-adapters/sec-facts", response_model=ApiResponse[SourceAdapterResult])
 def sec_facts(company_id: int, payload: SecFactsAdapterRequest, db: Session = Depends(get_db), user: dict = Depends(get_current_user)):
     payload = payload.model_copy(update={"as_of": payload.as_of or date.today()})
-    return _run(db, user, "edgartools", company_id,
+    return _run(db, user, "sec_filing_period" if payload.filing_period else "sec_companyfacts", company_id,
         lambda: extract_sec_facts(db, company_id, payload, user_agent=get_settings().sec_user_agent),
         request_context=payload.model_dump(mode="json"))
 
@@ -84,8 +94,9 @@ def transcript(company_id: int, payload: TranscriptRequest, db: Session = Depend
 
 @router.post("/api/source-adapters/fred-vintage", response_model=ApiResponse[SourceAdapterResult])
 def fred_vintage(payload: FredVintageRequest, db: Session = Depends(get_db), user: dict = Depends(get_current_user)):
-    return _run(db, user, "alfred", None, lambda: ingest_fred_vintage(db, payload, api_key=get_settings().fred_api_key),
-        request_context=payload.model_dump(mode="json"))
+    return _run(db, user, "alfred", None, lambda: ingest_fred_vintage(db, payload, user_id=user["id"],
+        api_key=None if payload.replay_document_id is not None else get_settings().fred_api_key),
+        request_context=payload.model_dump(mode="json", exclude_none=True))
 
 
 @router.post("/api/companies/{company_id}/source-adapters/documents/{document_id}/extract", response_model=ApiResponse[SourceAdapterResult])
@@ -95,3 +106,76 @@ def document_extract(company_id: int, document_id: int, payload: DocumentExtract
         lambda: extract_stored_pdf(db, company_id, document_id, payload, model_dir=getattr(get_settings(), "source_adapter_model_dir", None),
             python_executable=getattr(get_settings(), "source_adapter_python", None)),
         request_context={"document_id": document_id, **payload.model_dump(mode="json")})
+
+
+def _transcript_read(action):
+    try:
+        return ApiResponse(data=action(), meta=ApiMeta(source=transcript_research.ADAPTER))
+    except SourceAdapterError as error:
+        envelope = ApiResponse(
+            data=None,
+            meta=ApiMeta(source=transcript_research.ADAPTER, status="unavailable"),
+            errors=[ApiErrorDetail(code=error.code, message=str(error))],
+        )
+        return JSONResponse(status_code=error.status_code, content=envelope.model_dump(mode="json"))
+
+
+@router.get(
+    "/api/companies/{company_id}/source-adapters/transcript-research",
+    response_model=ApiResponse[TranscriptResearchRead],
+)
+def issuer_transcript_view(
+    company_id: int,
+    published_before: AwareDatetime | None = None,
+    db: Session = Depends(get_db),
+    user: dict = Depends(get_current_user),
+):
+    return _transcript_read(
+        lambda: transcript_research.research(db, company_id, user["id"], published_before)
+    )
+
+
+@router.post(
+    "/api/companies/{company_id}/source-adapters/transcript-research",
+    response_model=ApiResponse[SourceAdapterResult],
+)
+def issuer_transcript_poll(
+    company_id: int,
+    payload: TranscriptPoll,
+    db: Session = Depends(get_db),
+    user: dict = Depends(get_current_user),
+):
+    return _run(
+        db,
+        user,
+        transcript_research.ADAPTER,
+        company_id,
+        lambda: transcript_research.poll(db, company_id, payload, user_agent=get_settings().sec_user_agent),
+        request_context=payload.model_dump(mode="json"),
+    )
+
+
+@router.post(
+    "/api/companies/{company_id}/source-adapters/transcript-research/reviews",
+    response_model=ApiResponse[TranscriptReviewRead],
+)
+def issuer_transcript_review(
+    company_id: int,
+    payload: TranscriptReviewInput,
+    db: Session = Depends(get_db),
+    user: dict = Depends(get_current_user),
+):
+    return _transcript_read(lambda: transcript_research.review(db, company_id, user["id"], payload))
+
+
+@router.put(
+    "/api/companies/{company_id}/source-adapters/transcript-research/schedule",
+    response_model=ApiResponse[TranscriptScheduleRead],
+)
+def issuer_transcript_schedule(
+    company_id: int,
+    payload: TranscriptScheduleInput,
+    db: Session = Depends(get_db),
+    user: dict = Depends(get_current_user),
+):
+    return _transcript_read(lambda: transcript_research.set_schedule(db, company_id, user["id"], payload))

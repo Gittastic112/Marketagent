@@ -1,0 +1,897 @@
+{
+  "scope": "Final repaired five-service release. Empirical source checks, actual PostgreSQL query counts, cold and repeated browser visits and valuation interactions.",
+  "verified_at_utc": "2026-12-07T04:13:07.971Z",
+  "runtime": {
+    "backend": "sha256:89fc7b734f4daf03dccc42b89fa6a8f86ed6e07b1cdea1fa99c2cde7b77296ee",
+    "frontend": "sha256:116bcd6b83a943b5d8b5f48fbd55c1b0edba5efae3f2d6d801f5a1c20887f1ff",
+    "frontend_source_manifest": "f90c2001c02fa324f0098a29a982bb9c02a865029f3f5ce637d4ff3ec1ebdede",
+    "frontend_files": 416,
+    "frontend_changed_since_m08": [
+      "Dockerfile",
+      "components/financial-review-plan.tsx",
+      "e2e/accessibility-responsive.spec.ts",
+      "e2e/brief-comparison-review.spec.ts",
+      "e2e/route-details.spec.ts"
+    ],
+    "frozen_runtime_source": {
+      "checkout_files": 489,
+      "baked_files": 489,
+      "equal": 489,
+      "checkout_manifest": "ca9aec05f24bd1f5acbbab4a226d24466bbacab36d4a41b655184db76f6e4b0a",
+      "dynamic_issuer_tests": "All four issuers reproduced their original independently checked forecasts, saved versions, conditional scenario, sensitivity and reopened/exported evidence."
+    },
+    "route_inventory": {
+      "app_pages": 52,
+      "documented": 52,
+      "exact": true
+    },
+    "corrected_frontend_tests": {
+      "tests": 433,
+      "passed": 433,
+      "failed": 0,
+      "skipped": 0,
+      "command": "node --experimental-strip-types --test --test-concurrency=1 lib/*.test.ts",
+      "production_build_typecheck": "passed"
+    },
+    "postgres": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4",
+    "backend_source_manifest": "445fd98e9977777d52a4f9513351658ffa3c982e088d34d987d7f36a473d1bad"
+  },
+  "contracts": [
+    "Verified 42 frontend/backend contracts",
+    "Adapter OpenAPI snapshot matches the registered backend.",
+    "Adapter types match the committed OpenAPI snapshot."
+  ],
+  "dependency_checks": [
+    "Dependency locks consistent: 66 runtime and 70 test packages.",
+    "Optional profiles consistent: adapters=89, extraction=16, ocr=122; OCR uses a separate interpreter.",
+    "Ran 3 tests in 0.004s"
+  ],
+  "environment": {
+    "docker_vm": "aarch64 8 4106539008",
+    "fixture": "The normal E2E seed on disposable tmpfs PostgreSQL over its own internal network; no installed database, provider requests or port bindings.",
+    "dataset": {
+      "tables": 111,
+      "rows": 173,
+      "sha256": "fe73a10b40bd60f4e1adc9a11bc1246a7454d56ecd3187ad69b3089e0cc55b1f"
+    },
+    "after": {
+      "tables": 111,
+      "rows": 174,
+      "sha256": "11fd7292ccd8aeb184db8d19b9ed2375e450577fab1dfa0545631e536055693b"
+    },
+    "postrun_without_single_generated_brief": {
+      "tables": 111,
+      "rows": 173,
+      "sha256": "fe73a10b40bd60f4e1adc9a11bc1246a7454d56ecd3187ad69b3089e0cc55b1f"
+    },
+    "sole_mutation": {
+      "row": {
+        "id": 1,
+        "brief_date": "2026-12-07",
+        "created_at": "2026-12-07T03:10:47.187147+00:00",
+        "review_status": "new"
+      },
+      "explanation": "The first visit to Daily Brief persisted the previously missing owner/date brief via GET /daily-brief and MorningBriefingEngine.get_or_generate_briefing. The other five visits reused it. Excluding exactly this ID reproduced the full original 111-table database hash. The SQL service comparison also ran under PostgreSQL read-only transactions."
+    },
+    "idle_docker_stats": [
+      "ma-m09-api-lmjoi3qn 0.22% 226.9MiB / 3.825GiB",
+      "ma-m09-web-lmjoi3qn 3.42% 108.9MiB / 3.825GiB",
+      "ma-m09-pg-lmjoi3qn 1.39% 150.7MiB / 3.825GiB",
+      "ma-m09-api-lmjoi3qn 0.28% 226.9MiB / 3.825GiB",
+      "ma-m09-web-lmjoi3qn 0.00% 82.86MiB / 3.825GiB",
+      "ma-m09-pg-lmjoi3qn 0.00% 150.6MiB / 3.825GiB",
+      "ma-m09-api-lmjoi3qn 0.43% 226.9MiB / 3.825GiB",
+      "ma-m09-web-lmjoi3qn 0.42% 82.86MiB / 3.825GiB",
+      "ma-m09-pg-lmjoi3qn 0.94% 150.6MiB / 3.825GiB"
+    ],
+    "measured_phases": "The backend and frontend application processes restart before each route. PostgreSQL and OS caches are retained. The first authenticated browser read is process-cold. The same route is then read five times with a warm browser context.",
+    "profile_runner": "Pinned local Firefox in a separate browser process per route. Authenticated with disposable credentials once. Route-ready waits for the visible main element, loaded fonts and applied React server stream.",
+    "initial_preparation": "Manual fixture inputs have the repository Mock Data labels. Each qualified route restarted the two application processes on the exact repaired image set while PostgreSQL, its fixture and the operating system cache were retained.",
+    "measurement_clock": "The host UTC clock jumped forward during the verification session. The route probes record the Playwright runner’s monotonic performance timestamps. The run met every declared route and interaction budget. Elapsed wall time between independent route groups is not a service-latency measure."
+  },
+  "browser": {
+    "route_ready_limit_ms": 15000,
+    "valuation_section_interaction_limit_ms": 1500,
+    "matched_six_routes": {
+      "cold": {
+        "samples": 6,
+        "median_ms": 1070.95,
+        "p95_ms": 1391.1,
+        "maximum_ms": 1391.1
+      },
+      "warm": {
+        "samples": 30,
+        "median_ms": 606.9,
+        "p95_ms": 867.3,
+        "maximum_ms": 893.5
+      }
+    },
+    "all_eight_routes": {
+      "cold": {
+        "samples": 8,
+        "median_ms": 1167.95,
+        "p95_ms": 8114.1,
+        "maximum_ms": 8114.1
+      },
+      "warm": {
+        "samples": 40,
+        "median_ms": 606.9,
+        "p95_ms": 1042.8,
+        "maximum_ms": 2248.2
+      }
+    },
+    "valuation_interactions": {
+      "samples": 8,
+      "median_ms": 58.4,
+      "p95_ms": 82.7,
+      "maximum_ms": 82.7
+    },
+    "routes": {
+      "dashboard": {
+        "path": "/",
+        "samples": [
+          {
+            "phase": "process-cold",
+            "repeat": 0,
+            "ready_ms": 1391.1,
+            "heading": "Today",
+            "ttfb_ms": 207,
+            "dom_loaded_ms": 1251,
+            "resources": 19
+          },
+          {
+            "phase": "warm",
+            "repeat": 1,
+            "ready_ms": 612,
+            "heading": "Today",
+            "ttfb_ms": 22,
+            "dom_loaded_ms": 157,
+            "resources": 28
+          },
+          {
+            "phase": "warm",
+            "repeat": 2,
+            "ready_ms": 587,
+            "heading": "Today",
+            "ttfb_ms": 24,
+            "dom_loaded_ms": 121,
+            "resources": 28
+          },
+          {
+            "phase": "warm",
+            "repeat": 3,
+            "ready_ms": 625.9,
+            "heading": "Today",
+            "ttfb_ms": 20,
+            "dom_loaded_ms": 152,
+            "resources": 28
+          },
+          {
+            "phase": "warm",
+            "repeat": 4,
+            "ready_ms": 448.9,
+            "heading": "Today",
+            "ttfb_ms": 26,
+            "dom_loaded_ms": 130,
+            "resources": 28
+          },
+          {
+            "phase": "warm",
+            "repeat": 5,
+            "ready_ms": 428.6,
+            "heading": "Today",
+            "ttfb_ms": 19,
+            "dom_loaded_ms": 100,
+            "resources": 28
+          }
+        ],
+        "interactions": [],
+        "errors": []
+      },
+      "data-health": {
+        "path": "/data-health",
+        "samples": [
+          {
+            "phase": "process-cold",
+            "repeat": 0,
+            "ready_ms": 877.3,
+            "heading": "Data Health",
+            "ttfb_ms": 232,
+            "dom_loaded_ms": 778,
+            "resources": 14
+          },
+          {
+            "phase": "warm",
+            "repeat": 1,
+            "ready_ms": 712.9,
+            "heading": "Data Health",
+            "ttfb_ms": 62,
+            "dom_loaded_ms": 263,
+            "resources": 14
+          },
+          {
+            "phase": "warm",
+            "repeat": 2,
+            "ready_ms": 700.1,
+            "heading": "Data Health",
+            "ttfb_ms": 89,
+            "dom_loaded_ms": 237,
+            "resources": 14
+          },
+          {
+            "phase": "warm",
+            "repeat": 3,
+            "ready_ms": 744.3,
+            "heading": "Data Health",
+            "ttfb_ms": 21,
+            "dom_loaded_ms": 550,
+            "resources": 14
+          },
+          {
+            "phase": "warm",
+            "repeat": 4,
+            "ready_ms": 524.8,
+            "heading": "Data Health",
+            "ttfb_ms": 39,
+            "dom_loaded_ms": 430,
+            "resources": 14
+          },
+          {
+            "phase": "warm",
+            "repeat": 5,
+            "ready_ms": 509.7,
+            "heading": "Data Health",
+            "ttfb_ms": 30,
+            "dom_loaded_ms": 168,
+            "resources": 14
+          }
+        ],
+        "interactions": [],
+        "errors": []
+      },
+      "daily-brief": {
+        "path": "/daily-brief",
+        "samples": [
+          {
+            "phase": "process-cold",
+            "repeat": 0,
+            "ready_ms": 902.5,
+            "heading": "Daily Intelligence Brief",
+            "ttfb_ms": 171,
+            "dom_loaded_ms": 719,
+            "resources": 19
+          },
+          {
+            "phase": "warm",
+            "repeat": 1,
+            "ready_ms": 490.8,
+            "heading": "Daily Intelligence Brief",
+            "ttfb_ms": 71,
+            "dom_loaded_ms": 275,
+            "resources": 19
+          },
+          {
+            "phase": "warm",
+            "repeat": 2,
+            "ready_ms": 773.6,
+            "heading": "Daily Intelligence Brief",
+            "ttfb_ms": 15,
+            "dom_loaded_ms": 567,
+            "resources": 19
+          },
+          {
+            "phase": "warm",
+            "repeat": 3,
+            "ready_ms": 486.1,
+            "heading": "Daily Intelligence Brief",
+            "ttfb_ms": 28,
+            "dom_loaded_ms": 146,
+            "resources": 19
+          },
+          {
+            "phase": "warm",
+            "repeat": 4,
+            "ready_ms": 637.5,
+            "heading": "Daily Intelligence Brief",
+            "ttfb_ms": 26,
+            "dom_loaded_ms": 160,
+            "resources": 19
+          },
+          {
+            "phase": "warm",
+            "repeat": 5,
+            "ready_ms": 680.2,
+            "heading": "Daily Intelligence Brief",
+            "ttfb_ms": 21,
+            "dom_loaded_ms": 175,
+            "resources": 19
+          }
+        ],
+        "interactions": [],
+        "errors": []
+      },
+      "portfolio": {
+        "path": "/portfolio/1",
+        "samples": [
+          {
+            "phase": "process-cold",
+            "repeat": 0,
+            "ready_ms": 1212.8,
+            "heading": "Mock Data Multi-Currency Portfolio",
+            "ttfb_ms": 185,
+            "dom_loaded_ms": 1084,
+            "resources": 23
+          },
+          {
+            "phase": "warm",
+            "repeat": 1,
+            "ready_ms": 293.1,
+            "heading": "Mock Data Multi-Currency Portfolio",
+            "ttfb_ms": 25,
+            "dom_loaded_ms": 238,
+            "resources": 17
+          },
+          {
+            "phase": "warm",
+            "repeat": 2,
+            "ready_ms": 614.9,
+            "heading": "Mock Data Multi-Currency Portfolio",
+            "ttfb_ms": 17,
+            "dom_loaded_ms": 122,
+            "resources": 23
+          },
+          {
+            "phase": "warm",
+            "repeat": 3,
+            "ready_ms": 601.8,
+            "heading": "Mock Data Multi-Currency Portfolio",
+            "ttfb_ms": 27,
+            "dom_loaded_ms": 161,
+            "resources": 23
+          },
+          {
+            "phase": "warm",
+            "repeat": 4,
+            "ready_ms": 566.7,
+            "heading": "Mock Data Multi-Currency Portfolio",
+            "ttfb_ms": 20,
+            "dom_loaded_ms": 113,
+            "resources": 23
+          },
+          {
+            "phase": "warm",
+            "repeat": 5,
+            "ready_ms": 496.5,
+            "heading": "Mock Data Multi-Currency Portfolio",
+            "ttfb_ms": 31,
+            "dom_loaded_ms": 309,
+            "resources": 23
+          }
+        ],
+        "interactions": [],
+        "errors": []
+      },
+      "valuation": {
+        "path": "/companies/1/valuation/1",
+        "samples": [
+          {
+            "phase": "process-cold",
+            "repeat": 0,
+            "ready_ms": 1123.1,
+            "heading": "Intrinsic Valuation",
+            "ttfb_ms": 289,
+            "dom_loaded_ms": 997,
+            "resources": 20
+          },
+          {
+            "phase": "warm",
+            "repeat": 1,
+            "ready_ms": 807.7,
+            "heading": "Intrinsic Valuation",
+            "ttfb_ms": 30,
+            "dom_loaded_ms": 707,
+            "resources": 19
+          },
+          {
+            "phase": "warm",
+            "repeat": 2,
+            "ready_ms": 530.4,
+            "heading": "Intrinsic Valuation",
+            "ttfb_ms": 65,
+            "dom_loaded_ms": 278,
+            "resources": 20
+          },
+          {
+            "phase": "warm",
+            "repeat": 3,
+            "ready_ms": 435.3,
+            "heading": "Intrinsic Valuation",
+            "ttfb_ms": 18,
+            "dom_loaded_ms": 160,
+            "resources": 20
+          },
+          {
+            "phase": "warm",
+            "repeat": 4,
+            "ready_ms": 669.5,
+            "heading": "Intrinsic Valuation",
+            "ttfb_ms": 21,
+            "dom_loaded_ms": 174,
+            "resources": 20
+          },
+          {
+            "phase": "warm",
+            "repeat": 5,
+            "ready_ms": 620.6,
+            "heading": "Intrinsic Valuation",
+            "ttfb_ms": 16,
+            "dom_loaded_ms": 139,
+            "resources": 20
+          }
+        ],
+        "interactions": [
+          {
+            "phase": "process-cold",
+            "section": "Operating Margins",
+            "ready_ms": 82.7
+          },
+          {
+            "phase": "process-cold",
+            "section": "Revenue & Growth",
+            "ready_ms": 60.5
+          },
+          {
+            "phase": "process-cold",
+            "section": "Thesis & Story",
+            "ready_ms": 54.3
+          },
+          {
+            "phase": "process-cold",
+            "section": "Equity Bridge",
+            "ready_ms": 56.3
+          },
+          {
+            "phase": "warm",
+            "section": "Operating Margins",
+            "ready_ms": 81.5
+          },
+          {
+            "phase": "warm",
+            "section": "Revenue & Growth",
+            "ready_ms": 65.9
+          },
+          {
+            "phase": "warm",
+            "section": "Thesis & Story",
+            "ready_ms": 51.8
+          },
+          {
+            "phase": "warm",
+            "section": "Equity Bridge",
+            "ready_ms": 53.7
+          }
+        ],
+        "errors": []
+      },
+      "market-prices": {
+        "path": "/market-prices",
+        "samples": [
+          {
+            "phase": "process-cold",
+            "repeat": 0,
+            "ready_ms": 1018.8,
+            "heading": "Market Prices",
+            "ttfb_ms": 204,
+            "dom_loaded_ms": 818,
+            "resources": 15
+          },
+          {
+            "phase": "warm",
+            "repeat": 1,
+            "ready_ms": 641.1,
+            "heading": "Market Prices",
+            "ttfb_ms": 30,
+            "dom_loaded_ms": 272,
+            "resources": 15
+          },
+          {
+            "phase": "warm",
+            "repeat": 2,
+            "ready_ms": 556.2,
+            "heading": "Market Prices",
+            "ttfb_ms": 27,
+            "dom_loaded_ms": 352,
+            "resources": 15
+          },
+          {
+            "phase": "warm",
+            "repeat": 3,
+            "ready_ms": 893.5,
+            "heading": "Market Prices",
+            "ttfb_ms": 72,
+            "dom_loaded_ms": 670,
+            "resources": 15
+          },
+          {
+            "phase": "warm",
+            "repeat": 4,
+            "ready_ms": 867.3,
+            "heading": "Market Prices",
+            "ttfb_ms": 61,
+            "dom_loaded_ms": 420,
+            "resources": 15
+          },
+          {
+            "phase": "warm",
+            "repeat": 5,
+            "ready_ms": 600.2,
+            "heading": "Market Prices",
+            "ttfb_ms": 41,
+            "dom_loaded_ms": 361,
+            "resources": 15
+          }
+        ],
+        "interactions": [],
+        "errors": []
+      },
+      "price-chart": {
+        "path": "/companies/6?price_date=2026-01-06#price-history",
+        "samples": [
+          {
+            "phase": "process-cold",
+            "repeat": 0,
+            "ready_ms": 8114.1,
+            "heading": "E2ECHART\n/\nE2ECHART Mock Data Company",
+            "ttfb_ms": 3340,
+            "dom_loaded_ms": 6897,
+            "resources": 18
+          },
+          {
+            "phase": "warm",
+            "repeat": 1,
+            "ready_ms": 735,
+            "heading": "E2ECHART\n/\nE2ECHART Mock Data Company",
+            "ttfb_ms": 70,
+            "dom_loaded_ms": 582,
+            "resources": 17
+          },
+          {
+            "phase": "warm",
+            "repeat": 2,
+            "ready_ms": 933.3,
+            "heading": "E2ECHART\n/\nE2ECHART Mock Data Company",
+            "ttfb_ms": 91,
+            "dom_loaded_ms": 596,
+            "resources": 17
+          },
+          {
+            "phase": "warm",
+            "repeat": 3,
+            "ready_ms": 1123.3,
+            "heading": "E2ECHART\n/\nE2ECHART Mock Data Company",
+            "ttfb_ms": 62,
+            "dom_loaded_ms": 781,
+            "resources": 17
+          },
+          {
+            "phase": "warm",
+            "repeat": 4,
+            "ready_ms": 2248.2,
+            "heading": "E2ECHART\n/\nE2ECHART Mock Data Company",
+            "ttfb_ms": 211,
+            "dom_loaded_ms": 1065,
+            "resources": 17
+          },
+          {
+            "phase": "warm",
+            "repeat": 5,
+            "ready_ms": 1042.8,
+            "heading": "E2ECHART\n/\nE2ECHART Mock Data Company",
+            "ttfb_ms": 59,
+            "dom_loaded_ms": 731,
+            "resources": 17
+          }
+        ],
+        "interactions": [],
+        "errors": []
+      },
+      "portfolio-performance": {
+        "path": "/portfolio/1?tab=performance&start_date=2026-07-20&end_date=2026-08-10",
+        "samples": [
+          {
+            "phase": "process-cold",
+            "repeat": 0,
+            "ready_ms": 1842.2,
+            "heading": "Mock Data Multi-Currency Portfolio",
+            "ttfb_ms": 193,
+            "dom_loaded_ms": 1669,
+            "resources": 17
+          },
+          {
+            "phase": "warm",
+            "repeat": 1,
+            "ready_ms": 451.3,
+            "heading": "Mock Data Multi-Currency Portfolio",
+            "ttfb_ms": 71,
+            "dom_loaded_ms": 365,
+            "resources": 17
+          },
+          {
+            "phase": "warm",
+            "repeat": 2,
+            "ready_ms": 233.5,
+            "heading": "Mock Data Multi-Currency Portfolio",
+            "ttfb_ms": 17,
+            "dom_loaded_ms": 188,
+            "resources": 17
+          },
+          {
+            "phase": "warm",
+            "repeat": 3,
+            "ready_ms": 466.1,
+            "heading": "Mock Data Multi-Currency Portfolio",
+            "ttfb_ms": 37,
+            "dom_loaded_ms": 249,
+            "resources": 17
+          },
+          {
+            "phase": "warm",
+            "repeat": 4,
+            "ready_ms": 299.8,
+            "heading": "Mock Data Multi-Currency Portfolio",
+            "ttfb_ms": 18,
+            "dom_loaded_ms": 239,
+            "resources": 17
+          },
+          {
+            "phase": "warm",
+            "repeat": 5,
+            "ready_ms": 273.8,
+            "heading": "Mock Data Multi-Currency Portfolio",
+            "ttfb_ms": 24,
+            "dom_loaded_ms": 222,
+            "resources": 17
+          }
+        ],
+        "interactions": [],
+        "errors": []
+      }
+    },
+    "historical_comparison": {
+      "baseline": "docs/archive/checkpoints/2026/m05-m09-workflows-2026-10-13.md",
+      "baseline_six_route_cold_ms": {
+        "median": 1192.2,
+        "p95": 1374.1
+      },
+      "baseline_six_route_warm_ms": {
+        "median": 677.4,
+        "p95": 899.6
+      },
+      "scope": "Different application revision, browser run and seed. The historical medians and p95 are context. The enforced readiness and interaction budgets are unchanged."
+    },
+    "slowest_route": {
+      "route": "price-chart",
+      "cold_ms": 8114.1,
+      "warm_max_ms": 2248.2,
+      "previous_cold_ms": 2668,
+      "one_process_cold_sample_per_route": true
+    }
+  },
+  "read_paths": {
+    "baseline_image": "sha256:bd4f44c89f6186c3ee91100b2bf57026d4203b3c577cadea30ac33d00d4bed13",
+    "method": "Same seed and PG server, read-only transaction and fresh SQLAlchemy session per read. Six reads per route per image; first elapsed and warm median reported. All statements were SELECT/CTE reads. Row counts measure materialized ORM objects. Raw SQL rows are not inferred. The queue capture timestamp is excluded from response hashes.",
+    "views": {
+      "queue": {
+        "baseline": {
+          "first_ms": 140.736,
+          "warm_median_ms": 26.78,
+          "all_ms": [
+            140.736,
+            33.462,
+            26.78,
+            36.531,
+            19.655,
+            19.789
+          ],
+          "selects_per_read": 13,
+          "orm_rows_loaded_per_read": {},
+          "response_digest": "a66f65738c6e164383e410bcd99d8b685c7758e03eb79bf3aac788f48594c0d1"
+        },
+        "candidate": {
+          "first_ms": 54.879,
+          "warm_median_ms": 19.121,
+          "all_ms": [
+            54.879,
+            35.971,
+            18.974,
+            19.121,
+            17.765,
+            24.815
+          ],
+          "selects_per_read": 13,
+          "orm_rows_loaded_per_read": {},
+          "response_digest": "a66f65738c6e164383e410bcd99d8b685c7758e03eb79bf3aac788f48594c0d1"
+        },
+        "statement_delta": 0,
+        "logical_response_equal": true
+      },
+      "portfolio_source_queue": {
+        "baseline": {
+          "first_ms": 38.359,
+          "warm_median_ms": 24.659,
+          "all_ms": [
+            38.359,
+            24.659,
+            23.739,
+            38.506,
+            29.008,
+            18.206
+          ],
+          "selects_per_read": 9,
+          "orm_rows_loaded_per_read": {},
+          "response_digest": "5ec4cdc943cc182ec7a11fea093ded261d44950160a0695beaa7ebe1a8dedb84"
+        },
+        "candidate": {
+          "first_ms": 68.985,
+          "warm_median_ms": 15.148,
+          "all_ms": [
+            68.985,
+            22.912,
+            15.577,
+            14.788,
+            14.65,
+            15.148
+          ],
+          "selects_per_read": 9,
+          "orm_rows_loaded_per_read": {},
+          "response_digest": "5ec4cdc943cc182ec7a11fea093ded261d44950160a0695beaa7ebe1a8dedb84"
+        },
+        "statement_delta": 0,
+        "logical_response_equal": true
+      },
+      "price_timeline": {
+        "baseline": {
+          "first_ms": 29.377,
+          "warm_median_ms": 5.449,
+          "all_ms": [
+            29.377,
+            5.956,
+            5.232,
+            5.658,
+            5.068,
+            5.449
+          ],
+          "selects_per_read": 7,
+          "orm_rows_loaded_per_read": {
+            "MarketPrice": 2
+          },
+          "response_digest": "4a4cef0d3ed2dddb5f9a9e402b9dfbf81c08844b3fc36d3ef1e373a631666738"
+        },
+        "candidate": {
+          "first_ms": 21.48,
+          "warm_median_ms": 5.967,
+          "all_ms": [
+            21.48,
+            6.127,
+            7.448,
+            5.511,
+            5.967,
+            5.209
+          ],
+          "selects_per_read": 7,
+          "orm_rows_loaded_per_read": {
+            "MarketPrice": 2
+          },
+          "response_digest": "4a4cef0d3ed2dddb5f9a9e402b9dfbf81c08844b3fc36d3ef1e373a631666738"
+        },
+        "statement_delta": 0,
+        "logical_response_equal": true
+      },
+      "portfolio_valuation": {
+        "baseline": {
+          "first_ms": 38.831,
+          "warm_median_ms": 15.572,
+          "all_ms": [
+            38.831,
+            15.572,
+            13.318,
+            16.467,
+            11.247,
+            20.478
+          ],
+          "selects_per_read": 17,
+          "orm_rows_loaded_per_read": {
+            "Company": 2,
+            "FxRateObservation": 3,
+            "MarketPrice": 2,
+            "Portfolio": 1,
+            "PortfolioCashBalance": 2,
+            "PortfolioHolding": 2,
+            "PortfolioTransaction": 4
+          },
+          "response_digest": "452fbbfd232cf49f8e51ab6033f109122cdd1256ad26c5af4dfc7a8aaf8ccacf"
+        },
+        "candidate": {
+          "first_ms": 34.499,
+          "warm_median_ms": 10.753,
+          "all_ms": [
+            34.499,
+            11.102,
+            10.168,
+            10.225,
+            10.753,
+            14.847
+          ],
+          "selects_per_read": 17,
+          "orm_rows_loaded_per_read": {
+            "Company": 2,
+            "FxRateObservation": 3,
+            "MarketPrice": 2,
+            "Portfolio": 1,
+            "PortfolioCashBalance": 2,
+            "PortfolioHolding": 2,
+            "PortfolioTransaction": 4
+          },
+          "response_digest": "452fbbfd232cf49f8e51ab6033f109122cdd1256ad26c5af4dfc7a8aaf8ccacf"
+        },
+        "statement_delta": 0,
+        "logical_response_equal": true
+      },
+      "portfolio_risk": {
+        "baseline": {
+          "first_ms": 38.319,
+          "warm_median_ms": 29.018,
+          "all_ms": [
+            38.319,
+            29.692,
+            29.018,
+            29.219,
+            28.561,
+            28.775
+          ],
+          "selects_per_read": 61,
+          "orm_rows_loaded_per_read": {
+            "Company": 2,
+            "DcfAssumptionSet": 2,
+            "DcfOutput": 2,
+            "FxRateObservation": 24,
+            "MarketPrice": 44,
+            "Portfolio": 1,
+            "PortfolioCashBalance": 2,
+            "PortfolioHolding": 2,
+            "PortfolioTransaction": 4
+          },
+          "response_digest": "9c9a5ad012e6cbef60aecb83e3c86df669132b4cdd066277e68f85d6e5a50a7e"
+        },
+        "candidate": {
+          "first_ms": 33.328,
+          "warm_median_ms": 28.856,
+          "all_ms": [
+            33.328,
+            30.861,
+            29.505,
+            27.676,
+            28.229,
+            28.856
+          ],
+          "selects_per_read": 61,
+          "orm_rows_loaded_per_read": {
+            "Company": 2,
+            "DcfAssumptionSet": 2,
+            "DcfOutput": 2,
+            "FxRateObservation": 24,
+            "MarketPrice": 44,
+            "Portfolio": 1,
+            "PortfolioCashBalance": 2,
+            "PortfolioHolding": 2,
+            "PortfolioTransaction": 4
+          },
+          "response_digest": "9c9a5ad012e6cbef60aecb83e3c86df669132b4cdd066277e68f85d6e5a50a7e"
+        },
+        "statement_delta": 0,
+        "logical_response_equal": true
+      }
+    }
+  },
+  "supersedes_measurements": "data/reviews/integrated-source-performance-pre-advisory-20261206.json"
+}

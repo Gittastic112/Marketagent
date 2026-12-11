@@ -74,7 +74,7 @@ export async function fetchLatestMarketPrice(companyId: number) {
 }
 
 export type MarketRegimeScoreRead = {
-  id: number;
+  id: number | null;
   score_date: string;
   overall_score: number;
   options_score: number | null;

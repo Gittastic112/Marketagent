@@ -1,0 +1,153 @@
+{
+  "verified_on": "2026-12-06",
+  "scope": "Authenticated production frontend, FastAPI and disposable PostgreSQL with the existing hypothetical USD sample portfolio projections, exact Apple close, and a retained original Apple annual filing. The thesis, assumption, pin commentary and decision are explicitly labeled Sample workflow inputs. No installed portfolio or research state was changed. No external provider, AI or broker calls.",
+  "images": {
+    "frontend": "sha256:b5ee606ffed45d19dde049a8bdab42a0ba64b304661e11bc59303042656e27d2",
+    "backend": "sha256:bd4f44c89f6186c3ee91100b2bf57026d4203b3c577cadea30ac33d00d4bed13"
+  },
+  "journey": {
+    "source_document": {
+      "id": 20,
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "title": "AAPL 10-K filed 2026-11-03",
+      "publication": "2026-11-03",
+      "temporal_scope": "same_date_order_unknown"
+    },
+    "price": {
+      "id": 3060,
+      "close": 331.899994,
+      "date": "2026-11-03",
+      "series": {
+        "key": "37b0ee65b30d5ff4976ab2e487bb7ede6fa3f3c4fb68011a125646293ada07e5",
+        "provider": "yfinance_personal",
+        "symbol": "AAPL",
+        "currency": "USD",
+        "market": "US",
+        "exchange": "NASDAQ",
+        "adjustment": "unadjusted",
+        "claim_type": "Fact"
+      },
+      "previous_date": "2026-11-02"
+    },
+    "origin": "/?review_state=new_source&portfolio_id=2",
+    "restored_chart_range_days": 90,
+    "portfolio_return": "/portfolio/2",
+    "friday_close_series": {
+      "key": "811d20be11de9467703b90972258218b1d552d0186d1318c0f54600b8cf3bb32",
+      "provider": "Stock Analysis (S&P Global Market Intelligence)",
+      "symbol": "AAPL",
+      "currency": "USD",
+      "market": null,
+      "exchange": null,
+      "adjustment": "not_applicable",
+      "claim_type": "Fact"
+    },
+    "thesis": {
+      "id": 1,
+      "title": "Sample | Apple November filing and dated-price review",
+      "assumption_id": 1
+    },
+    "pin": {
+      "id": 1,
+      "anchor": {
+        "key": "37b0ee65b30d5ff4976ab2e487bb7ede6fa3f3c4fb68011a125646293ada07e5",
+        "provider": "yfinance_personal",
+        "symbol": "AAPL",
+        "currency": "USD",
+        "market": "US",
+        "exchange": "NASDAQ",
+        "adjustment": "unadjusted",
+        "claim_type": "Fact",
+        "price_id": 3060,
+        "date": "2026-11-03",
+        "price": "331.899994",
+        "observed_at": "2026-11-09T15:19:04.082483Z",
+        "source_timestamp": null
+      }
+    },
+    "decision": {
+      "id": 1,
+      "disposition": "no_change",
+      "reason": "Retain the existing assumption. The November 3 annual filing reports historical activity, and one observed close supplies no revised company growth forecast.",
+      "versions_linked": [
+        14
+      ]
+    },
+    "original_version_unchanged_sha256": "929421c16d20895d52db61a0a72287eb6678493ec465fa528ebb01ec7f089cd4",
+    "portfolio_snapshots_unchanged_sha256": "3cdc3978a66d2f83334136d2c0c8010e89829eb8db6cd73c0509dfa2b4e6d3fa",
+    "widths": {
+      "390": 390,
+      "1440": 1440
+    },
+    "browser_page_errors": []
+  },
+  "queue": {
+    "method": "Isolated Mock Data source attempts, one failure followed by a completed matching public retry.",
+    "failed_id": 2,
+    "pending_before": 1,
+    "pending_after": 0,
+    "failed_record_removed_from_pending": true,
+    "filtered_return_preserved": true,
+    "portfolio_id": 2,
+    "successful_run_id": 3,
+    "prior": {
+      "identity": "source_failure:2:2026-12-06T15:00:00+00:00",
+      "id": 2,
+      "permission_scope": "shared_source",
+      "href": "/data-health",
+      "total": 1
+    }
+  },
+  "checks": {
+    "full_frontend_suite_passed": 433,
+    "focused_navigation_and_date_tests_passed": 6,
+    "desktop": [
+      1440,
+      1024
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "source_data": {
+    "source_projection_sha256": "fb6b40b2bf4876806e9cd8b44a653f95b7e7a4078ec6168f69b01352b179ed27",
+    "chart_filing_relationship": "The source provides a calendar publication date. Its order relative to the close is unknown. The interface treats the filing as context, with no claim that it caused the price."
+  },
+  "screenshots": {
+    "directory": "output/milestones/connected-research-browser-20261206",
+    "sha256": {
+      "decision-1440.png": "5c31433065d6344c2d6c9a1784d7e9ffee34e209119d8fd27f1382dc7e18c395",
+      "decision-390.png": "baa9b9d40600b94f509ea6464feff4b7123b0d7739541a3ad501b6d13b530178"
+    }
+  },
+  "proposed_numerical_change": {
+    "scope": "Illustrative debt sensitivity on a separate complete Apple valuation, using the genuine retained revenue revision and labeled input set from the four-company M06 check.",
+    "company_id": 13,
+    "note_id": 1,
+    "pin_id": 1,
+    "assumption_id": 2,
+    "proposed_decision_id": 2,
+    "original_document_id": 20,
+    "original_price_id": 3060,
+    "model_id": 1,
+    "old_version_id": 1,
+    "new_version_id": 2,
+    "prior_debt": 81567000000,
+    "new_debt": 81568000000,
+    "equity_per_share_before": 115.88665172198618,
+    "equity_per_share_after": 115.88658378861577,
+    "baseline_archive_sha256": "50effc70b78160b8437687dd7dc7fc6a68c58a2cac7c73a507c47485addf4aaf",
+    "proposal_and_preview_preserved_baseline": true,
+    "previous_archive_after_save_unchanged": true,
+    "original_no_change_receipt_unchanged": true,
+    "linked_hypothesis_was_separately_reviewed": true,
+    "separate_confirm_created_exactly_one_version": true,
+    "baseline_public_inputs": {
+      "source": "data/reviews/issuer-valuation-scenarios-20261206.json",
+      "revenue_revision_id": 1123,
+      "valuation_date": "2026-11-12",
+      "assumptions": "Eight dated, explicitly illustrative conditional financial inputs, with the historical holds preserved."
+    }
+  }
+}

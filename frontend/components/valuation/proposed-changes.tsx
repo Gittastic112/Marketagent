@@ -1,4 +1,5 @@
 import type { ValuationPreview } from "@/lib/api/valuation-preview";
+import { FinancialScenarioResults } from "../financial-scenario-comparison";
 import { formatNumber } from "@/lib/formatting";
 
 const display = (value: unknown) => value == null ? "Not supplied" : typeof value === "number"
@@ -25,6 +26,9 @@ export function ProposedValuationChanges({ preview, pending, onSave }: {
           <td>{display(preview.previous_output?.[field])}</td><td>{preview.ready ? display(result) : "Withheld: review blockers"}</td></tr>)}
       </tbody></table>
     </div>}
+    {preview.financial_scenario && <details><summary>Proposed assumption-based valuation</summary>
+      <FinancialScenarioResults result={preview.financial_scenario} />
+    </details>}
     {preview.diagnostics.length > 0 && <ul>{preview.diagnostics.map((item, i) => <li key={i}><strong>{item.severity}</strong>: {item.message}</li>)}</ul>}
     <details><summary>Preview basis and limits</summary><ul>{preview.limitations.map(limit => <li key={limit}>{limit}</li>)}</ul></details>
     <button className="primary-button" type="button" disabled={!preview.ready || pending} onClick={onSave}>{pending ? "Saving reviewed version..." : "Save this reviewed version"}</button>

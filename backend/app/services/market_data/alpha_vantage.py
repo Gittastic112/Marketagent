@@ -5,6 +5,7 @@ from datetime import date, datetime, timezone
 from decimal import Decimal, InvalidOperation
 
 from app.providers.fixed_json import FixedJsonError, fetch_json
+from app.providers.market_data.parsing import fail, iso_date, number
 
 from app.services.market_data.base import (
     MarketDataProvider,
@@ -106,23 +107,32 @@ class AlphaVantageProvider(MarketDataProvider):
             )
 
         self._verify_symbol(quote.get("01. symbol"), ticker)
-        try:
-            current_price = Decimal(quote["05. price"])
-            if current_price <= 0:
-                raise ValueError("price must be positive")
-            change_percent = Decimal(quote.get("10. change percent", "0").replace("%", ""))
-            volume = int(quote.get("06. volume", "0"))
-        except (KeyError, TypeError, ValueError, InvalidOperation):
-            raise MarketDataProviderError(
-                code="PROVIDER_INVALID_RESPONSE",
-                message="Alpha Vantage returned an invalid quote payload.",
-                provider=self.provider_name,
-                status_code=502,
-                retryable=False,
-            ) from None
+        observed_at = datetime.now(timezone.utc)
+        day_text = quote.get("07. latest trading day")
+        source_date = iso_date(day_text, self.provider_name)
+        market_today = history_window(request, 1, now=observed_at).end
+        if source_date.isoformat() != day_text or source_date > market_today:
+            fail(self.provider_name, message="Alpha Vantage returned an invalid latest trading day.")
+        current_price = number(quote.get("05. price"), self.provider_name, positive=True)
+        change = quote.get("10. change percent")
+        change_percent = None
+        if change is not None and change != "":
+            if isinstance(change, str):
+                change = change.removesuffix("%")
+            change_percent = number(change, self.provider_name)
+        volume_text = quote.get("06. volume")
+        volume = None
+        if volume_text is not None and volume_text != "":
+            try:
+                volume = int(str(volume_text))
+                if volume < 0:
+                    raise ValueError
+            except ValueError:
+                fail(self.provider_name, message="Alpha Vantage returned an invalid quote volume.")
 
         currency, warnings = self._currency(request)
-        warnings.append("Alpha Vantage verified the symbol but did not supply the listing venue, quote timestamp or delay classification.")
+        warnings.append(f"Alpha Vantage reported {source_date.isoformat()} as its latest trading day. "
+                        "It verified the symbol but did not supply the listing venue, quote time or delay classification.")
         return MarketQuoteResult(
             provider_name=self.provider_name,
             provider_symbol=ticker,
@@ -133,7 +143,8 @@ class AlphaVantageProvider(MarketDataProvider):
             change_percent=change_percent,
             volume=volume,
             currency=currency,
-            observed_at=datetime.now(timezone.utc),
+            source_date=source_date,
+            observed_at=observed_at,
             price_type="unknown",
             adjustment_state="not_applicable",
             warnings=warnings,

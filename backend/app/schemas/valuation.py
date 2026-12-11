@@ -3,6 +3,7 @@ from datetime import datetime
 from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator, model_validator
 from app.schemas.valuation_inputs import ValuationModelCreate, DcfAssumptionSetCreate
+from app.schemas.first_valuation import FinancialScenarioComparisonRead
 from app.schemas.valuation_outputs import DcfOutputCreate, DcfProjectionYearRead, DcfSensitivityTableRead, DcfDecisionLogRead, ValuationAssumptionChangeLogRead
 
 
@@ -23,6 +24,7 @@ class SavedValuationExportRead(BaseModel):
     export_kind: Literal["raw_saved_valuation_v1"]
     saved_version: dict[str, Any]
     decision_receipts: list[dict[str, Any]]
+    financial_scenario: FinancialScenarioComparisonRead | None = None
     limitations: list[str]
 
 

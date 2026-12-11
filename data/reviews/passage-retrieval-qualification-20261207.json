@@ -1,0 +1,1125 @@
+{
+  "checked_at": "2026-12-08T02:10:10.127009+00:00",
+  "corpus_version": "public-filings-passage-judgments-v1",
+  "corpus_sha256": "efe7ac0561a83a82f6b848c4ba9da2c2fddc2f95315e21fc1d7e61985989f5f4",
+  "source_originals": [
+    {
+      "source": "AAPL",
+      "status": "exact_hash_and_normalized_spans_verified",
+      "original_sha256": "45a0dd6e8ee4bf4bf47dc48d0c66d74d053adef8f8b9c5a62926d97d0c740e6c",
+      "passages": 8
+    },
+    {
+      "source": "AMZN",
+      "status": "exact_hash_and_normalized_spans_verified",
+      "original_sha256": "a1732adb7f13ec1cc50a6534ef42b549f208670cb769dbbd41cbd0386518471a",
+      "passages": 7
+    },
+    {
+      "source": "GOOGL",
+      "status": "exact_hash_and_normalized_spans_verified",
+      "original_sha256": "5c59c9cd49235938e049a1c74d6d84376db9cdfec23c44183fc888e38f896e82",
+      "passages": 9
+    },
+    {
+      "source": "NVDA",
+      "status": "exact_hash_and_normalized_spans_verified",
+      "original_sha256": "761ccaba47a10622eaca3585fa30b7857b1d4e83fd352c6a390367407dc3c912",
+      "passages": 8
+    },
+    {
+      "source": "BALLY",
+      "status": "exact_hash_and_normalized_spans_verified",
+      "original_sha256": "89532b6f55a673b6ef2297a4efe7a7f27642b063ccfd97d20ee03f569f77fccb",
+      "passages": 6
+    }
+  ],
+  "scorer": "PostgreSQL english to_tsvector and websearch_to_tsquery with ts_rank_cd on passage bodies",
+  "challenger": {
+    "id": "filtered-local-tfidf-lsa-v1",
+    "method": "word unigram/bigram sublinear TF-IDF, English stop list, local truncated SVD up to 16 dimensions, cosine threshold and equal reciprocal rank fusion",
+    "min_cosine": 0.45,
+    "fusion_constant": 60,
+    "random_seed": 11,
+    "query_or_label_training": false,
+    "external_requests": 0
+  },
+  "environment": {
+    "postgresql": "16.15 (Debian 16.15-1.pgdg13+2)",
+    "pgvector_available": null,
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "scipy": "1.16.3",
+      "threadpoolctl": "3.8.0"
+    }
+  },
+  "measurement": {
+    "k": 3,
+    "warm_repetitions_per_query_per_arm": 7,
+    "candidate_selection": "One filter pass before either ranker. A separate local index is fitted for each exact authorized candidate set. Identity, source type, source version, observed time, public date, and owner filters are independently checked in production route tests.",
+    "latency": "Timer includes PostgreSQL scoring round trip and, for the challenger, local query embedding/ranking. Excludes request transport, passage parsing, initial index fit and statement setup. One warm-up per arm. Index fit and one native stored search time per query are separate.",
+    "stored_baseline": "Transaction-local PostgreSQL relations store each selected source's excerpts separated by blank lines and run the production passage filter, chunker and search function. Each temporary excerpt document uses its own text digest. Historical dates simulate the original source's known observation in this isolated test. For every query the full eligible set and ordered baseline top three must exactly match independent eligibility and PostgreSQL scoring. No permanent rows are read or written."
+  },
+  "gates": {
+    "recall_at_3": "strict improvement",
+    "mrr_at_3": "strict improvement",
+    "no_answer_false_positives": "no increase",
+    "excluded_records_returned": 0,
+    "warm_search_p95_budget_ms": 750
+  },
+  "gate_results": {
+    "recall_at_3": true,
+    "mrr_at_3": true,
+    "no_answer_false_positives": false,
+    "excluded_records_returned": true,
+    "warm_search_p95_budget_ms": true
+  },
+  "all_gates_passed": false,
+  "decision": "Retain PostgreSQL lexical retrieval. The challenger failed one or more declared gates.",
+  "metrics": {
+    "development": {
+      "all": {
+        "lexical": {
+          "queries": 8,
+          "answerable": 6,
+          "no_answer": 2,
+          "recall_at_3": 0.666667,
+          "mrr_at_3": 0.666667,
+          "no_answer_false_positives": 0,
+          "warm_ms_p50": 0.948,
+          "warm_ms_p95": 2.199
+        },
+        "hybrid": {
+          "queries": 8,
+          "answerable": 6,
+          "no_answer": 2,
+          "recall_at_3": 0.833333,
+          "mrr_at_3": 0.833333,
+          "no_answer_false_positives": 0,
+          "warm_ms_p50": 1.396,
+          "warm_ms_p95": 5.535
+        }
+      },
+      "boundary": {
+        "lexical": {
+          "queries": 1,
+          "answerable": 0,
+          "no_answer": 1,
+          "recall_at_3": null,
+          "mrr_at_3": null,
+          "no_answer_false_positives": 0,
+          "warm_ms_p50": 0.267,
+          "warm_ms_p95": 0.51
+        },
+        "hybrid": {
+          "queries": 1,
+          "answerable": 0,
+          "no_answer": 1,
+          "recall_at_3": null,
+          "mrr_at_3": null,
+          "no_answer_false_positives": 0,
+          "warm_ms_p50": 0.641,
+          "warm_ms_p95": 0.882
+        }
+      },
+      "literal": {
+        "lexical": {
+          "queries": 4,
+          "answerable": 3,
+          "no_answer": 1,
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "no_answer_false_positives": 0,
+          "warm_ms_p50": 1.01,
+          "warm_ms_p95": 2.723
+        },
+        "hybrid": {
+          "queries": 4,
+          "answerable": 3,
+          "no_answer": 1,
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "no_answer_false_positives": 0,
+          "warm_ms_p50": 1.515,
+          "warm_ms_p95": 6.973
+        }
+      },
+      "paraphrase": {
+        "lexical": {
+          "queries": 3,
+          "answerable": 3,
+          "no_answer": 0,
+          "recall_at_3": 0.333333,
+          "mrr_at_3": 0.333333,
+          "no_answer_false_positives": 0,
+          "warm_ms_p50": 0.932,
+          "warm_ms_p95": 1.063
+        },
+        "hybrid": {
+          "queries": 3,
+          "answerable": 3,
+          "no_answer": 0,
+          "recall_at_3": 0.666667,
+          "mrr_at_3": 0.666667,
+          "no_answer_false_positives": 0,
+          "warm_ms_p50": 1.365,
+          "warm_ms_p95": 1.562
+        }
+      }
+    },
+    "held_out": {
+      "all": {
+        "lexical": {
+          "queries": 36,
+          "answerable": 25,
+          "no_answer": 11,
+          "recall_at_3": 0.46,
+          "mrr_at_3": 0.48,
+          "no_answer_false_positives": 0,
+          "warm_ms_p50": 0.367,
+          "warm_ms_p95": 1.102
+        },
+        "hybrid": {
+          "queries": 36,
+          "answerable": 25,
+          "no_answer": 11,
+          "recall_at_3": 0.78,
+          "mrr_at_3": 0.753333,
+          "no_answer_false_positives": 3,
+          "warm_ms_p50": 0.801,
+          "warm_ms_p95": 1.698
+        }
+      },
+      "boundary": {
+        "lexical": {
+          "queries": 10,
+          "answerable": 3,
+          "no_answer": 7,
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "no_answer_false_positives": 0,
+          "warm_ms_p50": 0.161,
+          "warm_ms_p95": 0.717
+        },
+        "hybrid": {
+          "queries": 10,
+          "answerable": 3,
+          "no_answer": 7,
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "no_answer_false_positives": 1,
+          "warm_ms_p50": 0.427,
+          "warm_ms_p95": 0.972
+        }
+      },
+      "literal": {
+        "lexical": {
+          "queries": 8,
+          "answerable": 8,
+          "no_answer": 0,
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "no_answer_false_positives": 0,
+          "warm_ms_p50": 0.958,
+          "warm_ms_p95": 1.484
+        },
+        "hybrid": {
+          "queries": 8,
+          "answerable": 8,
+          "no_answer": 0,
+          "recall_at_3": 1.0,
+          "mrr_at_3": 1.0,
+          "no_answer_false_positives": 0,
+          "warm_ms_p50": 1.398,
+          "warm_ms_p95": 2.385
+        }
+      },
+      "no_match": {
+        "lexical": {
+          "queries": 4,
+          "answerable": 0,
+          "no_answer": 4,
+          "recall_at_3": null,
+          "mrr_at_3": null,
+          "no_answer_false_positives": 0,
+          "warm_ms_p50": 0.637,
+          "warm_ms_p95": 1.013
+        },
+        "hybrid": {
+          "queries": 4,
+          "answerable": 0,
+          "no_answer": 4,
+          "recall_at_3": null,
+          "mrr_at_3": null,
+          "no_answer_false_positives": 2,
+          "warm_ms_p50": 1.009,
+          "warm_ms_p95": 1.491
+        }
+      },
+      "paraphrase": {
+        "lexical": {
+          "queries": 14,
+          "answerable": 14,
+          "no_answer": 0,
+          "recall_at_3": 0.035714,
+          "mrr_at_3": 0.071429,
+          "no_answer_false_positives": 0,
+          "warm_ms_p50": 0.367,
+          "warm_ms_p95": 1.018
+        },
+        "hybrid": {
+          "queries": 14,
+          "answerable": 14,
+          "no_answer": 0,
+          "recall_at_3": 0.607143,
+          "mrr_at_3": 0.559524,
+          "no_answer_false_positives": 0,
+          "warm_ms_p50": 0.807,
+          "warm_ms_p95": 1.485
+        }
+      }
+    }
+  },
+  "index_builds": [
+    {
+      "eligible_ids_sha256": "620eded1f2acfdc7e86daa9ccd173edee88dea65a9e9bed2b547efafbfdead4d",
+      "size": 39,
+      "index_ms": 91.164,
+      "encoder_state_sha256": "9403bc593bab6aaafac3deafd15cc0136c69b25e09f4771e328bd0308c7af63f"
+    },
+    {
+      "eligible_ids_sha256": "4bd46d577d5d4a449e5337b361b336899e3255fb7508f6c1a0ef4b14ec88f726",
+      "size": 1,
+      "index_ms": 2.216,
+      "encoder_state_sha256": "7942a0bccd62bff19a4bdc43a73c926f35f0701299eddbc2be9a97dc94f33133"
+    },
+    {
+      "eligible_ids_sha256": "f119108a7d255609ef52442d2e012043aeddc93c71381c73c9894b963ea153ce",
+      "size": 6,
+      "index_ms": 5.694,
+      "encoder_state_sha256": "ce9ea4a8934c6b0013ff9ecd5aecec273ad24c3d1377400b571d5a28c3016d03"
+    },
+    {
+      "eligible_ids_sha256": "d748ff4c92f9eeb1930a8e0fda46d4c7559df698e8328305d3baa160c52b6a3e",
+      "size": 7,
+      "index_ms": 2.5,
+      "encoder_state_sha256": "89953dadbd385f9430c0a9cc1a18e078010ea9bbb8522a1bbd4d9ea3615c91bc"
+    },
+    {
+      "eligible_ids_sha256": "8e8e7f9fd67e7a78e2c9422cd5437c3eb5f83e00c2904d57d030450a8d7ce9f7",
+      "size": 9,
+      "index_ms": 2.098,
+      "encoder_state_sha256": "fb7496a241229fedc82a4ac4059d6a812353957ec3532009a8c121ea9b02758b"
+    },
+    {
+      "eligible_ids_sha256": "cf5811c97125837ac1665db111ada82e72172b52188f16231fb6e921e94b66e9",
+      "size": 9,
+      "index_ms": 2.744,
+      "encoder_state_sha256": "41b49134fa611f050ebe05766ea3b55981d93510cf636309d1c34bfd28b11ad9"
+    },
+    {
+      "eligible_ids_sha256": "e56c1c61e5a08248a9e72a22152f2cbf2ff47b33d3d59dc1e1091dd2c29eae80",
+      "size": 8,
+      "index_ms": 2.601,
+      "encoder_state_sha256": "4de3a59eb4cccc40080c9c0a3e93a3958be3ab22f20d5e397dfa6f009dcb34fa"
+    },
+    {
+      "eligible_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "size": 0,
+      "index_ms": 0.001,
+      "encoder_state_sha256": null
+    },
+    {
+      "eligible_ids_sha256": "d30adc31de5dc5cb113bc1fa620f9075a9d6b8dcd1e745c64c46df7eaf778ea7",
+      "size": 30,
+      "index_ms": 4.813,
+      "encoder_state_sha256": "ce571436595b000fae82419bfb0e86e44f3e03fd916ba8f51d9f5728c1efbd5b"
+    },
+    {
+      "eligible_ids_sha256": "9e886448e0a50419bf4e2196b5cb0f68934b1cc7fd146a4e6e9db9cdd5741589",
+      "size": 1,
+      "index_ms": 0.737,
+      "encoder_state_sha256": "9c0e40ff2c3e4cc4e68c92bdbeb5b2384308a8b1ae860951cb9c5022659113b6"
+    }
+  ],
+  "per_query": [
+    {
+      "id": "D01",
+      "kind": "literal",
+      "split": "development",
+      "relevant": [
+        "aapl-paper"
+      ],
+      "eligible_count": 39,
+      "eligible_ids_sha256": "620eded1f2acfdc7e86daa9ccd173edee88dea65a9e9bed2b547efafbfdead4d",
+      "top3": {
+        "hybrid": [
+          "aapl-paper",
+          "aapl-hedges"
+        ],
+        "lexical": [
+          "aapl-paper"
+        ]
+      },
+      "stored_baseline_ms": 20.119
+    },
+    {
+      "id": "D02",
+      "kind": "paraphrase",
+      "split": "development",
+      "relevant": [
+        "nvda-gaming"
+      ],
+      "eligible_count": 39,
+      "eligible_ids_sha256": "620eded1f2acfdc7e86daa9ccd173edee88dea65a9e9bed2b547efafbfdead4d",
+      "top3": {
+        "hybrid": [
+          "nvda-gaming",
+          "amzn-servers"
+        ],
+        "lexical": [
+          "nvda-gaming"
+        ]
+      },
+      "stored_baseline_ms": 2.817
+    },
+    {
+      "id": "D03",
+      "kind": "literal",
+      "split": "development",
+      "relevant": [],
+      "eligible_count": 39,
+      "eligible_ids_sha256": "620eded1f2acfdc7e86daa9ccd173edee88dea65a9e9bed2b547efafbfdead4d",
+      "top3": {
+        "hybrid": [],
+        "lexical": []
+      },
+      "stored_baseline_ms": 2.203
+    },
+    {
+      "id": "D04",
+      "kind": "paraphrase",
+      "split": "development",
+      "relevant": [
+        "amzn-advance"
+      ],
+      "eligible_count": 39,
+      "eligible_ids_sha256": "620eded1f2acfdc7e86daa9ccd173edee88dea65a9e9bed2b547efafbfdead4d",
+      "top3": {
+        "hybrid": [
+          "amzn-advance",
+          "amzn-segments"
+        ],
+        "lexical": []
+      },
+      "stored_baseline_ms": 2.51
+    },
+    {
+      "id": "D05",
+      "kind": "literal",
+      "split": "development",
+      "relevant": [
+        "aapl-buyback"
+      ],
+      "eligible_count": 39,
+      "eligible_ids_sha256": "620eded1f2acfdc7e86daa9ccd173edee88dea65a9e9bed2b547efafbfdead4d",
+      "top3": {
+        "hybrid": [
+          "aapl-buyback",
+          "aapl-awards"
+        ],
+        "lexical": [
+          "aapl-buyback"
+        ]
+      },
+      "stored_baseline_ms": 2.461
+    },
+    {
+      "id": "D06",
+      "kind": "literal",
+      "split": "development",
+      "relevant": [
+        "bally-closures"
+      ],
+      "eligible_count": 39,
+      "eligible_ids_sha256": "620eded1f2acfdc7e86daa9ccd173edee88dea65a9e9bed2b547efafbfdead4d",
+      "top3": {
+        "hybrid": [
+          "bally-closures",
+          "bally-debt",
+          "googl-depreciation"
+        ],
+        "lexical": [
+          "bally-closures"
+        ]
+      },
+      "stored_baseline_ms": 2.45
+    },
+    {
+      "id": "D07",
+      "kind": "boundary",
+      "split": "development",
+      "relevant": [],
+      "eligible_count": 1,
+      "eligible_ids_sha256": "4bd46d577d5d4a449e5337b361b336899e3255fb7508f6c1a0ef4b14ec88f726",
+      "top3": {
+        "hybrid": [],
+        "lexical": []
+      },
+      "stored_baseline_ms": 1.161
+    },
+    {
+      "id": "D08",
+      "kind": "paraphrase",
+      "split": "development",
+      "relevant": [
+        "bally-capex"
+      ],
+      "eligible_count": 6,
+      "eligible_ids_sha256": "f119108a7d255609ef52442d2e012043aeddc93c71381c73c9894b963ea153ce",
+      "top3": {
+        "hybrid": [],
+        "lexical": []
+      },
+      "stored_baseline_ms": 5.182
+    },
+    {
+      "id": "H01",
+      "kind": "literal",
+      "split": "held_out",
+      "relevant": [
+        "aapl-hedges"
+      ],
+      "eligible_count": 39,
+      "eligible_ids_sha256": "620eded1f2acfdc7e86daa9ccd173edee88dea65a9e9bed2b547efafbfdead4d",
+      "top3": {
+        "hybrid": [
+          "aapl-hedges",
+          "aapl-paper",
+          "aapl-outsourcing"
+        ],
+        "lexical": [
+          "aapl-hedges"
+        ]
+      },
+      "stored_baseline_ms": 21.248
+    },
+    {
+      "id": "H02",
+      "kind": "literal",
+      "split": "held_out",
+      "relevant": [
+        "aapl-advertising"
+      ],
+      "eligible_count": 39,
+      "eligible_ids_sha256": "620eded1f2acfdc7e86daa9ccd173edee88dea65a9e9bed2b547efafbfdead4d",
+      "top3": {
+        "hybrid": [
+          "aapl-advertising",
+          "amzn-advertising",
+          "amzn-ownership"
+        ],
+        "lexical": [
+          "aapl-advertising"
+        ]
+      },
+      "stored_baseline_ms": 2.648
+    },
+    {
+      "id": "H03",
+      "kind": "literal",
+      "split": "held_out",
+      "relevant": [
+        "amzn-season"
+      ],
+      "eligible_count": 7,
+      "eligible_ids_sha256": "d748ff4c92f9eeb1930a8e0fda46d4c7559df698e8328305d3baa160c52b6a3e",
+      "top3": {
+        "hybrid": [
+          "amzn-season",
+          "amzn-servers",
+          "amzn-segments"
+        ],
+        "lexical": [
+          "amzn-season"
+        ]
+      },
+      "stored_baseline_ms": 2.749
+    },
+    {
+      "id": "H04",
+      "kind": "literal",
+      "split": "held_out",
+      "relevant": [
+        "googl-intersect"
+      ],
+      "eligible_count": 39,
+      "eligible_ids_sha256": "620eded1f2acfdc7e86daa9ccd173edee88dea65a9e9bed2b547efafbfdead4d",
+      "top3": {
+        "hybrid": [
+          "googl-intersect",
+          "aapl-buyback"
+        ],
+        "lexical": [
+          "googl-intersect"
+        ]
+      },
+      "stored_baseline_ms": 2.899
+    },
+    {
+      "id": "H05",
+      "kind": "literal",
+      "split": "held_out",
+      "relevant": [
+        "googl-clicks"
+      ],
+      "eligible_count": 39,
+      "eligible_ids_sha256": "620eded1f2acfdc7e86daa9ccd173edee88dea65a9e9bed2b547efafbfdead4d",
+      "top3": {
+        "hybrid": [
+          "googl-clicks",
+          "googl-depreciation",
+          "googl-segments"
+        ],
+        "lexical": [
+          "googl-clicks"
+        ]
+      },
+      "stored_baseline_ms": 4.875
+    },
+    {
+      "id": "H06",
+      "kind": "literal",
+      "split": "held_out",
+      "relevant": [
+        "nvda-export"
+      ],
+      "eligible_count": 39,
+      "eligible_ids_sha256": "620eded1f2acfdc7e86daa9ccd173edee88dea65a9e9bed2b547efafbfdead4d",
+      "top3": {
+        "hybrid": [
+          "nvda-export",
+          "amzn-china"
+        ],
+        "lexical": [
+          "nvda-export"
+        ]
+      },
+      "stored_baseline_ms": 3.119
+    },
+    {
+      "id": "H07",
+      "kind": "literal",
+      "split": "held_out",
+      "relevant": [
+        "bally-collections"
+      ],
+      "eligible_count": 39,
+      "eligible_ids_sha256": "620eded1f2acfdc7e86daa9ccd173edee88dea65a9e9bed2b547efafbfdead4d",
+      "top3": {
+        "hybrid": [
+          "bally-collections",
+          "bally-debt",
+          "bally-closures"
+        ],
+        "lexical": [
+          "bally-collections"
+        ]
+      },
+      "stored_baseline_ms": 2.756
+    },
+    {
+      "id": "H08",
+      "kind": "literal",
+      "split": "held_out",
+      "relevant": [
+        "aapl-calendar"
+      ],
+      "eligible_count": 9,
+      "eligible_ids_sha256": "8e8e7f9fd67e7a78e2c9422cd5437c3eb5f83e00c2904d57d030450a8d7ce9f7",
+      "top3": {
+        "hybrid": [
+          "aapl-calendar",
+          "aapl-advertising",
+          "aapl-hedges"
+        ],
+        "lexical": [
+          "aapl-calendar"
+        ]
+      },
+      "stored_baseline_ms": 1.756
+    },
+    {
+      "id": "H09",
+      "kind": "paraphrase",
+      "split": "held_out",
+      "relevant": [
+        "aapl-tariffs"
+      ],
+      "eligible_count": 9,
+      "eligible_ids_sha256": "8e8e7f9fd67e7a78e2c9422cd5437c3eb5f83e00c2904d57d030450a8d7ce9f7",
+      "top3": {
+        "hybrid": [
+          "aapl-outsourcing",
+          "aapl-advertising",
+          "aapl-calendar"
+        ],
+        "lexical": []
+      },
+      "stored_baseline_ms": 1.512
+    },
+    {
+      "id": "H10",
+      "kind": "paraphrase",
+      "split": "held_out",
+      "relevant": [
+        "aapl-outsourcing"
+      ],
+      "eligible_count": 9,
+      "eligible_ids_sha256": "8e8e7f9fd67e7a78e2c9422cd5437c3eb5f83e00c2904d57d030450a8d7ce9f7",
+      "top3": {
+        "hybrid": [],
+        "lexical": []
+      },
+      "stored_baseline_ms": 1.52
+    },
+    {
+      "id": "H11",
+      "kind": "paraphrase",
+      "split": "held_out",
+      "relevant": [
+        "aapl-awards"
+      ],
+      "eligible_count": 9,
+      "eligible_ids_sha256": "8e8e7f9fd67e7a78e2c9422cd5437c3eb5f83e00c2904d57d030450a8d7ce9f7",
+      "top3": {
+        "hybrid": [
+          "aapl-awards",
+          "aapl-buyback",
+          "aapl-tariffs"
+        ],
+        "lexical": []
+      },
+      "stored_baseline_ms": 1.714
+    },
+    {
+      "id": "H12",
+      "kind": "paraphrase",
+      "split": "held_out",
+      "relevant": [
+        "amzn-ownership"
+      ],
+      "eligible_count": 7,
+      "eligible_ids_sha256": "d748ff4c92f9eeb1930a8e0fda46d4c7559df698e8328305d3baa160c52b6a3e",
+      "top3": {
+        "hybrid": [],
+        "lexical": []
+      },
+      "stored_baseline_ms": 1.574
+    },
+    {
+      "id": "H13",
+      "kind": "paraphrase",
+      "split": "held_out",
+      "relevant": [
+        "amzn-advertising"
+      ],
+      "eligible_count": 7,
+      "eligible_ids_sha256": "d748ff4c92f9eeb1930a8e0fda46d4c7559df698e8328305d3baa160c52b6a3e",
+      "top3": {
+        "hybrid": [
+          "amzn-advertising",
+          "amzn-ownership",
+          "amzn-advance"
+        ],
+        "lexical": []
+      },
+      "stored_baseline_ms": 1.571
+    },
+    {
+      "id": "H14",
+      "kind": "paraphrase",
+      "split": "held_out",
+      "relevant": [
+        "amzn-season"
+      ],
+      "eligible_count": 7,
+      "eligible_ids_sha256": "d748ff4c92f9eeb1930a8e0fda46d4c7559df698e8328305d3baa160c52b6a3e",
+      "top3": {
+        "hybrid": [
+          "amzn-segments",
+          "amzn-season"
+        ],
+        "lexical": []
+      },
+      "stored_baseline_ms": 1.705
+    },
+    {
+      "id": "H15",
+      "kind": "paraphrase",
+      "split": "held_out",
+      "relevant": [
+        "googl-subscriptions"
+      ],
+      "eligible_count": 9,
+      "eligible_ids_sha256": "cf5811c97125837ac1665db111ada82e72172b52188f16231fb6e921e94b66e9",
+      "top3": {
+        "hybrid": [
+          "googl-clicks",
+          "googl-segments",
+          "googl-subscriptions"
+        ],
+        "lexical": []
+      },
+      "stored_baseline_ms": 1.745
+    },
+    {
+      "id": "H16",
+      "kind": "paraphrase",
+      "split": "held_out",
+      "relevant": [
+        "googl-search"
+      ],
+      "eligible_count": 9,
+      "eligible_ids_sha256": "cf5811c97125837ac1665db111ada82e72172b52188f16231fb6e921e94b66e9",
+      "top3": {
+        "hybrid": [
+          "googl-search",
+          "googl-clicks"
+        ],
+        "lexical": []
+      },
+      "stored_baseline_ms": 4.369
+    },
+    {
+      "id": "H17",
+      "kind": "paraphrase",
+      "split": "held_out",
+      "relevant": [
+        "googl-cloud"
+      ],
+      "eligible_count": 9,
+      "eligible_ids_sha256": "cf5811c97125837ac1665db111ada82e72172b52188f16231fb6e921e94b66e9",
+      "top3": {
+        "hybrid": [
+          "googl-search",
+          "googl-clicks",
+          "googl-intersect"
+        ],
+        "lexical": []
+      },
+      "stored_baseline_ms": 2.996
+    },
+    {
+      "id": "H18",
+      "kind": "paraphrase",
+      "split": "held_out",
+      "relevant": [
+        "nvda-inventory"
+      ],
+      "eligible_count": 8,
+      "eligible_ids_sha256": "e56c1c61e5a08248a9e72a22152f2cbf2ff47b33d3d59dc1e1091dd2c29eae80",
+      "top3": {
+        "hybrid": [
+          "nvda-inventory",
+          "nvda-growth"
+        ],
+        "lexical": []
+      },
+      "stored_baseline_ms": 1.698
+    },
+    {
+      "id": "H19",
+      "kind": "paraphrase",
+      "split": "held_out",
+      "relevant": [
+        "nvda-blackwell"
+      ],
+      "eligible_count": 8,
+      "eligible_ids_sha256": "e56c1c61e5a08248a9e72a22152f2cbf2ff47b33d3d59dc1e1091dd2c29eae80",
+      "top3": {
+        "hybrid": [
+          "nvda-blackwell",
+          "nvda-growth",
+          "nvda-segments"
+        ],
+        "lexical": []
+      },
+      "stored_baseline_ms": 2.517
+    },
+    {
+      "id": "H20",
+      "kind": "paraphrase",
+      "split": "held_out",
+      "relevant": [
+        "bally-upgrades"
+      ],
+      "eligible_count": 6,
+      "eligible_ids_sha256": "f119108a7d255609ef52442d2e012043aeddc93c71381c73c9894b963ea153ce",
+      "top3": {
+        "hybrid": [],
+        "lexical": []
+      },
+      "stored_baseline_ms": 2.698
+    },
+    {
+      "id": "H21",
+      "kind": "paraphrase",
+      "split": "held_out",
+      "relevant": [
+        "bally-liquidity"
+      ],
+      "eligible_count": 6,
+      "eligible_ids_sha256": "f119108a7d255609ef52442d2e012043aeddc93c71381c73c9894b963ea153ce",
+      "top3": {
+        "hybrid": [
+          "bally-liquidity"
+        ],
+        "lexical": []
+      },
+      "stored_baseline_ms": 1.395
+    },
+    {
+      "id": "H22",
+      "kind": "paraphrase",
+      "split": "held_out",
+      "relevant": [
+        "amzn-china",
+        "nvda-export"
+      ],
+      "eligible_count": 39,
+      "eligible_ids_sha256": "620eded1f2acfdc7e86daa9ccd173edee88dea65a9e9bed2b547efafbfdead4d",
+      "top3": {
+        "hybrid": [
+          "amzn-china",
+          "amzn-ownership",
+          "amzn-advertising"
+        ],
+        "lexical": [
+          "amzn-china",
+          "amzn-ownership",
+          "amzn-advertising"
+        ]
+      },
+      "stored_baseline_ms": 2.763
+    },
+    {
+      "id": "H23",
+      "kind": "no_match",
+      "split": "held_out",
+      "relevant": [],
+      "eligible_count": 39,
+      "eligible_ids_sha256": "620eded1f2acfdc7e86daa9ccd173edee88dea65a9e9bed2b547efafbfdead4d",
+      "top3": {
+        "hybrid": [],
+        "lexical": []
+      },
+      "stored_baseline_ms": 2.646
+    },
+    {
+      "id": "H24",
+      "kind": "no_match",
+      "split": "held_out",
+      "relevant": [],
+      "eligible_count": 39,
+      "eligible_ids_sha256": "620eded1f2acfdc7e86daa9ccd173edee88dea65a9e9bed2b547efafbfdead4d",
+      "top3": {
+        "hybrid": [],
+        "lexical": []
+      },
+      "stored_baseline_ms": 2.094
+    },
+    {
+      "id": "H25",
+      "kind": "no_match",
+      "split": "held_out",
+      "relevant": [],
+      "eligible_count": 9,
+      "eligible_ids_sha256": "8e8e7f9fd67e7a78e2c9422cd5437c3eb5f83e00c2904d57d030450a8d7ce9f7",
+      "top3": {
+        "hybrid": [
+          "aapl-buyback",
+          "aapl-awards",
+          "aapl-tariffs"
+        ],
+        "lexical": []
+      },
+      "stored_baseline_ms": 1.821
+    },
+    {
+      "id": "H26",
+      "kind": "no_match",
+      "split": "held_out",
+      "relevant": [],
+      "eligible_count": 9,
+      "eligible_ids_sha256": "cf5811c97125837ac1665db111ada82e72172b52188f16231fb6e921e94b66e9",
+      "top3": {
+        "hybrid": [
+          "googl-advertising",
+          "googl-depreciation",
+          "googl-clicks"
+        ],
+        "lexical": []
+      },
+      "stored_baseline_ms": 1.54
+    },
+    {
+      "id": "H27",
+      "kind": "boundary",
+      "split": "held_out",
+      "relevant": [],
+      "eligible_count": 9,
+      "eligible_ids_sha256": "8e8e7f9fd67e7a78e2c9422cd5437c3eb5f83e00c2904d57d030450a8d7ce9f7",
+      "top3": {
+        "hybrid": [],
+        "lexical": []
+      },
+      "stored_baseline_ms": 1.56
+    },
+    {
+      "id": "H28",
+      "kind": "boundary",
+      "split": "held_out",
+      "relevant": [],
+      "eligible_count": 0,
+      "eligible_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "top3": {
+        "hybrid": [],
+        "lexical": []
+      },
+      "stored_baseline_ms": 1.929
+    },
+    {
+      "id": "H29",
+      "kind": "boundary",
+      "split": "held_out",
+      "relevant": [],
+      "eligible_count": 30,
+      "eligible_ids_sha256": "d30adc31de5dc5cb113bc1fa620f9075a9d6b8dcd1e745c64c46df7eaf778ea7",
+      "top3": {
+        "hybrid": [],
+        "lexical": []
+      },
+      "stored_baseline_ms": 2.141
+    },
+    {
+      "id": "H30",
+      "kind": "boundary",
+      "split": "held_out",
+      "relevant": [],
+      "eligible_count": 9,
+      "eligible_ids_sha256": "cf5811c97125837ac1665db111ada82e72172b52188f16231fb6e921e94b66e9",
+      "top3": {
+        "hybrid": [
+          "googl-intersect",
+          "googl-leases"
+        ],
+        "lexical": []
+      },
+      "stored_baseline_ms": 2.77
+    },
+    {
+      "id": "H31",
+      "kind": "boundary",
+      "split": "held_out",
+      "relevant": [],
+      "eligible_count": 0,
+      "eligible_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "top3": {
+        "hybrid": [],
+        "lexical": []
+      },
+      "stored_baseline_ms": 2.025
+    },
+    {
+      "id": "H32",
+      "kind": "boundary",
+      "split": "held_out",
+      "relevant": [],
+      "eligible_count": 1,
+      "eligible_ids_sha256": "4bd46d577d5d4a449e5337b361b336899e3255fb7508f6c1a0ef4b14ec88f726",
+      "top3": {
+        "hybrid": [],
+        "lexical": []
+      },
+      "stored_baseline_ms": 0.692
+    },
+    {
+      "id": "H33",
+      "kind": "boundary",
+      "split": "held_out",
+      "relevant": [
+        "other-note"
+      ],
+      "eligible_count": 1,
+      "eligible_ids_sha256": "9e886448e0a50419bf4e2196b5cb0f68934b1cc7fd146a4e6e9db9cdd5741589",
+      "top3": {
+        "hybrid": [
+          "other-note"
+        ],
+        "lexical": [
+          "other-note"
+        ]
+      },
+      "stored_baseline_ms": 0.71
+    },
+    {
+      "id": "H34",
+      "kind": "boundary",
+      "split": "held_out",
+      "relevant": [
+        "own-note"
+      ],
+      "eligible_count": 1,
+      "eligible_ids_sha256": "4bd46d577d5d4a449e5337b361b336899e3255fb7508f6c1a0ef4b14ec88f726",
+      "top3": {
+        "hybrid": [
+          "own-note"
+        ],
+        "lexical": [
+          "own-note"
+        ]
+      },
+      "stored_baseline_ms": 0.621
+    },
+    {
+      "id": "H35",
+      "kind": "boundary",
+      "split": "held_out",
+      "relevant": [],
+      "eligible_count": 1,
+      "eligible_ids_sha256": "9e886448e0a50419bf4e2196b5cb0f68934b1cc7fd146a4e6e9db9cdd5741589",
+      "top3": {
+        "hybrid": [],
+        "lexical": []
+      },
+      "stored_baseline_ms": 1.555
+    },
+    {
+      "id": "H36",
+      "kind": "boundary",
+      "split": "held_out",
+      "relevant": [
+        "nvda-export"
+      ],
+      "eligible_count": 8,
+      "eligible_ids_sha256": "e56c1c61e5a08248a9e72a22152f2cbf2ff47b33d3d59dc1e1091dd2c29eae80",
+      "top3": {
+        "hybrid": [
+          "nvda-export"
+        ],
+        "lexical": [
+          "nvda-export"
+        ]
+      },
+      "stored_baseline_ms": 3.029
+    }
+  ],
+  "limitations": [
+    "Small, deliberately selected single-author English sample with no inter-rater agreement study. No claims for a broader universe of filings, languages or portfolios.",
+    "Private-record checks use separately labeled Mock Data. Source filters and answer relevance measure different things; a wrong issuer is never an acceptable semantic match.",
+    "These embeddings are fitted locally on the eligible corpus using LSA. They do not qualify a pretrained neural model, vector database index, production throughput or scale. Source text stayed within the local evaluation process and PostgreSQL service.",
+    "The ranking comparison uses normalized selected excerpts from the original documents. Live intake of SEC HTML, full-filing paragraph boundaries and page mapping require separate checks."
+  ]
+}

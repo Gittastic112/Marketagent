@@ -10,7 +10,7 @@ private environment, backups, and generated reports.
 | [contracts/](contracts/) | Explicit frontend/backend wire-contract fixtures |
 | [certification/](certification/) | Source registers and reviewed-reference material for financial verification |
 | [reviews/](reviews/) | Versioned decisions, source/application receipts, and historical reviews |
-| [research-scope.json](research-scope.json) | Recorded research scope; not live holdings or authorization to seed data |
+| [research-scope.json](research-scope.json) | September identity catalog used for historical scope and manual filing guidance. See the [current four-company release scope](../docs/limitations.md#confirmed-scope-and-input-checklist). |
 
 ## Preserve the distinction
 

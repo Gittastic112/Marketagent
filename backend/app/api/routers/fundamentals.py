@@ -361,11 +361,12 @@ def override_financial_candidate(candidate_id: int, override: schemas.FinancialC
     "/api/companies/{company_id}/financial-statements/mark-reviewed",
     response_model=ApiResponse[dict],
 )
-def promote_financial_candidates(company_id: int, request: FinancialCandidatePromotion | None = None, db: Session = Depends(get_db)):
+def promote_financial_candidates(company_id: int, request: FinancialCandidatePromotion | None = None, db: Session = Depends(get_db),
+                                 current_user: dict = Depends(get_current_user)):
     company = db.get(Company, company_id)
     if not company:
         raise HTTPException(status_code=404, detail="Company not found")
-    promoted_count = promote_reviewed_candidates(db, company_id, request.expected_candidates if request else None)
+    promoted_count = promote_reviewed_candidates(db, company_id, request.expected_candidates if request else None, user_id=current_user["id"])
     return ApiResponse(data={"status": "success", "promoted_count": promoted_count})
 
 

@@ -3,6 +3,26 @@ from pathlib import Path
 from app.services.runtime_readiness import EXPECTED_MIGRATION_HEAD
 
 
+def test_source_job_counter_repairs_older_installations_and_preserves_recorded_retries():
+    import sqlalchemy as sa
+    from alembic.migration import MigrationContext
+    from alembic.operations import Operations
+    from alembic.script import ScriptDirectory
+
+    revision = ScriptDirectory(str(Path(__file__).resolve().parents[1] / "alembic")).get_revision("ad04jobcount")
+    with sa.create_engine("sqlite://").begin() as connection:
+        connection.exec_driver_sql("CREATE TABLE source_jobs (id INTEGER PRIMARY KEY, checkpoint_document_id INTEGER)")
+        connection.exec_driver_sql("INSERT INTO source_jobs VALUES (1, NULL), (2, 42)")
+        counts = "SELECT finalization_attempts FROM source_jobs ORDER BY id"
+        with Operations.context(MigrationContext.configure(connection)):
+            revision.module.upgrade()
+            assert connection.exec_driver_sql(counts).scalars().all() == [0, 1]
+            connection.exec_driver_sql("UPDATE source_jobs SET finalization_attempts = 3 WHERE id = 2")
+            revision.module.upgrade()
+            revision.module.downgrade()
+            assert connection.exec_driver_sql(counts).scalars().all() == [0, 3]
+
+
 def test_alembic_migrations_contain_core_tables_and_company_fields() -> None:
     versions_dir = Path(__file__).resolve().parents[1] / "alembic" / "versions"
     migration_text = "\n".join(path.read_text(encoding="utf-8") for path in versions_dir.glob("*.py"))
@@ -108,6 +128,13 @@ def test_alembic_migrations_contain_core_tables_and_company_fields() -> None:
     scripts = ScriptDirectory(str(versions_dir.parent))
     assert scripts.get_heads() == [EXPECTED_MIGRATION_HEAD]
     chain = list(scripts.walk_revisions())
-    assert chain[0].revision == "x6x6x6x6x6x6"
-    assert chain[0].down_revision == "w5w5w5w5w5w5"
-    assert chain[1].down_revision == "v4v4v4v4v4v4"
+    assert [(item.revision, item.down_revision) for item in chain[:8]] == [
+        ("ad04jobcount", "ac03lists"),
+        ("ac03lists", "ab02transcript"),
+        ("ab02transcript", "aa01periodv2"),
+        ("aa01periodv2", "z8z8z8z8z8z8"),
+        ("z8z8z8z8z8z8", "y7y7y7y7y7y7"),
+        ("y7y7y7y7y7y7", "x6x6x6x6x6x6"),
+        ("x6x6x6x6x6x6", "w5w5w5w5w5w5"),
+        ("w5w5w5w5w5w5", "v4v4v4v4v4v4"),
+    ]

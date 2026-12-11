@@ -9,8 +9,11 @@ import { executeFinancialEvaluation, getEvaluationBasis, type EvaluationBasis, t
 
 const percent = (value: number | null) => typeof value === "number" && Number.isFinite(value) ? `${(value * 100).toFixed(1)}%` : "Not available";
 
-export function EvaluationWorkspace({ initialRuns }: { initialRuns: EvaluationRun[] }) {
-  const [runs, setRuns] = useState(initialRuns);
+export function EvaluationWorkspace({ savedRuns }: { savedRuns: EvaluationRun[] | null }) {
+  const [createdRuns, setCreatedRuns] = useState<EvaluationRun[]>([]);
+  const runs = createdRuns.length ? [
+    ...createdRuns, ...(savedRuns ?? []).filter(row => !createdRuns.some(item => item.id === row.id)),
+  ].slice(0, 10) : (savedRuns ?? []);
   const [documentId, setDocumentId] = useState("");
   const [basis, setBasis] = useState<EvaluationBasis | null>(null);
   const [pending, setPending] = useState(false);
@@ -47,7 +50,7 @@ export function EvaluationWorkspace({ initialRuns }: { initialRuns: EvaluationRu
         source_text_sha256: basis.source_text_sha256, reference_reviewed: true,
         reference_is_complete: true, is_mock: data.get("data_kind") === "mock" || basis.is_mock, expected,
       });
-      if (current()) setRuns(previous => [result, ...previous].slice(0, 10));
+      if (current()) setCreatedRuns(previous => [result, ...previous].slice(0, 10));
     } catch (e) { if (current()) setError(e instanceof Error ? e.message : "Evaluation failed. No success is assumed."); }
     finally { if (current()) setPending(false); }
   }
@@ -77,7 +80,7 @@ export function EvaluationWorkspace({ initialRuns }: { initialRuns: EvaluationRu
       </form>}
     </Panel>
     <Panel title="My latest evaluation runs">
-      {!runs.length && <p>No evaluation runs yet.</p>}
+      {savedRuns && !runs.length && <p>No saved financial evaluation runs.</p>}
       {runs.map(run => <article key={run.id} style={{ marginBottom: "1.5rem", overflowWrap: "anywhere" }}>
         <h3>{run.run_name}</h3><p>{run.status} · {run.completed_at ?? run.created_at}</p>
         {!run.report_json ? <p>Not executed. No result or score is available.</p> : <>

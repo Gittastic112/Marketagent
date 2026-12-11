@@ -1,7 +1,8 @@
 import { DataStateNotices, ErrorState, Panel } from "@/components/page";
 import { PortfolioPerformancePanel } from "@/components/portfolio-performance-panel";
 import { PortfolioRiskReturnPanel } from "@/components/portfolio-risk-return-panel";
-import type { Portfolio, PortfolioAnalytics, PortfolioOpportunityCost, PortfolioPerformance, PortfolioPeriodAttribution, PortfolioRiskReturn, PortfolioSnapshot } from "@/lib/api/portfolio";
+import { PeriodEndValues } from "./period-end-values";
+import type { Portfolio, PortfolioAnalytics, PortfolioOpportunityCost, PortfolioPerformance, PortfolioPeriodAttribution, PortfolioRiskReturn, PortfolioSnapshot, PortfolioValuation } from "@/lib/api/portfolio";
 import { formatNumber } from "@/lib/formatting";
 import { portfolioDate } from "@/lib/portfolio-period";
 import { serverFetchApiResponse } from "@/lib/server-api";
@@ -19,19 +20,22 @@ export async function PortfolioPerformanceView({ portfolio, query }: {
   const endDate = portfolioDate(query.end_date) || dates.at(-1) || null;
   const validPeriod = Boolean(startDate && endDate && startDate < endDate);
   const asOf = endDate || new Date().toISOString().slice(0, 10);
-  const [performanceRes, attributionRes, opportunityRes, riskRes, analyticsRes] = await Promise.all([
+  const [performanceRes, attributionRes, opportunityRes, riskRes, analyticsRes, replayRes] = await Promise.all([
     validPeriod ? serverFetchApiResponse<PortfolioPerformance>(`/portfolios/${portfolioId}/performance?start_date=${startDate}&end_date=${endDate}`) : null,
     validPeriod ? serverFetchApiResponse<PortfolioPeriodAttribution>(`/portfolios/${portfolioId}/period-attribution?start_date=${startDate}&end_date=${endDate}`) : null,
     validPeriod ? serverFetchApiResponse<PortfolioOpportunityCost>(`/portfolios/${portfolioId}/opportunity-cost?start_date=${startDate}&end_date=${endDate}`) : null,
     serverFetchApiResponse<PortfolioRiskReturn>(`/portfolios/${portfolioId}/risk-return-comparison?as_of_date=${asOf}`),
     serverFetchApiResponse<PortfolioAnalytics>(`/portfolios/${portfolioId}/analytics`),
+    endDate ? serverFetchApiResponse<PortfolioValuation>(`/portfolios/${portfolioId}/valuation?as_of_date=${endDate}`) : null,
   ]);
   const analytics = analyticsRes.data;
   return <>
-    <DataStateNotices metas={[snapshotsRes.meta, performanceRes?.meta, attributionRes?.meta, opportunityRes?.meta, riskRes.meta, analyticsRes.meta]} />
+    <DataStateNotices metas={[snapshotsRes.meta, performanceRes?.meta, attributionRes?.meta, opportunityRes?.meta, riskRes.meta, analyticsRes.meta, replayRes?.meta]} />
     <PortfolioPerformancePanel snapshots={snapshots} startDate={startDate} endDate={endDate}
       requestFailed={[performanceRes, attributionRes].some(result => result && (result.errors.length > 0 || result.meta.status !== "success"))}
       performance={performanceRes?.data ?? null} attribution={attributionRes?.data ?? null} opportunityCost={opportunityRes?.data ?? null} />
+    {endDate && replayRes && <PeriodEndValues endDate={endDate} snapshot={snapshots.find(row => row.snapshot_date === endDate)}
+      replay={replayRes.data} replayFailed={replayRes.errors.length > 0 || replayRes.meta.status !== "success"} baseCurrency={portfolio.base_currency} />}
     <PortfolioRiskReturnPanel comparison={riskRes.data} requestFailed={riskRes.errors.length > 0 || riskRes.meta.status !== "success"} />
     {analytics && <Panel title="Current concentration & exposure">
       <p className="muted">Calculation as of {analytics.as_of_date}. Current holdings, separate from the selected return period.</p>

@@ -4,8 +4,10 @@ from sqlalchemy import inspect, text
 from sqlalchemy.orm import Session
 
 
-EXPECTED_MIGRATION_HEAD = "x6x6x6x6x6x6"
+EXPECTED_MIGRATION_HEAD = "ad04jobcount"
 REQUIRED_SCHEMA: dict[str, set[str]] = {
+    "company_research_lists": {"id", "user_id", "name", "name_key", "version", "archived", "created_at", "updated_at"},
+    "company_research_list_members": {"list_id", "company_id", "position"},
     "thesis_changes": {"id", "request_id", "price_review"},
     "damodaran_dataset_files": {"id", "publication_date", "publication_source"},
     "thesis_price_pins": {"id", "thesis_note_id", "company_id", "request_id", "fingerprint", "anchor", "text", "created_at"},
@@ -16,6 +18,19 @@ REQUIRED_SCHEMA: dict[str, set[str]] = {
     "users": {"id"},
     "evaluation_runs": {"id", "user_id", "report_json"},
     "processing_runs": {"id", "status", "metadata_json"},
+    "transcript_passage_reviews": {"id", "user_id", "company_id", "document_id", "anchor", "version", "classification", "note", "reviewed_at"},
+    "transcript_poll_schedules": {"user_id", "company_id", "enabled", "overlap_days", "next_run_at", "last_run_id"},
+    "reviewed_financial_period_revisions": {
+        "id", "company_id", "candidate_id", "raw_document_id", "reviewed_by", "review_scope",
+        "scope_hash", "revision_number", "metric_code", "value", "claim_type", "unit", "cik",
+        "period_type", "fiscal_year", "fiscal_quarter", "start", "end", "duration_days", "currency",
+        "accounting_basis", "consolidation_scope", "accession", "form", "published_on",
+        "recorded_at", "source_url", "source_locator", "filing_document_id", "companyfacts_document_id",
+    },
+    "source_jobs": {"id", "user_id", "idempotency_key", "processing_run_id", "request_hash", "status", "lease_token", "checkpoint_document_id", "checkpoint_raw_hash", "finalization_attempts"},
+    "source_worker_heartbeats": {"worker_role", "last_seen_at"},
+    "research_preset_revisions": {"id", "user_id", "name_key", "version", "source_run_id", "input_sha256", "output_sha256", "receipt_sha256"},
+    "research_replay_requests": {"user_id", "request_key", "preset_id", "run_id"},
     "daily_briefs": {"id", "user_id", "brief_date", "reviewed_at"},
     "brief_sources": {"id", "user_id", "company_id", "identity_hash", "content_text", "pdf_bytes", "analysis_status", "ai_output_id", "archived_at", "lifecycle_version"},
     "daily_brief_schedules": {
@@ -135,6 +150,12 @@ REQUIRED_SCHEMA: dict[str, set[str]] = {
     },
 }
 REQUIRED_UNIQUE_CONSTRAINTS: dict[str, set[str]] = {
+    "company_research_lists": {"uq_research_list_owner_name"},
+    "company_research_list_members": {"uq_research_list_position"},
+    "source_jobs": {"uq_source_jobs_owner_key"},
+    "reviewed_financial_period_revisions": {"uq_reviewed_period_filing", "uq_reviewed_period_sequence"},
+    "transcript_passage_reviews": {"uq_transcript_review_version"},
+    "research_preset_revisions": {"uq_research_preset_version"},
     "ai_consent_decisions": {"uq_ai_consent_scope_revision"},
     "brief_comparison_reviews": {"uq_brief_review_scope_version"},
     "brief_sources": {"uq_brief_source_owner_content"},

@@ -86,6 +86,7 @@ export interface RelativeValuationRequest {
 }
 
 export interface SavedRelativeInputBasis {
+  valuationDate?: string;
   assumptionSetId: number;
   modelId: number;
   companyId: number;

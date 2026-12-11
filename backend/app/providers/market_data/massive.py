@@ -144,14 +144,14 @@ class MassiveProvider(MarketDataProvider):
 
     async def get_actions(self, request: AdapterActionRequest) -> AdapterActionsResult:
         validate_request(request, self.provider_name, market="US")
-        actions, gaps = [], []
+        actions, gaps, unavailable = [], [], []
         for action_type, path, date_key in (("split", "/stocks/v1/splits", "execution_date"),
                                           ("dividend", "/stocks/v1/dividends", "ex_dividend_date")):
             try:
                 pages, failures = await self._pages(path, {"ticker": request.ticker,
                     date_key+".gte": request.start_date.isoformat(), date_key+".lte": request.end_date.isoformat(),
                     "limit": 1000, "sort": date_key+".asc"})
-                gaps.extend(failures)
+                gaps.extend(gap.model_copy(update={"scope": "actions"}) for gap in failures)
                 for data, observed in pages:
                     for i, row in enumerate(data.get("results", [])):
                         if not isinstance(row, dict) or row.get("ticker") != request.ticker:
@@ -181,9 +181,12 @@ class MassiveProvider(MarketDataProvider):
                             warnings=["Declaration date is not proven provider-availability time. Action evidence is not applied to holdings.",
                                 *(["The action record does not identify its historical listing venue."] if not venue else [])]))
             except MarketDataProviderError as exc:
+                unavailable.append(exc)
                 gaps.append(AdapterCoverageGap(start_date=request.start_date, end_date=request.end_date,
-                    code=exc.code, retryable=exc.retryable))
-        if len(gaps) == 2 and not actions:
+                    code=exc.code, retryable=exc.retryable, scope="actions"))
+        if len(unavailable) == 2 and not actions:
+            if unavailable[0].code == unavailable[1].code:
+                raise unavailable[0]
             raise provider_error(self.provider_name, "PROVIDER_ACTIONS_UNAVAILABLE", "Neither corporate-action dataset was available.")
         # Stable records can repeat at page boundaries. Conflicts are retained as
         # separate evidence versions rather than replacing a previous payload.

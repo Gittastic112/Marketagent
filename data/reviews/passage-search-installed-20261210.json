@@ -1,0 +1,138 @@
+{
+  "checked_at_utc": "2026-12-10T22:17:16.085Z",
+  "status": "verified_installed",
+  "scope": "Manual post-activation check of the installed personal app. Portfolio checks and whole-row comparisons used read-only PostgreSQL transactions.",
+  "project": "market-intelligence-review-20261112-financial-history",
+  "previous_evidence": {
+    "frontend": {
+      "path": "data/reviews/passage-search-frontend-20261210.json",
+      "sha256": "21ecd25e384489f33491f12eeeabd66f06ffad34eab3a0a7762205ac30f1e16c"
+    },
+    "backend": {
+      "path": "data/reviews/portfolio-date-basis-backend-20261210.json",
+      "sha256": "ae3dcf97a86a9ccb0719771f17e7dd174701c84742b1ff74c9582050a8100604"
+    },
+    "previous_installation": {
+      "path": "data/reviews/research-expansion-installed-20261207.json",
+      "sha256": "b4ada650118fccc8ffb6cc0004c2d61cc01c1be081ec2733cf8fb53edd3a394e"
+    },
+    "previous_captures": {
+      "path": "data/reviews/example-portfolio-after-close-20261210.json",
+      "sha256": "7a7af749501a08394071df97375cafbdf92659fd99eb2976c0aee84f2b6815a0"
+    }
+  },
+  "roles": {
+    "frontend": {
+      "container_id": "efa6baf5a21dfc475c9d322cd187db7d52e7ac2ce95a8393ebaa35c967e8fc61",
+      "image_id": "sha256:8f13f97d7372d1fc2e532bc643319447ecea4bd2afaa6716e9a5e5fd204c9009",
+      "created_at": "2026-12-10T22:14:40.126239334Z",
+      "started_at": "2026-12-10T22:14:46.059822712Z",
+      "state": "running",
+      "health": "healthy",
+      "matches_qualified_image": true
+    },
+    "backend": {
+      "container_id": "5bc6f6272378fbffe25d5a04428cd86cb7f658786d03db67ebfa08a015347f5a",
+      "image_id": "sha256:5106e2813a7905e7949148627df7a3d16b50a23ed21a42e8b119b688312632ab",
+      "created_at": "2026-12-10T22:14:39.813130459Z",
+      "started_at": "2026-12-10T22:14:40.403123709Z",
+      "state": "running",
+      "health": "healthy",
+      "matches_qualified_image": true
+    },
+    "postgres": {
+      "container_id": "d579812d2d7409632d8b271663f6dbe1c452778914b3700b2e83159369e122ae",
+      "image_id": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4",
+      "created_at": "2026-12-07T07:19:44.118199589Z",
+      "started_at": "2026-12-10T21:53:39.442220917Z",
+      "state": "running",
+      "health": "healthy",
+      "same_container_as_december_7": true
+    },
+    "scheduler": {
+      "container_id": "301fc92052c7db3997dc20d414515d7d5b4fbf7c06def4a5dca9473ddda038bd",
+      "image_id": "sha256:72ff34056b75647a284a60036188605ef5e0716644636f3d67b618b1d2d9001a",
+      "created_at": "2026-12-08T02:39:05.748361629Z",
+      "started_at": "2026-12-10T21:53:39.457996751Z",
+      "state": "running",
+      "same_container_as_december_7": true
+    },
+    "source_scheduler": {
+      "container_id": "8ea63e7e3c697da0ab229edc35bc637b0233dac7ebce07facf4dc38e6d3359d9",
+      "image_id": "sha256:72ff34056b75647a284a60036188605ef5e0716644636f3d67b618b1d2d9001a",
+      "created_at": "2026-12-08T02:39:05.748551254Z",
+      "started_at": "2026-12-10T21:53:39.457412876Z",
+      "state": "running",
+      "same_container_as_december_7": true
+    }
+  },
+  "readiness": {
+    "frontend": {
+      "url": "http://127.0.0.1:3000/api/auth/readiness",
+      "http_status": 200
+    },
+    "backend": {
+      "url": "http://127.0.0.1:8000/api/readiness",
+      "http_status": 200
+    }
+  },
+  "release_preflight": "activate.command --check passed after the switch and verified image selection, Compose ownership, loopback ports, mounts and readiness.",
+  "portfolio": {
+    "checker": "backend/scripts/check_example_portfolio_reconciliation.py from the running backend image",
+    "checked_at_utc": "2026-12-10 22:15:58.339245+00:00",
+    "portfolio_id": 2,
+    "classification": "Calculation on Mock Data holdings using sourced closing prices.",
+    "start": "2026-12-07",
+    "end": "2026-12-10",
+    "passed": 870,
+    "failures": 0,
+    "snapshot_id": 27,
+    "stored_nav_usd": "42242.829739",
+    "reconstructed_nav_usd": "42242.829739110000",
+    "price_ids": {
+      "AAPL": 3875,
+      "GOOGL": 3878,
+      "META": 3877,
+      "NVDA": 3876
+    },
+    "full_row_hashes": {
+      "23": "65586f425f55c08e1bbce151cd012a1d8ff0072c1339c6cee8bc8696ff78459f",
+      "24": "5d06fe317c9712aeaf9091ab1d268b1251b2e0267f40a3c5f1cfd9e80387d30c",
+      "25": "26e014f7a6e3537cec7d5fba59cc2ad0e604d9af3e7f7944ef2396be09bbd0c7",
+      "26": "58b4fd93648e4c1bba4f0e0fa033f778953c7058c91c59103fa94c8a1d623a2a",
+      "27": "4fb8a8bf611df2d0c8dacba8f31f9ccc8cbacd24a02e5f8992d3d7605ce22d69"
+    },
+    "hash_method": "SHA-256 of UTF-8 to_jsonb(s)::text for each portfolio_snapshots row.",
+    "all_five_previous_row_hashes_match": true
+  },
+  "signed_in_browser": {
+    "environment": "Signed-in Codex in-app browser at http://127.0.0.1:3000, inspected by coordinator after activation.",
+    "search": {
+      "query": "revenue",
+      "company_id": 13,
+      "lexical_results_before": 20,
+      "lexical_results_after": 20,
+      "publication_cutoff_input": "2026-12-07T21:30:04.125-05:00",
+      "publication_cutoff_utc_after_resubmit": "2026-12-08T02:30:04.125Z",
+      "recorded_cutoff_utc_after_resubmit": "2026-12-10T20:00:01.123456Z",
+      "company_filter_preserved": true,
+      "repeated_company_id_displayed_validation_error": true
+    },
+    "portfolio": {
+      "overview_daily_price_labels": 4,
+      "performance_date": "2026-12-10",
+      "snapshot_value_usd_displayed": "42242.83",
+      "replay_value_usd_displayed": "42242.83",
+      "four_saved_price_labels": "Date basis unavailable. Market time unverified.",
+      "four_replay_price_labels": "Daily price observation.",
+      "identical_source_ids": [
+        3875,
+        3876,
+        3877,
+        3878
+      ],
+      "new_captures": 0
+    }
+  },
+  "runtime_writes_during_verification": 0
+}

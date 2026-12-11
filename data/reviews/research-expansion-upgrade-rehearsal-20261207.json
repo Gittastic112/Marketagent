@@ -1,0 +1,78 @@
+{
+  "verified": true,
+  "checked_at_utc": "2026-12-08T02:29:20.419Z",
+  "scope": "Isolated restore of the personal database. No original installation writes.",
+  "from_head": "x6x6x6x6x6x6",
+  "to_head": "ad04jobcount",
+  "backup_manifest_sha256": "ccdca1e15c1eabf0f748a086d4a409cad81906b36e7bd75fd53498ea4ed61406",
+  "original_inventory_sha256": "12ee2a8acca3e31cbba7c9c7321b90879f999f966a10a72705cdd819d6176ce0",
+  "migrated_inventory_sha256": "1ccb0074fd1cf7c203bc830177335aa4bf7ea1ef3b2e2af201453af9428f535e",
+  "candidate_backend_id": "sha256:72ff34056b75647a284a60036188605ef5e0716644636f3d67b618b1d2d9001a",
+  "unchanged_original_tables": 110,
+  "unchanged_original_rows": 6681,
+  "original_assets_verified": true,
+  "original_asset_stores": [
+    {
+      "kind": "asset_store",
+      "name": "brief_sources",
+      "count": 0,
+      "present": true,
+      "content_bytes": 0
+    },
+    {
+      "kind": "asset_store",
+      "name": "document_assets",
+      "count": 1,
+      "present": true,
+      "content_bytes": 1858048
+    }
+  ],
+  "added_tables": [
+    "company_research_list_members",
+    "company_research_lists",
+    "research_preset_revisions",
+    "research_replay_requests",
+    "reviewed_financial_period_revisions",
+    "source_jobs",
+    "source_worker_heartbeats",
+    "transcript_passage_reviews",
+    "transcript_poll_schedules"
+  ],
+  "added_tables_empty_before_startup": true,
+  "backend_readiness": "ready",
+  "comparison": "Every original business table matched its pre-upgrade row count and sorted row-content digest. Compared individual original asset hashes and lengths, both asset store inventories, the PostgreSQL major version and migration head.",
+  "domain_checks": {
+    "four_company_parent": 298,
+    "financial_evidence": "verified",
+    "issuer_drafts_verified": 4,
+    "all_step_outcomes_match_installed": true,
+    "overall_financial_run_status": "review_required",
+    "portfolio_id": 2,
+    "portfolio_period_end": "2026-12-07",
+    "portfolio_assertions": 814,
+    "portfolio_failures": 0
+  },
+  "candidate_frontend_id": "sha256:224778cf45443debd30773aad9c35dc2e19f7640b212f9b21dc632cf79bf6eb4",
+  "signed_in_restored_app": {
+    "verified": true,
+    "scope": "Signed-in Firefox on the migrated restore with disposable local credentials",
+    "portfolio_id": 2,
+    "snapshot_ids": [
+      25,
+      26
+    ],
+    "sample_nav_december_7": 43492.385174,
+    "owned_thesis_id": 20,
+    "versioned_ai_suite": "brief-source-offline-v1",
+    "mutating_requests_to_app": false
+  },
+  "operator_preflight": {
+    "checked_at_utc": "2026-12-08T02:37:48.588Z",
+    "mode": "--check",
+    "passed": true,
+    "live_database_head": "x6x6x6x6x6x6",
+    "maintenance_started": false,
+    "release_manifest_sha256": "d3962dea58b375798f9540ad053725c9efda4f883f6ac621232339ad05586389",
+    "candidate_selector_sha256": "56c45ff8df72dcd8635a08b6fa4734349e9cb17f6d2d8e93bc727aace620e7e1"
+  }
+}

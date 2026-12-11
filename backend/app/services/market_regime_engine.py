@@ -1,5 +1,5 @@
-from datetime import date
-from sqlalchemy import select
+from datetime import UTC, date, datetime, time, timedelta
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from app.models.market_regime import MarketRegimeScore
@@ -29,6 +29,9 @@ class MarketRegimeEngine:
 
     def get_current_regime(self, target_date: date | None = None) -> MarketRegimeScore:
         score_date = target_date or date.today()
+        if score_date < date.today():
+            # Historical caches predate the input availability guard.
+            return self.calculate_regime_score(score_date)
         existing = self.db.scalar(
             select(MarketRegimeScore)
             .where(MarketRegimeScore.score_date == score_date)
@@ -48,6 +51,13 @@ class MarketRegimeEngine:
             .order_by(MarketRegimeInput.as_of_date.desc(), MarketRegimeInput.id.desc())
             .limit(1)
         )
+        if target_date < date.today():
+            cutoff = datetime.combine(target_date + timedelta(days=1), time.min, UTC)
+            stmt = stmt.where(
+                MarketRegimeInput.created_at < cutoff,
+                or_(MarketRegimeInput.source_record_type.is_(None),
+                    MarketRegimeInput.source_record_type != "macro_observation"),
+            )
         return self.db.execute(stmt).scalar_one_or_none()
 
     def calculate_regime_score(self, target_date: date | None = None) -> MarketRegimeScore:
@@ -175,6 +185,10 @@ class MarketRegimeEngine:
             simulated_modules=[]
         )
 
+        if target_date < date.today():
+            score.created_at = datetime.now(UTC)
+            score.warnings = [*score.warnings, "Historical reconstruction uses inputs recorded by the end of the requested UTC day. Ordinary FRED imports lack release vintages and are excluded."]
+            return score
         self.db.add(score)
         self.db.commit()
         self.db.refresh(score)

@@ -1,0 +1,222 @@
+{
+  "review_business_date": "2026-12-07",
+  "timezone": "America/New_York",
+  "observed_at_utc": "2026-12-08T02:00:31.614096+00:00",
+  "scope": "Reviewed FY2025 reported diluted EPS and XNAS regular closes for a selected U.S. consumer internet peer group. The saved DCF is a labeled hypothetical and the share prices and earnings are independently sourced public facts.",
+  "reference": {
+    "path": "backend/app/providers/peers/published_multiples.json",
+    "file_sha256": "d47c1d879b17482721ff384d8049d267910c1014ebb3c6baefc9e2ae86c8c1da",
+    "canonical_json_sha256": "cc49a226acd5a6fc218aa23f6af2dcc1199fa856fd01c7aef1bc0a2d60616918",
+    "reviewed_at": "2026-12-08T01:59:13Z"
+  },
+  "method": "Read five original U.S. GAAP annual filings at the source locators in the versioned catalog. Require exact fiscal start and end, consolidated reported diluted EPS, matching CIK, class, USD/share and same-session market price. Independent arithmetic uses exact rational close/EPS, with the median of the three eligible peers excluding the target. No dividend adjustment is used for a price-to-earnings multiple.",
+  "evidence": [
+    {
+      "symbol": "GOOGL",
+      "class": "Class A",
+      "filing": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+      "locator": "Note 12, FY2025, Class A diluted net income per share, page 82. Other classes and the consolidated total have different values.",
+      "filed": "2026-02-05",
+      "secondary_close_confirmation": "https://www.google.com/finance/quote/GOOGL%3ANASDAQ?client=ig"
+    },
+    {
+      "symbol": "META",
+      "class": "Class A",
+      "filing": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+      "locator": "Consolidated Statements of Income, page 89, and Note 3. Meta reports the same EPS for both common classes.",
+      "filed": "2026-01-29",
+      "secondary_close_confirmation": "https://finance.yahoo.com/quote/META/history/?p=META"
+    },
+    {
+      "symbol": "AMZN",
+      "class": "Common",
+      "filing": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+      "locator": "Consolidated Statements of Operations, page 37, 2025 diluted earnings per share.",
+      "filed": "2026-02-06",
+      "secondary_close_confirmation": "https://finance.yahoo.com/quote/AMZN/history/?p=AMZN"
+    },
+    {
+      "symbol": "NFLX",
+      "class": "Common",
+      "filing": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/nflx-20251231.htm",
+      "locator": "Consolidated Statements of Operations, FY2025, and EPS note, page 49. Share and per-share amounts reflect the November 2025 ten-for-one split.",
+      "filed": "2026-01-23",
+      "secondary_close_confirmation": "https://finabase.io/symbol/nflx/history"
+    },
+    {
+      "symbol": "AAPL",
+      "class": "Common",
+      "filing": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+      "locator": "Consolidated Statements of Operations, page 29. The annual period ends September 27.",
+      "filed": "2025-10-31",
+      "secondary_close_confirmation": "https://finance.yahoo.com/quote/AAPL/history/?ltr=1"
+    }
+  ],
+  "independent_arithmetic": {
+    "2026-12-03": {
+      "listings": {
+        "GOOGL": {
+          "eps_usd_per_share": "10.82",
+          "close_usd_per_share": "291.71",
+          "pe_fraction": "29171/1082",
+          "pe": 26.96025878003697
+        },
+        "META": {
+          "eps_usd_per_share": "23.49",
+          "close_usd_per_share": "627.51",
+          "pe_fraction": "20917/783",
+          "pe": 26.713920817369093
+        },
+        "AMZN": {
+          "eps_usd_per_share": "7.17",
+          "close_usd_per_share": "258.78",
+          "pe_fraction": "8626/239",
+          "pe": 36.09205020920502
+        },
+        "NFLX": {
+          "eps_usd_per_share": "2.53",
+          "close_usd_per_share": "59.78",
+          "pe_fraction": "5978/253",
+          "pe": 23.628458498023715
+        },
+        "AAPL": {
+          "eps_usd_per_share": "7.46",
+          "close_usd_per_share": "346.85",
+          "pe_fraction": null,
+          "pe": null
+        }
+      },
+      "eligible_peer_median": 26.713920817369093
+    },
+    "2026-12-04": {
+      "listings": {
+        "GOOGL": {
+          "eps_usd_per_share": "10.82",
+          "close_usd_per_share": "285.39",
+          "pe_fraction": "28539/1082",
+          "pe": 26.37615526802218
+        },
+        "META": {
+          "eps_usd_per_share": "23.49",
+          "close_usd_per_share": "625.70",
+          "pe_fraction": "62570/2349",
+          "pe": 26.63686675180928
+        },
+        "AMZN": {
+          "eps_usd_per_share": "7.17",
+          "close_usd_per_share": "254.52",
+          "pe_fraction": "8484/239",
+          "pe": 35.49790794979079
+        },
+        "NFLX": {
+          "eps_usd_per_share": "2.53",
+          "close_usd_per_share": "57.98",
+          "pe_fraction": "5798/253",
+          "pe": 22.91699604743083
+        },
+        "AAPL": {
+          "eps_usd_per_share": "7.46",
+          "close_usd_per_share": "345.87",
+          "pe_fraction": null,
+          "pe": null
+        }
+      },
+      "eligible_peer_median": 26.63686675180928
+    },
+    "2026-12-07": {
+      "listings": {
+        "GOOGL": {
+          "eps_usd_per_share": "10.82",
+          "close_usd_per_share": "287.75",
+          "pe_fraction": "28775/1082",
+          "pe": 26.59426987060998
+        },
+        "META": {
+          "eps_usd_per_share": "23.49",
+          "close_usd_per_share": "650.60",
+          "pe_fraction": "65060/2349",
+          "pe": 27.696892294593443
+        },
+        "AMZN": {
+          "eps_usd_per_share": "7.17",
+          "close_usd_per_share": "255.26",
+          "pe_fraction": "25526/717",
+          "pe": 35.601115760111576
+        },
+        "NFLX": {
+          "eps_usd_per_share": "2.53",
+          "close_usd_per_share": "58.98",
+          "pe_fraction": "5898/253",
+          "pe": 23.31225296442688
+        },
+        "AAPL": {
+          "eps_usd_per_share": "7.46",
+          "close_usd_per_share": "349.46",
+          "pe_fraction": null,
+          "pe": null
+        }
+      },
+      "eligible_peer_median": 27.696892294593443
+    }
+  },
+  "application": {
+    "environment": "isolated PostgreSQL ma_expansion_stage5_e2e; signed local-user API",
+    "route": "/api/valuation/relative/saved-models/1/published-peers?assumption_set_id=2",
+    "company_id": 9,
+    "model_id": 1,
+    "model_name": "Alphabet | Published peer comparison",
+    "versions": [
+      {
+        "assumption_set_id": 1,
+        "valuation_date": "2026-12-06",
+        "assumption_row_created_at_utc": "2026-12-08T01:48:49.883577Z",
+        "status": "held",
+        "target_pe": null,
+        "median_pe": null,
+        "eligible_peers": 0,
+        "reasons": [
+          "The target lacks a qualifying price and diluted EPS pair.",
+          "Three eligible peers are required for the median."
+        ],
+        "input_sha256": "bfb6132c2be52d9b49499f3a1672866c185b04ea0bc5efe7d0a5fb4702f99334"
+      },
+      {
+        "assumption_set_id": 2,
+        "valuation_date": "2026-12-07",
+        "assumption_row_created_at_utc": "2026-12-08T01:48:49.951076Z",
+        "status": "available",
+        "target_pe": 26.59426987060998,
+        "median_pe": 27.696892294593443,
+        "eligible_peers": 3,
+        "reasons": [],
+        "input_sha256": "d08ce22a2b1f89b7c7d04449754270053130ace8a0ec2b6aa3eee868995e40f4"
+      }
+    ],
+    "matching_local_price_ids": {
+      "GOOGL": [
+        12
+      ],
+      "META": [
+        11
+      ],
+      "AMZN": [],
+      "NFLX": [],
+      "AAPL": [
+        15
+      ]
+    }
+  },
+  "qualifications": [
+    "Three issuers match the selected Alphabet Class A annual period and calculation definition. Business models and segment exposures differ.",
+    "Apple's 52-week fiscal year ended September 27, 2025. Its 7.46 EPS and same-day close are disclosed for traceability and excluded from the median.",
+    "The source review postdates the saved versions. This panel reconstructs eligible public data for the selected valuation date and separately displays the corpus review vintage. The original saved DCF inputs are untouched.",
+    "The recorded session-close timestamps refer to market regular-close time. They do not assert publication to the second or a direct exchange feed. December 6 was a Sunday and all closing prices are withheld.",
+    "The three public sessions are examples. Other session comparisons require separately sourced price rows and eligible issuer identity, currency, share basis and cutoff. The reviewed split-basis range ends on December 7, 2026.",
+    "The peer groups, source filings and fiscal period have finite reviewed coverage. The result is an historical annual P/E comparison. TTM, forward EPS, forecasts, financial advice and sector-wide representativeness are outside this check."
+  ],
+  "tests": {
+    "path": "backend/tests/test_published_peer_comparison.py",
+    "relative_and_peer_backend_suite": "201 passed",
+    "covered": "Reviewed classes, exact fiscal periods, source publication, saved owner and version, mismatched basis, currency, disputed quotes and earnings, unsupported dates, imported full-session vs intraday price. Stored Dec 7 and Dec 6 versions exercised via normal authenticated GET."
+  }
+}

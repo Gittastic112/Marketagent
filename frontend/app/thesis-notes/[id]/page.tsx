@@ -1,4 +1,6 @@
 import {PricePinDecision} from "@/components/price-pin-decision";
+import {ResearchOriginLink} from "@/components/chart-return-links";
+import {pinSourceLink, priceChartRange, researchReturn, withResearchReturn} from "@/lib/research-return";
 import { RetainedActionForm } from "@/components/retained-action-form";
 import Link from "next/link";
 import { createThesisAssumption, createThesisChange, deleteThesisAssumption, updateThesisAssumption } from "@/app/actions";
@@ -54,11 +56,15 @@ function confidenceBadgeClass(level: string): string {
 
 type ThesisNoteDetailProps = {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{return_to?: string | string[]; price_range?: string | string[]}>;
 };
 
-export default async function ThesisNoteDetailPage({ params }: ThesisNoteDetailProps) {
+export default async function ThesisNoteDetailPage({ params, searchParams }: ThesisNoteDetailProps) {
   try {
     const { id } = await params;
+    const query = await searchParams;
+    const origin = researchReturn(query.return_to);
+    const range = priceChartRange(query.price_range);
     const noteId = Number(id);
     const [noteRes, companiesRes, pricePins] = await Promise.all([
       serverFetchApiResponse<ThesisNote>(`/thesis-notes/${noteId}`),
@@ -73,6 +79,7 @@ export default async function ThesisNoteDetailPage({ params }: ThesisNoteDetailP
 
     return (
       <>
+        <ResearchOriginLink origin={origin} />
         <PageHeader
           eyebrow={companyTicker}
           title={note.title}
@@ -101,13 +108,13 @@ export default async function ThesisNoteDetailPage({ params }: ThesisNoteDetailP
 
         <section id="price-pins" aria-label="Pinned price notes"><Panel title="Pinned price notes">
           {!hasUsableData(pricePins) ? <ErrorState message="Pinned notes could not be loaded." errors={pricePins.errors} />
-            : pricePins.data.length ? <ul className="price-detail-list">{pricePins.data.map(pin => <li key={pin.id}>
-              <Link href={`/companies/${pin.company_id}?price_series=${pin.anchor.key}&price_date=${pin.anchor.date}&thesis=${note.id}&pin=${pin.id}#price-history`}>
+            : pricePins.data.length ? <ul className="price-detail-list">{pricePins.data.map(pin => <li key={pin.id} id={`price-pin-${pin.id}`}>
+              <Link href={withResearchReturn(`/companies/${pin.company_id}?price_series=${pin.anchor.key}&price_date=${pin.anchor.date}&thesis=${note.id}&pin=${pin.id}#price-history`,origin,range)}>
                 {pin.anchor.symbol} · {pin.anchor.date} · {pin.anchor.currency} {pin.anchor.price}
               </Link>
               <small>{pin.anchor.claim_type === "Mock Data" ? "Mock Data · " : ""}Close when pinned · {formatDataLabel(pin.anchor.provider)} · {formatDataLabel(pin.anchor.adjustment)}</small>
               <p className="price-note-text">{pin.text}</p>
-              <PricePinDecision pin={pin} />
+              <PricePinDecision pin={pin} origin={origin} range={range} />
             </li>)}</ul> : <p>Open a date on the <Link href={`/companies/${note.company_id}#price-history`}>company price chart</Link> to pin a note to this thesis.</p>}
         </Panel></section>
 
@@ -223,7 +230,9 @@ export default async function ThesisNoteDetailPage({ params }: ThesisNoteDetailP
                 <tbody>
                   {note.changes.map((c) => (
                     <tr key={c.id}>
-                      <td>{c.change_summary}{c.price_review && <p>{c.price_review.anchor?.date} · {c.price_review.anchor?.currency} {c.price_review.anchor?.price} · {c.price_review.original ? <Link href={`/documents/${c.price_review.original.id}/sections`}>{c.price_review.original.title}</Link> : "No matched original reviewed"}{c.price_review.valuation_version && <> · <Link href={`/companies/${note.company_id}/valuation/${c.price_review.valuation_version.model_id}?version=${c.price_review.valuation_version.id}`}>Open linked valuation version</Link></>}</p>}</td>
+                      <td>{c.change_summary}{c.price_review && <p>{c.price_review.anchor?.date} · {c.price_review.anchor?.currency} {c.price_review.anchor?.price} · {c.price_review.original ? <Link href={c.price_review.anchor
+                        ? pinSourceLink(c.price_review.original.id,note.id,c.price_review.pin_id,c.price_review.anchor,origin,range)
+                        : withResearchReturn(`/documents/${c.price_review.original.id}/sections`,origin)}>{c.price_review.original.title}</Link> : "No matched original reviewed"}{c.price_review.valuation_version && <> · <Link href={`/companies/${note.company_id}/valuation/${c.price_review.valuation_version.model_id}?version=${c.price_review.valuation_version.id}`}>Open linked valuation version</Link></>}</p>}</td>
                       <td>{c.drift_score.toFixed(2)}</td>
                       <td>{new Date(c.created_at).toLocaleDateString()}</td>
                     </tr>

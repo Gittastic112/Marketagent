@@ -61,6 +61,8 @@ def test_actual_captured_history_parses_eq_and_surfaces_mixed_series(monkeypatch
     result=asyncio.run(NSEMarketProvider().get_history(AdapterHistoryRequest(**ID,start_date='2025-10-10',end_date='2025-11-10')))
     assert result.coverage=='partial' and len(result.gaps)==2
     assert {g.code for g in result.gaps}=={'PROVIDER_UNSUPPORTED_SERIES'}
+    assert [(str(g.start_date), g.reported_series, g.scope) for g in result.gaps] == [
+        ('2025-10-20', 'T0', 'prices'), ('2025-10-23', 'T0', 'prices')]
     assert len(result.points)==18
     assert all(p.adjustment_state=='unadjusted' for p in result.points)
     assert all(c[2]['headers'].get('Mcp-Session-Id')=='mock-session' for c in calls[1:])
@@ -120,3 +122,44 @@ def test_nse_partial_second_window_failure_retains_first_window(monkeypatch):
     result=asyncio.run(NSEMarketProvider().get_history(AdapterHistoryRequest(**ID,start_date='2025-10-01',end_date='2025-11-09')))
     assert result.coverage=='partial' and len(result.points)==2
     assert result.gaps[0].code=='PROVIDER_RATE_LIMITED'
+
+
+def test_named_other_series_in_same_session_does_not_replace_or_hide_eq(monkeypatch):
+    page = history()
+    page['data'].append({**page['data'][-1], 'close': 500, 'series': 'BE'})
+    install_mcp(monkeypatch, {'get_corporate_actions': action_empty(), 'get_stock_history': page})
+    result = asyncio.run(NSEMarketProvider().get_dated_quote(AdapterDatedQuoteRequest(**ID, requested_date='2025-11-09')))
+    assert str(result.actual_date) == '2025-11-07' and result.point.close_price == 101
+
+
+def test_short_newest_window_leaves_gap_even_with_an_older_quote(monkeypatch):
+    page = {**history(), 'to_date': '2025-11-07'}
+    install_mcp(monkeypatch, {'get_corporate_actions': action_empty(), 'get_stock_history': page})
+    result = asyncio.run(NSEMarketProvider().get_history(AdapterHistoryRequest(**ID, start_date='2025-11-01', end_date='2025-11-09')))
+    assert result.coverage == 'partial'
+    [gap] = result.gaps
+    assert (str(gap.start_date), str(gap.end_date), gap.code) == ('2025-11-08', '2025-11-09', 'PROVIDER_TRUNCATED_WINDOW')
+    with pytest.raises(MarketDataProviderError) as exc:
+        asyncio.run(NSEMarketProvider().get_dated_quote(AdapterDatedQuoteRequest(**ID, requested_date='2025-11-09')))
+    assert exc.value.code == 'PROVIDER_DATE_UNRESOLVED'
+
+
+def test_action_failure_is_partial_but_unaffected_raw_prices_remain_available(monkeypatch):
+    from app.providers.market_data.transport import provider_error
+    denied = provider_error('nse_mcp', 'PROVIDER_RATE_LIMITED', 'Mock Data action throttle', retryable=True)
+    install_mcp(monkeypatch, {'get_corporate_actions': denied, 'get_stock_history': history()})
+    result = asyncio.run(NSEMarketProvider().get_history(AdapterHistoryRequest(**ID, start_date='2025-11-01', end_date='2025-11-09')))
+    assert result.coverage == 'partial'
+    [gap] = result.gaps
+    assert (gap.scope, gap.code, gap.retryable) == ('actions', 'PROVIDER_RATE_LIMITED', True)
+    quote = asyncio.run(NSEMarketProvider().get_dated_quote(AdapterDatedQuoteRequest(**ID, requested_date='2025-11-09')))
+    assert quote.point.close_price == 101 and any('unavailable' in w for w in quote.point.warnings)
+
+
+def test_clean_empty_window_and_currency_identity(monkeypatch):
+    install_mcp(monkeypatch, {'get_corporate_actions': action_empty(), 'get_stock_history': {**history(), 'data': []}})
+    result = asyncio.run(NSEMarketProvider().get_history(AdapterHistoryRequest(**ID, start_date='2025-11-01', end_date='2025-11-09')))
+    assert result.coverage == 'empty' and not result.gaps
+    with pytest.raises(MarketDataProviderError):
+        asyncio.run(NSEMarketProvider().get_history(AdapterHistoryRequest(**{**ID, 'currency': 'USD'},
+            start_date='2025-11-01', end_date='2025-11-09')))

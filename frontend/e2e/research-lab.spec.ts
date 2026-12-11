@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
-import { signIn } from "./helpers";
+import { signIn, openResearchPanel } from "./helpers";
 
 const dataset = {
   base_currency: "USD",
@@ -28,9 +28,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
 
       const simulation = page.getByRole("button", { name: "Rebalancing simulation", exact: true });
       await simulation.click();
-      await page.getByLabel("Return dataset JSON", { exact: true }).fill(JSON.stringify(dataset));
-      await page.getByLabel("Initial weights JSON", { exact: true }).fill('{"EXAMPLE":1}');
-      await page.getByLabel("Weight decision date").fill("2025-01-02");
+      await page.getByRole("main").getByLabel("Return dataset JSON", { exact: true }).fill(JSON.stringify(dataset));
+      await page.getByRole("main").getByLabel("Initial weights JSON", { exact: true }).fill('{"EXAMPLE":1}');
+      await page.getByRole("main").getByLabel("Weight decision date").fill("2025-01-02");
       const created = page.waitForResponse(response =>
         response.url().endsWith("/api/backend/api/research-lab/simulation") && response.request().method() === "POST");
       await page.getByRole("button", { name: "Run rebalancing simulation" }).click();
@@ -47,7 +47,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await page.getByRole("button", { name: "Peer discovery", exact: true }).click();
       await expect(result).toHaveCount(0);
       await page.reload();
-      await page.locator("summary").filter({ hasText: "Saved research runs" }).click();
+      await openResearchPanel(page, "Saved research runs");
       await page.getByRole("button", { name: `Open run ${saved.run_id}`, exact: true }).click();
       await expect(simulation).toHaveAttribute("aria-pressed", "true");
       await expect(heading).toBeVisible();

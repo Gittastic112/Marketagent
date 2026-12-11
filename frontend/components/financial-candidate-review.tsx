@@ -171,7 +171,7 @@ export function FinancialCandidateReview({
 
       {error ? <div role="alert" className="text-sm text-[var(--danger)]">{error} <button type="button" className="btn btn-secondary" onClick={() => void reloadCandidates()}>Reload candidates (discard unsaved correction)</button></div> : null}
       {notice ? <p className="text-sm text-[var(--success)]" role="status">{notice}</p> : null}
-      <p className="text-sm text-muted-foreground">Promotion accepts annual evidence with an exact source period-end date. Interim, YTD, missing dates and conflicting stored periods are held without changing history. Reviewing a value does not resolve its period identity.</p>
+      <p className="text-sm text-muted-foreground">Promotion checks the source period and units. Qualified quarterly, year-to-date, transition and balance-date observations appear in Reviewed filing periods. Missing or conflicting period evidence stays in review.</p>
 
       <div className="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8" role="region" aria-label="Extracted financial candidates" tabIndex={0}>
         <div className="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
@@ -261,6 +261,11 @@ export function FinancialCandidateReview({
                     <div>FY {candidate.fiscal_year ?? "unknown"} · {candidate.period_type || "Unknown basis"}</div>
                     <div>{typeof candidate.source_locator_json?.end === "string" ? `Ends ${candidate.source_locator_json.end}` : "Source extraction has no end date"}</div>
                     {typeof candidate.source_locator_json?.start === "string" && <div>Starts {candidate.source_locator_json.start}</div>}
+                    {typeof candidate.source_locator_json?.accession === "string" && <div>
+                      {[candidate.source_locator_json.form, candidate.source_locator_json.accession,
+                        candidate.source_locator_json.filed, candidate.source_locator_json.accounting_basis,
+                        candidate.source_locator_json.consolidation_scope].filter(v => typeof v === "string").join(" · ")}
+                    </div>}
                     {(() => {
                       const review = candidate.source_locator_json?.period_review;
                       return review && typeof review === "object" && "end" in review && typeof review.end === "string" ?

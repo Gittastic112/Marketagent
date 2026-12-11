@@ -79,6 +79,10 @@ class FinancialReviewSourceLink(BaseModel):
     candidate_id: int
     document_id: int
     href: str
+    metric: str | None = None
+    value: float | None = None
+    unit: str | None = None
+    review_status: str | None = None
 
 
 class FinancialReviewFieldRead(BaseModel):
@@ -91,6 +95,9 @@ class FinancialReviewFieldRead(BaseModel):
     candidate_count: int
     source_document_ids: list[int]
     source_links: list[FinancialReviewSourceLink]
+    recorded_source: FinancialReviewSourceLink | None = None
+    component_count: int = 0
+    component_sources: list[FinancialReviewSourceLink] = Field(default_factory=list)
 
 
 class FinancialReviewPeriodRead(BaseModel):

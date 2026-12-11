@@ -1,0 +1,18 @@
+{
+  "scope": "Isolated authenticated Next.js production build with PostgreSQL. Valuation examples have labeled assumptions. No personal data or external model requests were used for browser tests.",
+  "database_upgrade": {"from":"ab02transcript","to":"ac03lists","prior_tables":117,"prior_rows_preserved_by_fingerprint":313,"added_empty_tables":["company_research_lists","company_research_list_members"]},
+  "verification": {
+    "frontend_unit_tests":438,
+    "research_list_browser_tests":1,
+    "saved_model_browser_tests":4,
+    "memo_browser_tests":5,
+    "independent_unconfigured_provider_cases":3,
+    "list_and_schema_tests":36,
+    "concurrent_postgres_list_edits": "One competing version update committed. The other received a conflict.",
+    "source_navigation":"ICICI Bank's retained 211-page filing rendered page 140. Page 212 produced a validation message.",
+    "model_drafts":"One signed-in user's unsaved inputs returned only on the same version. Discarding them restored the persisted values.",
+    "layout":"The desktop panes changed width with the keyboard, retained that width after reload and stacked on a 390-pixel screen.",
+    "peer_control":"The saved December 7 Alphabet model used Class A diluted EPS. The December 6 version withheld the later comparison."
+  },
+  "evidence":["data/reviews/published-peer-source-qualification-20261207.json","data/reviews/valuation-memo-editions-20261207.json","frontend/e2e/model-research-workspace.spec.ts","frontend/e2e/ordered-research-lists.spec.ts","frontend/e2e/valuation-explanation.spec.ts"]
+}

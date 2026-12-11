@@ -1,0 +1,133 @@
+{
+  "monitor": "Independent weekday four-company portfolio check",
+  "check_date_new_york": "2026-12-08",
+  "monitor_target_new_york": "2026-12-08T07:15:00-05:00",
+  "monitor_trigger_utc": "2026-12-08T12:11:24.479Z",
+  "initial_observation": {
+    "checked_at_utc": "2026-12-08T15:39:12Z",
+    "installed_query_status": "unavailable",
+    "reason": "Docker Desktop engine socket missing. Read-only Docker query could not start."
+  },
+  "verified_prior_inputs": [
+    {
+      "path": "data/reviews/example-portfolio-monday-close-20261207.json",
+      "sha256": "80bd7a8924a3f333fce2770820b62274709e4f71bf5b668efe9b0275185c6b5d"
+    },
+    {
+      "path": "data/reviews/example-portfolio-reconciliation-20261206.json",
+      "sha256": "694cbcb0d66c01e89b4a02fda8aba98ba2591fba485954b05226be3df83e2396"
+    },
+    {
+      "path": "data/reviews/research-expansion-installed-domains-20261207.json",
+      "sha256": "a8b52af35020ab818551576daf9004cd9a172d0952666d5f7682d7001aa69f37"
+    },
+    {
+      "path": "data/reviews/example-portfolio-closes-20261204.csv",
+      "sha256": "282c353d45b03877bab64edb3ad7a9c62e5626cbe90fd13a94f1094c2b30f798"
+    },
+    {
+      "path": "data/reviews/example-portfolio-closes-20261207.csv",
+      "sha256": "97d8963a5e924c3878945fb9b172e8d6bf92f1b43a7dadae99cd8cfe8268de05"
+    }
+  ],
+  "checked_at_utc": "2026-12-08T15:43:47.614Z",
+  "installed_query_status": "unavailable",
+  "latest_common_installed_session": null,
+  "newly_observed_prices": null,
+  "comparison_of_current_and_saved_sources": null,
+  "tuesday_regular_close_supported": false,
+  "exclusions": [
+    "The New York morning check precedes the December 8 regular-session close. No Tuesday closing valuation is reported.",
+    "Installed source rows and current state of the two snapshots could not be inspected. Retained historical inputs below were previously checked on the installation."
+  ],
+  "historical_reproduction": {
+    "most_recent_verified_session": "2026-12-07",
+    "last_installed_check_utc": "2026-12-08 02:40:09.016556+00:00",
+    "sample_portfolio_id": 2,
+    "friday_snapshot": 25,
+    "monday_snapshot": 26,
+    "friday_nav_usd": "43299.10987934",
+    "monday_nav_usd": "43492.38517361",
+    "price_gain_usd": "193.27529427",
+    "price_return_percent": 0.44637244231715845,
+    "cash_usd": "0.000594",
+    "known_prior_whole_snapshot_sha256": {
+      "25": "26e014f7a6e3537cec7d5fba59cc2ad0e604d9af3e7f7944ef2396be09bbd0c7",
+      "26": "58b4fd93648e4c1bba4f0e0fa033f778953c7058c91c59103fa94c8a1d623a2a"
+    },
+    "sources": [
+      {
+        "ticker": "AAPL",
+        "quantity": "33.443350",
+        "friday": {
+          "price_id": 3823,
+          "session_date": "2026-12-04",
+          "usd": "345.87",
+          "source_timestamp_utc": "2026-12-04 21:00:00+00:00",
+          "observed_at_utc": "2026-12-06 22:58:06.887923+00:00"
+        },
+        "monday": {
+          "price_id": 3851,
+          "session_date": "2026-12-07",
+          "usd": "349.46",
+          "source_timestamp_utc": "2026-12-07T21:00:00Z",
+          "observed_at_utc": "2026-12-07 21:18:33.207633+00:00"
+        }
+      },
+      {
+        "ticker": "NVDA",
+        "quantity": "61.348049",
+        "friday": {
+          "price_id": 3824,
+          "session_date": "2026-12-04",
+          "usd": "138.81",
+          "source_timestamp_utc": "2026-12-04 21:00:00+00:00",
+          "observed_at_utc": "2026-12-06 22:58:06.887927+00:00"
+        },
+        "monday": {
+          "price_id": 3852,
+          "session_date": "2026-12-07",
+          "usd": "130.84",
+          "source_timestamp_utc": "2026-12-07T21:00:00Z",
+          "observed_at_utc": "2026-12-07 21:18:33.207635+00:00"
+        }
+      },
+      {
+        "ticker": "META",
+        "quantity": "18.765877",
+        "friday": {
+          "price_id": 3825,
+          "session_date": "2026-12-04",
+          "usd": "625.70",
+          "source_timestamp_utc": "2026-12-04 21:00:00+00:00",
+          "observed_at_utc": "2026-12-06 22:58:06.887928+00:00"
+        },
+        "monday": {
+          "price_id": 3853,
+          "session_date": "2026-12-07",
+          "usd": "650.60",
+          "source_timestamp_utc": "2026-12-07T21:00:00Z",
+          "observed_at_utc": "2026-12-07 21:18:33.207635+00:00"
+        }
+      },
+      {
+        "ticker": "GOOGL",
+        "quantity": "40.206475",
+        "friday": {
+          "price_id": 3826,
+          "session_date": "2026-12-04",
+          "usd": "285.39",
+          "source_timestamp_utc": "2026-12-04 21:00:00+00:00",
+          "observed_at_utc": "2026-12-06 22:58:06.887929+00:00"
+        },
+        "monday": {
+          "price_id": 3854,
+          "session_date": "2026-12-07",
+          "usd": "287.75",
+          "source_timestamp_utc": "2026-12-07T21:00:00Z",
+          "observed_at_utc": "2026-12-07 21:18:33.207636+00:00"
+        }
+      }
+    ]
+  }
+}

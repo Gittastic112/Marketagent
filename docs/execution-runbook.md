@@ -277,12 +277,14 @@ the old service, then verify settings, localhost ports and data after replacemen
 
 ## Browser and release gates
 
-Dependency security gate (package metadata only, not project data): run
-`npm audit --audit-level=moderate` inside frontend and `pip-audit -r
-backend/requirements-test.txt --progress-spinner off` from a disposable Python 3.14
-audit environment. Do not install audit tooling into normal runtime containers.
-CI runs both on pushes/PRs. Rebuild and run behavioral tests after changes;
-clean advisory results are not a penetration test or a container OS scan.
+Run `npm audit --audit-level=moderate` in `frontend`. For Python, use a disposable
+Python 3.14 environment and the exact `pip-audit` version and commands from the
+[dependency audit job](../.github/workflows/ci.yml). It checks the resolved test
+lock with hashes and the pinned adapter, extraction and OCR profiles. These jobs
+send package metadata to the advisory services. The runtime image check above
+also examines installed operating-system packages. Record the scan date, image
+or lock identity and findings. Rebuild and repeat the affected behavioral tests
+when a dependency changes.
 
 From root, with frontend test dependencies installed:
 
@@ -323,11 +325,14 @@ The browser script builds the final standalone frontend image and runs its packa
 Both Compose definitions bind published ports to 127.0.0.1. Check the actual
 runtime bindings; previously created containers retain their old configuration.
 
-The page matrix covers 50 routes at 1440px and 390px. It saves screenshots and
+The page matrix exercises all 52 page routes at 1440px and 390px, including Advanced and Research Lab. It saves screenshots and
 route-measurements.json under each test's output directory, including failures.
 CI retains passing and failing browser evidence for seven days. This is rendered
 page/selected-workflow proof, not every control/state or cold-start/load certification.
-On small Docker VMs, finish image builds before backend PDF tests or browser runs.
+Each route has a 15-second readiness budget. Core routes run in groups of five so a slow group leaves independent measurements for the remaining routes.
+On small Docker VMs, complete image builds first. Run browser timing, backend extraction tests and cold/warm profiling in separate windows. Concurrent work exhausted the initial group budget on the December 6 local run.
+
+After a browser runner stops unexpectedly, save the completed case titles, individual route measurements and failure diagnostics before removing its container. Compare the completed cases with the suite’s full list for the same images, test source and fixture. A retained test volume can reopen saved evidence. Cases that create fixed company or document names need the original clean seed in the temporary browser profile for a second execution. Resume outstanding cases after verifying their expected starting records. Record any skipped or separately gated cases explicitly. On December 7 the runner resumed after 36 recorded passes. One ambiguous test selector was corrected and its case replayed. The final record covers all 112 ordinary workflows and three separately enabled recovery cases. [Interruption, repair and final results](../data/reviews/production-browser-matrix-20261206.json)
 Stop completed disposable test services before installing the verified application images.
 Resource-limit failures remain failures, and must pass a serial rerun without
 raising the parser or route budgets.
@@ -380,5 +385,9 @@ The frontend disables HTTP retries until APT 2.6.2 is installed; PostgreSQL chec
 APT 3.0.4 before bootstrapping certificates. Signed-package checks remain enabled,
 then sources switch to HTTPS. Patched APT and existing HTTPS paths retain three
 per-file retries. This addresses [CVE-2026-109518](https://security-tracker.debian.org/tracker/CVE-2026-109518).
-The November 7 snapshot also supplies the available trixie zlib fixes. These are
-not whole-build deadlines; CI job limits remain. See [Debian's transport timeout definition](https://manpages.debian.org/trixie/apt/apt-transport-http.1.en.html).
+The three builds now request the December 6, 18:00 UTC Debian snapshot. Its signed
+package indexes supply the OpenSSL and zstd updates for trixie, Kerberos for the
+database image, and PAM, zstd and zlib for bookworm. PostgreSQL's build checks
+the server, dump and restore binaries against their hashes before the OS upgrade.
+Use the actual rebuilt image scans to establish coverage. CI also has a separate
+whole-job timeout. [Debian snapshot selection](https://snapshot.debian.org/) · [APT transport timeouts](https://manpages.debian.org/trixie/apt/apt-transport-http.1.en.html)

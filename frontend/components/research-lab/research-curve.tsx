@@ -4,8 +4,8 @@ import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YA
 
 export type ResearchCurvePoint = { date: string; wealth_index: number; return_decimal: number; drawdown: number };
 
-export default function ResearchCurve({ points }: { points: ResearchCurvePoint[] }) {
-  return <div className="research-curve" role="img" aria-label="Hypothetical wealth index, with the same values available in the table below">
+export default function ResearchCurve({ points, title }: { points: ResearchCurvePoint[]; title:string }) {
+  return <div className="research-curve" role="img" aria-label={title + ", with the same values available in the table below"}>
     <ResponsiveContainer width="100%" height={260}>
       <LineChart data={points} margin={{ top: 12, right: 20, bottom: 8, left: 8 }}>
         <CartesianGrid stroke="var(--line)" strokeDasharray="3 3" />

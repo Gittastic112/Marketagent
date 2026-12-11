@@ -10,7 +10,6 @@ The new adapters are original integration code using upstream public interfaces.
 | [bt](https://github.com/pmorissette/bt) | 1.4.1 | [MIT](https://github.com/pmorissette/bt/blob/master/LICENSE) | Independent research simulation |
 | [QuantStats](https://github.com/ranaroussi/quantstats) | 0.0.86 | [Apache-2.0](https://github.com/ranaroussi/quantstats/blob/main/LICENSE.txt) | Return statistics |
 | [pandas_market_calendars](https://github.com/rsheftel/pandas_market_calendars) | 5.6.1 | [MIT](https://github.com/rsheftel/pandas_market_calendars/blob/master/LICENSE) | Exchange schedules |
-| [EdgarTools](https://github.com/dgunning/edgartools) | 6.3.0 | [MIT](https://github.com/dgunning/edgartools/blob/main/LICENSE.txt) | SEC CompanyFacts parsing |
 | [Camelot](https://github.com/camelot-dev/camelot) | 2.0.0 | [MIT](https://github.com/camelot-dev/camelot/blob/master/LICENSE) | PDF table extraction |
 | [Docling](https://github.com/docling-project/docling) | 2.150.1 | [MIT](https://github.com/docling-project/docling/blob/main/LICENSE) | Optional isolated document parser |
 | [Marker](https://github.com/datalab-to/marker) | Wrapper for published 2.2.0; dependency-conflict guard | [Apache-2.0](https://github.com/datalab-to/marker/blob/master/LICENSE), verified against current repository and release metadata | Current published dependency set is excluded from install profiles; model licenses are separate |

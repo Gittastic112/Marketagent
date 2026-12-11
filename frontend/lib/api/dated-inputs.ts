@@ -1,4 +1,4 @@
-import { fetchApi } from "./transport.ts";
+import { fetchApi, postApi } from "./transport.ts";
 
 export type DatedInputSource = {
   revision_id: number; revision_number: number; candidate_id: number; document_id: number;
@@ -22,4 +22,24 @@ export type DatedInputs = {
 };
 export function getDatedInputs(companyId: number, valuationDate: string) {
   return fetchApi<DatedInputs>(`/companies/${companyId}/dated-inputs?valuation_date=${encodeURIComponent(valuationDate)}`);
+}
+
+export type FinancialScenarioInput = {
+  target_field: string; period_end: string; value: number; unit: string;
+  basis: string; provenance: string; evidence_date: string;
+};
+export type FinancialScenarioComparison = {
+  company_id: number; valuation_date: string; scenario_as_of: string;
+  rows: Array<{target_field: string; period_end: string;
+    historical: {status: "available" | "withheld"; value: number | null; unit: string | null;
+      claim_type: string | null; source_href: string | null; reason: string | null; basis: string | null; publication_date: string | null;
+      revision_id?: number | null; candidate_id?: number | null; document_id?: number | null; document_hash?: string | null};
+    scenario: {status: "conditional" | "withheld"; value: number | null; unit: string | null;
+      claim_type: string | null; basis: string; provenance: string; evidence_date: string;
+      uses_later_evidence: boolean; reason: string | null};
+  }>;
+  limitations: string[];
+};
+export function compareFinancialScenario(companyId: number, valuation_date: string, scenario_as_of: string, inputs: FinancialScenarioInput[]) {
+  return postApi<FinancialScenarioComparison>(`/companies/${companyId}/dated-inputs/scenario`, {valuation_date, scenario_as_of, inputs});
 }

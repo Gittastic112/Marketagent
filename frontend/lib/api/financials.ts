@@ -1,7 +1,6 @@
 /** Contracts and endpoint helpers for financials. Import transport directly, never the compatibility facade. */
 import { fetchApi, fetchApiOrNotFound, patchApi, postApi, postFormApi } from "./transport.ts";
 import type { PdfFinancialExtractionResult } from "./documents.ts";
-
 export async function extractRetainedPdfPages(documentId: number, pageRanges: string): Promise<PdfFinancialExtractionResult> {
   return postApi<PdfFinancialExtractionResult>(`/api/raw-documents/${documentId}/extract-pdf-pages`, { page_ranges: pageRanges });
 }
@@ -49,12 +48,18 @@ export type FinancialStatementPeriod = {
 };
 
 export type FinancialReviewTrack = "operating" | "bank_equity" | "equity_cash_flow";
+export type FinancialReviewSource = {
+  candidate_id: number; document_id: number; href: string;
+  metric?: string | null; value?: number | null; unit?: string | null; review_status?: string | null;
+};
 export type FinancialReviewField = {
   metric: string; label: string;
   status: "missing" | "ambiguous" | "unit_review" | "source_review" | "recorded_with_source" | "promotion_review" | "candidate_review";
   action: string; recorded_metric_ids: number[]; candidate_ids: number[]; candidate_count: number;
   source_document_ids: number[];
-  source_links: Array<{candidate_id: number; document_id: number; href: string}>;
+  source_links: FinancialReviewSource[];
+  recorded_source?: FinancialReviewSource | null;
+  component_count?: number; component_sources?: FinancialReviewSource[];
 };
 export type FinancialReviewPlan = {
   version: "financial-review-plan-v1"; company_id: number; ticker: string; track: FinancialReviewTrack;

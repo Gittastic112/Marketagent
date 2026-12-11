@@ -1,6 +1,6 @@
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -14,7 +14,8 @@ from app.models.dcf import DcfAssumptionSet, DcfOutput, ValuationModel
 from app.services.ai_contract import AIExecutionError, require_privacy_disclosure
 from app.services.memo_writer import ValuationMemoAgent
 from app.services.narrative_to_numbers import NarrativeToNumbersAgent
-from app.schemas.valuation_ai import NarrativeRequest, ValuationAIRequest as MemoRequest
+from app.schemas.valuation_ai import NarrativeRequest, ValuationAIRequest as MemoRequest, ValuationMemoHistory
+from app.services.valuation_memo_history import memo_editions, memo_query, read_memo_artifact
 from app.services.valuation_ai_basis import explanation_evidence, latest_scenario, require_memo_basis, utc, valuation_basis
 
 
@@ -118,7 +119,7 @@ def generate_valuation_memo(
     agent = ValuationMemoAgent(db)
     try:
         require_privacy_disclosure(request.privacy_disclosure_version)
-        memo_text = agent.generate_memo(
+        agent.generate_memo(
             company=company,
             valuation=valuation,
             assumption_set=assumption_set,
@@ -128,18 +129,25 @@ def generate_valuation_memo(
     except AIExecutionError as exc:
         raise public_ai_error(exc) from exc
     assert agent.last_ai_output is not None
-    return ApiResponse(
-        data={
-            "memo_markdown": memo_text,
-            "ai_output_id": agent.last_ai_output.id,
-            "provider_name": agent.last_ai_output.provider_name,
-            "is_mock": agent.last_ai_output.is_mock,
-            "confidence_label": agent.last_ai_output.confidence_label,
-            "created_at": agent.last_ai_output.created_at,
-            "evidence": explanation_evidence(db, agent.last_ai_output, assumption_set),
-        },
-        meta=ai_output_meta(agent.last_ai_output),
-    )
+    return _memo_response(db, agent.last_ai_output, assumption_set)
+
+
+def _memo_response(db: Session, output: AiOutput, row: DcfAssumptionSet):
+    try:
+        artifact = read_memo_artifact(db, output, row)
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    return ApiResponse(data=artifact, meta=ai_output_meta(output))
+
+
+@router.get("/valuation/{valuation_id}/scenarios/{scenario}/ai/memo/history")
+def get_valuation_memo_history(
+    valuation_id: int, scenario: str, before_id: int | None = Query(default=None, gt=0),
+    limit: int = Query(default=20, ge=1, le=100), db: Session = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+) -> ApiResponse[ValuationMemoHistory]:
+    model = get_owned_valuation(db, valuation_id, current_user["id"])
+    return ApiResponse(data=memo_editions(db, model, scenario, before_id, limit))
 
 
 @router.get("/valuation/{valuation_id}/scenarios/{scenario}/ai/memo")
@@ -147,33 +155,18 @@ def get_valuation_memo(
     valuation_id: int,
     scenario: str,
     assumption_set_id: int | None = None,
+    ai_output_id: int | None = Query(default=None, gt=0),
     db: Session = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ) -> ApiResponse[dict[str, Any]]:
     valuation = get_owned_valuation(db, valuation_id, current_user["id"])
     assumption_set = get_scenario(db, valuation_id=valuation.id, scenario=scenario, assumption_set_id=assumption_set_id)
-    ai_output = db.scalar(
-        select(AiOutput)
-        .where(
-            AiOutput.user_id == current_user["id"],
-            AiOutput.reference_type == "dcf_assumption_set",
-            AiOutput.reference_id == assumption_set.id,
-            AiOutput.prompt_version.like("%memo-writer%"),
-            AiOutput.execution_status == "success",
-        )
-        .order_by(AiOutput.created_at.desc(), AiOutput.id.desc())
-    )
+    query = memo_query(valuation, scenario).where(AiOutput.reference_id == assumption_set.id)
+    if ai_output_id is not None:
+        query = query.where(AiOutput.id == ai_output_id)
+    ai_output = db.scalar(query.order_by(AiOutput.created_at.desc(), AiOutput.id.desc()).limit(1))
     if ai_output is None:
+        if ai_output_id is not None:
+            raise HTTPException(status_code=404, detail="Saved memo edition not found")
         return ApiResponse(data={"memo_markdown": None})
-    return ApiResponse(
-        data={
-            "memo_markdown": ai_output.output_text,
-            "ai_output_id": ai_output.id,
-            "created_at": ai_output.created_at,
-            "provider_name": ai_output.provider_name,
-            "is_mock": ai_output.is_mock,
-            "confidence_label": ai_output.confidence_label,
-            "evidence": explanation_evidence(db, ai_output, assumption_set),
-        },
-        meta=ai_output_meta(ai_output),
-    )
+    return _memo_response(db, ai_output, assumption_set)

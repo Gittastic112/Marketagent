@@ -319,19 +319,25 @@ class LocalComposeTests(unittest.TestCase):
         self.assertIn("/etc/apt/sources.list.d/pgdg.list", postgres)
         self.assertNotIn("COPY", postgres)
         self.assertLess(postgres.index("ge 3.0.4"), postgres.index("apt-get"))
+        self.assertLess(postgres.index("sha256sum /usr/lib/postgresql/16/bin/postgres"), postgres.index("apt-get"))
+        self.assertIn("/usr/lib/postgresql/16/bin/pg_dump /usr/lib/postgresql/16/bin/pg_restore", postgres)
+        self.assertGreater(postgres.index("sha256sum -c /tmp/postgres-binaries.sha256"), postgres.index("upgrade -y"))
         self.assertIn("inspect --format '{{.Image}}'", (ROOT / "scripts/backup_local.sh").read_text())
         self.assertIn("build postgres-e2e backend-e2e", (ROOT / "scripts/drill_backup_restore.sh").read_text())
 
     def test_security_snapshots_align_and_http_bootstrap_cannot_retry_vulnerable_apt(self):
-        snapshots = set()
+        snapshot = "20261211T000000Z"
         for name in ("backend/Dockerfile", "frontend/Dockerfile", "docker/postgres/Dockerfile"):
             source = (ROOT / name).read_text()
-            snapshots.update(re.findall(r"snapshot\.debian\.org/archive/[^/]+/(\d{8}T\d{6}Z)", source))
+            with self.subTest(dockerfile=name):
+                self.assertCountEqual(
+                    re.findall(r"snapshot\.debian\.org/archive/([^/]+)/(\d{8}T\d{6}Z)", source),
+                    [("debian", snapshot), ("debian-security", snapshot)],
+                )
             self.assertIn("APT::Update::Error-Mode=any", source)
             self.assertNotIn("--allow-unauthenticated", source)
             self.assertNotIn("trusted=yes", source)
             self.assertIn("dpkg --compare-versions", source)
-        self.assertEqual(snapshots, {"20261107T180000Z"})
         frontend = (ROOT / "frontend/Dockerfile").read_text()
         before_fixed = frontend.split("ge 2.6.2", 1)[0]
         self.assertEqual(before_fixed.count("Acquire::Retries=0"), 2)

@@ -1,6 +1,7 @@
 import { RetainedActionForm } from "@/components/retained-action-form";
 import { deleteCompanyWithState, updateCompany, createExposureTag, deleteExposureTag, addCompanyExposureTag, removeCompanyExposureTag } from "@/app/actions";
 import { CompanySetupWizard } from "@/components/company-setup-wizard";
+import { CompanyResearchLists } from "@/components/company-research-lists";
 import { DeleteRecordForm } from "@/components/delete-record-form";
 import { CheckboxField, SelectField, TextField, TextAreaField } from "@/components/form-fields";
 import { DataStateNotices, EmptyState, ErrorState, PageHeader, Panel } from "@/components/page";
@@ -37,6 +38,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
           key={`${query.ticker ?? ""}:${query.market ?? ""}:${query.exchange ?? ""}`}
           initialTicker={(query.ticker ?? "").trim().slice(0, 40)} initialMarket={query.market === "IN" ? "IN" : "US"}
           initialExchange={(query.exchange ?? "").trim().slice(0, 80)} /></Panel>}
+        <CompanyResearchLists companies={allCompanies.map(({id, name, ticker, market}) => ({id, name, ticker, market}))} />
         <form method="get" className="watchlist-filters">
           <TextField id="company-search" name="q" label="Find a company" defaultValue={query.q || ""} placeholder="Name or ticker" />
           <SelectField id="company-market-filter" name="market" label="Market" defaultValue={query.market || ""}>

@@ -1,0 +1,146 @@
+{
+  "reviewed_on": "2026-12-07",
+  "classification": "Source Summary",
+  "source": {
+    "issuer": "ICICI Bank Limited",
+    "title": "Annual Report 2025-26 financial statements",
+    "url": "https://www.icici.bank.in/content/dam/icicibank/managed-assets/docs/investor/annual-reports/2026/icici-bank-2026-financial-statements.pdf",
+    "local_path": "output/milestones/m05/review-batches-20261013/originals/ICICIBANK-2026.pdf",
+    "acquisition_receipt": "output/milestones/m05/review-batches-20261013/ICICIBANK-2026.json",
+    "acquired_at": "2026-10-13T20:06:38.137187+00:00",
+    "sha256": "a5cf4bddb070e47a10dff9b097ef2553bc2e95e75a7116afbacf03e7e9b1b225",
+    "bytes": 1577252,
+    "physical_pages": 211
+  },
+  "verification": {
+    "worker": "bounded offline Linux Camelot stream, camelot-py 2.0.0",
+    "visual_cross_check": "Original physical pages 13 and 14 rendered separately with pypdfium2 5.12.1 and inspected against the four values below.",
+    "physical_pages": [
+      13,
+      14
+    ],
+    "printed_pages": [
+      148,
+      149
+    ],
+    "scope": "standalone",
+    "periods_ended": [
+      "2026-03-31",
+      "2025-03-31"
+    ],
+    "units": "Indian rupees in thousands. The original displays the rupee glyph and the extracted text maps it to a backtick.",
+    "tables_detected": 3,
+    "linked_tables": [
+      "P13:T1",
+      "P14:T1"
+    ],
+    "header_cells": [
+      "P13:T1:R5:C3",
+      "P13:T1:R5:C4",
+      "P14:T1:R3:C3",
+      "P14:T1:R3:C4"
+    ],
+    "other_table": "P14:T2 contains a footnote and signatures and has no comparable year header.",
+    "continuation_marker": "(Contd.) on the page 14 year-ended caption",
+    "coordinate_system": "top_left_pdf_points",
+    "produced_candidates": 8,
+    "link_count": 1,
+    "original_bytes_modified": false,
+    "financial_values_promoted": 0
+  },
+  "visually_checked_cells": [
+    {
+      "cell": "P13:T1:R35:C3",
+      "metric": "investing_cash_flow",
+      "fiscal_year": 2026,
+      "value": -163278572
+    },
+    {
+      "cell": "P13:T1:R35:C4",
+      "metric": "investing_cash_flow",
+      "fiscal_year": 2025,
+      "value": -695818129
+    },
+    {
+      "cell": "P14:T1:R10:C3",
+      "metric": "financing_cash_flow",
+      "fiscal_year": 2026,
+      "value": -45726342
+    },
+    {
+      "cell": "P14:T1:R10:C4",
+      "metric": "financing_cash_flow",
+      "fiscal_year": 2025,
+      "value": -72955673
+    }
+  ],
+  "limits": [
+    "One publicly sourced native-text PDF. Both pages restate their year columns, scope and units. Headerless carryover remains unsupported.",
+    "Extraction alone creates review candidates. The separate promotion check used an explicit review and year-end confirmation in a disposable database.",
+    "The runtime used here had neither Docling nor Marker installed. No OCR model files were used, and scanned pages were not qualified."
+  ],
+  "promotion_qualification": {
+    "database": "Disposable isolated SQLite database using authenticated standard intake, extraction, review and promotion API routes. Installed research and valuation databases were untouched.",
+    "pages": [
+      13,
+      14,
+      139,
+      140
+    ],
+    "printed_consolidated_pages": [
+      274,
+      275
+    ],
+    "candidate_counts": {
+      "camelot": 16
+    },
+    "raw_source_verified": "Original byte hash matched the October acquisition manifest. Full-document byte comparison used the same retained asset.",
+    "pre_review": "All adapter and native candidates retained their original source page and their printed standalone or consolidated scope.",
+    "held_cases": [
+      {
+        "source": "Standalone source page 13, first table, P13:T1:R35:C3",
+        "status": 422,
+        "reason": "A standalone amount cannot enter group annual financials."
+      },
+      {
+        "source": "Standalone continuation page 14, P14:T1:R10:C3",
+        "status": 422,
+        "reason": "A standalone amount cannot enter group annual financials."
+      },
+      {
+        "source": "Native first-page or continuation row in the same standalone report section",
+        "status": 422,
+        "reason": "The same scope guard applies during ordinary native-parser promotion."
+      },
+      {
+        "source": "P140:T1:R8:C3 after review, before source period-end confirmation",
+        "status": 422,
+        "reason": "An exact source period-end confirmation was still required."
+      }
+    ],
+    "positive": {
+      "source": "Consolidated cash flow statement, ending cash and cash equivalents",
+      "first_heading": "Physical page 139, printed 274",
+      "source_page": 140,
+      "printed_page": 275,
+      "source_cell": "P140:T1:R8:C3",
+      "value": 2649807233,
+      "metric": "cash_flow_cash_closing",
+      "unit": "INR thousand",
+      "period_end": "2026-03-31",
+      "scope": "consolidated",
+      "promoted_count": 1,
+      "repeat_promoted_count": 0,
+      "original_cell_bbox_retained": true,
+      "previous_page_link_retained": true,
+      "original_pdf_hash_retained": true,
+      "confirmed_in": [
+        "reviewed candidate",
+        "stored annual metric",
+        "financial source fact revision"
+      ]
+    },
+    "held_writes": 0,
+    "review_conducted_by": "Automated qualification that exercised explicit reviewer actions in isolation after original-page verification."
+  }
+}

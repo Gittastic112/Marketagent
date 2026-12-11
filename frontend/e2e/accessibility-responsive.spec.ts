@@ -13,6 +13,7 @@ const CORE_ROUTES = [
   ["market-regime", "/portfolio/regime"],
   ["companies", "/companies"],
   ["research", "/research"],
+  ["advanced", "/advanced"],
   ["research-lab", "/research-lab"],
   ["narratives", "/narratives"],
   ["events", "/events"],
@@ -36,14 +37,46 @@ const CORE_ROUTES = [
   ["sign-in", "/auth/signin"],
 ] as const;
 
+test("dropdown indicators remain visible before and after focus in both themes", async ({ page }) => {
+  await signIn(page);
+  await page.goto("/documents");
+  const select = page.getByRole("combobox", { name: "Company", exact: true }).first();
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+    for (const theme of ["light", "dark"]) {
+      await page.evaluate(value => { document.documentElement.dataset.theme = value; }, theme);
+      await select.evaluate(element => element.blur());
+      for (const state of ["unfocused", "focused"]) {
+        if (state === "focused") await select.focus();
+        const ratio = await select.evaluate(async element => {
+          await Promise.all(element.getAnimations().map(animation => animation.finished));
+          const style = getComputedStyle(element);
+          const stroke = decodeURIComponent(style.backgroundImage).match(/stroke=['"](#\w{6})['"]/);
+          if (!stroke) return 0;
+          const luminance = (rgb: number[]) => {
+            const [r, g, b] = rgb.map(channel => channel / 255)
+              .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          };
+          const arrow = luminance(stroke[1].slice(1).match(/../g)!.map(hex => parseInt(hex, 16)));
+          const background = luminance(style.backgroundColor.match(/\d+(?:\.\d+)?/g)!.slice(0, 3).map(Number));
+          return (Math.max(arrow, background) + 0.05) / (Math.min(arrow, background) + 0.05);
+        });
+        expect(ratio, `${width}px ${theme} ${state} dropdown indicator`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  }
+});
+
 for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
-  test(`core routes at ${viewport.width}px pass semantic, keyboard, overflow, and screenshot gates`, async ({ page }, testInfo) => {
-    // The aggregate audit includes axe and screenshots for the core pages. Each page
-    // still has the unchanged 15-second readiness budget in verifyRoutes.
-    test.setTimeout(180_000);
-    await signIn(page);
-    await verifyRoutes(page, testInfo, CORE_ROUTES, viewport, "Isolated Mock Data browser seed");
-  });
+  for (let first = 0; first < CORE_ROUTES.length; first += 5) {
+    const routes = CORE_ROUTES.slice(first, first + 5);
+    test(`core routes at ${viewport.width}px starting with ${routes[0][0]}`, async ({ page }, testInfo) => {
+      test.setTimeout(180_000);
+      await signIn(page);
+      await verifyRoutes(page, testInfo, routes, viewport, "Isolated Mock Data browser seed");
+    });
+  }
 }
 
 test("mobile navigation exposes and restores keyboard focus", async ({ page }) => {

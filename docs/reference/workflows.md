@@ -172,7 +172,9 @@ benchmark, method and freshness signatures and applies model-specific review gat
 
 `valuation_source_refresh` owns a durable ProcessingRun queue. HTTP enqueues and
 returns immediately; the separate worker fetches FRED/SEC/prices, records child
-runs, then refreshes owned drafts while preserving edits. Weekday 07:00 New York
+runs, then refreshes owned drafts while preserving edits. The December 6 installation adds the latest six eligible SEC annual filings or amendments, their acquisition counts, and five supporting tagged items for review. A revised candidate can reopen one financial checklist field while retaining the previous source. [Financials walkthrough](../user-guide.md#review-a-filing-and-valuation) · [Operating the worker](../operations.md#valuation-source-refresh)
+
+Weekday 07:00 New York
 execution is opt-in via local settings, once per local day, DST-aware and guarded
 by a PostgreSQL advisory lock. Failures remain visible; interrupted jobs need an
 explicit retry, and missed dates are not replayed. No external AI, source approval

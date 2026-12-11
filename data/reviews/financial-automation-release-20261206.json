@@ -1,0 +1,77 @@
+{
+  "verified_on": "2026-12-06",
+  "milestone": "M05",
+  "release_state": "installed_and_enabled_awaiting_first_scheduled_run",
+  "local_images": {
+    "tag": "20261206-m05-financial-evidence-yngu8qrh",
+    "market-intelligence-review-backend": "sha256:59d3d0f9a8988bb7ab0950d8227dd0282bf8635953f22c4429f166a4740417ce",
+    "market-intelligence-review-frontend": "sha256:3977b10c32a4b4ecce02f491d5a80f3f87bc5a426865d7c5e5e91bed41a4da57",
+    "published_main_used_for_comparison": "53e0f8c4042766ed2def4c333fd7d4e2d05680cd",
+    "compared_build_inputs": 1218,
+    "task_related_build_input_differences": 29,
+    "backend_packaged_files_verified_by_sha256": 531,
+    "verified_optional_packages": 7
+  },
+  "isolated_verification": {
+    "focused_backend_tests_passed": 257,
+    "frontend_unit_tests_passed": 430,
+    "firefox_workflows_passed": 6,
+    "firefox_data": "Mock Data, with desktop and mobile coverage",
+    "api_contracts_checked": 42,
+    "frontend_typecheck_and_production_build": "passed",
+    "documentation_checker_unit_tests_passed": 26,
+    "documentation_link_check_limit": "The sandbox hides the root .env.example from the checker. Its parent directory entry confirms the referenced regular file exists.",
+    "candidate_startup": "Backend upgraded an empty disposable PostgreSQL database to x6x6x6x6x6x6. Backend readiness, presence of the scenario POST route, frontend sign-in and authentication readiness passed."
+  },
+  "real_evidence": {
+    "issuers": ["AAPL", "GOOGL", "META", "NVDA"],
+    "source_and_scenario_comparison": "financial-scenario-verification-20261206.json",
+    "filing_text_check": "annual-outlook-verification-20261206.json",
+    "selective_training_export_replay": {
+      "scope": "Selected annual revenue and recorded rejected debt candidates in a read-only replay of stored public SEC evidence. This slice measures export behavior.",
+      "decision_states": 23,
+      "accepted_revenue_examples": 12,
+      "rejected_debt_proposals": 3,
+      "unreviewed_exclusions": 8,
+      "model_fitted": false
+    },
+    "installed_read_only_export": {
+      "scope": "All candidates on the selected four companies. The installed exporter used a repeatable read-only transaction. Only counts and coverage were retained.",
+      "scoped_candidates": 677,
+      "outside_native_sec_scope": 229,
+      "native_unreviewed": 179,
+      "unverified": 0,
+      "conflicting": 0,
+      "duplicates": 0,
+      "emitted": 269,
+      "accepted_as_extracted": 266,
+      "rejected_proposals": 3,
+      "distinct_proposed_metrics": 27,
+      "represented_issuers": 4,
+      "model_fitted": false
+    }
+  },
+  "installed_observation": {
+    "checked_at_utc": "2026-12-06T20:28:47Z",
+    "running_services": ["postgres", "backend", "frontend", "scheduler (Daily Brief)", "source_scheduler"],
+    "financial_source_worker_running": true,
+    "candidate_selected_in_private_installation": true,
+    "financial_worker_started_at_utc": "2026-12-06T20:27:35Z",
+    "financial_worker_restart_policy": "unless-stopped",
+    "worker_restarts_at_check": 0,
+    "backend_and_database_readiness": "HTTP 200, expected schema and database head x6x6x6x6x6x6",
+    "frontend_auth_readiness": "HTTP 200",
+    "database_container_preserved": true,
+    "network_bindings": "Backend, frontend and database bound to 127.0.0.1. The two workers publish no ports.",
+    "installed_schedule_enabled_for_verified_owner": true,
+    "eligible_issuers": ["AAPL", "GOOGL", "META", "NVDA"],
+    "production_financial_refresh_runs_at_check": 0,
+    "preflight": "Both staged image IDs, old and candidate override fingerprints, installed database project and migration version, local owner and four active issuer identities matched.",
+    "activation_path_on_verified_mac": "output/milestones/financial-automation-20261206/activate.command",
+    "weekday_schedule": "07:00 America/New_York, Monday through Friday",
+    "next_scheduled_at_utc": "2026-12-07T12:00:00Z",
+    "acceptance_needed": "Verify the actual unattended parent and per-company Processing Runs, provider outcomes, source links and duplicate handling in the installed app.",
+    "last_reported_genuine_research_days": 0,
+    "required_genuine_research_days_for_final_acceptance": 5
+  }
+}

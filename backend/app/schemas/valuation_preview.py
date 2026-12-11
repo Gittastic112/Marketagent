@@ -2,7 +2,7 @@ from datetime import date, datetime
 from typing import Any
 
 from pydantic import BaseModel
-from app.schemas.first_valuation import BoundFinancialSource
+from app.schemas.first_valuation import BoundFinancialSource, FinancialScenarioComparisonRead
 from app.schemas.valuation_outputs import DiagnosticWarning
 
 
@@ -26,11 +26,13 @@ class ValuationPreviewRead(BaseModel):
     diagnostics: list[DiagnosticWarning]
     currency: str | None
     limitations: list[str]
+    financial_scenario: FinancialScenarioComparisonRead | None = None
 
 
 class ValuationVersionReceiptRead(BaseModel):
     draft_id: int | None = None
     sources: list[BoundFinancialSource] | None = None
+    financial_scenario: FinancialScenarioComparisonRead | None = None
     assumption_set_id: int
     previous_assumption_set_id: int | None
     valuation_date: date | None

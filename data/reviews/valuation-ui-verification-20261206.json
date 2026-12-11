@@ -1,0 +1,323 @@
+{
+  "verified_on": "2026-12-06",
+  "scope": "Isolated PostgreSQL, FastAPI and Next.js with Firefox. The issuer inputs reproduce public source data retained by Marketagent. Scenario choices are explicitly illustrative.",
+  "status": "four_issuers_verified",
+  "input_bundle_sha256": "02bf55d7b9b3e418f5ac0441018384fb9172417da93dc22383a9803fe9f92408",
+  "coverage": {
+    "companies": 4,
+    "documents": 8,
+    "financial_candidates": 13,
+    "fact_revisions": 13
+  },
+  "postgres": {
+    "cases": [
+      "parallel first-model confirmations",
+      "first-model confirmation racing a published revision",
+      "competing changes to a saved version",
+      "identical reviewed-version retries"
+    ],
+    "passed": 4,
+    "deselected": 14,
+    "source": "backend/tests/integration/test_ingestion_postgres.py",
+    "mode": "Disposable PostgreSQL schemas and Mock Data concurrent operations."
+  },
+  "frontend_focused": {
+    "passed": 18,
+    "failed": 0,
+    "tests": [
+      "autofill-review.test.ts",
+      "valuation-memo.test.ts",
+      "api-boundaries.test.ts"
+    ]
+  },
+  "browser": {
+    "engine": "Firefox 153, Playwright",
+    "environment": "Signed-in Next.js application, authenticated FastAPI on an isolated internal network and disposable PostgreSQL. No provider calls or production writes.",
+    "issuer_checks": {
+      "AAPL": {
+        "company_id": 13,
+        "source_revision": 1123,
+        "baseline_blockers": [
+          "diluted_shares"
+        ],
+        "model_id": 1,
+        "version_id": 1,
+        "conditional_fields": [
+          "debt",
+          "cash",
+          "diluted_shares",
+          "employee_options_value",
+          "operating_leases",
+          "cross_holdings",
+          "minority_interests",
+          "preferred_stock"
+        ],
+        "historical_withheld": [
+          "debt",
+          "cash",
+          "diluted_shares",
+          "employee_options_value",
+          "operating_leases",
+          "cross_holdings",
+          "minority_interests",
+          "preferred_stock"
+        ],
+        "cutoff": "2026-11-12",
+        "knowledge_date": "2026-11-12",
+        "download": "valuation-1-version-1.json",
+        "saved_equals_preview": true,
+        "mobile_width": [
+          390,
+          390
+        ]
+      },
+      "NVDA": {
+        "company_id": 14,
+        "source_revision": 1185,
+        "baseline_blockers": [
+          "diluted_shares"
+        ],
+        "model_id": 2,
+        "version_id": 2,
+        "conditional_fields": [
+          "debt",
+          "cash",
+          "diluted_shares",
+          "employee_options_value",
+          "operating_leases",
+          "cross_holdings",
+          "minority_interests",
+          "preferred_stock"
+        ],
+        "historical_withheld": [
+          "debt",
+          "cash",
+          "diluted_shares",
+          "employee_options_value",
+          "operating_leases",
+          "cross_holdings",
+          "minority_interests",
+          "preferred_stock"
+        ],
+        "cutoff": "2026-11-12",
+        "knowledge_date": "2026-11-12",
+        "download": "valuation-2-version-2.json",
+        "saved_equals_preview": true,
+        "mobile_width": [
+          390,
+          390
+        ]
+      },
+      "META": {
+        "company_id": 15,
+        "source_revision": 1246,
+        "baseline_blockers": [
+          "diluted_shares"
+        ],
+        "model_id": 4,
+        "version_id": 4,
+        "conditional_fields": [
+          "debt",
+          "cash",
+          "diluted_shares",
+          "employee_options_value",
+          "operating_leases",
+          "cross_holdings",
+          "minority_interests",
+          "preferred_stock"
+        ],
+        "historical_withheld": [
+          "debt",
+          "cash",
+          "diluted_shares",
+          "employee_options_value",
+          "operating_leases",
+          "cross_holdings",
+          "minority_interests",
+          "preferred_stock"
+        ],
+        "cutoff": "2026-11-12",
+        "knowledge_date": "2026-11-12",
+        "download": "valuation-4-version-4.json",
+        "saved_equals_preview": true,
+        "mobile_width": [
+          390,
+          390
+        ]
+      },
+      "GOOGL": {
+        "company_id": 16,
+        "source_revision": 1304,
+        "baseline_blockers": [
+          "diluted_shares"
+        ],
+        "model_id": 5,
+        "version_id": 5,
+        "conditional_fields": [
+          "debt",
+          "cash",
+          "diluted_shares",
+          "employee_options_value",
+          "operating_leases",
+          "cross_holdings",
+          "minority_interests",
+          "preferred_stock"
+        ],
+        "historical_withheld": [
+          "debt",
+          "cash",
+          "diluted_shares",
+          "employee_options_value",
+          "operating_leases",
+          "cross_holdings",
+          "minority_interests",
+          "preferred_stock"
+        ],
+        "cutoff": "2026-11-12",
+        "knowledge_date": "2026-11-12",
+        "download": "valuation-5-version-5.json",
+        "saved_equals_preview": true,
+        "mobile_width": [
+          390,
+          390
+        ]
+      }
+    },
+    "viewport": {
+      "desktop": [
+        1440,
+        1024
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    },
+    "screenshots": {
+      "AAPL-saved-desktop.png": "81e60cbf928e82a7560c88c75f757328564bc6444ff9431b621603111ca53dfb",
+      "AAPL-saved-mobile.png": "09162a48240b7ced31462d54783d8b764ba8a6f1558fb7bb4c495439bca5438e",
+      "GOOGL-saved-desktop.png": "45ceb4b1e90abbb682da13fde9583b99e0d58ff05d178bb196e0eb4e752980d6",
+      "GOOGL-saved-mobile.png": "553df6c0a0ec8b03187f8a8588e0d35dcde6652536e183080b2827ec4d9cb2be",
+      "META-saved-desktop.png": "d486fdf4364e8504da658345b8e754f4517c2a6e2c62dd71612841ad53145434",
+      "META-saved-mobile.png": "3d2f4bd9df65238d60e7ecf602d80ab4130b25de1ab18e685bb8ec9c7bcda614",
+      "NVDA-saved-desktop.png": "1d9c706c2d25eb49742587d4f81f418e34cdf39b8535503ab41232126942cf6f",
+      "NVDA-saved-mobile.png": "94e2804c00dee88956916c166e1e430a799f20ce9fa9599205bcca7ffc9cf921"
+    },
+    "screenshot_directory": "output/milestones/valuation-browser-20261206",
+    "method": "Each strict preview was withheld. The user-facing form attached a published revenue revision and accepted eight dated assumptions per issuer. The saved comparison was reopened, rendered and checked in the downloaded exact-version archive.",
+    "final_production_image": "sha256:c745cc4b27d5f2bc12c760e7f03bf54d73ac9175dfe323ce63c9d25e38c2ccb0",
+    "initial_journey_images": {
+      "AAPL": "sha256:9501dda8e0b2a87683b8e2aee7cd9d0520e5b17c204020c5e30364ca4eb0d395",
+      "NVDA": "sha256:9501dda8e0b2a87683b8e2aee7cd9d0520e5b17c204020c5e30364ca4eb0d395",
+      "META": "sha256:c745cc4b27d5f2bc12c760e7f03bf54d73ac9175dfe323ce63c9d25e38c2ccb0",
+      "GOOGL": "sha256:c745cc4b27d5f2bc12c760e7f03bf54d73ac9175dfe323ce63c9d25e38c2ccb0"
+    },
+    "reopened_on_final_image": {
+      "AAPL": {
+        "model_id": 1,
+        "version_id": 1,
+        "exact_scenario_rows": 8,
+        "cutoff": "2026-11-12",
+        "saved_editor_research_date_matches": true
+      },
+      "NVDA": {
+        "model_id": 2,
+        "version_id": 2,
+        "exact_scenario_rows": 8,
+        "cutoff": "2026-11-12",
+        "saved_editor_research_date_matches": true
+      },
+      "META": {
+        "model_id": 4,
+        "version_id": 4,
+        "exact_scenario_rows": 8,
+        "cutoff": "2026-11-12",
+        "saved_editor_research_date_matches": true
+      },
+      "GOOGL": {
+        "model_id": 5,
+        "version_id": 5,
+        "exact_scenario_rows": 8,
+        "cutoff": "2026-11-12",
+        "saved_editor_research_date_matches": true
+      }
+    },
+    "saved_version_edit": {
+      "ticker": "AAPL",
+      "first_version_id": 1,
+      "second_version_id": 6,
+      "illustrative_debt_increment_usd": 1000000,
+      "reviewed_in_preview": true,
+      "first_export_financial_scenario_equal_after_edit": true,
+      "third_version_id": 7,
+      "third_version_debt_increment_over_first_usd": 2000000,
+      "complete_prior_exports_equal_after_third_version": [
+        1,
+        6
+      ]
+    },
+    "annual_numerical_guidance": {
+      "source": "data/reviews/annual-guidance-ranges-20261206.json",
+      "method": "Recomputed the complete guidance search from stored SEC originals with Marketagent’s scanner on an isolated read-only SQLite session. Retained quote offsets and cleaned text hashes matched for all three ranges. Firefox replayed that search inside a typed refresh-status response on the signed-in Meta draft page. It verified the annual period, amount, unit, approximation wording, full quote including conditions, review state, filing date and both source links. The run envelope was supplied by the browser harness. No provider refresh was invoked.",
+      "passages": [
+        {
+          "target_year": 2026,
+          "metric": "effective_tax_rate",
+          "lower": 13,
+          "upper": 16,
+          "unit": "percent",
+          "approximate": false,
+          "condition": "Absent any changes to our tax landscape",
+          "document_id": 27,
+          "start": 336937,
+          "end": 337063,
+          "cleaned_text_sha256": "646fd0db0428c43c0e2bd5c0682a8ed5d2f5b985cbaa0e5f245fcaa4eae1e0ab",
+          "source_href": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+          "quote_verified": true,
+          "review_status": "needs_review"
+        },
+        {
+          "target_year": 2026,
+          "metric": "capital_expenditures",
+          "lower": 115000,
+          "upper": 135000,
+          "unit": "million dollars as quoted",
+          "approximate": true,
+          "condition": null,
+          "document_id": 27,
+          "start": 340799,
+          "end": 340939,
+          "cleaned_text_sha256": "646fd0db0428c43c0e2bd5c0682a8ed5d2f5b985cbaa0e5f245fcaa4eae1e0ab",
+          "source_href": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+          "quote_verified": true,
+          "review_status": "needs_review"
+        },
+        {
+          "target_year": 2025,
+          "metric": "effective_tax_rate",
+          "lower": 12,
+          "upper": 15,
+          "unit": "percent",
+          "approximate": false,
+          "condition": "If our stock price remains constant to the January 24, 2025 price, and absent any changes to our tax landscape",
+          "document_id": 28,
+          "start": 339207,
+          "end": 339404,
+          "cleaned_text_sha256": "7218fd2d8b915d08682d018491bca0bcaa47d792f760bd423e3e6477dd83b414",
+          "source_href": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+          "quote_verified": true,
+          "review_status": "needs_review"
+        }
+      ]
+    }
+  },
+  "errors_and_retries": [
+    "The existing source selection used JSON property order for comparison. Applying a revision could leave Preview disabled until reload. Changed to compare source identities and verified preview after applying.",
+    "An early attempt under concurrent builds timed out. The browser checks were refined to read the full historical explanation, scope controls to the active page and confirm the entered date values before preview."
+  ],
+  "frontend_full_suite": {
+    "passed": 431,
+    "failed": 0,
+    "verification": "Integration coordinator ran the full frontend suite against the final sources."
+  }
+}

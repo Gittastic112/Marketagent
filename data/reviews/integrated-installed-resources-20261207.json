@@ -1,0 +1,271 @@
+{
+  "scope": "Post-start local acceptance sample of the five installed roles. All release image IDs matched, all five service/container IDs and restart counts remained stable, and both app containers and PostgreSQL were healthy at the beginning and end.",
+  "verified_at_utc": "2026-12-07T20:37:20.803873+00:00",
+  "release": "data/reviews/integrated-contrast-release-20261207.json",
+  "docker_vm": {
+    "architecture": "aarch64",
+    "logical_cpus": 8,
+    "memory_limit_bytes": 4106539008
+  },
+  "method": "Five samples 6.5 seconds apart. CPU is Docker CLI percentage (100% = one busy logical CPU). RSS sums process resident KiB from Docker top per service. A shared page can appear in more than one process. Health probes and ordinary polling continue; these measurements do not establish production capacity or memory growth.",
+  "observed_window_seconds": 27.491,
+  "per_service_summary": {
+    "backend": {
+      "cpu_percent": {
+        "min": 0.25,
+        "median": 0.34,
+        "max": 0.42
+      },
+      "summed_process_rss_kib": {
+        "min": 328612,
+        "median": 328612,
+        "max": 328612
+      }
+    },
+    "frontend": {
+      "cpu_percent": {
+        "min": 0,
+        "median": 0.01,
+        "max": 0.02
+      },
+      "summed_process_rss_kib": {
+        "min": 141796,
+        "median": 141796,
+        "max": 141796
+      }
+    },
+    "postgres": {
+      "cpu_percent": {
+        "min": 0,
+        "median": 0.02,
+        "max": 4.39
+      },
+      "summed_process_rss_kib": {
+        "min": 300092,
+        "median": 300160,
+        "max": 300160
+      }
+    },
+    "scheduler": {
+      "cpu_percent": {
+        "min": 0,
+        "median": 0.01,
+        "max": 0.01
+      },
+      "summed_process_rss_kib": {
+        "min": 119864,
+        "median": 119864,
+        "max": 119864
+      }
+    },
+    "source_scheduler": {
+      "cpu_percent": {
+        "min": 0,
+        "median": 0.01,
+        "max": 0.01
+      },
+      "summed_process_rss_kib": {
+        "min": 233832,
+        "median": 233848,
+        "max": 233848
+      }
+    }
+  },
+  "samples": [
+    {
+      "utc": "2026-12-07T20:36:55.387Z",
+      "roles": {
+        "backend": {
+          "cpu_percent": 0.36,
+          "process_rss_kib": 328612
+        },
+        "frontend": {
+          "cpu_percent": 0.02,
+          "process_rss_kib": 141796
+        },
+        "postgres": {
+          "cpu_percent": 0,
+          "process_rss_kib": 300160
+        },
+        "scheduler": {
+          "cpu_percent": 0.01,
+          "process_rss_kib": 119864
+        },
+        "source_scheduler": {
+          "cpu_percent": 0,
+          "process_rss_kib": 233832
+        }
+      }
+    },
+    {
+      "utc": "2026-12-07T20:37:01.927Z",
+      "roles": {
+        "backend": {
+          "cpu_percent": 0.25,
+          "process_rss_kib": 328612
+        },
+        "frontend": {
+          "cpu_percent": 0.01,
+          "process_rss_kib": 141796
+        },
+        "postgres": {
+          "cpu_percent": 4.39,
+          "process_rss_kib": 300160
+        },
+        "scheduler": {
+          "cpu_percent": 0.01,
+          "process_rss_kib": 119864
+        },
+        "source_scheduler": {
+          "cpu_percent": 0.01,
+          "process_rss_kib": 233832
+        }
+      }
+    },
+    {
+      "utc": "2026-12-07T20:37:08.422Z",
+      "roles": {
+        "backend": {
+          "cpu_percent": 0.29,
+          "process_rss_kib": 328612
+        },
+        "frontend": {
+          "cpu_percent": 0.01,
+          "process_rss_kib": 141796
+        },
+        "postgres": {
+          "cpu_percent": 3.57,
+          "process_rss_kib": 300160
+        },
+        "scheduler": {
+          "cpu_percent": 0.01,
+          "process_rss_kib": 119864
+        },
+        "source_scheduler": {
+          "cpu_percent": 0.01,
+          "process_rss_kib": 233848
+        }
+      }
+    },
+    {
+      "utc": "2026-12-07T20:37:14.915Z",
+      "roles": {
+        "backend": {
+          "cpu_percent": 0.34,
+          "process_rss_kib": 328612
+        },
+        "frontend": {
+          "cpu_percent": 0.01,
+          "process_rss_kib": 141796
+        },
+        "postgres": {
+          "cpu_percent": 0.01,
+          "process_rss_kib": 300092
+        },
+        "scheduler": {
+          "cpu_percent": 0,
+          "process_rss_kib": 119864
+        },
+        "source_scheduler": {
+          "cpu_percent": 0.01,
+          "process_rss_kib": 233848
+        }
+      }
+    },
+    {
+      "utc": "2026-12-07T20:37:20.714Z",
+      "roles": {
+        "backend": {
+          "cpu_percent": 0.42,
+          "process_rss_kib": 328612
+        },
+        "frontend": {
+          "cpu_percent": 0,
+          "process_rss_kib": 141796
+        },
+        "postgres": {
+          "cpu_percent": 0.02,
+          "process_rss_kib": 300092
+        },
+        "scheduler": {
+          "cpu_percent": 0,
+          "process_rss_kib": 119864
+        },
+        "source_scheduler": {
+          "cpu_percent": 0,
+          "process_rss_kib": 233848
+        }
+      }
+    }
+  ],
+  "processing_activity": {
+    "initial": {
+      "completed": 17,
+      "failed": 5,
+      "partial_success": 2,
+      "success": 103
+    },
+    "final": {
+      "completed": 17,
+      "failed": 5,
+      "partial_success": 2,
+      "success": 103
+    },
+    "runs_started_or_finished_during_window": 0,
+    "prior_failed_or_partial_ids_states_times_error_counts_unchanged": true,
+    "failed_or_partial_metadata_sha256": "62c5b40aa30d19c1325bfaafcf8101982d4093cd21cda444791c2681c5c71ab6",
+    "scope": "Aggregate processing records only. Overlapping probes, application reads or worker polls can occur without a new job receipt. No provider jobs or failures were induced."
+  },
+  "started_at_and_restarts": {
+    "backend": {
+      "started_at_utc": "2026-12-07T20:28:24.362387543Z",
+      "restart_count": 0
+    },
+    "frontend": {
+      "started_at_utc": "2026-12-07T20:28:24.257467751Z",
+      "restart_count": 0
+    },
+    "postgres": {
+      "started_at_utc": "2026-12-07T20:28:24.265737626Z",
+      "restart_count": 0
+    },
+    "scheduler": {
+      "started_at_utc": "2026-12-07T20:28:24.296648918Z",
+      "restart_count": 0
+    },
+    "source_scheduler": {
+      "started_at_utc": "2026-12-07T20:28:24.297119334Z",
+      "restart_count": 0
+    }
+  },
+  "storage_at_end": {
+    "database_bytes": 41565207,
+    "postgres_filesystem": {
+      "total_bytes": 240120725504,
+      "used_bytes": 12159598592,
+      "available_bytes": 215689068544
+    },
+    "host_checkout_filesystem": {
+      "total_bytes": 245107195904,
+      "used_bytes": 143116795904,
+      "available_bytes": 101990400000
+    }
+  },
+  "historical_storage_deltas": [
+    {
+      "source": "integrated-installed-preservation-20261206.json",
+      "at_utc": "2026-12-06T23:39:45.596Z",
+      "database_bytes_delta": 3235840,
+      "postgres_filesystem_used_bytes_delta": -4749975552,
+      "host_filesystem_available_bytes_delta": 46495133696
+    },
+    {
+      "source": "integrated-installed-preservation-20261207T072013Z-57757.json",
+      "at_utc": "2026-12-07T20:33:44.272Z",
+      "database_bytes_delta": 0,
+      "postgres_filesystem_used_bytes_delta": 0,
+      "host_filesystem_available_bytes_delta": 0
+    }
+  ],
+  "comparison_limits": "PostgreSQL database size uses pg_database_size. df reports the filesystem that hosts the data directory, which can include other Docker VM data. Host free space includes activity outside the app. The December 6 CPU samples used a disposable fixture, so they do not establish comparable installed CPU or RSS growth."
+}

@@ -9,6 +9,8 @@ import { ScoreExplanationView } from "@/components/score-explanation";
 import { triggerEventClassification } from "@/app/actions";
 import { CompanyMarketHeader } from "@/components/company-market-header";
 import { CompanyPriceChart } from "@/components/company-price-chart";
+import {ResearchOriginLink} from "@/components/chart-return-links";
+import {priceChartRange, researchReturn, withResearchReturn} from "@/lib/research-return";
 import type { PricePin, PriceTimeline } from "@/lib/api/price-timeline";
 import { SyncPriceButton } from "@/components/sync-price-button";
 import { FinancialTrends } from "@/components/financial-trends";
@@ -32,6 +34,8 @@ type CompanyDetailPageProps = {
     filing_year?: string | string[];
     price_series?: string | string[];
     price_date?: string | string[];
+    return_to?: string | string[];
+    price_range?: string | string[];
     thesis?: string | string[];
     pin?: string | string[];
   }>;
@@ -86,6 +90,8 @@ function filingJsonValue(filing: SecFilingMetadata) {
 export default async function CompanyDetailPage({ params, searchParams }: CompanyDetailPageProps) {
   const { id } = await params;
   const query = await searchParams;
+  const origin = researchReturn(query?.return_to);
+  const chartRange = priceChartRange(query?.price_range);
   const companyId = Number(id);
   const formType = selectedSecFormType(query?.form_type);
   const filingYear = selectedFilingYear(query?.filing_year);
@@ -206,6 +212,7 @@ export default async function CompanyDetailPage({ params, searchParams }: Compan
     return (
       <>
         <DataHealthUpdater segment="" isStale={dataState.someStale || dataState.allStale} />
+        <ResearchOriginLink origin={origin} />
         <DataStateNotices
           metas={[companiesRes.meta, documentsRes.meta, eventsRes.meta, alertsRes.meta, thesisNotesRes.meta, sourcesRes.meta, allExposureTagsRes.meta]}
           mockMessage="One or more company panels are using mock data. Treat affected evidence, alerts, or thesis signals as placeholders."
@@ -247,13 +254,13 @@ export default async function CompanyDetailPage({ params, searchParams }: Compan
             <p>Close when pinned · {originalPin.anchor.date} · {originalPin.anchor.currency} {originalPin.anchor.price}</p>
             <p>{sameDate?.price != null ? `Current stored close for that date · ${originalPin.anchor.currency} ${sameDate.price}` : "Current close for the pinned observation is unavailable."}</p>
             <p className="price-note-text">{originalPin.text}</p>
-            <Link href={`/thesis-notes/${originalPin.thesis_note_id}#price-pins`}>Open original thesis note</Link>
+            <Link href={withResearchReturn(`/thesis-notes/${originalPin.thesis_note_id}#price-pin-${originalPin.id}`,origin,chartRange)}>Open original thesis note</Link>
           </Panel> : <p>The requested private price note is unavailable.</p>)}
           <Panel title="Price history">
             {hasUsableData(priceTimeline) && Array.isArray(priceTimeline.data.points) && Array.isArray(priceTimeline.data.choices) ? <>
               <DataStateNotices metas={[priceTimeline.meta]} />
               <CompanyPriceChart key={`${company.id}-${priceTimeline.data.series?.key}-${priceDate ?? ""}`}
-                data={priceTimeline.data} companyId={company.id} requestedDate={priceDate} requestedThesis={thesisId}
+                data={priceTimeline.data} companyId={company.id} requestedDate={priceDate} requestedThesis={thesisId} origin={origin} requestedRange={chartRange}
                 notes={thesisNotesAvailable ? detail.thesisNotes.map(({ id, title }) => ({ id, title })) : null} />
             </> : <><ErrorState message="Price history could not be loaded." errors={priceTimeline.errors} />
               <Link href={`/companies/${company.id}#price-history`}>Reload latest history</Link></>}

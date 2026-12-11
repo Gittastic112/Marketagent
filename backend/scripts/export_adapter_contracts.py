@@ -13,9 +13,12 @@ def build_contract() -> dict:
         path: operations
         for path, operations in original["paths"].items()
         if path.startswith(
-            ("/api/research-lab/", "/api/data-adapters/", "/api/source-adapters")
+            ("/api/research-lab/", "/api/data-adapters/", "/api/source-adapters", "/api/research-lists", "/search/evidence/passages", "/evaluations/ai/brief-source")
         )
         or (path.startswith("/api/companies/") and "/source-adapters/" in path)
+        or path == "/api/companies/{company_id}/financial-period-history"
+        or path == "/portfolios/{portfolio_id}/research-inputs"
+        or path == "/api/valuation/relative/saved-models/{model_id}/published-peers"
     }
     pending, included = [], {}
 

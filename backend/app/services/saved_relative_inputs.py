@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from datetime import date
 from math import isfinite
 from typing import Any
 
@@ -9,7 +10,7 @@ from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models.dcf import DcfAssumptionSet, ValuationModel
+from app.models.dcf import DcfAssumptionSet, DcfDecisionLog, ValuationModel
 
 
 DIRECT_FIELDS = {
@@ -19,7 +20,7 @@ DIRECT_FIELDS = {
 }
 
 
-def build_saved_relative_inputs(row: DcfAssumptionSet, *, company_id: int) -> dict[str, Any]:
+def build_saved_relative_inputs(row: DcfAssumptionSet, *, company_id: int, valuation_date: date | None = None) -> dict[str, Any]:
     financials: dict[str, float | None] = {}
     fields: dict[str, dict[str, Any]] = {}
     blockers: list[str] = []
@@ -97,6 +98,8 @@ def build_saved_relative_inputs(row: DcfAssumptionSet, *, company_id: int) -> di
         "financials": financials, "fields": fields, "methodInputs": method_inputs,
         "canCalculate": not blockers, "blockers": blockers, "warnings": warnings,
     }
+    if valuation_date is not None:
+        result["valuationDate"] = valuation_date.isoformat()
     result["inputBasisSha256"] = hashlib.sha256(json.dumps(result, sort_keys=True,
         separators=(",", ":"), allow_nan=False).encode()).hexdigest()
     return result
@@ -109,7 +112,22 @@ def load_saved_relative_inputs(db: Session, *, assumption_id: int, user_id: str)
     if owned is None:
         raise HTTPException(status_code=404, detail="Assumption set not found")
     row, model = owned
-    result = build_saved_relative_inputs(row, company_id=model.company_id)
+    receipts = db.scalars(select(DcfDecisionLog.user_note).where(
+        DcfDecisionLog.valuation_model_id == model.id, DcfDecisionLog.assumption_set_id == row.id,
+        DcfDecisionLog.decision_type.startswith("version_save:", autoescape=True)).limit(2)).all()
+    if len(receipts) > 1:
+        raise HTTPException(409, "The saved version has conflicting review receipts.")
+    day = None
+    if receipts:
+        try:
+            receipt = json.loads(receipts[0])
+            if not isinstance(receipt, dict):
+                raise ValueError
+            if receipt.get("valuation_date") is not None:
+                day = date.fromisoformat(receipt["valuation_date"])
+        except (ValueError, TypeError):
+            raise HTTPException(409, "The saved version's review date cannot be verified.") from None
+    result = build_saved_relative_inputs(row, company_id=model.company_id, valuation_date=day)
     result["isMock"] = "mock" in model.name.lower()
     return result
 

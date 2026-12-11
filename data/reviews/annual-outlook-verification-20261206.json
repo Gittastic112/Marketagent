@@ -1,0 +1,249 @@
+{
+  "verified_on": "2026-12-06",
+  "checkout_file": "backend/app/services/filing_guidance_passages.py",
+  "code_sha256": "3a37a37a7f2e99147f6133ea4d08b635f97058f9cbd35738dcac6bac5e84a6e0",
+  "parser_version": "sec-annual-guidance-v1",
+  "method": "Read-only PostgreSQL selection of stored public SEC annual originals for four issuers. Retained original text, URL, accession, identity hash and filing date in isolated SQLite. Ran the checkout scanner twice per issuer under SQLite query_only with network disabled. Verified every returned quote equals the normalized original text at its Unicode code-point offsets and every cleaned text hash matches.",
+  "documents_scanned": 12,
+  "returned_passages": 31,
+  "scope": "This replay exercised the discovery function on stored originals. Live retrieval, scheduled delivery, semantic precision and recall were not measured. Caps can exclude further matches. A returned quote is a review candidate.",
+  "checked_examples": [
+    "Apple FY2026 concerns recognition timing for deferred revenue, distinct from a revenue growth forecast.",
+    "Meta FY2025 includes the issuer’s FY2026 capital expenditure range and a tax-rate forecast conditional on the tax landscape.",
+    "NVIDIA FY2026 anticipates higher FY2027 capital spending without a numerical range.",
+    "Alphabet FY2025 discusses higher infrastructure investment in 2026 relative to 2025. No numeric value was inferred."
+  ],
+  "issuers": [
+    {
+      "ticker": "AAPL",
+      "documents_requested": 3,
+      "documents_scanned": 3,
+      "returned_passages": 3,
+      "result_cap_reached": false,
+      "documents": [
+        {
+          "accession": "0000320193-26-000026",
+          "publication_date": "2026-11-03",
+          "original": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "stored_text_utf8_sha256": "26f653329048525930ff2f4983ece2e2ec57a69b36b377dd1f0abcb61f331402",
+          "returned_passages": 1,
+          "result_cap_reached": false,
+          "first_hit": {
+            "normalized_text_sha256": "60f574283ef37c8d895e937cf385926f1efde1dcb67cf0682ea29a7110fcfc3e",
+            "start": 165380,
+            "end": 165586,
+            "metric_labels": [
+              "Deferred revenue recognition"
+            ]
+          }
+        },
+        {
+          "accession": "0000320193-25-000079",
+          "publication_date": "2025-10-31",
+          "original": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+          "stored_text_utf8_sha256": "7f20c467eb2bea320749a97e28ef82c9a959d76d81ff08cdaf84fd906b19e512",
+          "returned_passages": 1,
+          "result_cap_reached": false,
+          "first_hit": {
+            "normalized_text_sha256": "6c6372dc63236ef8831c6cfb3ff8d3180f5ecd0a47b52282ff365b0bd81f758a",
+            "start": 142191,
+            "end": 142396,
+            "metric_labels": [
+              "Deferred revenue recognition"
+            ]
+          }
+        },
+        {
+          "accession": "0000320193-24-000123",
+          "publication_date": "2024-11-01",
+          "original": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+          "stored_text_utf8_sha256": "1e2f36be646ba9f0873ce76dfb5c24f15d14e1ed24f8bde680d266a3680b56a0",
+          "returned_passages": 1,
+          "result_cap_reached": false,
+          "first_hit": {
+            "normalized_text_sha256": "43bc4257b55a8e99ff704098b184cc35ca064698ad4e2a72c9123dc830729eaa",
+            "start": 138276,
+            "end": 138481,
+            "metric_labels": [
+              "Deferred revenue recognition"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "GOOGL",
+      "documents_requested": 3,
+      "documents_scanned": 3,
+      "returned_passages": 12,
+      "result_cap_reached": true,
+      "documents": [
+        {
+          "accession": "0001652044-26-000018",
+          "publication_date": "2026-02-05",
+          "original": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+          "stored_text_utf8_sha256": "cc684e02ec4e8edd2e25637a14348ca780633670631db86f58004ed7050444f3",
+          "returned_passages": 4,
+          "result_cap_reached": true,
+          "first_hit": {
+            "normalized_text_sha256": "a25996aac84703dc3b5baf5f13f52af269d6928e7de2579c19b3bfab2fb50e06",
+            "start": 60255,
+            "end": 60380,
+            "metric_labels": [
+              "Revenue",
+              "Earnings"
+            ]
+          }
+        },
+        {
+          "accession": "0001652044-25-000014",
+          "publication_date": "2025-02-05",
+          "original": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm",
+          "stored_text_utf8_sha256": "e74f9fe92f246979322dbd9505043aa80dc14d4e872e33f01fdfba3cb0a80490",
+          "returned_passages": 4,
+          "result_cap_reached": false,
+          "first_hit": {
+            "normalized_text_sha256": "9108f78e7350ab82be5cea1fbaa2f931e5b2568e98c30dcdb46a98b914d7aee6",
+            "start": 68624,
+            "end": 68749,
+            "metric_labels": [
+              "Revenue",
+              "Earnings"
+            ]
+          }
+        },
+        {
+          "accession": "0001652044-24-000022",
+          "publication_date": "2024-01-31",
+          "original": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm",
+          "stored_text_utf8_sha256": "6ec3a4637478456ffc690c4770552689e92723d53bdaba926b89fe5363775f32",
+          "returned_passages": 4,
+          "result_cap_reached": true,
+          "first_hit": {
+            "normalized_text_sha256": "91e7824959ef82d37dd00c3ad949a57ad0625a0c9ca8c8a27c8af62c0d1cf345",
+            "start": 68691,
+            "end": 68816,
+            "metric_labels": [
+              "Revenue",
+              "Earnings"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "META",
+      "documents_requested": 3,
+      "documents_scanned": 3,
+      "returned_passages": 12,
+      "result_cap_reached": true,
+      "documents": [
+        {
+          "accession": "0001628280-26-003942",
+          "publication_date": "2026-01-29",
+          "original": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+          "stored_text_utf8_sha256": "d1ac32b2a731fe3fcd07e91b24b5670028477fa8bdbdeb896c2559cba704c11d",
+          "returned_passages": 4,
+          "result_cap_reached": false,
+          "first_hit": {
+            "normalized_text_sha256": "646fd0db0428c43c0e2bd5c0682a8ed5d2f5b985cbaa0e5f245fcaa4eae1e0ab",
+            "start": 24617,
+            "end": 24788,
+            "metric_labels": [
+              "Operating expenses"
+            ]
+          }
+        },
+        {
+          "accession": "0001326801-25-000017",
+          "publication_date": "2025-01-30",
+          "original": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+          "stored_text_utf8_sha256": "a9343f904a73c9879914929ec0d757606762834af6d1a6bfef13b81097fbd040",
+          "returned_passages": 4,
+          "result_cap_reached": true,
+          "first_hit": {
+            "normalized_text_sha256": "7218fd2d8b915d08682d018491bca0bcaa47d792f760bd423e3e6477dd83b414",
+            "start": 26023,
+            "end": 26202,
+            "metric_labels": [
+              "Operating expenses"
+            ]
+          }
+        },
+        {
+          "accession": "0001326801-24-000012",
+          "publication_date": "2024-02-02",
+          "original": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000012/meta-20231231.htm",
+          "stored_text_utf8_sha256": "952a02e1429b2485b61c962b95b1e2175edd07045e4cfc183bfa771753dd2663",
+          "returned_passages": 4,
+          "result_cap_reached": true,
+          "first_hit": {
+            "normalized_text_sha256": "37c3a44e958036c8270bdf5fff8e49aa4b368189068a80d095cfdcdb675defda",
+            "start": 29510,
+            "end": 29751,
+            "metric_labels": [
+              "Operating expenses"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "NVDA",
+      "documents_requested": 3,
+      "documents_scanned": 3,
+      "returned_passages": 4,
+      "result_cap_reached": false,
+      "documents": [
+        {
+          "accession": "0001045810-26-000021",
+          "publication_date": "2026-02-25",
+          "original": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "stored_text_utf8_sha256": "e73d877b9beb873f8fd733e3eca68b5bacc3f3b0595db6627958f26e119b82aa",
+          "returned_passages": 1,
+          "result_cap_reached": false,
+          "first_hit": {
+            "normalized_text_sha256": "c41c1bce91198f4da71f235ea8394dcddfc18fc37068a75142711a4f66d5dc58",
+            "start": 216915,
+            "end": 217052,
+            "metric_labels": [
+              "Capital expenditure"
+            ]
+          }
+        },
+        {
+          "accession": "0001045810-25-000023",
+          "publication_date": "2025-02-26",
+          "original": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm",
+          "stored_text_utf8_sha256": "1874d05364a5d37332ac9f4663bb99b3960872c599dac24cce1182fc25384f69",
+          "returned_passages": 1,
+          "result_cap_reached": false,
+          "first_hit": {
+            "normalized_text_sha256": "327294d1d05ab775a1e9e22b3789d0ea3b53caea510919c299e574b61d89200e",
+            "start": 223118,
+            "end": 223255,
+            "metric_labels": [
+              "Capital expenditure"
+            ]
+          }
+        },
+        {
+          "accession": "0001045810-24-000029",
+          "publication_date": "2024-02-21",
+          "original": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+          "stored_text_utf8_sha256": "26fa2dad8c04e8899fd5027943648cbca42af3a616d698f35eb043c39e5f0375",
+          "returned_passages": 2,
+          "result_cap_reached": false,
+          "first_hit": {
+            "normalized_text_sha256": "03b965655ef5bdcc8d385550815ba3c86e91f3e4a7cdf81f6152fc9854956b8c",
+            "start": 96641,
+            "end": 96878,
+            "metric_labels": [
+              "Revenue"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

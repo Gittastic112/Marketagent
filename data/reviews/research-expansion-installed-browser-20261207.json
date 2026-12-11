@@ -1,0 +1,32 @@
+{
+  "checked_at_utc": "2026-12-08T02:40:19.803Z",
+  "scope": "Signed-in read-only checks through the Codex in-app browser on the upgraded personal installation at 127.0.0.1:3000.",
+  "frontend_image_id": "sha256:224778cf45443debd30773aad9c35dc2e19f7640b212f9b21dc632cf79bf6eb4",
+  "backend_image_id": "sha256:72ff34056b75647a284a60036188605ef5e0716644636f3d67b618b1d2d9001a",
+  "portfolio": {
+    "id": 2,
+    "period_start": "2026-12-04",
+    "period_end": "2026-12-07",
+    "basis": "Labeled Sample portfolio with sourced closing prices",
+    "saved_snapshot_value_display_usd": "43,492.39",
+    "dated_replay_value_display_usd": "43,492.39",
+    "period_return_display": "0.45%",
+    "price_movement_usd": 193.28,
+    "external_cash_flow_usd": 0,
+    "reconciliation_residual_usd": 0,
+    "research_history_link_visible": true
+  },
+  "saved_research_note": {
+    "id": 20,
+    "heading": "Apple: financial input review as of November 12, 2026",
+    "thesis_section_visible": true
+  },
+  "evaluation_page": {
+    "heading": "AI source review evaluation",
+    "prompt_version": "brief-source-v3",
+    "suite_version": "brief-source-offline-v1",
+    "run_action_visible": true,
+    "ran_evaluation_on_personal_data": false
+  },
+  "signed_in": true
+}

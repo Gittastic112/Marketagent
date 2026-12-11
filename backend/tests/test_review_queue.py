@@ -88,3 +88,104 @@ def test_queue_keeps_thesis_permissions_and_public_failure_scope(client, db):
     assert len(thesis) == 1 and "note_id=" in thesis[0]["href"]
     assert "queue-other" not in response.text and "MUST NOT LEAK" not in response.text
     assert data["counts"]["waiting_for_source"] == 1
+
+
+def test_queue_clears_only_the_later_completed_matching_source_retry(client, db):
+    own, _, company = setup(db)
+    other = db.query(Company).filter(Company.ticker == "QTWO").one()
+    first = datetime.now(UTC) - timedelta(hours=3)
+    db.add_all([Source(name=n, source_type="sec") for n in ("Mock Data filings A", "Mock Data filings B")])
+    db.flush()
+    sources = list(db.query(Source).filter(Source.name.in_(("Mock Data filings A", "Mock Data filings B"))).order_by(Source.id))
+    base = {"mode": "recent", "form_types": ["10-K"], "filing_year": 2025, "limit": 10, "download_text": True}
+
+    def run(start, status, *, source=None, issuer=None, run_type="sec_ingestion", metadata=None, finish=None, errors=0):
+        item = ProcessingRun(run_type=run_type, source_type="sec",
+            company_id=(issuer or company).id, source_id=(source or sources[0]).id,
+            started_at=first + timedelta(minutes=start),
+            finished_at=first + timedelta(minutes=start + 1 if finish is None else finish),
+            status=status, error_count=errors, metadata_json=metadata if metadata is not None else base)
+        db.add(item)
+        db.flush()
+        return item
+
+    failure = run(10, "failed")
+    run(5, "success", finish=15)  # An earlier in-flight operation is not a subsequent retry.
+    run(11, "success", source=sources[1])
+    run(12, "success", issuer=other)
+    run(13, "completed", metadata={**base, "form_types": ["10-Q"]})
+    run(14, "success", metadata={**base, "filing_year": 2024})
+    run(15, "success", metadata={**base, "user_id": "queue-other"})
+    run(16, "success", run_type="sec_xbrl_extraction")
+    run(17, "success", metadata={**base, "user_id": own.user_id})
+    run(18, "completed", finish=300)  # A future completion cannot be known yet.
+    partial = run(19, "partial_success", errors=1)
+    private = run(20, "failed", metadata={**base, "user_id": "queue-other"})
+    mine = run(21, "failed", metadata={**base, "user_id": own.user_id})
+    dirty_success = run(23, "success", errors=1)
+    db.commit()
+    url = f"/review-queue?state=waiting_for_source&portfolio_id={own.id}"
+    before = client.get(url).json()["data"]
+    assert {r["record_id"] for r in before["items"]} == {failure.id, partial.id, mine.id, dirty_success.id}
+    assert next(r for r in before["items"] if r["record_id"] == mine.id)["permission_scope"] == "owned"
+    assert before["counts"]["waiting_for_source"] == 4
+
+    success = run(25, "success")
+    later = run(30, "failed")
+    db.commit()
+    after = client.get(url).json()["data"]
+    assert [r["record_id"] for r in after["items"]] == [later.id, mine.id]
+    assert after["counts"]["waiting_for_source"] == after["total"] == 2
+    assert private.id not in [r["record_id"] for r in after["items"]]
+    assert db.get(ProcessingRun, failure.id).status == "failed"
+    assert db.get(ProcessingRun, partial.id).status == "partial_success"
+    assert db.get(ProcessingRun, success.id).status == "success"
+
+
+def test_ambiguous_legacy_feed_and_distinct_fingerprints_stay_pending(client, db):
+    from app.services.source_retry_scope import retry_scope
+    _, _, company = setup(db)
+    source = Source(name="Mock Data feeds", source_type="rss")
+    db.add(source)
+    db.flush()
+    start = datetime.now(UTC) - timedelta(hours=2)
+    keys = [None, retry_scope("rss_feed", "https://example.invalid/feed-a"),
+            retry_scope("rss_feed", "https://example.invalid/feed-b")]
+    def add(i, state, key):
+        item = ProcessingRun(run_type="rss_ingestion", source_type="rss", source_id=source.id, company_id=company.id,
+            started_at=start + timedelta(minutes=i), finished_at=start + timedelta(minutes=i, seconds=5),
+            status=state, metadata_json={"retry_scope_sha256": key} if key else None)
+        db.add(item)
+        db.flush()
+        return item.id
+    pending = [add(i, "failed", key) for i, key in enumerate(keys)]
+    add(5, "success", None)
+    add(6, "success", keys[1])
+    db.commit()
+    result = client.get("/review-queue?state=waiting_for_source").json()["data"]
+    assert {r["record_id"] for r in result["items"]} == {pending[0], pending[2]}
+
+
+def test_known_public_connectivity_probe_requires_the_matching_identity_or_fixed_series(client, db):
+    start = datetime.now(UTC) - timedelta(hours=1)
+    def probe(i, provider, status, identity=None, evidence=None):
+        row = ProcessingRun(run_type="provider_connectivity_probe", source_type=provider, status=status,
+            started_at=start + timedelta(minutes=i), finished_at=start + timedelta(minutes=i, seconds=2),
+            error_count=int(status == "failed"), metadata_json={"is_mock": False, "identity": identity, "evidence": evidence or {}})
+        db.add(row)
+        db.flush()
+        return row.id
+    apple = {"market": "US", "exchange": "XNAS", "ticker": "AAPL"}
+    other = {**apple, "ticker": "META"}
+    sec = probe(0, "sec", "failed", apple)
+    fred = probe(1, "fred", "failed")
+    probe(2, "sec", "success", other)
+    probe(3, "fred", "success", evidence={"series_id": "DGS2"})
+    db.commit()
+    def pending():
+        return {r["record_id"] for r in client.get("/review-queue?state=waiting_for_source").json()["data"]["items"]}
+    assert pending() == {sec, fred}
+    probe(4, "sec", "success", apple)
+    probe(5, "fred", "success", evidence={"series_id": "DGS10"})
+    db.commit()
+    assert pending() == set()

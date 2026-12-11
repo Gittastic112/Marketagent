@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.api.helpers import commit_or_conflict, company_has_linked_records, create_record, delete_record, get_or_404, update_record
 from app.api.errors import PublicApiError
 from app.api.dependencies import get_current_user
+from app.api.routers.research_lists import router as research_lists_router
 from app.services.company_memo import company_memo
 from app.api.schemas import (
     ApiResponse,
@@ -35,6 +36,7 @@ from app.services.sec_xbrl_extractor import company_sec_cik
 
 
 router = APIRouter()
+router.include_router(research_lists_router)
 logger = logging.getLogger(__name__)
 
 SUPPORTED_MARKETS = {

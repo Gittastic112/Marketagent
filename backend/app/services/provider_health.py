@@ -10,6 +10,7 @@ from app.models.damodaran import DamodaranDatasetFile
 from app.models.processing_run import ProcessingRun
 from app.models.source import Source
 from app.providers.ai_provider import DEFAULT_GEMINI_MODEL
+from app.services.fred_revision_review import review_for_run
 from app.services.sec_ingestion import get_valid_sec_user_agent
 
 
@@ -29,6 +30,7 @@ class RunSummary:
     last_success_at: datetime | None = None
     last_failure_at: datetime | None = None
     failure_reason: str | None = None
+    latest_reviewed_count: int = 0
 
 
 def get_provider_health(db: Session) -> list[ProviderHealthRead]:
@@ -268,13 +270,14 @@ def _configured_provider(
         failure_reason=summary.failure_reason,
         freshness_label=freshness_label,
         notes=configured_notes if configured else None,
-        action_required=_action_for_provider(
+        action_required=(f"All {summary.latest_reviewed_count} NFCI revisions in this run have been reviewed."
+                         if configured and summary.latest_reviewed_count else _action_for_provider(
             configured=configured,
             status=status,
             freshness_label=freshness_label,
             missing_action=missing_action,
             provider_name=provider_name,
-        ),
+        )),
         rate_limit_status=rate_limit_status,
         coverage_state=coverage_state,
     )
@@ -395,6 +398,7 @@ def _run_summaries(db: Session, *conditions) -> dict[str, RunSummary]:
         latest, _, total, latest_status = rows[0]
         success = next((row[0] for row in rows if row[3] == "completed"), None)
         failure = next((row[0] for row in rows if row[3] in {"failed", "partial"}), None)
+        review = review_for_run(latest) if run_type == "fred_ingestion" and latest_status in {"failed", "partial"} else None
         first_nonfailure = next((row[1] for row in rows if row[3] != "failed"), total + 1)
         summaries[run_type] = RunSummary(
             last_attempt_at=latest.started_at, latest_run_status=latest_status,
@@ -402,6 +406,7 @@ def _run_summaries(db: Session, *conditions) -> dict[str, RunSummary]:
             last_success_at=(success.finished_at or success.started_at) if success else None,
             last_failure_at=(failure.finished_at or failure.started_at) if failure else None,
             failure_reason=_failure_reason(failure) if failure else None,
+            latest_reviewed_count=review["reviewed_count"] if review and review["clears_pending"] else 0,
         )
     return summaries
 

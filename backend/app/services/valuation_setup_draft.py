@@ -17,7 +17,7 @@ from app.services.valuation_context import company_calculation_context
 from app.services.industry_mapping import IndustryMappingService
 from app.services.valuation_source_inputs import source_input_signature
 from app.services.valuation_input_units import INPUT_UNIT_POLICY, MONEY_FIELDS, SHARE_FIELDS
-from app.services.assumption_provenance import DISCOUNT_COMPONENT_FIELDS, review_fields_by_model, required_fields_by_model, unavailable_discount_component
+from app.services.assumption_provenance import INPUT_CONTRACT, DISCOUNT_COMPONENT_FIELDS, review_fields_by_model, required_fields_by_model, unavailable_discount_component
 
 
 def _review_basis(value: Any) -> Any:
@@ -508,6 +508,9 @@ class ValuationSetupDraftService:
         required = set(review_fields_by_model((draft.source_metadata_json or {}).get("review_fields", []))[model_type])
         reviewed = set(draft.reviewed_fields_json or [])
         assumptions = draft.assumptions_json or {}
+        if model_type in {"fcff_dcf", "distressed"}:
+            required.difference_update(field for field, (_, _, use) in INPUT_CONTRACT.items()
+                                       if use == "fcfe_ddm" and assumptions.get(field) is None)
         required.update(field for field in DISCOUNT_COMPONENT_FIELDS
             if unavailable_discount_component(field, assumptions.get(field), assumptions, model_type))
         unresolved = {

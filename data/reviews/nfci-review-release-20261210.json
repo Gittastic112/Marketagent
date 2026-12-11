@@ -1,0 +1,97 @@
+{
+  "release": "NFCI per-observation review",
+  "local_date": "2026-12-10",
+  "qualified": true,
+  "scope": "Application release qualification on this Mac. Installation is a separate operator action.",
+  "previous": {
+    "backend": {
+      "tag": "market-intelligence-review-backend:expansion-20261207-5f8c0bf50ee7",
+      "id": "sha256:5106e2813a7905e7949148627df7a3d16b50a23ed21a42e8b119b688312632ab"
+    },
+    "frontend": {
+      "tag": "market-intelligence-review-frontend:expansion-20261207-e2d6e6f74bd7",
+      "id": "sha256:8f13f97d7372d1fc2e532bc643319447ecea4bd2afaa6716e9a5e5fd204c9009"
+    },
+    "scheduler": {
+      "tag": "market-intelligence-review-backend:expansion-20261207-4254c187e4fa",
+      "id": "sha256:72ff34056b75647a284a60036188605ef5e0716644636f3d67b618b1d2d9001a"
+    },
+    "source_scheduler": {
+      "tag": "market-intelligence-review-backend:expansion-20261207-4254c187e4fa",
+      "id": "sha256:72ff34056b75647a284a60036188605ef5e0716644636f3d67b618b1d2d9001a"
+    }
+  },
+  "candidate": {
+    "backend": {
+      "tag": "market-intelligence-review-backend:expansion-20261207-67386bf88299",
+      "id": "sha256:ae9156e9afd2bb9640efcb3ec6c7ae1324f03a5afcbe0d3acccb60cfe030a215"
+    },
+    "frontend": {
+      "tag": "market-intelligence-review-frontend:expansion-20261207-f57b1abf2ff5",
+      "id": "sha256:529bcd3fc72851597d30b5671c3746f57058e5f799e32d1bfd46bac8d03f3510"
+    },
+    "scheduler": {
+      "tag": "market-intelligence-review-backend:expansion-20261207-67386bf88299",
+      "id": "sha256:ae9156e9afd2bb9640efcb3ec6c7ae1324f03a5afcbe0d3acccb60cfe030a215"
+    },
+    "source_scheduler": {
+      "tag": "market-intelligence-review-backend:expansion-20261207-67386bf88299",
+      "id": "sha256:ae9156e9afd2bb9640efcb3ec6c7ae1324f03a5afcbe0d3acccb60cfe030a215"
+    }
+  },
+  "postgres": {
+    "tag": "market-intelligence-review-postgres:20261206-integrated-repaired-0f9612659940",
+    "id": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4"
+  },
+  "previous_selector_sha256": "91fd57fbc31691ddf89b2d06298b2d34d8b5f591c1d8b744c6157abedd75b0a9",
+  "candidate_selector_sha256": "5da9769a83b183cbb07b3fed9e451ed9745c4ee074bf93639d3f831d8c5a2258",
+  "build_recipe_sha256": "a248ea09401f54433326e49c983c2881202750fdc717631d50b1e5c84a732a37",
+  "packager_sha256": "883d9de99c8d9227b4f0655215f098b645d69b4d4aff94209eb45f5fdfce6d3d",
+  "source_manifests": {
+    "backend": {
+      "sha256": "bafc6f51f8a0f89fe17c4d54a1e9bd743d90b97cf5e241df009708ae857c6aea",
+      "files": 596
+    },
+    "frontend": {
+      "sha256": "2797e973d97606ca4a3550163e6c7110ec78d0ce5764b8339f463245e7a0ac8b",
+      "files": 457
+    }
+  },
+  "checks": {
+    "backend_focused": {
+      "passed": 114,
+      "failed": 0,
+      "network": "disabled",
+      "database": "isolated SQLite",
+      "scope": "FRED ingestion and review, review queue and visibility, provider health, financial acceptance, manual and scheduled source refresh"
+    },
+    "frontend": {
+      "passed": 443,
+      "failed": 0,
+      "typescript": "passed",
+      "browser": "Signed-in packaged frontend with Mock Data on Data Health and the valuation draft."
+    },
+    "source_evidence": {
+      "file": "data/reviews/nfci-observation-review-20261210.json",
+      "sha256": "b7d1d8ae792c5a96a72dd98b3f88b9c65209154d95822baaee93d37879be1d0d"
+    },
+    "frontend_evidence": {
+      "file": "data/reviews/nfci-review-frontend-20261210.json",
+      "sha256": "a37b0f96037210209b3fcc1624d046358a8d9ff08a3d76ed90aca57f03b2d7ce"
+    },
+    "installed_data_and_offline_replay": {
+      "file": "data/reviews/nfci-reviewed-run-replay-20261210.json",
+      "sha256": "4af873711e5da8642773f1f2527e41464c123ace6b8e559e0a5000a43a65a05b"
+    },
+    "contract_models_verified": 42,
+    "release_switch": {
+      "installed_predecessor_read_only_preflight": "passed",
+      "isolated_test": "Passed activation and rollback, refusal on changed image pins, busy writers or configuration drift, automatic restore after worker failure, and resuming an interrupted switch.",
+      "files_sha256": {
+        "activate.command": "f13ac84e0a32ad9e5c54997fa8583437e3c46bff0878e8f237a8738bbf9e33d4",
+        "activate.mjs": "a4d0f9aa1172926a7d40514330b299ff1e4e326545799fe63e765007c0c2f668",
+        "activate.test.mjs": "c29c057c151b08b97d0059b9e3761236f600d2ef3938d6401d2948de8af78522"
+      }
+    }
+  }
+}

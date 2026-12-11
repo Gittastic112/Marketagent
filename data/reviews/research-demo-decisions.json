@@ -1,8 +1,65 @@
 {
   "schema_version": 1,
   "created_at": "2026-10-18T02:03:03.996577+00:00",
-  "updated_at": "2026-11-13T07:51:25Z",
+  "updated_at": "2026-12-07T21:21:34.598Z",
   "scope": "Local research/demo release using existing data",
+  "local_demo_acceptance": {
+    "decision_id": "M10-LOCAL-DEMO-ACCEPTED-20261207",
+    "recorded_at": "2026-12-07T21:21:34.598Z",
+    "authority": "Explicit user response to the local demo acceptance question",
+    "user_response": "Accept the local demo",
+    "scope": "Installed local four-company financials, assumption-based valuations, the example portfolio and saved research.",
+    "milestone": "M10-07",
+    "status": "accepted",
+    "milestones_complete": "M01 through M10 under the scoped local research/demo criteria",
+    "deferred": "The five-day study follows the full product build. Broader company coverage, real-account validation and deferred recovery exercises retain their separate scopes.",
+    "operations": "The independent weekday four-company check stays active. The ordered build monitor is paused.",
+    "evidence": [
+      {
+        "path": "data/reviews/financial-revision-installed-20261207.json",
+        "sha256": "2fd41349ada91c4dbc571d7ef05c32e9a0bd93a8fa6d4b664e09a1358a1b182b"
+      },
+      {
+        "path": "data/reviews/financial-revision-installed-browser-20261207.json",
+        "sha256": "a5845a5139681db089973df74f8291a4c21e070dd2a21f43dff5a0f2096b5efc"
+      },
+      {
+        "path": "data/reviews/financial-postinstall-verification-20261207.json",
+        "sha256": "90a3fec97206fdd0c8db08384b1980279bec556ef0ebaa02205999badf74adc7"
+      },
+      {
+        "path": "data/reviews/example-portfolio-monday-close-20261207.json",
+        "sha256": "80bd7a8924a3f333fce2770820b62274709e4f71bf5b668efe9b0275185c6b5d"
+      }
+    ]
+  },
+  "valuation_handoff": {
+    "decision_id": "M05-M06-HANDOFF-20261206",
+    "date": "2026-12-06",
+    "authority": "User instruction to finish company financials and move on to valuations",
+    "implementation": "Four issuer dispositions, installed recurring source workflow, read-only source replay and measured duplicate handling are available to M06.",
+    "follow_up": "Verify the genuine unattended receipt on Monday with the existing scheduled check. Preserve any original failure and fix it. Its pending timestamp does not pause valuation development.",
+    "historical_holds": "Keep all unresolved historical inputs withheld and make conditional assumptions explicit in the valuation.",
+    "evidence": [
+      "data/reviews/financial-source-preflight-20261206.json",
+      "data/reviews/financial-scenario-verification-20261206.json"
+    ]
+  },
+  "post_build_research_study": {
+    "decision_id": "M10-USE-STUDY-20261206",
+    "recorded_on": "2026-12-06",
+    "authority": "Explicit user instruction in the build chat",
+    "user_message": "skip 5 research days as acceptance for now. add it in the doc somewhere as something to do later after the full product is built",
+    "supersedes_scope": "The five-day real-use portion of M10-04 only",
+    "status": "deferred_until_full_product_is_built",
+    "current_release_gate": false,
+    "completion_claim": false,
+    "retained_acceptance": [
+      "technical startup, restart, failure and retry checks",
+      "remaining milestone criteria and final user acceptance"
+    ],
+    "follow_up": "docs/roadmaps/product-roadmap.md#after-the-full-product-is-built"
+  },
   "authorization": {
     "authorization_id": "AUTH-20261017-DELEGATED-REVIEW",
     "recorded_at": "2026-10-18T02:03:03.996577+00:00",
@@ -17,6 +74,35 @@
       "Existing research/demo scope, deferred Mac/off-device setup and prohibited public/broker activity remain unchanged.",
       "Existing auth, provenance and candidate/version gates still apply before any application write."
     ]
+  },
+  "historical_scenario_policy": {
+    "decision_id": "M05-SCENARIO-20261206",
+    "date": "2026-12-06",
+    "reviewer": "user_in_this_chat",
+    "user_message": "Allow separately labeled assumption-based scenarios alongside the strict historical view",
+    "scope": "Applies across the scoped companies when dated disclosures are incomplete. The historical evidence cutoff remains November 12, 2026 for the current review.",
+    "historical_treatment": "Use the reviewed disclosure only on its supported date, period, unit and accounting basis. Withhold an unsupported or conflicting total.",
+    "scenario_treatment": "Identify each explicit assumption, source or judgment, effective period, units, evidence date and scenario knowledge date. Identify later evidence. Conditional results require sufficient inputs for the calculation.",
+    "affected_records": "Product policy for comparisons and scenarios. No individual company amount, industry weighting, benchmark release date or saved model approved by this decision.",
+    "supersedes_decision_id": null
+  },
+  "december_financial_handoff": {
+    "decision_id": "M05-NO-PRIOR-20261206",
+    "date": "2026-12-06",
+    "reviewer": "agent_review_under_user_delegation",
+    "authority": [
+      "AUTH-20261017-DELEGATED-REVIEW",
+      "M05-SCENARIO-20261206"
+    ],
+    "applies_to": [
+      "AAPL",
+      "NVDA",
+      "META",
+      "GOOGL"
+    ],
+    "choice": "Withhold historically unverified workbook priors and unreviewed industry weights. Where demonstrated, an analyst may preview a scenario using only its explicit non-benchmark assumptions.",
+    "evidence": "data/reviews/financial-scenario-verification-20261206.json",
+    "limits": "The test discount rate is illustrative. No specific forecast, weighted industry mapping, complete equity bridge or numerical company valuation is approved by this disposition."
   },
   "human_explicit_approvals": [
     {
@@ -5151,12 +5237,8 @@
       "reason": {
         "comparison_price": "Explicitly accept unavailable comparison data. No current quote, implied upside or historical closing price is asserted."
       },
-      "sources": [
-
-      ],
-      "remaining_uncertainty": [
-
-      ],
+      "sources": [],
+      "remaining_uncertainty": [],
       "consolidated_review": "data/reviews/financial-input-followup-20261102.json",
       "consolidated_review_sha256": "13c27043b9dcf33cc752d0d30d2a21c8efeb16ee8bd8508f7913674c5032b5ce",
       "affected_records": {
@@ -5184,12 +5266,8 @@
       "reason": {
         "comparison_price": "Explicitly accept unavailable comparison data. No current quote, implied upside or historical closing price is asserted."
       },
-      "sources": [
-
-      ],
-      "remaining_uncertainty": [
-
-      ],
+      "sources": [],
+      "remaining_uncertainty": [],
       "consolidated_review": "data/reviews/financial-input-followup-20261102.json",
       "consolidated_review_sha256": "13c27043b9dcf33cc752d0d30d2a21c8efeb16ee8bd8508f7913674c5032b5ce",
       "affected_records": {
@@ -5217,12 +5295,8 @@
       "reason": {
         "comparison_price": "Explicitly accept unavailable comparison data. No current quote, implied upside or historical closing price is asserted."
       },
-      "sources": [
-
-      ],
-      "remaining_uncertainty": [
-
-      ],
+      "sources": [],
+      "remaining_uncertainty": [],
       "consolidated_review": "data/reviews/financial-input-followup-20261102.json",
       "consolidated_review_sha256": "13c27043b9dcf33cc752d0d30d2a21c8efeb16ee8bd8508f7913674c5032b5ce",
       "affected_records": {
@@ -5586,12 +5660,8 @@
       "reason": {
         "comparison_price": "Explicitly accept unavailable comparison data. No current quote, implied upside or historical closing price is asserted."
       },
-      "sources": [
-
-      ],
-      "remaining_uncertainty": [
-
-      ],
+      "sources": [],
+      "remaining_uncertainty": [],
       "consolidated_review": "data/reviews/financial-input-followup-20261102.json",
       "consolidated_review_sha256": "13c27043b9dcf33cc752d0d30d2a21c8efeb16ee8bd8508f7913674c5032b5ce",
       "affected_records": {
@@ -6604,7 +6674,7 @@
                   "Industry Name": "Software (Internet)",
                   "Number of firms": 29,
                   "Acc Rec/ Sales": 0.16312504727522775,
-                  "Inventory/Sales": 2.6460374763623862e-05,
+                  "Inventory/Sales": 0.000026460374763623862,
                   "Acc Pay/ Sales": 0.06776881554065668,
                   "Non-cash WC/ Sales": 0.14797882069795426
                 }
@@ -7060,5 +7130,17 @@
     }
   },
   "change_policy": "Append a dated decision with supersedes_decision_id when revising a choice. Never rewrite an earlier approval or represent delegated review as independent human validation.",
-  "milestone_acceptance_changed": false
+  "milestone_acceptance_changed": true,
+  "portfolio_handoff": {
+    "decision_id": "M06-M07-HANDOFF-20261206",
+    "date": "2026-12-06",
+    "authority": "User instruction in the build chat",
+    "scope": "Use Friday values for the USD example after the four issuer valuation checks. Keep the four-company weekday check running separately.",
+    "cutoffs": "Use only information retained by Friday for the financial replay. Closing prices sourced later support a retrospective December 4 portfolio calculation. Keep observation and retrieval dates distinct.",
+    "next": "After the scoped example portfolio checks, carry the ordered build to the connected daily research workflow.",
+    "evidence": [
+      "data/reviews/financial-weekend-replay-20261206.json",
+      "data/reviews/example-portfolio-reconciliation-20261206.json"
+    ]
+  }
 }

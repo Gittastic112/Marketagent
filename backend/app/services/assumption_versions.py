@@ -1,5 +1,5 @@
 """Create calculation versions from an owned model and an optional optimistic basis."""
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 import hashlib
 import json
 from math import isfinite
@@ -7,16 +7,18 @@ from math import isfinite
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.models import Company
 from app.models.dcf import DcfAssumptionSet, DcfDecisionLog, ValuationModel
 from app.schemas.valuation_inputs import DcfAssumptionSetCreate, DcfAssumptionSetWrite, DcfAssumptionVersionWrite
 from app.services.assumption_diff_service import AssumptionDiffService
 from app.services.dcf import calculate_dcf, require_finite_dcf_result
 from app.services.valuation_context import company_calculation_context, saved_model_selection_warnings
 from app.services.assumption_provenance import required_fields_by_model, unavailable_discount_component
+from app.services.valuation_review import saved_version_receipt, version_receipt_data
 
 
 COMMAND_FIELDS = {"base_assumption_set_id", "base_assumption_set_updated_at", "submission_id",
-                  "preview_hash", "change_reason", "valuation_date"}
+                  "preview_hash", "change_reason", "valuation_date", "financial_scenario"}
 OUTPUT_FIELDS = ("enterprise_value", "equity_value", "intrinsic_value_per_share", "terminal_value_pct_of_ev")
 
 
@@ -49,12 +51,57 @@ def _prepare(db, model, request):
     else:
         inputs = request.model_dump(exclude=COMMAND_FIELDS)
     inputs["valuation_model_id"] = model.id
+    basis = _dated_version_basis(db, model, request, previous, inputs)
     validated = DcfAssumptionSetWrite.model_validate(inputs)
-    return previous, validated.model_dump()
+    return previous, validated.model_dump(), basis
+
+
+def _dated_version_basis(db, model, request, previous, inputs):
+    prior = saved_version_receipt(previous) if previous and request.base_assumption_set_id else {}
+    day = request.valuation_date.isoformat() if request.valuation_date else prior.get("valuation_date")
+    scenario = prior.get("financial_scenario")
+    prior_inputs = {r["target_field"]: r["scenario"] for r in (scenario or {}).get("rows", [])}
+    if "financial_scenario" in request.model_fields_set:
+        from app.services.first_valuation import model_financial_scenario
+
+        replacement = request.financial_scenario
+        fields = {entry.target_field for entry in replacement.inputs} if replacement else set()
+        for field in prior_inputs.keys() - fields:
+            if field not in request.model_fields_set or inputs.get(field) is not None:
+                raise AssumptionVersionConflict(f"{field}: replace the dated assumption or explicitly clear its value.")
+        scenario = None
+        if replacement:
+            for entry in replacement.inputs:
+                if entry.target_field in request.model_fields_set and inputs.get(entry.target_field) != entry.value:
+                    raise AssumptionVersionConflict(f"{entry.target_field}: the submitted amount differs from the dated scenario.")
+            scenario, issues = model_financial_scenario(db, model.company, replacement, model.model_type, inputs, set())
+            if issues:
+                raise AssumptionVersionConflict(" ".join(issues))
+    elif scenario:
+        if day != scenario["valuation_date"] or inputs.get("cash_flow_currency") != previous.cash_flow_currency:
+            raise AssumptionVersionConflict("Review the dated scenario against the new valuation date or currency.")
+        for field, entry in prior_inputs.items():
+            if inputs.get(field) != entry["value"]:
+                raise AssumptionVersionConflict(f"{field}: supply a revised dated scenario for the changed amount.")
+
+    scenario_fields = {r["target_field"] for r in (scenario or {}).get("rows", [])}
+    sources = []
+    if prior.get("sources"):
+        from app.services.draft_source_proposal import resolve_selections
+        refs = [s["ref"] for s in prior["sources"] if s["ref"]["target_field"] not in scenario_fields
+                and inputs.get(s["ref"]["target_field"]) == s["normalized_value"]]
+        sources = resolve_selections(db, model.company_id, inputs.get("cash_flow_currency"), date.fromisoformat(day), refs)
+        for source in sources:
+            if source["status"] != "eligible" or inputs.get(source["ref"]["target_field"]) != source["normalized_value"]:
+                raise AssumptionVersionConflict("A dated input changed. Review the source or enter a new explicit assumption.")
+    return {"valuation_date": day, "sources": sources, "financial_scenario": scenario}
 
 
 def preview_assumption_version(db, model, request):
-    previous, inputs = _prepare(db, model, request)
+    return _preview(model, request, *_prepare(db, model, request))
+
+
+def _preview(model, request, previous, inputs, basis):
     missing = sorted(field for field in required_fields_by_model()[model.model_type]
         if (inputs.get(field) is None or inputs.get(field) == "" or inputs.get(field) == {})
         and not unavailable_discount_component(field, inputs.get(field), inputs, model.model_type))
@@ -62,6 +109,8 @@ def preview_assumption_version(db, model, request):
         "base_id": previous.id if previous else None,
         "base_updated_at": _utc(previous.updated_at).isoformat() if previous else None,
         "valuation_date": request.valuation_date, "inputs": inputs}
+    if basis["financial_scenario"] or basis["sources"]:
+        digest_basis["financial_basis"] = basis
     output = None
     diagnostics = []
     if not missing:
@@ -89,7 +138,7 @@ def preview_assumption_version(db, model, request):
     digest = _hash({**digest_basis, "proposed_output": summary(output), "diagnostics": diagnostics})
     return dict(model_id=model.id, base_assumption_set_id=previous.id if previous else None,
         base_assumption_set_updated_at=previous.updated_at if previous else None,
-        valuation_date=request.valuation_date, preview_hash=digest, ready=ready,
+        valuation_date=basis["valuation_date"], financial_scenario=basis["financial_scenario"], preview_hash=digest, ready=ready,
         missing_fields=missing, changes=[dict(field=field, previous=getattr(previous, field) if previous else None,
             proposed=inputs.get(field)) for field in AssumptionDiffService.DIFF_FIELDS
             if (getattr(previous, field) if previous else None) != inputs.get(field)],
@@ -102,6 +151,9 @@ def preview_assumption_version(db, model, request):
 
 
 def create_assumption_version(db: Session, model: ValuationModel, request: DcfAssumptionVersionWrite) -> DcfAssumptionSet:
+    if model.company_id and (request.base_assumption_set_id or request.financial_scenario):
+        # Source publication takes this lock. Keep the reviewed evidence stable through the saved receipt.
+        db.execute(select(Company.id).where(Company.id == model.company_id).with_for_update()).one()
     # Model lock serializes the receipt check and atomic save, including retries.
     db.execute(select(ValuationModel.id).where(ValuationModel.id == model.id).with_for_update()).one()
     fingerprint = _hash(request.model_dump(mode="json", exclude_unset=True))
@@ -113,11 +165,11 @@ def create_assumption_version(db: Session, model: ValuationModel, request: DcfAs
             if json.loads(receipt.user_note or "{}").get("request_hash") != fingerprint:
                 raise AssumptionVersionConflict("This save request was already used with different inputs. Preview again before saving.")
             return db.get(DcfAssumptionSet, receipt.assumption_set_id)
-    previous, inputs = _prepare(db, model, request)
+    previous, inputs, basis = _prepare(db, model, request)
     if inputs.get("diluted_shares") is None:
         raise ValueError("Explicit positive diluted shares are required. No one-share fallback is allowed.")
     if request.preview_hash:
-        preview = preview_assumption_version(db, model, request)
+        preview = _preview(model, request, previous, inputs, basis)
         if preview["preview_hash"] != request.preview_hash:
             raise AssumptionVersionConflict("Inputs or saved basis changed after preview. Preview the current proposal before saving.")
         if not preview["ready"]:
@@ -138,12 +190,12 @@ def create_assumption_version(db: Session, model: ValuationModel, request: DcfAs
     db.add_all(projections)
     db.add_all(sensitivities)
     AssumptionDiffService.generate_change_logs(db, row)
-    if receipt_type:
+    if receipt_type or basis["financial_scenario"] or basis["sources"]:
         db.add(DcfDecisionLog(valuation_model_id=model.id, assumption_set_id=row.id,
-            decision_type=receipt_type, user_note=json.dumps({"request_hash": fingerprint,
+            decision_type=receipt_type or f"version_save:assumptions-{row.id}", user_note=json.dumps({"request_hash": fingerprint,
                 "previous_assumption_set_id": previous.id if previous else None,
                 "reason": request.change_reason, "preview_hash": request.preview_hash,
-                "valuation_date": request.valuation_date.isoformat() if request.valuation_date else None})))
+                **basis})))
     return row
 
 
@@ -151,6 +203,10 @@ def version_receipts(db, model):
     receipts = db.scalars(select(DcfDecisionLog).where(DcfDecisionLog.valuation_model_id == model.id,
         DcfDecisionLog.decision_type.like("version_save:%"))
         .order_by(DcfDecisionLog.created_at.desc(), DcfDecisionLog.id.desc()).limit(100)).all()
-    return [dict(assumption_set_id=r.assumption_set_id, saved_at=r.created_at,
-        **{key: json.loads(r.user_note or "{}").get(key) for key in (
-            "previous_assumption_set_id", "valuation_date", "reason", "preview_hash", "draft_id", "sources")}) for r in receipts]
+    result = []
+    for receipt in receipts:
+        snapshot = version_receipt_data(receipt)
+        result.append(dict(assumption_set_id=receipt.assumption_set_id, saved_at=receipt.created_at,
+            **{key: snapshot.get(key) for key in ("previous_assumption_set_id", "valuation_date", "reason",
+                                                  "preview_hash", "draft_id", "sources", "financial_scenario")}))
+    return result

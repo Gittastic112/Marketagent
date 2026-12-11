@@ -11,6 +11,7 @@ export function RelativeInputBasis({ basis }: { basis: SavedRelativeInputBasis }
     <h3>Saved input basis</h3>
     <p>{basis.isMock && <strong>Mock Data. </strong>}User Assumptions from model {basis.modelId}, assumption set {basis.assumptionSetId}.
       {" "}<a href={`/companies/${basis.companyId}/valuation/${basis.modelId}`}>Review saved model</a>.</p>
+    {basis.valuationDate && <p>Benchmark and peer evidence cutoff: {basis.valuationDate}.</p>}
     <p>Saved: {basis.savedAt || "Unknown"}. Last changed: {basis.updatedAt || "Unknown"}.</p>
     <p>Currency: {basis.currency || "Not configured"}. Monetary and share values retain their saved scale.
       Per-share output requires matching monetary and share scales. No currency or unit conversion is applied.</p>

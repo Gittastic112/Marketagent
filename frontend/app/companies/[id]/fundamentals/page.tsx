@@ -21,7 +21,9 @@ import { backfillNormalizedFinancialsAction, deleteFinancialStatementPeriod, nor
 import { FinancialCandidateReview } from "@/components/financial-candidate-review";
 import { FinancialReviewPlanPanel } from "@/components/financial-review-plan";
 import { FinancialSourceHistory } from "@/components/financial-source-history";
+import { FilingPeriodHistory } from "@/components/filing-period-history";
 import { DatedFinancialInputs } from "@/components/dated-financial-inputs";
+import { FinancialScenarioPanel } from "@/components/financial-scenario-comparison";
 import type { DatedInputs } from "@/lib/api/dated-inputs";
 import type { FinancialReviewPlan, SourceFactRevision } from "@/lib/api/financials";
 import { ScreenerUpload } from "@/components/screener-upload";
@@ -117,12 +119,14 @@ export default async function FundamentalsPage(props: { params: Promise<{ id: st
 
       <DatedFinancialInputs report={hasUsableData(datedResponse) ? datedResponse.data : null}
         valuationDate={valuationDate} knowledge={knowledge} track={reviewTrack} error={datedResponse.errors[0]?.message} />
+      <FinancialScenarioPanel key={companyId + valuationDate} companyId={companyId} day={valuationDate} currency={company.currency} />
       <FinancialReviewPlanPanel report={hasUsableData(reviewPlanResponse) ? reviewPlanResponse.data : null}
         error={reviewPlanResponse.errors[0]?.message} track={reviewTrack} year={reviewYear} />
 
       <FinancialSourceHistory facts={hasUsableData(sourceFactsResponse) ? sourceFactsResponse.data : null}
         candidates={hasUsableData(extractedCandidatesRes) ? evidenceCandidates : []}
         error={sourceFactsResponse.errors[0]?.message} />
+      <FilingPeriodHistory companyId={companyId} />
 
       <section className="border-y border-border bg-card px-4 py-5 sm:px-6" aria-labelledby="normalization-coverage-title">
         <div className="flex flex-wrap items-start justify-between gap-4">

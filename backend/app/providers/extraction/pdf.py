@@ -123,6 +123,7 @@ def parse_pdf(adapter: str, content: bytes, pages: list[int], model_dir: str | N
 def map_pdf_tables(data: dict, *, adapter: str, period_type: str) -> dict:
     """Interpret bounded neutral extraction output in the application's core env."""
     import math
+    from app.providers.extraction.continuations import review_continuations
     from app.services.pdf_financial_extraction import _table_candidates, _reporting_unit, _page_section
 
     pages, tables, page_data = data["scanned_pages"], data["tables"], data["pages"]
@@ -155,14 +156,24 @@ def map_pdf_tables(data: dict, *, adapter: str, period_type: str) -> dict:
         rows = [SimpleNamespace(cells=row) for row in table["cells"]]
         parsed = _table_candidates(matrix=table["matrix"], rows=rows, table_bbox=tuple(table["bbox"]),
             page_number=page, page_width=info["width"], page_height=info["height"], table_number=index,
-            section=_page_section(text), currency=currency, scale=scale, period_type=period_type, page_text=text)
+            section=_page_section(text), currency=currency, scale=scale, period_type=period_type, page_text=text,
+            adapter_cash_flow_totals=True)
         for item in parsed:
             value = asdict(item)
             value["source_locator_json"].update(adapter=adapter, provider_locator=table["provider_locator"],
                 coordinate_system="marker_native_points" if adapter == "marker" else "top_left_pdf_points")
             value["confidence_label"] = "medium"
             candidates.append(value)
+    reviews = review_continuations(tables, pages, page_data)
+    links = {(r["page"], r["table"]): r for r in reviews if r["status"] == "linked"}
+    for item in candidates:
+        locator = item["source_locator_json"]
+        link = links.get((locator["page"], locator["table"]))
+        if link and locator["cell_bbox"] and item["unit"]:
+            locator["continuation"] = link
     return {"candidates": candidates, "page_count": data["page_count"], "scanned_pages": pages,
+        "continued_tables": reviews,
         "table_count": len(tables), "raw_text": "\n\n".join(f"[Page {p}]\n{page_data[str(p)]['text']}" for p in pages),
         "warnings": ["EXTRACTED_VALUES_REQUIRE_SOURCE_REVIEW", *(["NO_SUPPORTED_FINANCIAL_TABLES"] if not candidates else []),
+                     *(["TABLE_CONTINUATION_WITHHELD"] if any(r["status"] == "withheld" for r in reviews) else []),
                      *(["MERGED_MARKER_TABLES_NOT_MAPPED"] if adapter == "marker" else [])]}

@@ -1,0 +1,223 @@
+{
+  "verified_at": "2026-12-07T23:03:14.000189+00:00",
+  "scope": "Selected equity exchange notices. Windows without a dated cutoff use the pinned calendar library plus the reviewed exceptions.",
+  "environment": "Edited repository sources in a network-disabled disposable container. This record does not change an installed data set.",
+  "compiled_from": {
+    "NYSE 2025-2027 holiday calendar": "https://ir.theice.com/press/news-details/2024/NYSE-Group-Announces-2025-2026-and-2027-Holiday-and-Early-Closings-Calendar/default.aspx",
+    "ETA 2026-69": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-69",
+    "NSE/CMTR/70319": "https://nsearchives.nseindia.com/content/circulars/CMTR70319.pdf",
+    "NSE/CMTR/72349": "https://nsearchives.nseindia.com/content/circulars/CMTR72349.pdf",
+    "NSE/CMTR/71775": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+    "NSE/CMTR/76941": "https://nsearchives.nseindia.com/content/circulars/CMTR76941.pdf",
+    "BSE 20261019-9": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261019-9/20261019-9.pdf"
+  },
+  "source_review": "NYSE and Nasdaq original exchange publications and NSE capital market circulars were inspected. The full published reproduction of BSE notice 20261019-9 provided its equity timetable. The original BSE PDF could not be independently retrieved.",
+  "bse_notice_reviewed_via": "https://noticeblue.com/circulars/fe6713f2-3314-419a-81ae-16051f0fea3d",
+  "catalog_path": "backend/app/providers/calendars/reviewed_notices.json",
+  "catalog_sha256": "a4f9101e571375c82549cf092bf0b9405c6fe946484fd6f3e08827cd9198f8eb",
+  "notice_catalog_version": "2026-12-07.1",
+  "notice_count": 12,
+  "date_semantics": "Session date is exchange local. Public availability and local observation cutoffs include the named day. A missing date, pending hours or a reproduction without an inspected original remains unverified.",
+  "checks": [
+    {
+      "exchange": "XNYS",
+      "start": "2025-07-03",
+      "end": "2025-07-04",
+      "published_as_of": "2024-11-08",
+      "observations": [
+        [
+          "NYSE 2025-2027 holiday calendar",
+          "scheduled"
+        ],
+        [
+          "NYSE 2025-2027 holiday calendar",
+          "closed"
+        ]
+      ],
+      "session_bounds_utc": [
+        [
+          "2025-07-03T13:30:00+00:00",
+          "2025-07-03T17:00:00+00:00"
+        ]
+      ],
+      "unverified_dates": [],
+      "coverage": "complete"
+    },
+    {
+      "exchange": "XNYS",
+      "start": "2026-11-26",
+      "end": "2026-11-27",
+      "published_as_of": "2024-11-08",
+      "observations": [
+        [
+          "NYSE 2025-2027 holiday calendar",
+          "closed"
+        ],
+        [
+          "NYSE 2025-2027 holiday calendar",
+          "scheduled"
+        ]
+      ],
+      "session_bounds_utc": [
+        [
+          "2026-11-27T14:30:00+00:00",
+          "2026-11-27T18:00:00+00:00"
+        ]
+      ],
+      "unverified_dates": [],
+      "coverage": "complete"
+    },
+    {
+      "exchange": "XNAS",
+      "start": "2026-11-26",
+      "end": "2026-11-28",
+      "published_as_of": "2026-11-13",
+      "observations": [
+        [
+          "ETA 2026-69",
+          "closed"
+        ],
+        [
+          "ETA 2026-69",
+          "scheduled"
+        ]
+      ],
+      "session_bounds_utc": [
+        [
+          "2026-11-27T14:30:00+00:00",
+          "2026-11-27T18:00:00+00:00"
+        ]
+      ],
+      "unverified_dates": [
+        "2026-11-28"
+      ],
+      "coverage": "partial"
+    },
+    {
+      "exchange": "XNSE",
+      "start": "2025-10-21",
+      "end": "2025-10-21",
+      "observed_as_of": "2026-12-07",
+      "observations": [
+        [
+          "NSE/CMTR/70319",
+          "scheduled"
+        ]
+      ],
+      "session_bounds_utc": [
+        [
+          "2025-10-21T08:15:00+00:00",
+          "2025-10-21T09:15:00+00:00"
+        ]
+      ],
+      "unverified_dates": [],
+      "coverage": "complete"
+    },
+    {
+      "exchange": "XNSE",
+      "start": "2026-02-01",
+      "end": "2026-02-01",
+      "published_as_of": "2026-01-16",
+      "observations": [
+        [
+          "NSE/CMTR/72349",
+          "scheduled"
+        ]
+      ],
+      "session_bounds_utc": [
+        [
+          "2026-02-01T03:45:00+00:00",
+          "2026-02-01T10:00:00+00:00"
+        ]
+      ],
+      "unverified_dates": [],
+      "coverage": "complete"
+    },
+    {
+      "exchange": "XNSE",
+      "start": "2026-11-08",
+      "end": "2026-11-08",
+      "published_as_of": "2026-10-18",
+      "observations": [
+        [
+          "NSE/CMTR/71775",
+          "times_pending"
+        ]
+      ],
+      "session_bounds_utc": [],
+      "unverified_dates": [
+        "2026-11-08"
+      ],
+      "coverage": "partial"
+    },
+    {
+      "exchange": "XNSE",
+      "start": "2026-11-08",
+      "end": "2026-11-08",
+      "published_as_of": "2026-10-19",
+      "observations": [
+        [
+          "NSE/CMTR/76941",
+          "scheduled"
+        ]
+      ],
+      "session_bounds_utc": [
+        [
+          "2026-11-08T08:50:00+00:00",
+          "2026-11-08T10:00:00+00:00"
+        ]
+      ],
+      "unverified_dates": [],
+      "coverage": "complete"
+    },
+    {
+      "exchange": "XNSE",
+      "start": "2026-11-08",
+      "end": "2026-11-08",
+      "observed_as_of": "2026-12-06",
+      "observations": [],
+      "session_bounds_utc": [],
+      "unverified_dates": [
+        "2026-11-08"
+      ],
+      "coverage": "partial"
+    },
+    {
+      "exchange": "XBOM",
+      "start": "2026-11-08",
+      "end": "2026-11-08",
+      "observed_as_of": "2026-12-07",
+      "observations": [
+        [
+          "BSE 20261019-9",
+          "scheduled"
+        ]
+      ],
+      "session_bounds_utc": [
+        [
+          "2026-11-08T08:50:00+00:00",
+          "2026-11-08T10:00:00+00:00"
+        ]
+      ],
+      "unverified_dates": [
+        "2026-11-08"
+      ],
+      "coverage": "partial"
+    },
+    {
+      "exchange": "XNSE",
+      "start": "2026-11-10",
+      "end": "2026-11-10",
+      "published_as_of": "2025-12-12",
+      "observations": [
+        [
+          "NSE/CMTR/71775",
+          "closed"
+        ]
+      ],
+      "session_bounds_utc": [],
+      "unverified_dates": [],
+      "coverage": "complete"
+    }
+  ]
+}

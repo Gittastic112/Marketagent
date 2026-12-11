@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { snapshotReplayLabel } from "./portfolio-replay.ts";
+import { savedSnapshotPrices, snapshotReplayLabel } from "./portfolio-replay.ts";
+
+test("saved price evidence preserves original dates and IDs without filling missing legacy fields", () => {
+  assert.deepEqual(savedSnapshotPrices(undefined), []);
+  assert.deepEqual(savedSnapshotPrices({payload_json: {holdings: {ticker: "EXAMPLE"}}}), []);
+  assert.deepEqual(savedSnapshotPrices({payload_json: {holdings: [null, {ticker: 7}, {
+    ticker: "EXAMPLE", market_price: 0, market_price_id: 19, market_price_as_of: "2026-11-09",
+  }]}}), [{ticker: "EXAMPLE", market_price: 0, market_price_id: 19, market_price_as_of: "2026-11-09", market_price_provider: null, market_price_date_basis: null}]);
+});
 
 test("legacy and incomplete snapshots cannot appear reconciled", () => {
   assert.equal(snapshotReplayLabel({ payload_json: null }), "Legacy history: replay unverified");

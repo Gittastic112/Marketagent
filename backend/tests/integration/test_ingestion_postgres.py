@@ -106,6 +106,36 @@ def company_id(engine):
         return company.id
 
 
+def test_two_due_financial_workers_create_one_scheduled_receipt(pg_engine, monkeypatch):
+    from app.core.config import get_settings
+    from app.models.user import User
+
+    owner = "financial-worker-fixture"
+    with Session(pg_engine) as db:
+        db.add(User(id=owner, email="worker@example.invalid", name="Mock Data"))
+        db.commit()
+    monkeypatch.setenv("VALUATION_REFRESH_ENABLED", "true")
+    monkeypatch.setenv("VALUATION_REFRESH_OWNER_ID", owner)
+    get_settings.cache_clear()
+    start = Barrier(2)
+    due = datetime(2026, 12, 7, 12, tzinfo=UTC)
+    def finish(db, run):
+        run.status = "success"
+        db.commit()
+    monkeypatch.setattr(refresh, "execute_refresh", finish)
+    def cycle():
+        with Session(pg_engine) as db:
+            start.wait(timeout=10)
+            return refresh.run_refresh_cycle(db, now=due)["processed"]
+    with ThreadPoolExecutor(2) as pool:
+        results = [pool.submit(cycle) for _ in range(2)]
+        assert sum(result.result(timeout=20) for result in results) == 1
+    with Session(pg_engine) as db:
+        run = db.scalars(select(ProcessingRun).where(ProcessingRun.run_type == refresh.RUN_TYPE)).one()
+        assert run.metadata_json["scheduled_for"] == "2026-12-07"
+        assert run.metadata_json["user_id"] == owner
+
+
 @pytest.mark.parametrize("existing", [False, True])
 def test_concurrent_sec_retries_keep_one_identity_and_one_text(pg_engine, monkeypatch, existing):
     from app.models import Source

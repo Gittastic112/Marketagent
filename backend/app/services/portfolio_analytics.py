@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import UTC, date, datetime
 from math import isfinite
 from typing import Any
 
@@ -40,6 +40,7 @@ def record_daily_snapshot(db: Session, portfolio_id: int, as_of_date: date | Non
         )
 
     payload = {
+        "captured_at": datetime.now(UTC).isoformat(),
         "replay_basis": valuation.get("replay_basis"),
         "valuation_summary": {
             "portfolio_id": valuation["portfolio_id"],
@@ -63,6 +64,7 @@ def record_daily_snapshot(db: Session, portfolio_id: int, as_of_date: date | Non
                     "market_price_id",
                     "market_price_provider",
                     "market_price_as_of",
+                    "market_price_date_basis",
                     "market_value",
                     "market_value_base",
                     "total_cost",

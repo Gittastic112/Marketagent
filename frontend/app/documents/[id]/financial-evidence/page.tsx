@@ -5,6 +5,7 @@ import { ArrowLeft, ExternalLink } from "lucide-react";
 import { ErrorState, PageHeader } from "@/components/page";
 import type { DocumentAsset, FinancialExtractionCandidate, RawDocument } from "@/lib/api";
 import {
+  continuedTableReviews,
   financialEvidenceGeometry,
   financialEvidenceLocatorLabel,
 } from "@/lib/financial-evidence";
@@ -46,6 +47,7 @@ export default async function FinancialEvidencePage({ params, searchParams }: Pa
     if (!document || !asset || !candidate || candidate.raw_document_id !== document.id) notFound();
 
     const geometry = financialEvidenceGeometry(candidate);
+    const [continuation] = continuedTableReviews([candidate.source_locator_json?.continuation]);
     const sourcePdfHref = `/api/backend/api/raw-documents/${document.id}/asset/content${
       candidate.source_page ? `#page=${candidate.source_page}` : ""
     }`;
@@ -103,6 +105,13 @@ export default async function FinancialEvidencePage({ params, searchParams }: Pa
               <span className="metric-label">Source text</span>
               <span>{candidate.source_text}</span>
             </div>
+            {continuation?.status === "linked" && continuation.page === candidate.source_page && continuation.previousPage && <div>
+              <span className="metric-label">Continued statement</span>
+              <strong>{continuation.title}</strong>
+              <span>{[continuation.scope, continuation.unit, ...continuation.headers].filter(Boolean).join(" · ")}</span>
+              <Link href={`/api/backend/api/raw-documents/${document.id}/asset/content#page=${continuation.previousPage}`}
+                target="_blank" rel="noopener noreferrer">Statement heading on page {continuation.previousPage}</Link>
+            </div>}
             <div>
               <span className="metric-label">Document</span>
               <span>{document.title}</span>

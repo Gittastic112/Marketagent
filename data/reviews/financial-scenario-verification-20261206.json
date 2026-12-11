@@ -1,0 +1,449 @@
+{
+  "verified_on": "2026-12-06",
+  "valuation_date": "2026-11-12",
+  "timezone": "America/New_York",
+  "method": "Ran the edited FastAPI POST /companies/{company_id}/dated-inputs/scenario in a network-disabled container with test identity. Copied public SEC evidence fields for the requested metrics and reporting periods from installed PostgreSQL in a read-only transaction. Retained existing candidate/revision/document IDs, locators, hash and review status. The isolated SQLite connection was query-only during every comparison.",
+  "selection": {
+    "issuers": 4,
+    "public_document_metadata_rows": 8,
+    "existing_financial_candidates": 13,
+    "existing_revisions": 13,
+    "requested_metrics": [
+      "revenue",
+      "debt",
+      "capex",
+      "minority_interests",
+      "preferred_stock"
+    ],
+    "matching_revisions_omitted": 0,
+    "largest_full_revision_scan_for_a_requested_issuer_period": 42
+  },
+  "requests_returning_http_200": 6,
+  "inputs": {
+    "revenue_scenario": "Keep the original annual reported amount for that fiscal period. This is a conditional input even when it matches the fact.",
+    "debt_scenario": "Use only the recorded issuer-specific financing subtotal on its reported balance date. Assume omitted claims and valuation adjustments are outside this scenario. Each amount is independently identified by its source receipt.",
+    "additional_scenarios": "Use the previously reviewed amount at the annual date for the remaining supported strict annual fields. Scenario knowledge date November 12."
+  },
+  "issuers": [
+    {
+      "ticker": "AAPL",
+      "revenue": {
+        "period_end": "2026-09-26",
+        "filing_date": "2026-11-03",
+        "original": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+        "historical": "available",
+        "claim_type": "Fact",
+        "amount_usd": 478834000000,
+        "scenario": "conditional"
+      },
+      "debt": {
+        "period_end": "2026-09-26",
+        "filing_date": "2026-11-03",
+        "original": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+        "calculation_key": "aapl_reported_debt",
+        "subtotal_scope": "Apple reported notes, commercial paper and finance leases",
+        "historical": "withheld",
+        "reason": "No reviewed complete input matches this period and historical cutoff.",
+        "scenario": "conditional",
+        "claim_type": "User Assumption",
+        "scenario_amount_usd": 81567000000
+      },
+      "additional_reviewed_scope_checks": [
+        {
+          "field": "minority_interests",
+          "expected_value_usd": 0,
+          "status": "available",
+          "historical_value_usd": 0,
+          "claim_type": "Calculation",
+          "publication_date": "2026-11-03",
+          "reason": null
+        },
+        {
+          "field": "preferred_stock",
+          "expected_value_usd": 0,
+          "status": "available",
+          "historical_value_usd": 0,
+          "claim_type": "Calculation",
+          "publication_date": "2026-11-03",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "ticker": "NVDA",
+      "revenue": {
+        "period_end": "2026-01-25",
+        "filing_date": "2026-02-25",
+        "original": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+        "historical": "available",
+        "claim_type": "Fact",
+        "amount_usd": 215938000000,
+        "scenario": "conditional"
+      },
+      "debt": {
+        "period_end": "2026-07-26",
+        "filing_date": "2026-08-26",
+        "original": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+        "calculation_key": "nvda_disclosed_financing",
+        "subtotal_scope": "NVIDIA notes plus deferred purchase consideration",
+        "historical": "withheld",
+        "reason": "No reviewed complete input matches this period and historical cutoff.",
+        "scenario": "conditional",
+        "claim_type": "User Assumption",
+        "scenario_amount_usd": 34352000000
+      },
+      "additional_reviewed_scope_checks": [
+        {
+          "field": "capex",
+          "expected_value_usd": 6042000000,
+          "status": "available",
+          "historical_value_usd": 6042000000,
+          "claim_type": "Fact",
+          "publication_date": "2026-02-25",
+          "reason": null
+        },
+        {
+          "field": "minority_interests",
+          "expected_value_usd": 0,
+          "status": "available",
+          "historical_value_usd": 0,
+          "claim_type": "Calculation",
+          "publication_date": "2026-02-25",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "ticker": "META",
+      "revenue": {
+        "period_end": "2025-12-31",
+        "filing_date": "2026-01-29",
+        "original": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+        "historical": "available",
+        "claim_type": "Fact",
+        "amount_usd": 200966000000,
+        "scenario": "conditional"
+      },
+      "debt": {
+        "period_end": "2026-09-30",
+        "filing_date": "2026-10-22",
+        "original": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+        "calculation_key": "meta_reported_borrowings",
+        "subtotal_scope": "Meta reported current and noncurrent notes",
+        "historical": "withheld",
+        "reason": "No reviewed complete input matches this period and historical cutoff.",
+        "scenario": "conditional",
+        "claim_type": "User Assumption",
+        "scenario_amount_usd": 83669000000
+      },
+      "additional_reviewed_scope_checks": []
+    },
+    {
+      "ticker": "GOOGL",
+      "revenue": {
+        "period_end": "2025-12-31",
+        "filing_date": "2026-02-05",
+        "original": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+        "historical": "available",
+        "claim_type": "Fact",
+        "amount_usd": 402836000000,
+        "scenario": "conditional"
+      },
+      "debt": {
+        "period_end": "2026-09-30",
+        "filing_date": "2026-10-29",
+        "original": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+        "calculation_key": "goog_reported_debt",
+        "subtotal_scope": "Alphabet reported notes, commercial paper and finance leases",
+        "historical": "withheld",
+        "reason": "No reviewed complete input matches this period and historical cutoff.",
+        "scenario": "conditional",
+        "claim_type": "User Assumption",
+        "scenario_amount_usd": 129823000000
+      },
+      "additional_reviewed_scope_checks": [],
+      "accepted_carrying_value_estimate": {
+        "field": "minority_interests",
+        "period_end": "2026-09-30",
+        "calculation_key": "goog_nci_book_proxy",
+        "historical": "withheld",
+        "scenario": "conditional",
+        "scenario_amount_usd": 6900000000,
+        "scenario_basis": "Use September carrying value as an estimate of this claim. The redeemable subset is already included and market value is unverified."
+      }
+    }
+  ],
+  "nvidia_later_evidence": {
+    "period_end": "2026-11-12",
+    "filing_date": "2026-11-17",
+    "original": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm",
+    "assumption": "Assume the entire third-quarter note repayment reduced the July disclosed debt subtotal before November 12, and all other balances stayed fixed. Timing and complete financing scope are unverified.",
+    "formula_usd": "34352000000 - 1000000000",
+    "scenarios": [
+      {
+        "scenario_as_of": "2026-11-12",
+        "status": "withheld",
+        "value_usd": null
+      },
+      {
+        "scenario_as_of": "2026-11-17",
+        "status": "conditional",
+        "value_usd": 33352000000,
+        "uses_later_evidence": true
+      }
+    ],
+    "historical_at_both_scenario_dates": "withheld"
+  },
+  "references": [
+    "data/reviews/issuer-workflow-verification-20261121.json",
+    "data/reviews/valuation-inputs-asof-20261112.json",
+    "data/reviews/financial-five-input-review-20261112.json",
+    "data/reviews/release-completion-evidence-20261119.json"
+  ],
+  "limits": [
+    "Tests the edited backend route against existing public evidence from the installation. Authentication used a disposable test identity. The installed runtime and browser were outside this check.",
+    "Direct revenue and reviewed annual fields use their own public filing dates. A conditional debt subtotal never establishes the full debt bridge or an exact valuation-date market value. Scenario provenance is supplied, not independently authenticated by the service.",
+    "The route calculates no valuation, persists no model or research decision and does not establish release acceptance."
+  ],
+  "checkout_file_sha256": {
+    "backend/app/api/routers/company_research.py": "1f734dc787c136d5d001f2e7c82cce9dd52285e00f015cc671c387bc947cbe13",
+    "backend/app/schemas/first_valuation.py": "790e3786a62ec6a5f7596980430ff8d5d203688c9c4c6066473f96b9b86e44c1",
+    "backend/app/services/first_valuation.py": "29df8cc1dca060efa8c606cf7b15e98d3e1da2ccb37d4adb88bb8c1cd8a7e248",
+    "backend/app/services/dated_financial_inputs.py": "086867fc68216b62344c16cc3d2a194ae9dda544b6851f0630e05868c59eb9b5",
+    "backend/app/services/draft_source_proposal.py": "b5ff8c21d4dd3b889c420273ffd4a4c0562ada9e328b844ae4f70367c0df036c",
+    "backend/app/services/valuation_setup_draft.py": "799c655b9d89056da36a2c9387c94870b5a988a985db597690156a8891df201a",
+    "backend/app/services/assumption_autofill_engine.py": "ecf677f5fbf24562395cb192930c6591938370d7bf1cb87b292c8f39e40383c4",
+    "backend/app/services/assumption_provenance.py": "f7a7470ffb29209939bf102e6963d9fedadfd55061ba2bbf4d30910674cbf4f4",
+    "backend/app/services/industry_assumption.py": "cc4e94fa20dfe9e656e2d9b569ad97fc01344fd9d1e56b2b3dc0d38be63c3544"
+  },
+  "benchmark_disposition": {
+    "valuation_date": "2026-11-12",
+    "installed_inventory_check": "Read-only installed inventory of twelve active US and India workbook records, matching all twelve recorded hashes and byte counts from November 21. All twelve exact-version publication dates and sources remain unassigned. Each issuer has zero stored weighted industry mixes.",
+    "publisher_check": {
+      "general_full_update": "2026-01-09",
+      "workbook_observation": "2026-01-05",
+      "dated_author_links": "2026-02-05",
+      "outcome": "The publisher dates the general update and links mutable current files. Its historical archive identifies earlier vintages through January 2025 and provides no January 2026 vintage. These records do not identify a dated release of the preserved workbook bytes. No additional exact-version publication date was established.",
+      "urls": [
+        "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+        "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/dataarchived.html",
+        "https://aswathdamodaran.blogspot.com/2026/02/data-update-5-for-2026-risk-and-hurdle.html"
+      ]
+    },
+    "files": [
+      "betaIndia.xls",
+      "betasUS-2026-01-05.xls",
+      "capexIndia.xls",
+      "capexUS-2026-01-05.xls",
+      "marginIndia.xls",
+      "marginUS-2026-01-05.xls",
+      "roeIndia.xls",
+      "roeUS-2026-01-05.xls",
+      "waccIndia.xls",
+      "waccUS-2026-01-05.xls",
+      "wcdataIndia.xls",
+      "wcdataUS-2026-01-05.xls"
+    ],
+    "test_environment": "Separately rebuilt disposable drafts from four public issuer records, the SEC evidence selected above, twelve current workbook descriptors, eleven eligible public US method rows, four Telecom. Equipment industry rows, and the reported FRED DGS10 observation of November 5. Excluded private accounts, saved drafts, company models and price histories. No industry classification or weights were created.",
+    "workflow": "For each company, create a fresh FCFF draft, bind its eligible historical annual revenue, preview, overwrite workbook-dependent assumptions or explicitly clear optional discount-rate components, review the edits and preview again. When the draft requests a source-basis refresh, refresh, reattach revenue and preview. These are workflow-test assumptions. No user signed off on amounts and no calculated issuer value was requested or saved.",
+    "scenario_convention": "Use WACC of 10% for both initial and terminal USD discount rates as an independent scenario choice. Deliberately omit the risk-free rate, beta, equity risk premium, cost of equity, pretax cost of debt and equity/debt capital weights from that direct-WACC decomposition. The quote and unrelated financial/forecast assumptions remain unreviewed. Where sector margins or sales-to-capital were supplied, replace them with the explicit operating assumptions below.",
+    "results": [
+      {
+        "ticker": "AAPL",
+        "country": "United States",
+        "currency": "USD",
+        "installed_single_industry_label": "Telecom. Equipment",
+        "reported_business_labels": [
+          "Products",
+          "Services"
+        ],
+        "business_revenue_period": 2026,
+        "business_source": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+        "industry_treatment": "Use no industry weights or prior. The reported business labels have no reviewed mapping to this benchmark.",
+        "november_full_copy_prior_fields": [
+          "beta",
+          "debt_to_capital",
+          "equity_risk_premium",
+          "pre_tax_cost_of_debt",
+          "sales_to_capital_ratio",
+          "target_operating_margin"
+        ],
+        "isolated_draft_prior_fields_before_override": [
+          "beta",
+          "current_operating_margin",
+          "debt_to_capital",
+          "equity_risk_premium",
+          "pre_tax_cost_of_debt",
+          "sales_to_capital_ratio",
+          "target_operating_margin"
+        ],
+        "independently_entered_scenario_values": {
+          "wacc_start": 0.1,
+          "wacc_terminal": 0.1,
+          "target_operating_margin": 0.2,
+          "current_operating_margin": 0.2,
+          "sales_to_capital_ratio": 2
+        },
+        "active_benchmark_dependencies_after_edit": [],
+        "benchmark_publication_or_weight_blockers_after_edit": [],
+        "refresh_requested_after_patch": true,
+        "eligible_revenue_after_refresh": true,
+        "remaining_unreviewed_fields_in_this_copy": [
+          "capex",
+          "cash",
+          "current_market_price",
+          "debt",
+          "diluted_shares",
+          "employee_options_value",
+          "minority_interests",
+          "preferred_stock",
+          "revenue_growth_years_json",
+          "starting_invested_capital",
+          "tax_rate",
+          "terminal_growth_rate"
+        ],
+        "first_model_ready": false
+      },
+      {
+        "ticker": "NVDA",
+        "country": "United States",
+        "currency": "USD",
+        "installed_single_industry_label": null,
+        "reported_business_labels": [
+          "Compute & Networking",
+          "Graphics"
+        ],
+        "business_revenue_period": 2026,
+        "business_source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+        "industry_treatment": "Use no industry weights or prior. The reported business labels have no reviewed mapping to this benchmark.",
+        "november_full_copy_prior_fields": [
+          "equity_risk_premium"
+        ],
+        "isolated_draft_prior_fields_before_override": [
+          "equity_risk_premium"
+        ],
+        "independently_entered_scenario_values": {
+          "wacc_start": 0.1,
+          "wacc_terminal": 0.1
+        },
+        "active_benchmark_dependencies_after_edit": [],
+        "benchmark_publication_or_weight_blockers_after_edit": [],
+        "refresh_requested_after_patch": true,
+        "eligible_revenue_after_refresh": true,
+        "remaining_unreviewed_fields_in_this_copy": [
+          "cash",
+          "current_market_price",
+          "current_operating_margin",
+          "debt",
+          "diluted_shares",
+          "employee_options_value",
+          "minority_interests",
+          "preferred_stock",
+          "revenue_growth_years_json",
+          "sales_to_capital_ratio",
+          "starting_invested_capital",
+          "target_operating_margin",
+          "tax_rate",
+          "terminal_growth_rate"
+        ],
+        "first_model_ready": false
+      },
+      {
+        "ticker": "META",
+        "country": "United States",
+        "currency": "USD",
+        "installed_single_industry_label": null,
+        "reported_business_labels": [
+          "Family of Apps",
+          "Reality Labs"
+        ],
+        "business_revenue_period": 2025,
+        "business_source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+        "industry_treatment": "Use no industry weights or prior. The reported business labels have no reviewed mapping to this benchmark.",
+        "november_full_copy_prior_fields": [
+          "equity_risk_premium"
+        ],
+        "isolated_draft_prior_fields_before_override": [
+          "equity_risk_premium"
+        ],
+        "independently_entered_scenario_values": {
+          "wacc_start": 0.1,
+          "wacc_terminal": 0.1
+        },
+        "active_benchmark_dependencies_after_edit": [],
+        "benchmark_publication_or_weight_blockers_after_edit": [],
+        "refresh_requested_after_patch": true,
+        "eligible_revenue_after_refresh": true,
+        "remaining_unreviewed_fields_in_this_copy": [
+          "capex",
+          "cash",
+          "current_market_price",
+          "current_operating_margin",
+          "debt",
+          "diluted_shares",
+          "employee_options_value",
+          "minority_interests",
+          "preferred_stock",
+          "revenue_growth_years_json",
+          "sales_to_capital_ratio",
+          "starting_invested_capital",
+          "target_operating_margin",
+          "tax_rate",
+          "terminal_growth_rate"
+        ],
+        "first_model_ready": false
+      },
+      {
+        "ticker": "GOOGL",
+        "country": "United States",
+        "currency": "USD",
+        "installed_single_industry_label": null,
+        "reported_business_labels": [
+          "Google Services",
+          "Google Cloud",
+          "Other Bets"
+        ],
+        "business_revenue_period": 2025,
+        "business_source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+        "industry_treatment": "Use no industry weights or prior. The reported business labels have no reviewed mapping to this benchmark.",
+        "november_full_copy_prior_fields": [
+          "equity_risk_premium"
+        ],
+        "isolated_draft_prior_fields_before_override": [
+          "equity_risk_premium"
+        ],
+        "independently_entered_scenario_values": {
+          "wacc_start": 0.1,
+          "wacc_terminal": 0.1
+        },
+        "active_benchmark_dependencies_after_edit": [],
+        "benchmark_publication_or_weight_blockers_after_edit": [],
+        "refresh_requested_after_patch": true,
+        "eligible_revenue_after_refresh": true,
+        "remaining_unreviewed_fields_in_this_copy": [
+          "capex",
+          "cash",
+          "current_market_price",
+          "current_operating_margin",
+          "debt",
+          "diluted_shares",
+          "employee_options_value",
+          "minority_interests",
+          "preferred_stock",
+          "revenue_growth_years_json",
+          "sales_to_capital_ratio",
+          "starting_invested_capital",
+          "target_operating_margin",
+          "tax_rate",
+          "terminal_growth_rate"
+        ],
+        "first_model_ready": false
+      }
+    ],
+    "limits": [
+      "The bounded copy had fewer SEC financial rows than the November full-copy run. Apple therefore also fell back to an industry current operating margin. Both sets of blocked fields are retained.",
+      "The other remaining inputs describe this isolated test scope. A field awaiting review on a fresh draft can have support in the strict comparison above. A complete first valuation, weighted mapping and exact historical workbook publication each require their own evidence."
+    ],
+    "valuation_models_created": 0
+  }
+}

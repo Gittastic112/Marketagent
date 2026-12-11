@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { addPricePin, type PricePin, type PricePoint, type PriceSeries, type PriceTimeline } from "@/lib/api/price-timeline";
 import { formatDataLabel, formatNumber } from "@/lib/formatting";
+import {withResearchReturn} from "@/lib/research-return";
 
 type ThesisChoice = { id: number; title: string };
 const dayMs = 86_400_000;
@@ -25,12 +26,14 @@ function SourceList({ records, query }: { records: PricePoint["sources"]; query:
   </li>)}</ul>;
 }
 
-function PointInspector({ point, series, notes, companyId, pins, precedingSources, initialThesis, onSave }: {
+function PointInspector({ point, series, notes, companyId, pins, precedingSources, initialThesis, origin, range, onSave }: {
   point: PricePoint; series: PriceSeries; notes: ThesisChoice[] | null; companyId: number;
-  pins: PricePin[]; initialThesis?: number; precedingSources: PricePoint["sources"]; onSave: (pin: PricePin) => void;
+  pins: PricePin[]; initialThesis?: number; precedingSources: PricePoint["sources"]; origin: string | null; range: number; onSave: (pin: PricePin) => void;
 }) {
   const [thesisId, setThesisId] = useState(notes?.some(n=>n.id===initialThesis) ? String(initialThesis) : notes?.length === 1 ? String(notes[0].id) : "");
   const context = new URLSearchParams({price_series:series.key, price_date:point.date});
+  if (origin) context.set("return_to", origin);
+  if (range) context.set("price_range", String(range));
   if (thesisId) {
     context.set("note_id",thesisId);
     const pin=pins.find(p=>String(p.thesis_note_id)===thesisId);
@@ -80,7 +83,7 @@ function PointInspector({ point, series, notes, companyId, pins, precedingSource
       <h3>Your thesis notes</h3>
       {pins.length > 0 && <ul className="price-detail-list">{pins.map(pin => <li key={pin.id}>
         <p className="price-note-text">{pin.text}</p>
-        <Link href={`/thesis-notes/${pin.thesis_note_id}#price-pins`}>{notes?.find(note => note.id === pin.thesis_note_id)?.title ?? "Open thesis"}</Link>
+        <Link href={withResearchReturn(`/thesis-notes/${pin.thesis_note_id}#price-pin-${pin.id}`,origin,range)}>{notes?.find(note => note.id === pin.thesis_note_id)?.title ?? "Open thesis"}</Link>
       </li>)}</ul>}
       {point.price_id && (notes === null ? <p>Theses could not be loaded. Reload the company to retry.</p>
         : !notes.length ? <Link href="/thesis-notes">Create a thesis for this company to pin a note</Link>
@@ -96,11 +99,11 @@ function PointInspector({ point, series, notes, companyId, pins, precedingSource
   </>;
 }
 
-export function CompanyPriceChart({ data, companyId, notes, requestedDate, requestedThesis }: {
-  data: PriceTimeline; companyId: number; notes: ThesisChoice[] | null; requestedDate?: string; requestedThesis?: number;
+export function CompanyPriceChart({ data, companyId, notes, requestedDate, requestedThesis, origin, requestedRange }: {
+  data: PriceTimeline; companyId: number; notes: ThesisChoice[] | null; requestedDate?: string; requestedThesis?: number; origin: string | null; requestedRange: number;
 }) {
   const latest = data.points.at(-1);
-  const [range, setRange] = useState(0);
+  const [range, setRange] = useState(requestedRange);
   const [date, setDate] = useState(requestedDate ?? latest?.date ?? "");
   const [saved, setSaved] = useState<PricePin[]>([]);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -109,6 +112,7 @@ export function CompanyPriceChart({ data, companyId, notes, requestedDate, reque
     <select value={series?.key ?? ""} onChange={event => {
       const url = new URL(window.location.href);
       url.searchParams.set("price_series", event.target.value);
+      if (range) url.searchParams.set("price_range", String(range)); else url.searchParams.delete("price_range");
       url.searchParams.delete("price_date");
       url.searchParams.delete("thesis");
       url.searchParams.delete("pin");
@@ -116,7 +120,7 @@ export function CompanyPriceChart({ data, companyId, notes, requestedDate, reque
       window.location.assign(url);
     }}>{data.choices.map(s => <option value={s.key} key={s.key}>{seriesLabel(s)}</option>)}</select></label>;
   if (!series || !latest) return <>{seriesChooser}<p>No stored daily closes in this view.</p>
-    <Link href={requestedDate ? `/companies/${companyId}#price-history` : "/market-prices"}>{requestedDate ? "Show latest history" : "Open price records"}</Link></>;
+    <Link href={requestedDate ? withResearchReturn(`/companies/${companyId}#price-history`,origin,range) : "/market-prices"}>{requestedDate ? "Show latest history" : "Open price records"}</Link></>;
   const selectedPoints = data.points.filter(p => !range || Date.parse(p.date) >= Date.parse(latest.date) - (range - 1) * dayMs);
   const point = selectedPoints.find(p => p.date === date) ?? selectedPoints[selectedPoints.length - 1];
   const pinsFor = (p: PricePoint) => [...p.pins, ...saved.filter(pin => pin.anchor.price_id === p.price_id && pin.anchor.date === p.date && Number(pin.anchor.price) === p.price && !p.pins.some(old => old.id === pin.id))];
@@ -150,6 +154,7 @@ export function CompanyPriceChart({ data, companyId, notes, requestedDate, reque
         <button key={label} className="secondary-button" aria-pressed={range === days} type="button" onClick={() => setRange(days)}>{label}</button>)}</div>
     </div>
     <p className="price-chart-basis">{seriesLabel(series)}{data.truncated && " · Most recent 365 stored dates in this view"}</p>
+    {requestedDate && !data.points.some(row => row.date === requestedDate) && <p className="basis-note">This series has no stored close on {requestedDate}. Its latest available close through that date is {latest.date}.</p>}
     {seriesChooser}
     <div className="price-chart-plot" role="img" aria-label={`Closing prices in ${series.currency} from ${selectedPoints[0].date} through ${latest.date}. Use Inspect date for individual values and notes.`}>
       <ResponsiveContainer width="100%" height="100%">
@@ -179,11 +184,11 @@ export function CompanyPriceChart({ data, companyId, notes, requestedDate, reque
     </div>
     {series.adjustment === "unadjusted" && <p className="muted price-chart-footnote">Unadjusted closes can move with splits and distributions. Markers compare consecutive stored closes up to seven calendar days apart.</p>}
     {data.context_limited && <p>Only the most recent matching source records were inspected for this window.</p>}
-    {requestedDate && <Link href={`/companies/${companyId}#price-history`}>Show latest history</Link>}
+    {requestedDate && <Link href={withResearchReturn(`/companies/${companyId}#price-history`,origin,range)}>Show latest history</Link>}
     <dialog className="price-point-dialog" ref={dialog} aria-labelledby="price-point-title">
       <div className="price-dialog-heading"><h2 id="price-point-title">{longDate(point.date)}</h2>
         <button className="secondary-button" type="button" onClick={() => dialog.current?.close()}>Close</button></div>
-      <PointInspector key={point.date} point={point} series={series} notes={notes} companyId={companyId} initialThesis={requestedThesis}
+      <PointInspector key={point.date} point={point} series={series} notes={notes} companyId={companyId} initialThesis={requestedThesis} origin={origin} range={range}
         precedingSources={data.points.find(p => p.date === point.previous_date)?.sources.filter(s => s.context_date === point.previous_date) ?? []}
         pins={pinsFor(point)} onSave={pin => setSaved(old => old.some(p => p.id === pin.id) ? old : [...old, pin])} />
     </dialog>

@@ -1,4 +1,6 @@
-from datetime import date
+from datetime import UTC, date, datetime
+
+import pytest
 
 from app.models import Company, MarketPrice, Portfolio, PortfolioBenchmarkConfig, PortfolioHolding, PortfolioSnapshot, PortfolioTransaction, User
 
@@ -59,7 +61,12 @@ def test_performance_endpoint_validates_period(client):
     assert response.status_code == 422
 
 
-def test_snapshot_capture_endpoint_is_idempotent_and_source_labeled(client, db):
+@pytest.mark.parametrize(("price_type", "source_timestamp", "expected_basis"), [
+    ("close", None, "daily_observation"),
+    ("manual", datetime(2026, 8, 9, 16, tzinfo=UTC), "provider_timestamp"),
+    ("manual", None, "stored_date_only"),
+])
+def test_snapshot_capture_endpoint_is_idempotent_and_source_labeled(client, db, price_type, source_timestamp, expected_basis):
     portfolio = Portfolio(name="Capture API", base_currency="USD")
     holding = PortfolioHolding(
         portfolio=portfolio,
@@ -73,7 +80,8 @@ def test_snapshot_capture_endpoint_is_idempotent_and_source_labeled(client, db):
         [
             portfolio,
             holding,
-            MarketPrice(ticker="CAP", price=12, currency="USD", as_of_date=date(2026, 8, 9)),
+            MarketPrice(ticker="CAP", price=12, currency="USD", as_of_date=date(2026, 8, 9),
+                        price_type=price_type, source_timestamp=source_timestamp),
         ]
     )
     db.commit()
@@ -88,6 +96,8 @@ def test_snapshot_capture_endpoint_is_idempotent_and_source_labeled(client, db):
     assert second.json()["data"]["calculation_status"] == "partial"
     assert second.json()["data"]["payload_json"]["replay_basis"]["status"] == "not_available"
     assert second.json()["meta"]["source"] == "point_in_time_portfolio_capture"
+    saved = db.get(PortfolioSnapshot, first.json()["data"]["id"])
+    assert saved.payload_json["holdings"][0]["market_price_date_basis"] == expected_basis
 
 
 def test_opportunity_cost_endpoint_uses_configured_benchmark(client, db):

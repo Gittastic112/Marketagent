@@ -1,0 +1,151 @@
+{
+  "verified_at_utc": "2026-12-08T02:42:14.060Z",
+  "status": "Installed local expansion independently verified",
+  "project": "market-intelligence-review-20261112-financial-history",
+  "package": {
+    "manifest_sha256": "d3962dea58b375798f9540ad053725c9efda4f883f6ac621232339ad05586389",
+    "selector_sha256": "56c45ff8df72dcd8635a08b6fa4734349e9cb17f6d2d8e93bc727aace620e7e1",
+    "backend_source_manifest_sha256": "240dc692c562edfb4717e162af02d937db1fe98b1d78c0c452ee861ea307767b",
+    "frontend_source_manifest_sha256": "3203368ed204711bcee2b7538d223566e701b78cdc33de7440382affc98d2306"
+  },
+  "activation": {
+    "completed_at_utc": "2026-12-08T02:39:08.926Z",
+    "journal_sha256": "049703af941be9a3e610056d8431986b7088198e0db492261ffc88c960d40538",
+    "rehearsal_receipt": "data/reviews/research-expansion-upgrade-rehearsal-20261207.json",
+    "rehearsal_sha256": "340201f54255cccd7b6757f96016db7cfccfcb10c026650447cb338f75f89555",
+    "backup_manifest_sha256": "ccdca1e15c1eabf0f748a086d4a409cad81906b36e7bd75fd53498ea4ed61406",
+    "preservation": {
+      "recorded_at": "2026-12-08T02:38:47.058Z",
+      "from": "x6x6x6x6x6x6",
+      "to": "ad04jobcount",
+      "backup_inventory_sha256": "12ee2a8acca3e31cbba7c9c7321b90879f999f966a10a72705cdd819d6176ce0",
+      "original_business_tables": 110,
+      "original_rows": 6681,
+      "original_assets": 1,
+      "original_asset_bytes": 1858048
+    },
+    "added_tables": [
+      "company_research_list_members",
+      "company_research_lists",
+      "research_preset_revisions",
+      "research_replay_requests",
+      "reviewed_financial_period_revisions",
+      "source_jobs",
+      "source_worker_heartbeats",
+      "transcript_passage_reviews",
+      "transcript_poll_schedules"
+    ]
+  },
+  "postgres": {
+    "container_preserved": true,
+    "cluster_system_identifier": "7676870637286260774",
+    "version_num": "160015",
+    "in_recovery": false,
+    "alembic_head": "ad04jobcount",
+    "named_volume": "market-intelligence-md-filescopy_marketintel_postgres_data",
+    "data_directory": "/var/lib/postgresql/data",
+    "sole_running_volume_attachment": true,
+    "source_assets_bind": "/workspace/data",
+    "source_assets_read_only": true
+  },
+  "readiness": {
+    "backend": "ready",
+    "database": "ready",
+    "schema": "ready",
+    "local_auth": "local_single_user",
+    "auth_configured": true
+  },
+  "roles": {
+    "backend": {
+      "container_id": "727738267af062dbbb618a0bbcede5180110396bcf8729405bf64a0d495475fa",
+      "image_id": "sha256:72ff34056b75647a284a60036188605ef5e0716644636f3d67b618b1d2d9001a",
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "restart_policy": "unless-stopped",
+      "loopback_ports": [
+        "127.0.0.1:8000"
+      ]
+    },
+    "frontend": {
+      "container_id": "418a07228333b4513a275bf2f34c25711da8286358f5f0e93d2d0fd2283fdac9",
+      "image_id": "sha256:224778cf45443debd30773aad9c35dc2e19f7640b212f9b21dc632cf79bf6eb4",
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "restart_policy": "unless-stopped",
+      "loopback_ports": [
+        "127.0.0.1:3000"
+      ]
+    },
+    "scheduler": {
+      "container_id": "301fc92052c7db3997dc20d414515d7d5b4fbf7c06def4a5dca9473ddda038bd",
+      "image_id": "sha256:72ff34056b75647a284a60036188605ef5e0716644636f3d67b618b1d2d9001a",
+      "status": "running",
+      "health": null,
+      "restart_count": 0,
+      "restart_policy": "unless-stopped",
+      "loopback_ports": [],
+      "verified_running_process": "python -m app.workers.daily_brief_scheduler"
+    },
+    "source_scheduler": {
+      "container_id": "8ea63e7e3c697da0ab229edc35bc637b0233dac7ebce07facf4dc38e6d3359d9",
+      "image_id": "sha256:72ff34056b75647a284a60036188605ef5e0716644636f3d67b618b1d2d9001a",
+      "status": "running",
+      "health": null,
+      "restart_count": 0,
+      "restart_policy": "unless-stopped",
+      "loopback_ports": [],
+      "verified_running_process": "python -m app.workers.valuation_source_scheduler"
+    },
+    "postgres": {
+      "container_id": "d579812d2d7409632d8b271663f6dbe1c452778914b3700b2e83159369e122ae",
+      "image_id": "sha256:028d536400ffde7e02b5468d670b8e7a861fccdbda7e68293e008e007476a4e4",
+      "status": "running",
+      "health": "healthy",
+      "restart_count": 0,
+      "restart_policy": "unless-stopped",
+      "loopback_ports": [
+        "127.0.0.1:5432"
+      ]
+    }
+  },
+  "financial_refresh": {
+    "checked_at_utc": "2026-12-08T02:40:25.988413+00:00",
+    "enabled": true,
+    "zone": "America/New_York",
+    "local_time": "07:00",
+    "weekdays": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "next_scheduled_at": "2026-12-08T12:00:00+00:00",
+    "eligible_tickers": [
+      "AAPL",
+      "GOOGL",
+      "META",
+      "NVDA"
+    ],
+    "monday_original_run": {
+      "id": 298,
+      "status": "partial_success",
+      "scheduled_for": "2026-12-07",
+      "target_tickers": [
+        "AAPL",
+        "GOOGL",
+        "META",
+        "NVDA"
+      ]
+    },
+    "heartbeat": {
+      "status": "recent",
+      "last_seen_at": "2026-12-08T02:40:08.584521Z",
+      "checked_at": "2026-12-08T02:40:25.982787Z",
+      "stale_after_seconds": 90
+    }
+  },
+  "scope": "The source worker reported a fresh heartbeat after the schema commit. The next scheduled occurrence is prospective. The prior Monday batch retains its original partial status. No new financial job, private input, or paid provider call was triggered by this verification."
+}

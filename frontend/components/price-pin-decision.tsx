@@ -5,7 +5,9 @@ import {useRouter} from "next/navigation";
 import {priceDecisionChoices, previewPriceDecision, recordPriceDecision, type DecisionChoices, type DecisionDraft, type DecisionContext} from "@/lib/api/price-decisions";
 import type {PricePin} from "@/lib/api/price-timeline";
 
-export function PricePinDecision({pin}:{pin:PricePin}) {
+import {pinSourceLink} from "@/lib/research-return";
+
+export function PricePinDecision({pin,origin,range}:{pin:PricePin;origin:string|null;range:number}) {
   const router=useRouter();
   const [choices,setChoices]=useState<DecisionChoices|null>(null);
   const [target,setTarget]=useState(""), [original,setOriginal]=useState(""), [revision,setRevision]=useState("");
@@ -38,7 +40,7 @@ export function PricePinDecision({pin}:{pin:PricePin}) {
         {!choices.assumptions.length && <p>Add an assumption to this thesis to record a decision.</p>}
         <label>Original evidence<select value={original} onChange={e=>{setOriginal(e.target.value);setRevision("");}}><option value="">No matched original</option>
           {choices.originals.map((o,i)=><option key={i} value={String(i)}>{o.title} · {o.published} · {o.close_context}</option>)}</select></label>
-        {selected && <><a href={`/documents/${selected.document_id}/sections?price_series=${pin.anchor.key}&price_date=${pin.anchor.date}&note_id=${pin.thesis_note_id}&pin=${pin.id}`} target="_blank" rel="noreferrer">Inspect original</a>
+        {selected && <><a href={pinSourceLink(selected.document_id,pin.thesis_note_id,pin.id,pin.anchor,origin,range)} target="_blank" rel="noreferrer">Inspect original</a>
           <label>Financial revision<select value={revision} onChange={e=>setRevision(e.target.value)}><option value="">Document only</option>
           {choices.revisions.filter(r=>r.document_id===selected.document_id).map(r=><option key={r.id} value={r.id}>{r.label}</option>)}</select></label></>}
         <label>Related valuation version<select value={version} onChange={e=>setVersion(e.target.value)}><option value="">No valuation linked</option>

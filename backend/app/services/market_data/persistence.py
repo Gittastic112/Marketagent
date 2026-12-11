@@ -96,7 +96,7 @@ def persist_quote(
         exchange=quote.exchange,
         currency=quote.currency,
     )
-    as_of_date = (quote.source_timestamp or quote.observed_at).date()
+    as_of_date = quote.source_date or (quote.source_timestamp or quote.observed_at).date()
     market_price = db.scalar(
         select(MarketPrice).where(
             MarketPrice.company_id == company.id,

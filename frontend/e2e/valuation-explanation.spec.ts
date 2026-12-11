@@ -1,14 +1,16 @@
 import { expect, test, type Page } from "@playwright/test";
 import { readFile, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import AxeBuilder from "@axe-core/playwright";
 import { backendData, createCompany, signIn } from "./helpers";
 import type { DcfAssumptionSet } from "../lib/api/valuation";
+import type { ValuationMemoResponse } from "../lib/api/ai";
 
-async function createSavedModel(page: Page) {
-  const company = await createCompany(page, { ticker: `AI${Date.now().toString().slice(-7)}`,
+async function createSavedModel(page: Page, existingCompany?: { id: number; ticker: string; name: string }, modelName = "Mock Data saved explanation") {
+  const company = existingCompany ?? await createCompany(page, { ticker: `AI${Date.now().toString().slice(-7)}`,
     local_symbol: `AI${Date.now().toString().slice(-7)}`, name: "Mock Data explanation workflow" });
   const model = await backendData<{id: number}>(page, `/companies/${company.id}/valuation-models`, {
-    method: "POST", data: {company_id: company.id, name: "Mock Data saved explanation", model_type: "fcff_dcf"} });
+    method: "POST", data: {company_id: company.id, name: modelName, model_type: "fcff_dcf"} });
   const row = await backendData<{id: number; updated_at: string; outputs?: {id: number; created_at: string}}>(page, `/valuation-models/${model.id}/assumptions`, {
     method: "POST", data: {scenario: "Base", story_text: "Mock Data saved story", projection_years_count: 5,
       starting_revenue: 1000, current_operating_margin: 0.2, target_operating_margin: 0.22, tax_rate: 0.25,
@@ -205,7 +207,10 @@ for (const width of [1440, 390]) {
     let began!: () => void;
     const started = new Promise<void>(resolve => { began = resolve; });
     let reads = 0;
-    const memoText = "Mock Data memo\n<script>window.untrustedMemoExecuted = true</script>\nSaved assumptions are uncertain.";
+    const table = ["| " + Array.from({length: 12}, (_, i) => `Column ${i + 1}`).join(" | ") + " |",
+      "| " + Array(12).fill("---").join(" | ") + " |",
+      ...Array.from({length: 48}, (_, i) => "| " + Array.from({length: 12}, (_, j) => `Cell ${i + 1}.${j + 1}`).join(" | ") + " |")].join("\n");
+    const memoText = `Mock Data memo\n<script>window.untrustedMemoExecuted = true</script>\n\nSaved assumptions are uncertain. [source_id:valuation:${model.id}] [source_id:dcf_assumption_set:${row.id}] [source_id:unknown:909] [unavailable edition](#absent-edition)\n\n${table}`;
     await page.route("**/api/backend/valuation/*/scenarios/*/ai/memo*", async route => {
       expect(route.request().method()).toBe("GET");
       expect(new URL(route.request().url()).searchParams.get("assumption_set_id")).toBe(String(row.id));
@@ -213,7 +218,9 @@ for (const width of [1440, 390]) {
         began(); await held;
         return route.fulfill({status: 503, json: {errors: [{message: "Mock Data stored memo unavailable"}]}});
       }
-      await route.fulfill({json: {data: {memo_markdown: memoText, is_mock: true, evidence: evidence(model.id, row)}, meta: {is_mock: true}, errors: []}});
+      await route.fulfill({json: {data: {memo_markdown: memoText, is_mock: true, evidence: { ...evidence(model.id, row),
+        failed_source_ids: [`dcf_assumption_set:${row.id}`], citation_validation_status: "partial",
+        memo_text_sha256: createHash("sha256").update(memoText).digest("hex") }}, meta: {is_mock: true}, errors: []}});
     });
     await page.setViewportSize({width, height: 1000});
     await page.goto(path);
@@ -232,6 +239,21 @@ for (const width of [1440, 390]) {
     await expect(panel.getByText(/Review: pending/)).toBeVisible();
     await expect(panel.getByLabel("Memo text")).toContainText("Mock Data memo");
     await expect(panel.getByLabel("Memo text").locator("script")).toHaveCount(0);
+    const rendered = panel.getByLabel("Memo text");
+    const source = rendered.getByRole("link", {name: `[source_id:valuation:${model.id}]`, exact:true});
+    await expect(source).toHaveAttribute("href", `#memo-${model.id}-${row.id}-1-source-1`);
+    await expect(panel.locator(`#memo-${model.id}-${row.id}-1-source-1`)).toHaveText(`valuation:${model.id}`);
+    await expect(rendered).toContainText("(citation failed validation)");
+    await expect(rendered).toContainText("(unresolved citation)");
+    await expect(rendered).toContainText("unavailable edition (unavailable link)");
+    await expect(rendered.getByRole("link")).toHaveCount(1);
+    const tableRegion = rendered.getByRole("region", {name: "Memo table"});
+    await expect(tableRegion.getByRole("row")).toHaveCount(49);
+    expect(await tableRegion.evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true);
+    await tableRegion.focus();
+    await tableRegion.press("End");
+    await tableRegion.getByText("Cell 48.12", {exact:true}).scrollIntoViewIfNeeded();
+    await expect(tableRegion.getByText("Cell 48.12", {exact:true})).toBeInViewport();
     expect(await page.evaluate(() => "untrustedMemoExecuted" in window)).toBe(false);
     await checkState(page, `memo-success-${width}`);
     const downloadReady = page.waitForEvent("download");
@@ -247,3 +269,89 @@ for (const width of [1440, 390]) {
     expect(await backendData<unknown[]>(page, `/valuation-models/${model.id}/assumptions`)).toHaveLength(1);
   });
 }
+
+test("local provider memo history verifies edition downloads and late model switches", async ({page}) => {
+  test.skip(process.env.E2E_LOCAL_AI_DEMO !== "1", "Requires an isolated backend explicitly configured with the local Mock Data provider.");
+  await signIn(page);
+  const first = await createSavedModel(page);
+  const second = await createSavedModel(page, first.company, "Mock Data switch destination");
+  const url = `/valuation/${first.model.id}/scenarios/Base/ai/memo`;
+  const old = first.row;
+  const generate = (version: { id: number; updated_at: string }) => backendData<ValuationMemoResponse>(page, url,
+    {method:"POST", data:{privacy_disclosure_version:"v1", assumption_set_id:version.id, assumptions_updated_at:version.updated_at}});
+  const firstMemo = await generate(old);
+  expect(firstMemo.is_mock).toBe(true);
+  const secondEdition = await generate(old);
+  const newer = await backendData<DcfAssumptionSet>(page, `/valuation-models/${first.model.id}/assumptions`, {
+    method:"POST", data:{base_assumption_set_id:old.id, base_assumption_set_updated_at:old.updated_at, cash:123}});
+  const currentMemo = await generate(newer);
+  await page.goto(first.path);
+  const showMemo = () => page.getByRole("navigation", {name:"Valuation model sections"})
+    .getByRole("button", {name:"Valuation Memo", exact:true}).click();
+  await showMemo();
+  const panel = page.getByRole("region", {name:"Valuation memo", exact:true});
+  await panel.getByRole("button", {name:"Browse saved memo editions"}).click();
+  await panel.getByLabel("Saved memo edition").selectOption(String(firstMemo.ai_output_id));
+  await expect(panel.getByText(/Historical or unverified basis/)).toBeVisible();
+  await panel.getByText("Memo verification", {exact:true}).click();
+  await expect(panel.getByText(`Valuation model #${first.model.id} · saved assumptions #${old.id} · calculation #${old.outputs!.id} · memo #${firstMemo.ai_output_id}`)).toBeVisible();
+  const ready = page.waitForEvent("download");
+  await panel.getByRole("button", {name:"Download memo with evidence"}).click();
+  const download = await ready;
+  expect(download.suggestedFilename()).toBe(`valuation-${first.model.id}-assumptions-${old.id}-memo-${firstMemo.ai_output_id}.md`);
+  const file = test.info().outputPath(download.suggestedFilename());
+  await download.saveAs(file);
+  const markdown = await readFile(file,"utf8");
+  const [metadata, content] = markdown.split("\n\n## Memo\n\n");
+  const exported = JSON.parse(metadata.split("```json\n")[1].split("\n```")[0]);
+  expect(exported).toMatchObject({ai_output_id:firstMemo.ai_output_id, valuation_model_id:first.model.id, assumption_set_id:old.id,
+    output_id:old.outputs!.id, is_current:false, saved_basis_status:"matched", is_mock:true, review_status:"pending",
+    assumptions_hash:firstMemo.evidence!.assumptions_hash, output_hash:firstMemo.evidence!.output_hash});
+  expect(content).toBe(firstMemo.memo_markdown + "\n");
+  expect(createHash("sha256").update(content.slice(0,-1)).digest("hex")).toEqual(exported.memo_text_sha256);
+  expect(firstMemo.ai_output_id).not.toBe(secondEdition.ai_output_id);
+  expect(exported.assumptions_hash).not.toBe(currentMemo.evidence!.assumptions_hash);
+  await page.goto(first.path + "?version=" + old.id);
+  await showMemo();
+  await expect(panel.getByText(/Historical version. Open a saved edition/)).toBeVisible();
+  await expect(panel.getByRole("button", {name:"Download memo with evidence"})).toBeEnabled();
+  await expect(panel.getByRole("button", {name:/Generate Memo/i})).toHaveCount(0);
+  await page.getByRole("link", {name:"Return to latest version"}).click();
+  // The workspace remounts on a version change. Wait for the latest saved
+  // assumptions before selecting a section on the replacement workspace.
+  await expect(page).toHaveURL(first.path);
+  await expect(page.getByRole("button", {name:`Export exact saved version #${newer.id}`, exact:true})).toBeVisible();
+  await showMemo();
+  await expect(panel).toContainText(`saved assumptions #${newer.id}, scenario Base`);
+  let started!: () => void, release!: () => void, done!: () => void;
+  const began = new Promise<void>(resolve => { started = resolve; });
+  const wait = new Promise<void>(resolve => { release = resolve; });
+  const finished = new Promise<void>(resolve => { done = resolve; });
+  await page.route("**/api/backend" + url, async route => {
+    if (route.request().method() !== "POST") return route.continue();
+    const response = await route.fetch();
+    started(); await wait;
+    await route.fulfill({response}).finally(done);
+  });
+  await panel.getByRole("checkbox", {name:/external AI provider/}).check();
+  await panel.getByRole("button", {name:"Regenerate Memo"}).click();
+  await began;
+  await page.getByRole("link", {name:/Back to Models/}).click();
+  await page.getByRole("link", {name:"Mock Data switch destination", exact:true}).click();
+  await expect(page).toHaveURL(second.path);
+  await expect(page.getByRole("button", {name:`Export exact saved version #${second.row.id}`, exact:true})).toBeVisible();
+  await showMemo();
+  await expect(panel.getByText(/No memo generated for this saved version/)).toBeVisible();
+  release();
+  await finished;
+  await expect(panel.getByRole("button", {name:"Download memo with evidence"})).toHaveCount(0);
+  await expect(panel.getByText(/No memo generated for this saved version/)).toBeVisible();
+  const receipt = {provider: firstMemo.provider_name, is_mock:true, current_model_id:second.model.id, historical_model_id:first.model.id,
+    selected_memo_id:firstMemo.ai_output_id, later_same_version_memo_id:secondEdition.ai_output_id,
+    selected_assumption_id:old.id, selected_calculation_id:old.outputs!.id, newer_assumption_id:newer.id,
+    memo_text_sha256:exported.memo_text_sha256, assumptions_sha256:exported.assumptions_hash, calculation_sha256:exported.output_hash,
+    file_sha256:createHash("sha256").update(markdown).digest("hex"), selected_historical_basis:exported.saved_basis_status,
+    switched_model_received_old_output:false};
+  await writeFile(test.info().outputPath("memo-edition-proof.json"), JSON.stringify(receipt,null,2));
+  console.info("MEMO_EDITION_PROOF", JSON.stringify(receipt));
+});

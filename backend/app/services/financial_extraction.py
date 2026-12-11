@@ -124,8 +124,13 @@ def _reviewed_reporting_currency(candidates: list[FinancialExtractionCandidate])
 
 
 def _reviewed_period_end(candidates: list[FinancialExtractionCandidate]) -> date | None:
+    from app.services.pdf_statement_scope import permits_group_annual_destination
+
     period_ends: set[date] = set()
+    page_scopes = {}
     for candidate in candidates:
+        if not permits_group_annual_destination(candidate, page_scopes):
+            raise HTTPException(status_code=422, detail="The PDF identifies standalone, separate, parent-only or mixed statements. The group annual destination requires consolidated evidence. No financial values were written.")
         if not pdf_annual_scope_supported(candidate):
             raise HTTPException(status_code=422, detail="The PDF column does not establish an annual period. Re-extract or reconcile its original duration evidence; an end-date confirmation alone is insufficient. No financial values were written.")
         locator = candidate.source_locator_json or {}
@@ -315,7 +320,7 @@ def override_candidate_value(db: Session, candidate_id: int, value: float, unit:
     return candidate
 
 
-def promote_reviewed_candidates(db: Session, company_id: int, expected_candidates: list | None = None) -> int:
+def promote_reviewed_candidates(db: Session, company_id: int, expected_candidates: list | None = None, *, user_id: str | None = None) -> int:
     company = db.scalar(select(Company).where(Company.id == company_id).with_for_update())
     if company is None:
         raise HTTPException(status_code=404, detail="Company not found")
@@ -337,11 +342,13 @@ def promote_reviewed_candidates(db: Session, company_id: int, expected_candidate
     if not candidates:
         return 0
 
-    promoted_count = 0
-    # Interim promotion stays closed until quarter, duration and YTD scope can
-    # round-trip through extraction and review. Never infer those from a year.
+    from app.services.reviewed_financial_periods import METHOD, prepare_period_revisions, store_period_revisions
+    period_plans = prepare_period_revisions(db, company, [c for c in candidates if c.extraction_method == METHOD], user_id)
+    promoted_count = len(period_plans)
     groups = {}
     for c in candidates:
+        if c.extraction_method == METHOD:
+            continue
         if c.fiscal_year is None:
             raise HTTPException(status_code=422, detail="Every reviewed candidate needs a fiscal year before promotion. No financial values were written.")
         if c.period_type != "annual":
@@ -449,6 +456,7 @@ def promote_reviewed_candidates(db: Session, company_id: int, expected_candidate
         db.flush()
         MetricNormalizationEngine.normalize_period(db, period.id, commit=False)
 
+    store_period_revisions(db, period_plans)
     db.commit()
     return promoted_count
 

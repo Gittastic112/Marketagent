@@ -1,5 +1,5 @@
 """State-bound review receipts and raw historical exports; never recalculate evidence."""
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 import hashlib
 import json
 
@@ -46,6 +46,55 @@ def acknowledge_stale_review(db: Session, assumption_id: int, request, user_id: 
     return row
 
 
+def saved_version_receipt(row: DcfAssumptionSet) -> dict:
+    for decision in row.decision_logs:
+        if decision.decision_type.startswith("version_save:"):
+            return version_receipt_data(decision)
+    return {}
+
+
+def version_receipt_data(decision: DcfDecisionLog) -> dict:
+    try:
+        data = json.loads(decision.user_note or "{}")
+    except (TypeError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def financial_scenario_receipt_column():
+    """Read the selected version's scenario receipt within its owner's model query."""
+    return (
+        select(DcfDecisionLog.user_note)
+        .where(DcfDecisionLog.valuation_model_id == DcfAssumptionSet.valuation_model_id,
+               DcfDecisionLog.assumption_set_id == DcfAssumptionSet.id,
+               DcfDecisionLog.decision_type.startswith("version_save:", autoescape=True),
+               DcfDecisionLog.user_note.contains('"financial_scenario"', autoescape=True))
+        .order_by(DcfDecisionLog.id.desc()).limit(1)
+        .correlate(DcfAssumptionSet).scalar_subquery()
+    )
+
+
+def portfolio_scenario_warning(receipt: str | None) -> str | None:
+    if receipt is None:
+        return None
+    try:
+        data = json.loads(receipt)
+        scenario = data.get("financial_scenario")
+    except (AttributeError, TypeError, ValueError):
+        return "The saved financial scenario receipt could not be verified. The portfolio valuation gap is unavailable."
+    if scenario is None:
+        return None
+    warning = "The selected Base DCF uses conditional financial assumptions."
+    try:
+        historical_date = date.fromisoformat(scenario["valuation_date"])
+        scenario_date = date.fromisoformat(scenario["scenario_as_of"])
+    except (KeyError, TypeError, ValueError):
+        pass
+    else:
+        warning += f" Historical cutoff {historical_date.isoformat()}. Scenario evidence cutoff {scenario_date.isoformat()}."
+    return warning + " The portfolio valuation gap is unavailable."
+
+
 def export_saved_valuation(row: DcfAssumptionSet) -> dict:
     def columns(record):
         return {attribute.key: getattr(record, attribute.key) for attribute in inspect(record).mapper.column_attrs}
@@ -55,6 +104,7 @@ def export_saved_valuation(row: DcfAssumptionSet) -> dict:
         saved[relation] = [columns(item) for item in sorted(getattr(row, relation), key=lambda item: item.id)]
     return {"model_id": row.valuation_model_id, "assumption_set_id": row.id,
         "export_kind": "raw_saved_valuation_v1", "saved_version": saved,
+        "financial_scenario": saved_version_receipt(row).get("financial_scenario"),
         "decision_receipts": [columns(item) for item in sorted(row.decision_logs, key=lambda item: item.id)],
         "limitations": ["Historical stored inputs and outputs, including original warnings and superseded calculations. No read-time reconciliation or recalculation is applied.",
             "The current interpreted view may differ. This archive is not source approval, a current quote or investment advice."]}

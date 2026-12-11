@@ -43,7 +43,10 @@ class FMPProvider(MarketDataProvider):
         return currency, exchange
 
     async def get_quote(self, request: MarketDataRequest) -> MarketQuoteResult:
-        currency, exchange = await self._profile(request)
+        return await self._quote(request, await self._profile(request))
+
+    async def _quote(self, request, listing):
+        currency, exchange = listing
         rows, observed = await self._get("/quote", {"symbol": request.ticker})
         if len(rows) != 1 or not isinstance(rows[0], dict):
             fail(self.provider_name, "PROVIDER_EMPTY_RESPONSE")
@@ -66,11 +69,14 @@ class FMPProvider(MarketDataProvider):
             adjustment_state="not_applicable", warnings=warnings)
 
     async def get_history(self, request: AdapterHistoryRequest) -> AdapterHistoryResult:
+        return await self._history(request)
+
+    async def _history(self, request, listing=None):
         prior_date_window(request, self.provider_name)
         if request.adjustment == "unadjusted":
             raise provider_error(self.provider_name, "PROVIDER_UNSUPPORTED_BASIS",
                 "This FMP adapter uses documented split-adjusted close prices; unadjusted history is not enabled.", status=422)
-        currency, exchange = await self._profile(request)
+        currency, exchange = listing if listing is not None else await self._profile(request)
         rows, observed = await self._get("/historical-price-eod/full", {"symbol": request.ticker,
             "from": request.start_date.isoformat(), "to": request.end_date.isoformat()})
         points = []
@@ -90,8 +96,18 @@ class FMPProvider(MarketDataProvider):
         return AdapterHistoryResult(requested_start=request.start_date, requested_end=request.end_date,
             points=points, coverage="complete" if points else "empty", warnings=warnings)
 
-    async def get_historical_prices(self, request: MarketDataRequest, days=365) -> list[MarketHistoryResult]:
+    def _history_request(self, request, days):
         window = history_window(request, days)
-        result = await self.get_history(AdapterHistoryRequest(**request.model_dump(),
-            start_date=window.start, end_date=window.end-timedelta(days=1)))
-        return result.points
+        return AdapterHistoryRequest(**request.model_dump(), start_date=window.start,
+            end_date=window.end-timedelta(days=1))
+
+    async def get_historical_prices(self, request: MarketDataRequest, days=365) -> list[MarketHistoryResult]:
+        return (await self.get_history(self._history_request(request, days))).points
+
+    async def get_quote_and_history(self, request: MarketDataRequest, days: int):
+        """Both requests concern the same validated listing during this ingestion."""
+        history_request = self._history_request(request, days)
+        listing = await self._profile(request)
+        quote = await self._quote(request, listing)
+        history = await self._history(history_request, listing)
+        return quote, history.points

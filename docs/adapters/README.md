@@ -1,14 +1,14 @@
 # Research adapters and Research Lab
 
-The three adapter router groups expose 22 operations for market data, source intake and Research Lab. The local application runs the analysis and Camelot profiles. A capability can be implemented while a specific account lacks the entitlement or an installed worker lacks the assets to execute it. [API inventory](#api-inventory) · [Release evidence](../current-state.md#dated-validation)
+The three adapter router groups cover market data, source intake and Research Lab. The local application runs the analysis and Camelot profiles. A capability can be implemented while a specific account lacks the entitlement or an installed worker lacks the assets to execute it. [API inventory](#api-inventory) · [Release evidence](../current-state.md#dated-validation)
 
-An adapter can retrieve or parse evidence. A review decision determines whether a financial candidate enters the company's reviewed history. Research Lab uses supplied returns for its calculations. The [16-package worklist](../roadmaps/ui-adapter-worklist.md#implementation-backlog-from-the-zip) identifies the remaining integration work.
+An adapter can retrieve or parse evidence. A review decision determines whether a financial candidate enters the company's reviewed history. Research Lab accepts supplied return series. In the expansion build it can also construct returns from the signed-in owner's dated portfolio evidence. The [16-package worklist](../roadmaps/ui-adapter-worklist.md#implementation-backlog-from-the-zip) identifies the remaining integration work.
 
 ## What is implemented
 
 | Area | Implementation | Current boundary |
 |---|---|---|
-| SEC financial facts | EdgarTools 6.3.0 parses preserved CompanyFacts through a bounded worker and maps eligible annual facts into the existing candidate workflow | Candidates require review; supported concepts and filing cutoffs do not establish complete financial statements |
+| SEC financial facts | The built-in annual parser maps eligible SEC CompanyFacts inside a resource-limited worker. Existing EdgarTools receipts retain their original parser and review history. The native filing adapter checks an explicitly selected quarter, YTD, balance or transition period against the original SEC filing. | Eligible USD US-GAAP values enter review with their accession, dates and scope. The dated history preserves amendments. |
 | PDF tables | Camelot 2.0.0 extracts selected pages; Docling supports separately provisioned OCR dependencies/models; a Marker wrapper is present | Docling inference is unverified here. Marker 2.2.0 is blocked because its Surya dependency requires vulnerable Pillow/filelock versions. Original evidence and review rules remain authoritative |
 | FMP market data | US equity profile, quote and explicit dated history | Requires a configured key and suitable provider plan; split-adjusted close is not dividend-inclusive total return |
 | Massive | US security reference, last trade, dated daily aggregates, splits and dividends | Entitlements and upstream coverage remain provider-specific; no substitution of a prior close for a missing last trade |
@@ -17,7 +17,8 @@ An adapter can retrieve or parse evidence. A review decision determines whether 
 | ALFRED/FRED | As-of and initial-release observations, revision intervals and vintage-specific original units, frequency and seasonal adjustment. Missing vintage metadata yields partial coverage | The original observation pages and dated series responses are hashed together. Initial releases use their own dates, with up to ten metadata dates per request. [FRED series specification](https://fred.stlouisfed.org/docs/api/fred/series.html) |
 | EarningsCall/FMP transcripts | Explicit call retrieval with speaker/section locators and corrected versions | Call date, publication availability and first observation are separate; no automatic polling or guidance approval |
 | OpenFIGI | Explicit mapping candidates with exchange/MIC and unlisted-equity selection | Ambiguity remains visible; no identity merge or historical-mapping certification |
-| Exchange calendars | `pandas_market_calendars` 5.6.1 schedules, finite supported coverage, timezone/early-close handling and source-labeled overrides | Special/weekend Indian sessions need explicit overrides; schedule coverage is not inferred outside the adapter's bounds |
+| Historical security identity | Research Lab resolves effective dates by public knowledge date against reviewed issuer, security and listing records. Results include share class, venue, source, previous versions and unresolved matches. | Coverage is limited to the reviewed records and dates. OTC quotations can have an unverified venue. |
+| Exchange calendars | Version 5.6.1 of the calendar library plus reviewed US and Indian exchange notices, including exceptional Sunday sessions and early closes. | In dated-notice mode, unknown dates and announced sessions with pending hours have partial coverage. In ordinary mode, dates outside the notices use the library. |
 | Portfolio allocation | PyPortfolioOpt minimum variance, maximum Sharpe, HRP, and native equal weights | Fully invested long-only hypotheses; explicit annual expected returns for maximum Sharpe; no use of DCF upside as annual return |
 | Simulation | Native compounded buy-and-hold/constant-weight simulations and a real `bt` cross-check | Fixed caller-supplied universe; estimated turnover costs in native mode; `bt` cross-check requires zero costs; no broker execution |
 | Return reports | QuantStats statistics plus escaped, self-contained HTML and JSON exports | Explicit supplied return/benchmark series; undefined ratios remain null; no implicit price download |
@@ -50,9 +51,9 @@ The core Python 3.14 lock remains unchanged. The analysis and table-extraction p
 
 | Profile | Direct packages | Use |
 |---|---|---|
-| `backend/requirements-adapters.lock` | PyPortfolioOpt 1.6.0, SciPy 1.16.3, bt 1.4.1, QuantStats 0.0.86, pandas_market_calendars 5.6.1, EdgarTools 6.3.0 | Allocation, independent simulation check, report statistics, calendars and SEC parsing |
+| `backend/requirements-adapters.lock` | PyPortfolioOpt 1.6.0, SciPy 1.16.3, bt 1.4.1, QuantStats 0.0.86, pandas_market_calendars 5.6.1 | Allocation, independent simulation check, report statistics and calendars |
 | `backend/requirements-extraction.lock` | Camelot 2.0.0 | CPU PDF table extraction |
-| `backend/requirements-ocr.lock` | Docling 2.150.1, Pydantic 2.14.0, Pillow 13.0.0, filelock 4.2.12 and resolved dependencies | Separate optional OCR interpreter only; Marker is excluded because its published dependency requirements conflict with the patched versions |
+| `backend/requirements-ocr.lock` | Docling 2.150.1, Pydantic 2.14.0, Pillow 13.0.0, filelock 4.3.1 and resolved dependencies | Separate optional OCR interpreter. The Linux ARM64 platform check is open. Marker is excluded because its published dependency requirements conflict with the selected versions |
 
 The SciPy pin is intentional: PyPortfolioOpt 1.6.0 HRP uses a private hierarchy constant absent in SciPy 1.18.1. The selected version was executed in the adapter tests. FinanceDatabase's newest package requires pandas 3, whereas the app pins pandas 2.3.3. The reference adapter therefore consumes a pinned upstream CSV snapshot instead of upgrading the core dataframe stack.
 
@@ -83,9 +84,9 @@ python3.14 -m venv /absolute/path/to/marketagent-ocr
 /absolute/path/to/marketagent-ocr/bin/python -m pip install --require-hashes -r backend/requirements-ocr.lock
 ```
 
-Set `SOURCE_ADAPTER_PYTHON` to that interpreter and `SOURCE_ADAPTER_MODEL_DIR` to a preprovisioned model directory. The exact model artifacts/checkpoints must match the chosen Docling version. Weights have their own upstream terms. This batch does not download weights or assert working OCR inference. The lock resolves on Python 3.14, but model provisioning and inference are a separate verification step.
+Run `python -m pip check` in that interpreter before configuring it. On December 6, all 122 packages installed in the isolated Linux ARM64 environment. PyTorch required an NVIDIA wheel whose internal platform tag that interpreter rejects. Model inference remains unverified. A compatible interpreter also needs separately provisioned model files matching the selected Docling version. Set `SOURCE_ADAPTER_PYTHON` and `SOURCE_ADAPTER_MODEL_DIR` only after verifying that installation. [Platform check and package versions](../../data/reviews/integrated-security-20261206.json)
 
-The Marker wrapper remains explicitly unavailable with its current published dependency set. Marker 2.2.0 requires Surya 0.23, which constrains Pillow below 11 and filelock below 4. Exact-version advisory metadata identified known issues in those resolved versions. Adding patched Pillow 13.0.0/filelock 4.2.12 makes that combination unsatisfiable. The adapter checks dependency metadata and reports the conflict. Do not bypass the dependency resolver or claim a verified Marker installation from the presence of its wrapper.
+The Marker wrapper remains unavailable with its current published dependency set. Marker 2.2.0 requires Surya 0.23, which constrains Pillow below 11 and filelock below 4. Both constraints conflict with the current locked versions. The adapter checks dependency metadata and reports the conflict.
 
 The OCR lock includes platform model dependencies and can be large. It is not an instruction to add GPU drivers to the API process. Any CPU-specific dependency profile requires a separately resolved lock and verification; do not selectively remove hashed entries and call the original profile reproduced.
 
@@ -139,22 +140,32 @@ All routes below use the existing authenticated backend boundary and `ApiRespons
 | `POST /api/data-adapters/{provider}/corporate-actions` | Preserve corporate actions as separate evidence |
 | `POST /api/data-adapters/{provider}/reference` | Massive reference metadata |
 | `POST /api/data-adapters/identity/openfigi` | Mapping candidates, with ambiguity retained |
-| `POST /api/data-adapters/calendars/schedule` | Calendar sessions and explicit overrides |
+| `POST /api/data-adapters/jobs/openfigi` | Queue an owned lookup with a submission key. A retry with the same inputs and key returns the original job. |
+| `GET /api/data-adapters/jobs`, `GET /api/data-adapters/jobs/{job_id}` | Inspect recent jobs or open an exact job, including the original response document and completed mapping. |
+| `GET /api/data-adapters/jobs/worker-status`, `POST /api/data-adapters/jobs/{job_id}/cancel` | Check the source worker heartbeat or cancel an owned lookup. |
+| `GET /api/data-adapters/identity/history` | Look up a ticker, issuer, security or listing by effective date and public knowledge date. Add an optional market identifier code to narrow the results. |
+| `POST /api/data-adapters/calendars/schedule` | Supply a date range and exchange. Either publication or local-observation cutoff selects dated notices. Unqualified lookups use library schedules and allow explicit overrides. |
 
-`provider` is `fmp`, `massive`, or `nse_mcp`. An unsupported provider/operation pair returns an explicit error. Each successful inspection returns a Processing Run, preserved original document IDs, typed result, observation time and warnings. Missing/partial histories remain missing/partial.
+`provider` is `fmp`, `massive`, or `nse_mcp`. An unsupported provider/operation pair returns an explicit error. Adapter executions return a Processing Run, any preserved document IDs, typed result, observation time and warnings. Historical identity is a read of the versioned local catalog. Opening a source or looking up an identifier leaves company and portfolio records unchanged.
 
 ### Source evidence
 
 | Method/path | Purpose |
 |---|---|
 | `GET /api/source-adapters` | Dependency/configuration status |
-| `POST /api/companies/{company_id}/source-adapters/sec-facts` | Preserved SEC CompanyFacts into annual review candidates |
+| `GET /api/data-adapters/market-evidence` | Reviewed issuer actions and venue interruptions for a ticker, MIC, event window and public-information cutoff |
+| `POST /api/companies/{company_id}/source-adapters/sec-facts` | Annual CompanyFacts extraction, or an explicit filing accession, period type and interval checked against the retained filing |
+| `GET /api/companies/{company_id}/financial-period-history` | Reviewed quarterly, year-to-date, transition and instant values with publication and review cutoffs |
 | `POST /api/companies/{company_id}/source-adapters/india-filings` | Supplied official metadata into versioned source evidence |
 | `POST /api/companies/{company_id}/source-adapters/transcript` | Explicit transcript retrieval and version preservation |
+| `GET` and `POST /api/companies/{company_id}/source-adapters/transcript-research` | Read source editions at an optional publication cutoff or collect a bounded filing window, including replay from originals |
+| `POST …/transcript-research/reviews` and `PUT …/transcript-research/schedule` | Save an owner’s edition-specific passage review or opt into recurring local checks with overlapping dates |
 | `POST /api/companies/{company_id}/source-adapters/documents/{document_id}/extract` | Selected stored-PDF pages through a chosen parser |
 | `POST /api/source-adapters/fred-vintage` | ALFRED vintage snapshot |
 
-Source responses report raw document IDs, candidate IDs, counts/status, warnings and Processing Run identity. Annual eligibility, unit/period safeguards and existing review requirements apply after extraction. An extracted value is not an approved fact.
+Source responses report original document IDs, candidate IDs, counts, warnings and the Processing Run. For a specific SEC period, supply `filing_period.accession`, `period_type` and `end`, plus `start` for a duration. A retained `replay_document_id` allows an offline rerun. History accepts `public_on`, `recorded_as_of`, `limit` and `before_id`. Quarter-only, cumulative and instant values retain distinct histories. Review links preserve the filing original and the full SEC facts response. Annual normalized valuations use their existing annual inputs. [Verified filing cases](../../data/reviews/sec-filing-periods-20261207.json) · [Reviewed revisions](../../data/reviews/financial-period-promotions-20261207.json)
+
+For native PDF tables, select both adjacent physical pages. The receipt records which tables linked and the reason for any withheld link. A supported cell on the second page retains its own page, rectangle and unit, plus the original heading page. [ICICI Bank source check](../../data/reviews/financial-pdf-continuation-20261207.json)
 
 ### Research calculations and exports
 
@@ -164,8 +175,12 @@ Source responses report raw document IDs, candidate IDs, counts/status, warnings
 | `POST /api/research-lab/allocation` | Hypothetical weights and risk/return diagnostics |
 | `POST /api/research-lab/simulation` | Compounded research wealth path, rebalance record and cost assumptions |
 | `POST /api/research-lab/report` | Supplied return/benchmark statistics |
+| `GET /portfolios/{portfolio_id}/research-inputs` | Reconstruct eligible base-currency returns for an owner's start date, end date and UTC evidence cutoff. Returns original prices, dated membership, exclusions, reconciled NAV and an input hash. |
+| `POST /api/research-lab/portfolio-history/{portfolio_id}/runs` | Save a report, hypothetical opening allocation or simulation against the previewed input hash. A changed preview requires a fresh review. The same request key recovers the saved run. |
 | `POST /api/research-lab/peers` | Local reference candidates |
 | `GET /api/research-lab/runs` | Caller-owned run history |
+| `POST /api/research-lab/presets`, `GET /api/research-lab/presets` | Save a named version of the exact owned run and page through earlier versions. |
+| `POST /api/research-lab/presets/{preset_id}/replay` | Verify the pinned input and original receipt, recalculate, and compare the output hash and dependencies. Reusing the same request key recovers the original attempt. |
 | `GET /api/research-lab/runs/{run_id}` | Exact saved result after hash verification |
 | `GET /api/research-lab/runs/{run_id}/export` | JSON attachment with normalized inputs, manifest and output |
 | `GET /api/research-lab/runs/{run_id}/report.html` | Escaped standalone report attachment |
@@ -241,18 +256,6 @@ The Next.js dependency was patched from 16.4.1 to 16.4.5 for the two upstream ro
 
 ## Remaining roadmap work
 
-This batch implements the concrete adapters above and the consuming lab. It does not claim every acceptance item in the research roadmap is complete:
-
-| Roadmap area | Remaining work |
-|---|---|
-| Unified company workspace | Full resizable model/source panes, PDF navigation integration and persistent named lists |
-| Transcript intelligence | Recurring overlap polling, reviewed guidance extraction and comparisons between calls |
-| Hybrid retrieval | Labeled retrieval evaluation, embedding model/version management and pgvector integration |
-| Durable workflow pilot | DBOS integration with interruption/cancellation/idempotency verification on PostgreSQL |
-| Presets and replay | Named persistent presets and one-click replay; exact request exports already preserve normalized inputs |
-| Agent evaluation | New provider fixtures are present; a Promptfoo model/prompt evaluation pipeline is not added because these adapters make no LLM calls |
-| Security identity | Candidate mapping and ambiguity are implemented; accepted bitemporal issuer/security/listing migrations remain separate |
-| Portfolio inputs | Direct conversion of owned portfolio histories into lab datasets, total-return reconstruction and changing-universe simulations |
-| Optional deployment | Analysis and Camelot are installed. Additional paid sources need the named entitlements. OCR needs a separately compatible environment, approved model files and a genuine scanned page. |
+Use the [package worklist](../roadmaps/ui-adapter-worklist.md#implementation-backlog-from-the-zip) to see which source, portfolio, research and evaluation cases remain for each adapter. The [product roadmap](../roadmaps/product-roadmap.md#source-and-expansion-prerequisites) places broader coverage after the local release and gives each section a finish line. A durable-job implementation or search engine is chosen against its measured acceptance cases.
 
 OpenBB, Riskfolio, skfolio, vectorbt and backtesting.py are alternatives for later specific needs, not additional copies of the selected provider/optimization/simulation stack. Ghostfolio, Wealthfolio and OpenStock informed workflow choices; their whole applications were not embedded. Dependencies and references are listed in [third-party notices](../../THIRD_PARTY_NOTICES.md).

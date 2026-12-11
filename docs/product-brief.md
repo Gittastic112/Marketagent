@@ -6,11 +6,9 @@ An equity researcher has to connect filings, financial statements, news, thesis
 notes, valuation assumptions, and portfolio exposure across separate tools.
 The application puts that review loop in one local workspace.
 
-The current scope is personal research in US and Indian equities, with USD
-portfolio reporting. Professional data licensing and public hosting are outside
-the verified scope. [Current state](current-state.md) and the
-[feature register](roadmaps/feature-register.md) distinguish implementation from
-coverage and acceptance.
+The app supports personal research in US and Indian equities with USD portfolio reporting. The local research/demo release uses four US issuers, Apple, NVIDIA, Meta and Alphabet, plus hypothetical holdings and labeled Sample research. Indian filing intake and provider examples have their own evidence. Professional data licensing and public hosting require separate scope. [Current scope](limitations.md#confirmed-scope-and-input-checklist) · [Capability register](roadmaps/feature-register.md)
+
+Company financials give the researcher a reusable starting point for valuation. A reported expense, debt tranche or management forecast can be accurate and still answer a different question from the model input. The financial workflow keeps the original disclosure, remembers the reviewed decision, and brings back the affected input when a filing changes. A separate scenario makes the effect of an explicit assumption visible. [Financial automation](roadmaps/financial-automation.md)
 
 ## Core workflow
 

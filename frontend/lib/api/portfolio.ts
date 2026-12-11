@@ -108,6 +108,7 @@ export interface PortfolioValuationHolding {
   market_price: number | null;
   market_price_id?: number | null;
   market_price_provider?: string | null;
+  market_price_date_basis?: "daily_observation" | "provider_timestamp" | "stored_date_only" | null;
   market_price_as_of: string | null;
   market_value: number | null;
   total_cost: number;
