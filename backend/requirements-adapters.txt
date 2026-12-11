@@ -1,5 +1,5 @@
 # Optional research and exchange-calendar adapters. Preserve the core lock.
--c requirements.lock
+# Apply -c requirements.lock when compiling this profile (docs/execution-runbook.md).
 PyPortfolioOpt==1.6.0
 # HRP 1.6.0 uses scipy.cluster.hierarchy._LINKAGE_METHODS, removed in SciPy 1.18.
 scipy==1.16.3
