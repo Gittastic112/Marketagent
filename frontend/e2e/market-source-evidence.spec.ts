@@ -1,15 +1,15 @@
 import {expect, test} from "@playwright/test";
-import {signIn} from "./helpers";
+import { signIn, openResearchPanel } from "./helpers";
 
 test("dated issuer evidence separates split mechanics, dividends and the publication cutoff", async ({page}) => {
   await signIn(page);
   await page.goto("/research-lab");
-  await page.getByRole("main").getByText("Issuer actions and market interruptions", {exact:true}).filter({visible:true}).click();
-  await page.getByLabel("Listing ticker", {exact:true}).fill("NVDA");
-  await page.getByLabel("Listing MIC", {exact:true}).fill("XNAS");
-  await page.getByLabel("Events from").fill("2024-06-01");
-  await page.getByLabel("Events through").fill("2024-06-30");
-  await page.getByLabel("Sources public by").fill("2024-06-30");
+  const eventsPanel = await openResearchPanel(page, "Issuer actions and market interruptions");
+  await eventsPanel.getByLabel("Listing ticker", {exact:true}).fill("NVDA");
+  await eventsPanel.getByLabel("Listing MIC", {exact:true}).fill("XNAS");
+  await eventsPanel.getByLabel("Events from").fill("2024-06-01");
+  await eventsPanel.getByLabel("Events through").fill("2024-06-30");
+  await eventsPanel.getByLabel("Sources public by").fill("2024-06-30");
   const find = page.getByRole("button", {name:"Find market evidence"});
   await find.click();
   const result = page.getByRole("region", {name:"Dated market evidence"});
@@ -18,7 +18,7 @@ test("dated issuer evidence separates split mechanics, dividends and the publica
   await expect(result.getByText("2024-06-28", {exact:true})).toBeVisible();
   const issuerLink = result.getByRole("link").first();
   await expect(issuerLink).toHaveAttribute("href", /^https:\/\//);
-  await page.getByLabel("Sources public by").fill("2024-05-01");
+  await eventsPanel.getByLabel("Sources public by").fill("2024-05-01");
   await find.click();
   await expect(result.getByText("No reviewed event matches this listing and date range.")).toBeVisible();
 });
@@ -26,12 +26,12 @@ test("dated issuer evidence separates split mechanics, dividends and the publica
 test("market interruption retains halt and resumption within a trading session", async ({page}) => {
   await signIn(page);
   await page.goto("/research-lab");
-  await page.getByRole("main").getByText("Issuer actions and market interruptions", {exact:true}).filter({visible:true}).click();
-  await page.getByLabel("Listing ticker", {exact:true}).fill("NVDA");
-  await page.getByLabel("Listing MIC", {exact:true}).fill("XNAS");
-  await page.getByLabel("Events from").fill("2013-08-22");
-  await page.getByLabel("Events through").fill("2013-08-22");
-  await page.getByLabel("Sources public by").fill("2013-09-30");
+  const eventsPanel = await openResearchPanel(page, "Issuer actions and market interruptions");
+  await eventsPanel.getByLabel("Listing ticker", {exact:true}).fill("NVDA");
+  await eventsPanel.getByLabel("Listing MIC", {exact:true}).fill("XNAS");
+  await eventsPanel.getByLabel("Events from").fill("2013-08-22");
+  await eventsPanel.getByLabel("Events through").fill("2013-08-22");
+  await eventsPanel.getByLabel("Sources public by").fill("2013-09-30");
   await page.getByRole("button", {name:"Find market evidence"}).click();
   const result = page.getByRole("region", {name:"Dated market evidence"});
   await expect(result.getByRole("heading", {name:"Trading interruption · 2013-08-22"})).toBeVisible();

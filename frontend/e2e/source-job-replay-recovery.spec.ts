@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { backendData, signIn } from "./helpers";
+import { backendData, signIn, openResearchPanel } from "./helpers";
 
 /** Let the server commit, then simulate a network failure before the client can see the receipt. */
 async function loseFirstReply(page: Page, pattern: string, keyField: string, resultField: string) {
@@ -19,8 +19,8 @@ test("retry a committed lookup after reloading and follow the open job to comple
   await page.goto("/research-lab");
   const attempts = await loseFirstReply(page, "**/api/data-adapters/jobs/openfigi", "idempotency_key", "id");
   const submit = async () => {
-    await page.getByRole("main").locator("summary:visible").filter({ hasText: "Queued OpenFIGI lookups" }).click();
-    await page.getByLabel("Ticker to queue").fill("INFY");
+    const jobsPanel = await openResearchPanel(page, "Queued OpenFIGI lookups");
+    await jobsPanel.getByLabel("Ticker to queue").fill("INFY");
     await page.getByRole("button", { name: "Queue lookup" }).click();
   };
   await submit();
@@ -30,7 +30,7 @@ test("retry a committed lookup after reloading and follow the open job to comple
   await expect.poll(() => attempts.length).toBe(2);
   expect(attempts[1]).toEqual(attempts[0]);
   const id = attempts[0].id;
-  await page.getByLabel("Saved job number").fill(String(id));
+  await page.getByRole("main").getByLabel("Saved job number").fill(String(id));
   await page.getByRole("button", { name: "Open saved job" }).click();
   const detail = page.getByRole("region", { name: "Saved source job" });
   await expect(detail).toContainText("queued");
@@ -58,7 +58,7 @@ test("retry a committed preset replay after a reload without creating another ru
   const attempts = await loseFirstReply(page, `**/api/research-lab/presets/${preset.id}/replay`, "request_key", "run_id");
   await page.goto("/research-lab");
   const submit = async () => {
-    await page.getByRole("main").locator("summary:visible").filter({ hasText: "Named research presets" }).click();
+    await openResearchPanel(page, "Named research presets");
     await page.getByRole("button", { name: `Replay ${name} v1`, exact: true }).click();
   };
   await submit();

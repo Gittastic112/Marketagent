@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
-import { backendData, signIn } from "./helpers";
+import { backendData, signIn, openResearchPanel } from "./helpers";
 
 type Candidate = {id: number; raw_document_id: number; period_type: string; metric_code: string;
   source_cell_reference: string | null; extraction_method: string; review_status: string; value: number};
@@ -12,14 +12,14 @@ test("Apple quarter is traceable from retained SEC extraction through review and
   test.skip(!company || !document, "Requires retained Apple FY2024 Q3 SEC originals in a disposable database.");
   await signIn(page);
   await page.goto("/research-lab");
-  await page.getByRole("main").locator("summary:visible").filter({hasText:"Source and document adapters"}).click();
-  await page.getByLabel("Company for source evidence").selectOption(company!);
-  await page.getByLabel("SEC reporting period").selectOption("quarterly");
-  await page.getByLabel("SEC accession number").fill("0000320193-24-000081");
-  await page.getByLabel("Reporting period start").fill("2024-03-31");
-  await page.getByLabel("Reporting period end").fill("2024-06-29");
-  await page.getByLabel("As-of cutoff (optional)").fill("2024-08-02");
-  await page.getByLabel("Stored SEC document ID", {exact:false}).fill(document!);
+  const sourcePanel = await openResearchPanel(page, "Source and document adapters");
+  await sourcePanel.getByLabel("Company for source evidence").selectOption(company!);
+  await sourcePanel.getByLabel("SEC reporting period").selectOption("quarterly");
+  await sourcePanel.getByLabel("SEC accession number").fill("0000320193-24-000081");
+  await sourcePanel.getByLabel("Reporting period start").fill("2024-03-31");
+  await sourcePanel.getByLabel("Reporting period end").fill("2024-06-29");
+  await sourcePanel.getByLabel("As-of cutoff (optional)").fill("2024-08-02");
+  await sourcePanel.getByLabel("Stored SEC document ID", {exact:false}).fill(document!);
   const pending = page.waitForResponse(r => r.url().endsWith("/source-adapters/sec-facts") && r.request().method() === "POST");
   await page.getByRole("button", {name: "Run sec filing facts"}).click();
   const response = await pending;
@@ -27,7 +27,7 @@ test("Apple quarter is traceable from retained SEC extraction through review and
   const {data: receipt} = await response.json();
   expect(receipt.duplicate_count).toBeGreaterThan(0);
   await expect(page.getByRole("region", {name:"Adapter execution receipt"})).toBeVisible();
-  await page.getByText("Inspect individual candidate evidence", {exact:true}).click();
+  await sourcePanel.getByText("Inspect individual candidate evidence", {exact:true}).click();
   await expect(page.getByRole("link", {name:/Inspect candidate #/}).first()).toHaveAttribute("href", new RegExp(`/documents/${document}/sections\\?candidate_id=\\d+`));
   const rows = await backendData<Candidate[]>(page, `/api/companies/${company}/financial-statements/extracted?include_promoted=true`);
   const quarter = rows.find(r => r.metric_code === "revenue" && r.period_type === "quarterly" && r.raw_document_id === Number(document));
@@ -79,11 +79,11 @@ test("continued ICICI cash flow statement can be checked against both PDF pages"
     doc = (await upload.json()).data.raw_document_id;
   }
   await page.goto("/research-lab");
-  await page.getByRole("main").locator("summary:visible").filter({hasText:"Source and document adapters"}).click();
-  await page.getByLabel("Source action").selectOption("extract");
-  await page.getByLabel("Company for source evidence").selectOption(company!);
-  await page.getByLabel("Stored source document").selectOption(String(doc));
-  await page.getByLabel("Pages (comma-separated, 1-based)").fill("13,14");
+  const sourcePanel = await openResearchPanel(page, "Source and document adapters");
+  await sourcePanel.getByLabel("Source action").selectOption("extract");
+  await sourcePanel.getByLabel("Company for source evidence").selectOption(company!);
+  await sourcePanel.getByLabel("Stored source document").selectOption(String(doc));
+  await sourcePanel.getByLabel("Pages (comma-separated, 1-based)").fill("13,14");
   await page.getByRole("button", {name:"Run stored pdf extraction"}).click();
   await expect(page.getByRole("region", {name:"Continued table checks"}).getByText("Page 14 · linked")).toBeVisible({timeout:45_000});
   const row = (await backendData<Candidate[]>(page, candidatesPath)).find(r => r.raw_document_id === doc && r.extraction_method === "pdf_camelot_adapter_v1" && r.source_cell_reference === "P14:T1:R10:C3");
