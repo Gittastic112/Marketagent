@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { receiptUrl, receiptHistory, recordEarnings, type EarningsReport, type EarningsHolding } from "@/lib/api/earnings";
+import { receiptUrl, receiptHistory, recordEarnings, type EarningsReport, type EarningsHolding, type EarningsDraft } from "@/lib/api/earnings";
 
 const words = (s:string) => s.replaceAll("_"," ");
 const time = (s:string|null) => s ? new Date(s).toLocaleString("en-US",{timeZone:"America/New_York",dateStyle:"medium",timeStyle:"short"})+" ET" : "Unavailable";
@@ -11,6 +11,15 @@ const usd = (n:number) => n.toLocaleString("en-US",{style:"currency",currency:"U
 const figures = (values:Record<string,number>) => Object.entries(values).map(([key,n])=>words(key)+" "+usd(n)).join(" · ");
 const button = "rounded-md border px-3 py-1.5 text-sm font-medium disabled:opacity-50";
 const field = "block rounded-md border bg-background p-2 max-w-full";
+
+function DraftSnapshot({draft: d}: {draft: EarningsDraft}) {
+  return <>
+    <p>#{d.id} · {time(d.cutoff)} · {words(d.coverage.state)} · {d.coverage.reason}</p>
+    <p>{d.unread.join(", ")||"No new periods"} · {words(d.verdict.verdict)} · {d.verdict.reason}</p>
+    <p>{d.unresolved.length} unresolved · Expected filing {d.coverage.expected??"unknown"}</p>
+    {d.events.map(e=><p key={e.period}>{e.period} · {words(e.status)} · {figures(e.figures)} · Receipts {e.ids.join(", ")}</p>)}
+  </>;
+}
 
 export function EarningsMonitor({report}:{report:EarningsReport|null}) {
   return <section className="rounded-xl border bg-card p-4 space-y-3" aria-label="Earnings monitor">
@@ -92,7 +101,7 @@ function Holding({item}:{item:EarningsHolding}) {
             {!plan.can_enable && !plan.enabled && <p>Complete one successful manual SEC check for this issuer to unlock recurring checks.</p>}
             <p>While held, check from 7 am ET on supported US trading days when the laptop and worker are running.
               Each check sends the public issuer ID and filing requests to the SEC. One retry after 30 minutes for temporary failures.
-              Private drafts require new evidence from a complete check. They never mark it read or change assumptions.</p>
+              Automatic drafts require a new filing or a change in tracked evidence. A file hash change alone stays in the timeline. Drafts never mark evidence read or change assumptions.</p>
             <button className={button}>Save automation</button>
           </form>
           <form key={item.calendar_version} className="flex items-end gap-2" onSubmit={e=>{
@@ -119,10 +128,12 @@ function Holding({item}:{item:EarningsHolding}) {
       </div>
       {!!item.drafts?.length && <details><summary className="cursor-pointer font-medium">Saved earnings drafts · {item.drafts.length}</summary>
         {item.drafts.map(d=><div className="my-2 border-l pl-3" key={d.id}>
-          <p>#{d.id} · {time(d.cutoff)} · {words(d.coverage.state)} · {d.coverage.reason}</p>
-          <p>{d.unread.join(", ")||"No new periods"} · {words(d.verdict.verdict)} · {d.verdict.reason}</p>
-          <p>{d.unresolved.length} unresolved · Expected filing {d.coverage.expected??"unknown"}</p>
-          {d.events.map(e=><p key={e.period}>{e.period} · {words(e.status)} · {figures(e.figures)} · Receipts {e.ids.join(", ")}</p>)}
+          <DraftSnapshot draft={d} />
+          {!!d.repeats?.length && <details className="my-2">
+            <summary className="cursor-pointer">Repeated automatic drafts · {d.repeats.length}</summary>
+            <p className="text-muted-foreground">These saved copies used the same tracked filing fields. Their original conflict labels are shown for reference.</p>
+            {d.repeats.map(copy=><div className="my-2 border-l pl-3" key={copy.id}><DraftSnapshot draft={copy} /></div>)}
+          </details>}
         </div>)}
       </details>}
       {item.events.map(event=><article key={event.period} className="rounded-lg border p-3 space-y-1">
@@ -137,6 +148,7 @@ function Holding({item}:{item:EarningsHolding}) {
         {item.timeline.slice().reverse().map(r=><article key={r.id} className="py-2 border-b space-y-1">
           <p>#{r.id} · {r.form} · {r.kind} · {r.period||"Period unverified"} · {receiptUrl(r.url) ?
             <a href={r.url} className="underline" target="_blank" rel="noreferrer">{r.part}</a>:"Unsupported source"}</p>
+          {r.same_fields_as && <p className="font-medium">Tracked fields match receipt #{r.same_fields_as}. File hash changed.</p>}
           {(r.reprocessed_from || r.reprocessed_by) && <p className="font-medium">{receiptHistory(r)}</p>}
           <p>Filed {r.filed} · Release {r.release||"Unknown"} · Accepted {time(r.accepted)} · Linked {time(r.seen)}{r.run_id && " · Run #"+r.run_id}</p>
           <p>{r.reprocessed_by && "Original issue · "}{r.issue||figures(r.figures)||"Reference only"} {r.missing && " · Missing "+r.missing.map(words).join(", ")}</p>

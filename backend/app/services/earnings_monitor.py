@@ -199,6 +199,65 @@ def enqueue_automatic(db, now):
     db.commit()
 
 
+def _reading_key(details):
+    # Compare the entire extraction, including the filing identity, dates, gaps,
+    # corrections, guidance and reliance flags. The file and its lineage stay on the receipt.
+    return digest({k: v for k, v in details.items() if k not in ("digest", "reprocessed_from")})
+
+
+def _timeline(records):
+    timeline, readings = [], {}
+    for record in records:
+        if record.kind != "source":
+            continue
+        receipt = dict(record.details, id=record.id, seen=utc(record.created_at).isoformat(), run_id=record.run_id)
+        key = _reading_key(record.details)
+        if key in readings and not receipt["issue"] and "reprocessed_from" not in receipt:
+            receipt["same_fields_as"] = readings[key]
+        else:
+            readings[key] = record.id
+        timeline.append(receipt)
+    return timeline
+
+
+def _draft_history(records, row):
+    # Older workers drafted on every new hash. Keep those exact snapshots retrievable
+    # without counting them as fresh research or consuming a slot in the last ten.
+    through = {0: 0}
+    current = 0
+    for receipt in row["timeline"]:
+        if "same_fields_as" not in receipt:
+            current = receipt["id"]
+        through[receipt["id"]] = current
+
+    automatic, drafts, saved = {}, [], None
+    complete = ("updated", "checked_unchanged")
+    for record in records:
+        if record.kind != "draft":
+            continue
+        data = record.details
+        end = through.get(data["through"], data["through"])
+        coverage = data["coverage"]
+        snapshot = (end, data["version"], coverage["expected"])
+        draft = dict(data, id=record.id)
+        if record.run_id is not None and snapshot in automatic:
+            original = automatic[snapshot]
+            original.setdefault("repeats", []).append(draft)
+            if record.identity == row["fingerprint"]:
+                saved = original["id"]
+            continue
+        if record.run_id is not None:
+            automatic[snapshot] = draft
+        drafts.append(draft)
+        if record.identity == row["fingerprint"] or (
+            end == current and coverage["state"] in complete and row["coverage"]["state"] in complete
+            and coverage["expected"] == row["coverage"]["expected"]
+            and all(data[k] == row[k] for k in ("version", "events", "unresolved", "unread", "verdict"))
+        ):
+            saved = record.id
+    return saved, drafts[-10:][::-1]
+
+
 def report(db,owner,now,portfolio_id=None):
     scope = companies(db,owner,portfolio_id)
     provider = provider_id(db)
@@ -210,15 +269,14 @@ def report(db,owner,now,portfolio_id=None):
         mine = [r for r in records if r.company_id==cid]
         def last(kind):
             return next((r for r in reversed(mine) if r.kind==kind),None)
-        timeline = [dict(r.details,id=r.id,seen=utc(r.created_at).isoformat(),run_id=r.run_id)
-                    for r in mine if r.kind=="source"]
+        timeline = _timeline(mine)
         # A later successful interpretation of the same bytes can resolve
         # a parsing gap without changing the evidence known at an earlier cutoff.
         replacements = {r["reprocessed_from"]:r["id"] for r in timeline if "reprocessed_from" in r}
         for receipt in timeline:
             if receipt["id"] in replacements:
                 receipt["reprocessed_by"] = replacements[receipt["id"]]
-        active = [r for r in timeline if "reprocessed_by" not in r]
+        active = [r for r in timeline if "reprocessed_by" not in r and "same_fields_as" not in r]
         calendar,claim,read = last("calendar"),last("claim"),last("read")
         expected = calendar.details["expected"] if calendar else None
         if expected and any(r["kind"]=="formal" and r["filed"] >= expected and not r["issue"]
@@ -233,15 +291,16 @@ def report(db,owner,now,portfolio_id=None):
                            and not any(r["issue"] and not r["period"] for r in active))
         unread = [e["period"] for e in events if any(i>(read.details["through"] if read else 0) for i in e["ids"])]
         key = digest([today, [r["id"] for r in timeline], claim.id if claim else None,expected,status["state"],unread])
-        draft = next((r for r in mine if r.kind=="draft" and r.identity==key),None)
-        rows.append(dict(automation=automation,id=cid,ticker=co.ticker,holdings=entry["holdings"],coverage=status,timeline=timeline,
-                         events=events,verdict=verdict,claim=claim.details if claim else None,
-                         history=[dict(r.details,created_at=utc(r.created_at).isoformat()) for r in mine if r.kind=="claim"],
-                         version=claim.id if claim else 0,calendar_version=calendar.id if calendar else 0,
-                         fingerprint=key,unread=unread,draft_id=draft.id if draft else None,
-                         drafts=[dict(r.details,id=r.id) for r in reversed(mine) if r.kind=="draft"][:10],
-                         last_read=utc(read.created_at).isoformat() if read else None,
-                         unresolved=[r["id"] for r in active if r["issue"] or r.get("missing")]))
+        row = dict(
+            automation=automation, id=cid, ticker=co.ticker, holdings=entry["holdings"], coverage=status,
+            timeline=timeline, events=events, verdict=verdict, claim=claim.details if claim else None,
+            history=[dict(r.details, created_at=utc(r.created_at).isoformat()) for r in mine if r.kind == "claim"],
+            version=claim.id if claim else 0, calendar_version=calendar.id if calendar else 0,
+            fingerprint=key, unread=unread, last_read=utc(read.created_at).isoformat() if read else None,
+            unresolved=[r["id"] for r in active if r["issue"] or r.get("missing")],
+        )
+        row["draft_id"], row["drafts"] = _draft_history(mine, row)
+        rows.append(row)
     return dict(companies=rows,as_of=now.isoformat(),scheduled=any(r["automation"]["enabled"] for r in rows))
 
 
@@ -373,6 +432,7 @@ def execute(db,run,now):
     db.commit()
     state, reason, retryable = "failed","Check could not be completed.",False
     issues,skipped = [],[]
+    repeated = 0
     try:
         if (not co or not run.source_id or provider_id(db)!=run.source_id
                 or run.metadata_json.get("issuer", _identity(co)) != _identity(co)
@@ -382,6 +442,7 @@ def execute(db,run,now):
         existing = {r.identity:r for r in db.scalars(select(Record).where(
             Record.company_id == cid, Record.user_id == owner, Record.kind == "source"))}
         seen = set(existing)
+        readings = {_reading_key(r.details) for r in existing.values()}
         selected = []
         for filing in filings:
             if (now.astimezone(NY).date()-filing.filing_date).days>210:
@@ -427,14 +488,20 @@ def execute(db,run,now):
                 if key in seen:
                     run.skipped_duplicate_count += 1
                     continue
+                reading = _reading_key(part)
+                if reading in readings and not part["issue"] and "reprocessed_from" not in part:
+                    repeated += 1
+                readings.add(reading)
                 db.add(Record(user_id=owner,company_id=cid,kind="source",identity=key,run_id=run.id,
                               details=part,created_at=now))
                 seen.add(key)
                 run.created_count += 1
         if issues:
             state,reason = "partial",issues[0]
-        elif run.created_count:
-            state,reason = "updated","New source receipts. Figures remain unreviewed."
+        elif run.created_count > repeated:
+            state,reason = "updated","New filing evidence. Figures remain unreviewed."
+        elif repeated:
+            state,reason = "checked_unchanged","File hashes changed. Tracked filing fields are unchanged."
         else:
             state,reason = "checked_unchanged","Checked scoped SEC filings. No new receipts."
     except (httpx.TimeoutException,httpx.NetworkError,TimeoutError):
@@ -448,7 +515,7 @@ def execute(db,run,now):
         state="partial"
     run.status = {"failed":"failed","partial":"partial_success"}.get(state,"success")
     run.metadata_json = dict(run.metadata_json,state=state,reason=reason,retryable=retryable,
-                             issues=issues,excluded=skipped)
+                             issues=issues,excluded=skipped,repeated_readings=repeated)
     if state in ("failed","partial"):
         run.error_count=max(1,len(issues))
         run.error_details_json=dict(error_type="quarterly_"+state,message=reason)

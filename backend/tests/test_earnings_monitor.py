@@ -231,6 +231,87 @@ def test_explicit_monitoring_checks_each_covered_session_once_and_drafts_only_ch
     assert run_refresh_cycle(db, now=due+timedelta(days=4))["processed"] == 0
 
 
+def test_changed_bytes_keep_receipts_without_reopening_read_periods_or_drafting(db, book, monkeypatch):
+    from app.schemas.earnings import EarningsAction
+
+    co, owner = book
+    configure(db, book, "draft")
+    first = check(db, book, monkeypatch, DAY, [REPORT, RELEASE])
+    original = first["draft_id"]
+    assert original and first["events"][0]["status"] == "confirmed"
+    watch.record(db, owner, co.id, EarningsAction(action="read", fingerprint=first["fingerprint"]), DAY)
+    configure(db, book, "check_and_draft", DAY, first["automation"]["version"])
+    for offset in (1, 2):
+        monkeypatch.setattr(sources, "fetch_sec_filing_text", lambda url: fetch(url) + f"<!-- render {offset} -->")
+        due = DAY + timedelta(days=offset)
+        assert run_refresh_cycle(db, now=due)["processed"] == 1
+        row = watch.report(db, owner, due)["companies"][0]
+        run = db.get(ProcessingRun, row["coverage"]["run_id"])
+        assert run.status == "success" and run.created_count == 3 and run.error_count == 0
+        assert row["coverage"]["state"] == "checked_unchanged"
+        assert run.metadata_json["repeated_readings"] == 3 and "draft_version" not in run.metadata_json
+        assert row["events"] == first["events"] and not row["unread"]
+        assert [d["id"] for d in row["drafts"]] == [original]
+        assert len(row["timeline"]) == 3 * (offset + 1)
+        for repeat, source in zip(row["timeline"][-3:], first["timeline"]):
+            assert repeat["same_fields_as"] == source["id"] and repeat["digest"] != source["digest"]
+    assert watch.report(db, owner, DAY)["companies"][0]["timeline"] == first["timeline"]
+
+
+def test_legacy_repeat_is_available_under_original_and_manual_cutoffs_survive(db, book, monkeypatch):
+    from app.schemas.earnings import EarningsAction
+
+    co, owner = book
+    configure(db, book, "draft")
+    first = check(db, book, monkeypatch, DAY, [REPORT])
+    monkeypatch.setattr(sources, "fetch_sec_filing_text", lambda url: fetch(url) + "<!-- new wrapper -->")
+    due = DAY + timedelta(days=1)
+    row = check(db, book, monkeypatch, due, [REPORT])
+    # Recreate the second automatic draft from the old worker, including its false conflict.
+    old = watch._draft_details(row, due)
+    old["events"] = watch.reconcile(row["timeline"])
+    assert old["events"][0]["status"] == "conflicting"
+    legacy = watch.Record(user_id=owner, company_id=co.id, kind="draft", identity=row["fingerprint"],
+                          details=old, created_at=due, run_id=row["coverage"]["run_id"])
+    db.add(legacy)
+    db.commit()
+    row = watch.report(db, owner, due)["companies"][0]
+    assert len(row["drafts"]) == 1 and row["draft_id"] == first["draft_id"]
+    assert row["events"] == first["events"] and row["drafts"][0]["repeats"] == [dict(old, id=legacy.id)]
+    assert watch.record(db, owner, co.id, EarningsAction(action="draft", fingerprint=row["fingerprint"]), due) == first["draft_id"]
+    assert db.get(watch.Record, legacy.id).details == old
+    watch.record(db, owner, co.id, EarningsAction(action="read", fingerprint=row["fingerprint"]), due)
+    after = watch.report(db, owner, due)["companies"][0]
+    assert not after["draft_id"]
+    watch.record(db, owner, co.id, EarningsAction(action="draft", fingerprint=after["fingerprint"]), due)
+    assert len(watch.report(db, owner, due)["companies"][0]["drafts"]) == 2
+
+
+def test_real_change_alongside_repeat_still_drafts_and_preserves_conflict(db, book, monkeypatch):
+    configure(db, book, "draft")
+    first = check(db, book, monkeypatch, DAY, [RELEASE])
+    monkeypatch.setattr(sources, "fetch_sec_filing_text", lambda url: fetch(url) + "<!-- new wrapper -->")
+    confirmed = check(db, book, monkeypatch, DAY+timedelta(days=1), [REPORT, RELEASE])
+    assert len(confirmed["drafts"]) == 2 and confirmed["events"][0]["status"] == "confirmed"
+    assert confirmed["events"][0]["figures"] == first["events"][0]["figures"]
+    monkeypatch.setattr(sources, "fetch_sec_filing_text", lambda _: statement(True))
+    conflict = check(db, book, monkeypatch, DAY+timedelta(days=2), [REPORT])
+    assert len(conflict["drafts"]) == 3 and conflict["events"][0]["status"] == "conflicting"
+    assert len(conflict["events"][0]["ids"]) == 3
+
+
+def test_guidance_withdrawal_and_non_reliance_change_evidence_even_with_identical_figures(db, book, monkeypatch):
+    configure(db, book, "draft")
+    original = check(db, book, monkeypatch, DAY, [REPORT])
+    monkeypatch.setattr(sources, "fetch_sec_filing_text", lambda url: fetch(url) + "<p>We withdraw guidance.</p>")
+    withdrawn = check(db, book, monkeypatch, DAY + timedelta(days=1), [REPORT])
+    assert len(withdrawn["drafts"]) == 2 and withdrawn["events"][0]["withdrawn"]
+    assert withdrawn["events"][0]["figures"] == original["events"][0]["figures"]
+    assert withdrawn["events"][0]["status"] == "conflicting"
+    notice = check(db, book, monkeypatch, DAY + timedelta(days=83), [NOTICE])
+    assert len(notice["drafts"]) == 3 and notice["timeline"][-1]["kind"] == "notice"
+
+
 def test_schedule_failures_back_off_once_then_require_manual_recovery(db, book, monkeypatch):
     co, owner = book
     check(db, book, monkeypatch, DAY, [RELEASE])

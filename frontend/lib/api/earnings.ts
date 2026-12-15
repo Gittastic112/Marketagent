@@ -4,7 +4,7 @@ export type FilingReceipt = {
   id:number; run_id:number|null; form:string; kind:string; url:string; filed:string; release:string|null;
   accepted:string|null; seen:string; accession:string; digest:string; part:string; period:string|null;
   figures:Record<string,number>; issue:string|null; missing?:string[]; withdrawn:boolean;
-  reprocessed_from?:number; reprocessed_by?:number;
+  reprocessed_from?:number; reprocessed_by?:number; same_fields_as?:number;
 };
 export type EarningsChange = {
   period:string; figures:Record<string,number>; status:string; changes:Record<string,number>; ids:number[]; withdrawn:boolean;
@@ -12,14 +12,17 @@ export type EarningsChange = {
 export type Claim = {action:string;reason:string;rule:{
   metric:string;threshold:number;direction:string;window:number;requirement:string;expires:string;
 }};
+export type EarningsDraft = {
+  id:number;cutoff:string;events:EarningsChange[];unread:string[];unresolved:number[];
+  coverage:{state:string;reason:string;expected:string|null};verdict:{verdict:string;reason:string};
+};
 export type EarningsHolding = {
   automation:{mode:"off"|"draft"|"check"|"check_and_draft";version:number;enabled:boolean;can_enable:boolean;
     next_at:string|null;state:"manual"|"paused"|"pending"|"retry"|"planned";due:boolean;retry:boolean};
   id:number;ticker:string;holdings:{id:number;name:string}[];
   coverage:{state:string;reason:string;sources:string;expected:string|null;last_valid:string|null;next_check:string|null;
     last_attempt:string|null;lag_days:number;permitted:boolean;run_id:number|null;stale:boolean;retryable:boolean};
-  drafts:{id:number;cutoff:string;events:EarningsChange[];unread:string[];unresolved:number[];
-    coverage:{state:string;reason:string;expected:string|null};verdict:{verdict:string;reason:string}}[];
+  drafts:(EarningsDraft & {repeats?:EarningsDraft[]})[];
   timeline:FilingReceipt[];events:EarningsChange[];unread:string[];last_read:string|null;
   unresolved:number[];claim:Claim|null;history:(Claim & {created_at:string})[];version:number;calendar_version:number;
   fingerprint:string;draft_id:number|null;verdict:{verdict:string;reason:string;driver?:string;

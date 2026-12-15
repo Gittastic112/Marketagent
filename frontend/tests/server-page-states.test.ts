@@ -70,6 +70,25 @@ const company = {id: 7, name: "Mock Data company", ticker: "MOCK", market: "US"}
 const emptyQueue = {captured_at: "2026-11-12T12:00:00Z", portfolio_id: null, items: [], counts: {}, total: 0, returned: 0,
   limit: 50, truncated: false, basis: "Mock Data scoped research", limitations: []};
 
+test("the earnings monitor separates historical automatic repeats from current evidence", async () => {
+  const cutoff = "2026-12-15T12:05:00Z";
+  const coverage = {state: "checked_unchanged", reason: "Mock Data results", expected: null};
+  const verdict = {verdict: "insufficient_evidence", reason: "No rule", passages: []};
+  const original = {id: 1, cutoff, coverage, verdict, events: [], unread: [], unresolved: []};
+  const holding = {id: 7, ticker: "MOCK", coverage, holdings: [], automation: {mode: "off", version: 0},
+    events: [], unread: [], unresolved: [], verdict, history: [], draft_id: 1,
+    drafts: [{...original, repeats: [{...original, id: 4}]}],
+    timeline: [{id: 3, same_fields_as: 2, url: "", figures: {}, seen: cutoff, form: "10-Q", kind: "formal"}]};
+  const html = await pageHtml("components/earnings-monitor", () => success([]), {
+    exportName: "EarningsMonitor", props: {report: {companies: [holding], as_of: cutoff, scheduled: false}},
+  });
+  assert.match(html, /Saved earnings drafts · 1/);
+  assert.match(html, /<details[^>]*><summary[^>]*>Repeated automatic drafts · 1<\/summary>/);
+  assert.match(html, /#4 ·/);
+  assert.match(html, /Tracked fields match receipt #2/);
+  assert.match(html, /<button[^>]*disabled=""[^>]*>Saved draft #1<\/button>/);
+});
+
 test("SEC fetch stays disabled when every company is ineligible", async () => {
   const companies = [
     {...company, active: true, cik: null},

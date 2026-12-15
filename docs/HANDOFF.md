@@ -2,11 +2,11 @@
 
 ## Next work
 
-**The laptop build is installed.** The [December 15 switches](current-state.md#december-15-laptop-activation) passed all six checks. The UI, API and two workers run `laptop-20261215.1` on `ak11workspace`. See the [S1–S9 verification](current-state.md#laptop-follow-up). Start at [Today → Research workspace](user-guide.md#start-on-today). Phone work remains deferred.
+**The laptop build is installed.** The [December 15 switches](current-state.md#december-15-laptop-activation) passed all six checks. The last build before the earnings repeat fix was `laptop-20261215.1` on `ak11workspace`. Verify the [selected images and release proof](operations.md#select-the-installed-local-stack) before another switch. See the [S1–S9 verification](current-state.md#laptop-follow-up). Start at [Today → Research workspace](user-guide.md#start-on-today). Phone work remains deferred.
 
 The [close replay](user-guide.md#review-portfolio-and-macro-results) works on the example portfolio. Preserve the original snapshot, three price conflicts and saved Apple valuation. No benchmark is selected. A successful replay alone does not resolve competing quotes.
 
-**Earnings checks and private drafts are enabled for four holdings.** Apple, Alphabet, Meta and NVIDIA completed their [first scheduled SEC checks](current-state.md#december-15-laptop-activation). Review **Daily Brief → Earnings monitor** for the latest attempt and next scheduled time. [Changed file hashes](limitations.md#research-and-briefing-boundary) produced repeat drafts with unchanged figures. Preserve the existing settings. New issuers need separate opt-in and a successful manual check. [Schedule and recovery](reference/workflows.md#quarterly-monitoring)
+**Earnings checks and private drafts are enabled for four holdings.** Apple, Alphabet, Meta and NVIDIA completed their [first scheduled SEC checks](current-state.md#december-15-laptop-activation). Review **Daily Brief → Earnings monitor** for the latest attempt and next scheduled time. [Repeated automatic drafts](reference/workflows.md#quarterly-monitoring) remain accessible under their originals. Compare tracked fields and check [coverage limits](limitations.md#research-and-briefing-boundary). Preserve the existing settings. New issuers need separate opt-in and a successful manual check. [Schedule and recovery](reference/workflows.md#quarterly-monitoring)
 
 Keep financial decisions with the reviewer. Keep standard brief ordering until the [personal evidence requirements](reference/workflows.md#personal-relevance-and-search) are met.
 
