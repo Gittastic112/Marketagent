@@ -140,6 +140,7 @@ The [adapter guide](adapters/README.md) documents the market factory, preserved 
 | Source intake and event interpretation | [Document to intelligence](reference/workflows.md#document-to-intelligence) |
 | Financial review and valuation | [Financials to valuation](reference/workflows.md#financials-to-valuation) |
 | AI citations, private sources, and review | [Exact evidence](reference/workflows.md#ai-claim-to-exact-evidence) |
+| Research records | [Dated notes](reference/workflows.md#dated-research-on-a-laptop) · [Decision journal](reference/workflows.md#decision-journal) · [Earnings scope](reference/workflows.md#quarterly-monitoring) |
 | Stored research retrieval | [Search](reference/workflows.md#unified-stored-research-search) |
 | Macro observations and benchmark versions | [FRED](reference/workflows.md#fred-observation-to-market-regime-input), [Damodaran](reference/workflows.md#damodaran-data-lifecycle) |
 

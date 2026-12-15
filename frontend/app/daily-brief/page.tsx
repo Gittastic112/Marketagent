@@ -28,7 +28,7 @@ function statusTone(value: string) {
   return "badge-outline";
 }
 
-export default async function DailyBriefPage({searchParams}: {searchParams?: Promise<{portfolio_id?: string}>} = {}) {
+export default async function DailyBriefPage({searchParams}: {searchParams?: Promise<{portfolio_id?: string}>}) {
   const portfolio = (await searchParams)?.portfolio_id;
   const [briefRes, savedBriefsRes, scheduleRes, earningsRes, focusRes] = await Promise.all([
     serverFetchApiResponse<DailyBrief>("/daily-brief"),

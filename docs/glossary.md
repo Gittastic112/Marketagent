@@ -79,6 +79,18 @@ unavailable; it does not prove the age or validity of earlier stored data.
 
 ---
 
+## Research decisions
+
+| Term | Meaning in this project |
+|---|---|
+| Investment case | A question, supporting and contrary evidence, estimates and dated judgment for a particular security and horizon. The [proposed case workflow](product-brief.md#proposed-investment-case) would connect records currently kept separately. |
+| Variant perception | How your interpretation differs from a stated market view. Name the source or label the market view as your inference. |
+| Price-implied assumption | An input that could explain a dated price given other fixed assumptions. Several paths may fit. |
+| Reopening condition | An event or threshold that would justify reviewing a claim. A missing observation leaves the test open. |
+| Review task | A source, alert or thesis item on Today. The screen calls grouped review tasks Decisions. |
+| Decision journal | A private record of your own reasoning, distinct from a transaction. [Current journal fields](reference/workflows.md#decision-journal) |
+| Outcome review | What happened after a recorded decision and where the assumptions, valuation, timing or sizing may have been wrong. |
+
 ## Intelligence & Finance
 
 ### Source-backed AI

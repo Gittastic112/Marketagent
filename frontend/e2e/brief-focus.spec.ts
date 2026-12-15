@@ -79,5 +79,7 @@ test("randomized review resumes the next card and keeps corrections reachable on
   await expect(cardsOnPage.first()).toHaveText(/card 2/);
   await focus.getByRole("button",{name:"Show all and edit ratings"}).click();
   await expect(cardsOnPage).toHaveCount(5);
+  await expect(focus.getByRole("button",{name:"Exclude this assisted trial"})).toBeVisible();
+  await expect(focus.getByText(/assisted trials excluded/)).toBeVisible();
   await expect(focus.getByRole("button",{name:"Enable learned order"})).toBeDisabled();
 });

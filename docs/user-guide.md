@@ -2,7 +2,31 @@
 
 Sign in to the local app. A fresh installation can be empty. Add the company and sources you want to study, or open a company that already has records. [First-time setup](local-development.md#start-and-sign-in)
 
+## From an idea to a decision
+
+### Investment cases in the new laptop build
+
+Open **Today → New idea**, enter the question, observation, origin and date, then save. A ticker and portfolio are optional. Use **Resume case** for a possible duplicate. A listing connects a specific security. **Connect a portfolio** also works after you have started research. You can add one portfolio once. Earlier decisions keep their original context. A research list filters the choices. Neither changes ownership.
+
+Choose **Pass** with a reason or choose **Watch**, **Investigate** or **Thesis supported** with a test and date. Add evidence for and against, a saved model, alternatives and known gaps when relevant. Inspect the preview and confirm. If the response was lost, retry the same confirmation. To correct a decision, reopen the case and record a new view. The earliest view stays in Decision history. Today shows one entry per case and prioritizes reopened claims.
+
+For deeper work, [check the filing](#reviewing-a-case-filing), [forecast a range](#testing-a-valuation-range), [compare funding](#comparing-uses-of-capital) and [freeze a decision](#saving-and-reopening-a-decision). Then [monitor the claim](#following-a-disclosure) and [review the result](#reviewing-a-result). Each step keeps its own revision.
+
+### Earlier company workflow
+
+Use the [research checklist](research/README.md) to decide how much work the question deserves. The current laptop app keeps company notes, valuation versions, and the decision journal in separate places. [Copy the short entry or full memo](research/decision-memo.md).
+
+1. **Capture.** Open [Companies](http://localhost:3000/companies) and choose the ticker. Use **Research lists** for unowned names. On the company’s **Thesis** tab record the question, original source and date. For an existing holding, begin with its last journal entry.
+2. **Test the idea.** Choose **Thesis → Decision journal**. The page is called **Decision Intelligence**. Under **Variant Perception**, record Market Belief, My Belief and what would close the gap. Label any inferred market view. Under **Evidence Ledger** select the effect deliberately. The case build requires an explicit choice.
+3. **Check the evidence.** Open **Today → Research workspace** and choose the issuer and date. Check the selected reporting period before interpreting a change. A newly recorded historical fact can appear first. Use **Inspect source**. A saved workspace note preserves a judgment separately from a thesis or valuation edit.
+4. **Investigate only as far as necessary.** For a reasoned pass, skip to the journal. To watch, record a condition and date in your note and keep the name on a research list. Watch is not a choice in the current decision form. A list by itself does not schedule a check.
+5. **For a full assessment**, [review financial inputs and the model](#review-a-filing-and-valuation). Compare price-implied assumptions, the downside case and other uses of capital. Check the [portfolio basis](#review-portfolio-and-macro-results) before interpreting a simulated change.
+6. **Record the decision.** Return to **Thesis → Decision journal → Decision Log**. Choose a decision explicitly. Include date, price currency and source, exact valuation version, strongest objection, unresolved inputs and next test in the rationale. The optional price field omits currency. A journal entry does not change holdings.
+7. **Revisit.** Use **Revisit saved notes** or the [earnings monitor](#use-the-brief-and-private-research) where eligible. Open **Review this decision** on the saved entry for its outcome review. The current journal allows one review per decision. Use separate dated notes for intermediate observations.
+
 ## Start on Today
+
+The **Decisions** view groups review tasks. Its count includes financial records. For your own investment decisions, open the company’s [Decision journal](#from-an-idea-to-a-decision).
 
 Open **Needs review → Decisions → Review source matches by company**. Select **Preview** for an issuer. Inspect the sources, exceptions and supporting components. **Cancel** leaves the list unchanged. **Confirm** moves only that selection to **In progress** for everyone using the same source records. The app keeps unresolved exceptions in the queue. Use Financials to select individual records or decide whether to promote them.
 
@@ -116,3 +140,35 @@ If a holding’s saved Base DCF uses conditional financial inputs, the portfolio
 When the eligible price predates a recorded split or bonus, the app withholds the position value until a compatible price is available. A benchmark comparison uses a single identified series for its boundary and cash-flow dates.
 
 In **Macro Workbench**, supply chronological periods and consistent currency, scale and factor directions. Enter zero only when the input is actually zero. Calculations use the explicit inputs. Covered segment or scenario contributions can be partial. [Feature register](roadmaps/feature-register.md) · [Known limitations](limitations.md)
+
+### Reviewing a case filing
+
+Open **Financial review** to see exceptions, prior reasons and affected claims. Filter to checked figures for earlier receipts. **Inspect source** keeps the row in view. **Review exact row** opens the detailed review separately. **Preview matched figures** shows every selected item before confirmation. Confirming review does not promote inputs. The separate balance comparison explains unmatched cash and debt where a saved model exists.
+
+### Testing a valuation range
+
+Open **Forecasts and valuation** and choose a saved version. Link the claim and a verified close when available. Describe the driver change and a failure path. Expand the stress and favorable paths, enter changes in decimal rates or the saved units, preview the cash flows, inspect warnings and confirm. Earlier forecasts and saved valuation versions remain intact.
+
+### Comparing uses of capital
+
+Under **Compare uses of capital**, a linked portfolio shares the latest named objectives across its cases. Set the effective date, horizon in days, cash floor, issuer limit and optional benchmark. New objectives supersede older ones going forward. The currency follows the portfolio. A historical snapshot compared with today's policy is a retrospective scenario. The benchmark is a label here. A case without a portfolio can compare an amount to cash without asserting available funds.
+
+Use one currency and horizon for all alternatives. Enter percentage price change and distributions separately. The comparison subtracts all costs and the return forgone on the amount **plus** costs. Replacement uses the holding's total return including distributions. Everything outside the funding slice stays fixed. At 100 invested, 2 costs, 10% price change, 2% income and 3% forgone, the difference is 12 − 2 − 3.06 = 6.94. The denominator for immediate weights falls by costs. A test cannot post a trade.
+
+A common shock multiplies each position's value after funding by its supplied exposure fraction and loss rate. Missing exposures stay unknown. The book uses the last recorded snapshot with ledger replay, matching closing marks and reconciled totals. A missing session, share change, conflicting close, stale FX or incompatible currency can block the comparison. These amounts cannot verify an executable price, market depth or tax impact.
+
+### Saving and reopening a decision
+
+Choose a path and write your reasoning. A pass can be short. Other choices need a next test and date. Inspect the preview for gaps, changed inputs and frozen revision numbers. Confirm to add a dated view. **Reopen a decision** puts an earlier version beside the latest one. Check the source statuses before using **Download private JSON**. Keep this file private. [Fields and exclusions](research/decision-memo.md#saved-case-and-private-export)
+
+### Following a disclosure
+
+Open **Monitor claims**, choose an active claim, enter the exact end of the next reporting period, set a direction and check the threshold in the reported unit. Confirm to check stored evidence. The watch is limited to this claim and listing. A held test pauses after the holding disappears. A research-only watch grants no SEC access.
+
+Open Today or the case again after reconnecting. A pending watch can mean that the laptop has no new filing. Check the last successful external run separately. Read the prior figure, current filing state and any exclusions. Retain to acknowledge this edition, revise to test a new threshold, retire the test or revoke the watch. Record why. None of these choices change the original prediction or a provider setting.
+
+### Reviewing a result
+
+Open **Review outcomes** to see the first comparable formal disclosure, latest correction and distance from your original forecast. Check the units and forecast horizon. Save a checkpoint with the decision, date, what the evidence supports and one lesson. Record another as evidence changes. Earlier assessments are preserved. A review can be useful without a price outcome.
+
+When adding an outcome, enter the cumulative figures from the original decision date. Count income and costs once. If timing, cost or benchmark data is missing, review the gaps. Watch and pass examples remain hypothetical. **Daily Brief** compares optional personal relevance feedback separately. Exclude any assisted trial there. [How measurement works](reference/workflows.md#measuring-a-case)

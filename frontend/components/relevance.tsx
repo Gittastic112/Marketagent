@@ -38,11 +38,20 @@ export function RateEvent({eventId,alertId,decision,portfolio,exposure}:{eventId
 
 function Comparison({review,portfolio}:{review:RankingComparison;portfolio?:string}) {
   const [showAll,setShowAll]=useState(false);
+  const [notice,setNotice]=useState("");
   const next=review.items.find(item=>!item.judged);
   return <details className="space-y-2 rounded-md border p-3">
     <summary className="cursor-pointer">Comparison from {review.cutoff.slice(0,10)} · {review.remaining} of {review.items.length} remaining</summary>
     <p>Randomized order · expires {new Date(review.expires).toLocaleString()}. Judge usefulness independently.
       A correction or an unanswered item leaves this set unscored.</p>
+    <button className={style} type="button" onClick={async()=>{
+      try{
+        await recordRelevance({action:"assisted",exposure_id:review.id,portfolio_id:portfolio?Number(portfolio):undefined});
+        window.location.reload();
+      }catch{setNotice("Could not exclude trial. Retry.")}
+    }}>Exclude this assisted trial</button>
+    <p>Excludes this comparison and linked ratings from learning and qualification. This cannot be undone.</p>
+    {notice&&<p role="alert">{notice}</p>}
     <button className={style} type="button" onClick={()=>setShowAll(!showAll)}>
       {showAll?"Return to next item":"Show all and edit ratings"}
     </button>
@@ -86,6 +95,8 @@ export function LearningPanel({report,portfolio,visible}:{report:BriefFocus;port
     <p>Duplicate, wrong source and false positive flag corrections. Undo withdraws the rating. No rating is neutral. Financial review and priority scores stay unchanged.</p>
     <p>Mock Data labels · {report.mock_training_count}. Eligible after holding out related stories · {stats.fitting_count??0}. {stats.reason}</p>
     <p>{stats.days??0} complete genuine days · {stats.judged??0} events · {stats.incomplete??0} incomplete days · {stats.missing??0} missing judgments · {stats.protected_misses??0} protected misses.</p>
+    <p>{stats.assisted??0} assisted trials excluded · {stats.sparse??0} displays with fewer than six independent training examples.
+      Corrections count changed or withdrawn ratings and source flags among reviewed top-five items. Missing feedback is unknown. No investment return is inferred.</p>
     {stats.needed && <div className="rounded-md border p-3 space-y-1">
       <strong>Before personal ranking can qualify</strong>
       <p>{stats.needed.days} more complete days · {stats.needed.events} more distinct events.
@@ -96,10 +107,11 @@ export function LearningPanel({report,portfolio,visible}:{report:BriefFocus;port
     {comparisons.map(row=><Comparison key={row.id} review={row} portfolio={portfolio}/>)}
     {!comparisons.length && <p>No randomized comparison available in this view. Only independent, unrated genuine events qualify.</p>}
     {!!losses.length && <p>Review protected items · {losses.map(id=>"#"+id).join(", ")}</p>}
-    {stats.averages && <table className="w-full text-left"><thead><tr><th>Order</th><th>Useful / 5</th><th>Model gain · 95% interval</th></tr></thead>
+    {stats.averages && <table className="w-full text-left"><thead><tr><th>Order</th><th>Useful / 5</th><th>Corrections / reviewed</th><th>Model gain · 95% interval</th></tr></thead>
       <tbody>{["standard","simple","learned"].map(key=>{
         const interval=stats.bounds?.[key];
         return <tr key={key}><td>{key==="simple"?"Event type":key}</td><td>{stats.averages[key]?.toFixed(2)??"Unknown"}</td>
+          <td>{stats.corrections?.[key]?.reviewed?stats.corrections[key].changed+" / "+stats.corrections[key].reviewed:"Unknown"}</td>
           <td>{interval?.lower!=null?interval.lower.toFixed(2)+" to "+interval.upper?.toFixed(2):"Insufficient days"}</td></tr>;
       })}</tbody></table>}
     <p>Comparison at {stats.cutoff?.slice(0,19)} UTC. Company, type, speed and headline words affect only the proposed order. Priority, holdings and thesis tiers are protected.</p>

@@ -13431,6 +13431,7 @@
             "type": "string"
           },
           "decision_type": {
+            "pattern": "\\S",
             "title": "Decision Type",
             "type": "string"
           },
@@ -13475,6 +13476,7 @@
             "title": "Price At Time"
           },
           "rationale": {
+            "pattern": "\\S",
             "title": "Rationale",
             "type": "string"
           },
@@ -13517,6 +13519,7 @@
             "type": "string"
           },
           "effect": {
+            "pattern": "\\S",
             "title": "Effect",
             "type": "string"
           },

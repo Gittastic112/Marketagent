@@ -1,0 +1,18 @@
+.case-page{max-width:1180px;margin:auto;overflow-wrap:anywhere}
+.case-page nav,.case-page p{color:var(--text-secondary);line-height:1.55}
+.case-page h1{font-size:1.65rem;line-height:1.24;margin:1rem 0 .5rem}
+.case-page h2{font-size:1.15rem;margin:0 0 .8rem}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:18px;align-items:start}
+.case-page section,.case-preview,.case-page>details{min-width:0;padding:18px;border:1px solid var(--border-color);background:var(--surface);border-radius:12px;margin-block:12px}
+.case-page article{padding-block:14px;border-top:1px solid var(--border-color)}
+.case-page summary{cursor:pointer;font-weight:600;padding:.4rem 0}
+.case-page article p{margin:.4rem 0}
+.case-page .field,.case-form fieldset{display:grid;gap:.4rem;min-width:0}
+.case-form fieldset{border:none;padding:0;margin:0 0 1rem;gap:12px}
+.case-form input,.case-form select,.case-form textarea{width:100%;min-width:0;max-width:100%;padding:.6rem .7rem;border:1px solid var(--border-color);border-radius:7px;background:var(--surface);color:inherit;font:inherit}
+.case-page pre{font-size:.8rem;white-space:pre-wrap;max-height:22rem;overflow:auto;overflow-wrap:anywhere}
+.case-page a{text-decoration:underline;text-underline-offset:.18em}
+.case-page .case-preview{border-left:3px solid var(--accent);color:inherit}
+.case-page [role=alert]{color:var(--danger)}
+.case-page .button-row{display:flex;flex-wrap:wrap;gap:8px}
+.case-form input.case-toggle{width:auto;vertical-align:middle}

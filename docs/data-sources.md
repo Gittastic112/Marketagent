@@ -84,6 +84,12 @@ Price writes validate the selected security and serialize after fetching. Failur
 and cancellations are audited without partial writes. Separate explicit public
 connectivity probes create Processing Runs, never price or financial coverage.
 
+### Quarterly earnings evidence
+
+The [earnings monitor](reference/workflows.md#quarterly-monitoring) has its own eligibility, time window and per-company permissions. It is separate from annual valuation collection. Review the [source parser](../backend/app/services/earnings_sources.py), [monitor](../backend/app/services/earnings_monitor.py) and [claim rules](../backend/app/services/earnings_claims.py) together.
+
+Keep provider receipts distinct from interpreted readings and private drafts. An unchanged set of tracked fields can make a new receipt a repeat reading. Preserve amendments, corrections, changes of reliance and unresolved periods. An unchanged numerical comparison alone says nothing about every narrative passage. The [historical packet](reference/workflows.md#historical-earnings-packet) demonstrates preliminary evidence and subsequent disclosures.
+
 ### Review-required valuation drafts
 
 `GET /companies/{company_id}/valuation-drafts/current` reads the caller's active

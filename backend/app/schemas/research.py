@@ -314,8 +314,8 @@ class VariantPerceptionRead(VariantPerceptionCreate):
 
 class DecisionLogCreate(BaseModel):
     company_id: int
-    decision_type: str
-    rationale: str
+    decision_type: str = Field(pattern=r"\S")
+    rationale: str = Field(pattern=r"\S")
     price_at_time: float | None = Field(default=None, ge=0, allow_inf_nan=False)
     emotional_state: str | None = None
     alternatives_considered: str | None = None
@@ -356,7 +356,7 @@ class DecisionLogRead(DecisionLogCreate):
 class EvidenceLedgerItemCreate(BaseModel):
     company_id: int = Field(gt=0)
     evidence_text: str
-    effect: str
+    effect: str = Field(pattern=r"\S")
     source_link: str | None = None
     confidence: str = "medium"
     date_discovered: datetime | None = None

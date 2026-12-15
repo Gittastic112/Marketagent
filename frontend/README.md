@@ -17,7 +17,7 @@ Required local auth settings are documented in
 
 ## Product Surface
 
-The [user guide](../docs/user-guide.md) walks through current behavior. The [feature register](../docs/roadmaps/feature-register.md) tracks coverage. Preserve loading, empty, error, stale, partial, not-configured, Mock Data and success states.
+The [current research path](../docs/user-guide.md#from-an-idea-to-a-decision) follows Companies, Thesis, Decision journal and the dated workspace. The [five proposed destinations](../docs/product-brief.md#proposed-investment-case) are a design for later work. Use the [route inventory](../docs/route-inventory.md) for actual pages and the [test map](../docs/code-map.md#investment-case-starting-points) for proposed case changes. The [feature register](../docs/roadmaps/feature-register.md) tracks coverage. Preserve loading, empty, error, stale, partial, not-configured, Mock Data and success states.
 
 ## Run
 

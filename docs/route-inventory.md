@@ -1,6 +1,6 @@
 # Frontend Route Inventory
 
-54 App Router pages. The [documentation checker](../scripts/check_docs.py) compares this inventory with the page files in the current checkout.
+55 App Router pages. The [documentation checker](../scripts/check_docs.py) compares this inventory with the page files in the current checkout.
 
 This indexes page entry points, not API handlers or browser-state certification.
 Dynamic segments are placeholders, not portable database IDs. A source file's
@@ -23,18 +23,19 @@ page source and the count. Auth/API routes are outside this page list.
 
 | Route | Entry point |
 |---|---|
+| `/cases` | [Investment cases](../frontend/app/cases/page.tsx) · Capture an idea, check disclosures, forecast, compare funding, save a decision, monitor and review |
 | `/admin/damodaran` | [Page source](../frontend/app/admin/damodaran/page.tsx) |
 | `/advanced` | [Page source](../frontend/app/advanced/page.tsx) |
 | `/alerts/[id]` | [Page source](../frontend/app/alerts/[id]/page.tsx) |
 | `/alerts` | [Page source](../frontend/app/alerts/page.tsx) |
 | `/auth/signin` | [Page source](../frontend/app/auth/signin/page.tsx) |
-| `/companies/[id]/decisions` | [Page source](../frontend/app/companies/[id]/decisions/page.tsx) |
+| `/companies/[id]/decisions` | [Decision Intelligence](../frontend/app/companies/[id]/decisions/page.tsx) · [Journal and outcome review](reference/workflows.md#decision-journal) |
 | `/companies/[id]/evidence` | [Page source](../frontend/app/companies/[id]/evidence/page.tsx) |
 | `/companies/[id]/filings` | [Page source](../frontend/app/companies/[id]/filings/page.tsx) |
 | `/companies/[id]/fundamentals` | [Page source](../frontend/app/companies/[id]/fundamentals/page.tsx) |
 | `/companies/[id]` | [Company overview and Price history](../frontend/app/companies/[id]/page.tsx). `#price-history` opens the section. A thesis link can select its `price_date` and `price_series`. |
 | `/companies/[id]/setup` | [Page source](../frontend/app/companies/[id]/setup/page.tsx) |
-| `/companies/[id]/thesis` | [Page source](../frontend/app/companies/[id]/thesis/page.tsx) |
+| `/companies/[id]/thesis` | [Thesis and research notes](../frontend/app/companies/[id]/thesis/page.tsx) · [Open Decision journal](user-guide.md#from-an-idea-to-a-decision) |
 | `/companies/[id]/valuation/[model_id]` | [Page source](../frontend/app/companies/[id]/valuation/[model_id]/page.tsx) |
 | `/companies/[id]/valuation/draft` | [Page source](../frontend/app/companies/[id]/valuation/draft/page.tsx) |
 | `/companies/[id]/valuation` | [Page source](../frontend/app/companies/[id]/valuation/page.tsx) |

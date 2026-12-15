@@ -1,5 +1,7 @@
 # Superseded Plans
 
+- [Original S1–S9 laptop estimates and first-section example](laptop-estimates-2026-12-14.md)
+
 - [Accepted demo and December 7 expansion sequence](accepted-release-2026-12-07.md)
 - [November workspace screen designs and test plan](research-workspace-plan.md)
 - [UI and adapter package reconciliation](ui-adapter-worklist.md)

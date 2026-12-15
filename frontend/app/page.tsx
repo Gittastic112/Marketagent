@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type {Catalog} from "@/lib/api/cases";
 import { ArrowUpRight, BriefcaseBusiness, Building2, FileText, Bell } from "lucide-react";
 import { DataStateNotices, EmptyState, ErrorState, PageHeader, Panel } from "@/components/page";
 import { DailyBriefPanel } from "@/components/daily-brief-panel";
@@ -18,7 +19,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const selectedReview = reviewState === undefined ? "needs_review" : reviewState === "all" ? "" : reviewState;
   const query = selectedId === undefined ? "" : `?portfolio_id=${encodeURIComponent(selectedId)}`;
   const reviewQuery = new URLSearchParams({ limit: "6", view: view ?? "decisions", ...(cursor ? {cursor} : {}), ...(page ? {page} : {}), ...(domain ? {domain} : {}), ...(selectedId ? { portfolio_id: selectedId } : {}), ...(selectedReview ? { state: selectedReview } : {}) });
-  const [overviewRes, reviewRes] = await Promise.all([
+  const [cases, overviewRes, reviewRes] = await Promise.all([
+    serverFetchApiResponse<Catalog>("/cases"),
     serverFetchApiResponse<DashboardOverview>(`/dashboard/overview${query}`, { timeoutMs: 30_000 }),
     serverFetchApiResponse<ReviewQueue>(`/review-queue?${reviewQuery}`),
   ]);
@@ -49,6 +51,14 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
   return <div className="today-workspace">
     {heading}
+    <section className="button-row flex-wrap" aria-label="Investment cases">
+      <Link className="primary-button" href={"/cases?return_to="+encodeURIComponent("/?"+origin)}>New idea</Link>
+      <Link className="secondary-button" href="/cases">Resume case</Link>
+      {!Array.isArray(cases.data?.items)?<span role="alert">Cases unavailable</span>:cases.data.items.filter(c=>!selectedId||!c.portfolio_id||String(c.portfolio_id)===selectedId).slice(0,3).map(c=>
+        <Link key={c.id} className="secondary-button max-w-full [overflow-wrap:anywhere]" prefetch={false} href={"/cases?id="+c.id+"&return_to="+encodeURIComponent("/?"+origin)}>
+          {c.reopen??(c.due_now?"Due now":c.choice)} · {c.question} {!c.reopen&&c.next_test&&" · "+c.next_test}
+        </Link>)}
+    </section>
     <DataStateNotices metas={[overviewRes.meta]}
       mockMessage="One or more dashboard panels use Mock Data, not source-backed research." />
     <div className="today-context">

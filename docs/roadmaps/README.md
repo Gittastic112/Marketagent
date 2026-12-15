@@ -1,15 +1,19 @@
 # Planning and decisions
 
-Start at the [handoff](../HANDOFF.md#next-work). Use one owner for each question.
+Read the [handoff](../HANDOFF.md#next-work) before selecting work. The roadmap owns sequence and release tests. Delivery owns individual work items. The code map identifies the current files and tests.
 
-| Question | Authoritative guide |
-|---|---|
-| What is proposed next and what counts as done? | [Product roadmap](product-roadmap.md#immediate-delivery-order) for S1–S9 and the release gates |
-| What does a specific task require? | [Delivery work items](delivery.md) for W1.1–W9.5, then [source and test locations](../code-map.md#delivery-starting-points) |
-| Which evidence can drive a financial calculation? | [Financial automation](financial-automation.md) for filing rules, guidance, forecasts and evaluation |
-| What actually exists? | [Feature register](feature-register.md) and [verification by date](../current-state.md#dated-validation) |
-| What was accepted? | [Completion tracker](completion-tracker.md#milestone-board) for M01–M10 and [review decisions](review-decisions.md#current-scope) for authority and deferrals |
-| What remains unverified? | [Limitations](../limitations.md) |
-| How do we coordinate a separately assigned batch? | [Workstreams](../workstreams/README.md#parallel-local-implementation) |
+| Scope | Status | Where to look |
+|---|---|---|
+| S10–S17 · Investment cases | [Source status](../case-validation.md), laptop only | [Product design](../product-brief.md#proposed-investment-case) · [Gates](product-roadmap.md#immediate-delivery-order) · [W10.1–W17.3](delivery.md#investment-case-work) · [Code and tests](../code-map.md#investment-case-starting-points) |
+| S1–S9 · Research tools | Installed within the scoped laptop release | [Regression criteria](product-roadmap.md#installed-laptop-scope) · [W1.1–W9.5](delivery.md#earlier-laptop-work) · [Code and tests](../code-map.md#installed-laptop-starting-points) · [Qualification](../current-state.md#laptop-follow-up) |
+| M01–M10 · Local research demo | Accepted December 7, 2026 | [Milestone board](completion-tracker.md#milestone-board) · [Scope and deferrals](review-decisions.md#current-scope) · [Original checklists](../archive/checkpoints/2026/demo-acceptance-2026-12-07.md) |
 
-The [archive](../archive/plans/README.md) retains earlier screen designs, adapter packages and delivery orders. Their checklists describe past work. No archived prompt selects a new task.
+## Find the owner
+
+- **Research process** · [Current app path](../user-guide.md#from-an-idea-to-a-decision) and [decision memo](../research/decision-memo.md)
+- **Status** · [Feature register](feature-register.md), [dated checks](../current-state.md#dated-validation) and [limitations](../limitations.md)
+- **Financial inputs** · [Financial automation](financial-automation.md) and [review authority](review-decisions.md#review-authority)
+- **Evidence for new work** · [Acceptance scenarios](../execution-runbook.md#verify-an-investment-case), [test environments](../execution-runbook.md#choose-the-right-environment) and [documentation ownership](../AGENTS.md)
+- **History** · [Earlier plans](../archive/plans/README.md) and [release evidence](../archive/checkpoints/2026/README.md)
+
+A proposal is not approval to implement, install, contact a provider, schedule work or change a portfolio. Dated outcomes keep their original scope.

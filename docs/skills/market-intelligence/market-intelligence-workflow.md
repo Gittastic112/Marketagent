@@ -21,6 +21,7 @@ Build source-backed intelligence workflows for events, evidence, scoring, alerts
 ## Prerequisites
 
 - Read the [product brief](../../product-brief.md), [event scoring](../../reference/scoring.md) and [current state](../../current-state.md).
+- For a decision workflow, compare the [manual path](../../user-guide.md#from-an-idea-to-a-decision) and [current journal contract](../../reference/workflows.md#decision-journal) with the requested change. The [memo](../../research/decision-memo.md) includes context users currently record themselves.
 - Inspect route/service/model/tests for the relevant object.
 
 ## Inputs

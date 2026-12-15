@@ -79,7 +79,9 @@ export function ResearchDesk({data,source,filter,back,initialNote}:{
     c.key.startsWith(s==="documents"?"document.":s==="facts"?"fact.":"private.")));
   const list=matching(scope);
   const changes=evidence.filter(c=>c.change).length;
-  const [selected,setSelected]=useState(source??list[0]?.key??"");
+  const unresolved=data.notes.flatMap(n=>n.changes).find(c=>list.some(item=>item.key===c.key));
+  const material=list.find(c=>c.change&&/cash|debt|revenue/i.test(c.title));
+  const [selected,setSelected]=useState(source??list.find(c=>c.key===data.preferred_source)?.key??unresolved?.key??material?.key??list[0]?.key??"");
   const current=evidence.find(c=>c.key===selected);
   const prior=evidence.find(c=>c.key===current?.change?.prior);
   const destination:Destination={company_id:company,on:data.on,portfolio_id:portfolio?.id,version:model?.id,

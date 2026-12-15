@@ -4,7 +4,7 @@ from sqlalchemy import inspect, text
 from sqlalchemy.orm import Session
 
 
-EXPECTED_MIGRATION_HEAD = "ak11workspace"
+EXPECTED_MIGRATION_HEAD = "al12cases"
 REQUIRED_SCHEMA: dict[str, set[str]] = {
     "earnings_records": {"user_id","company_id","identity","details","run_id"},
     "close_proposals": {"portfolio_id","session_date","fingerprint","supersedes_id","details"},
@@ -35,6 +35,7 @@ REQUIRED_SCHEMA: dict[str, set[str]] = {
         "recorded_at", "source_url", "source_locator", "filing_document_id", "companyfacts_document_id",
     },
     "source_jobs": {"id", "user_id", "idempotency_key", "processing_run_id", "request_hash", "status", "lease_token", "checkpoint_document_id", "checkpoint_raw_hash", "finalization_attempts"},
+    "case_revisions": {"user_id", "case_id", "revision", "request_id", "request_hash", "kind", "details", "created_at"},
     "research_records": {"user_id", "company_id", "kind", "request_id", "request_hash", "as_of", "details", "created_at"},
     "source_worker_heartbeats": {"worker_role", "last_seen_at", "release_id"},
     "research_preset_revisions": {"id", "user_id", "name_key", "version", "source_run_id", "input_sha256", "output_sha256", "receipt_sha256"},

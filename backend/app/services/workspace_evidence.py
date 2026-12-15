@@ -72,7 +72,8 @@ def _card(doc, end, row=None):
                 fields.get("instant") or fields.get("end"), row.source_section if row else None,
                 row.source_cell_reference if row else None, f"Page {page}" if page else None,
                 f"Line {row.source_line_number}" if row and row.source_line_number else None]
-    return dict(key=key, title=label, document=doc.title, type=doc.document_type,
+    return dict(key=key, metric=row.metric_code if row else None, unit=row.unit if row else None,
+                period=row.period_type if row else None, title=label, document=doc.title, type=doc.document_type,
                 published=published.isoformat() if published else None, observed=observed.isoformat(),
                 claim="Mock Data" if mock else "Source Summary",
                 certainty=row.confidence_label if row else "Unverified", review=row.review_status if row else "Unreviewed",

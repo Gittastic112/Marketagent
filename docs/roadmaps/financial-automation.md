@@ -1,6 +1,6 @@
 # Financial evidence, guidance and cash-flow forecasting
 
-The product should answer three questions for any estimate. Which figures were public on the research date? Which assumptions fill the gaps? What changed since the previous version? Show a strict as-of result and an explicitly assumption-based scenario side by side. Either can be unavailable. A scenario can be useful while a historical input is still held. It earns no historical certification or milestone acceptance. [Build order](product-roadmap.md#immediate-delivery-order) · [Financial evidence ledger](../limitations.md#selected-company-review-follow-up)
+The product should answer three questions for any estimate. Which figures were public on the research date? Which assumptions fill the gaps? What changed since the previous version? Show a strict as-of result and an explicitly assumption-based scenario side by side. Either can be unavailable. A scenario can be useful while a historical input is still held. It earns no historical certification or milestone acceptance. [Proposed review reuse](delivery.md#s12-financial-review-reuse) · [Forecasts and valuation](delivery.md#s13-forecasts-and-valuation) · [Financial evidence ledger](../limitations.md#selected-company-review-follow-up)
 
 ## Available foundation
 
@@ -87,4 +87,8 @@ If the project later licenses broader coverage, evaluate FactSet’s issuer guid
 
 ## Section handoff
 
-[Accepted M05 and M06 evidence](completion-tracker.md#milestone-board) covers the original scenario exercise. Apply the source and as-of policies above to [S3 review](delivery.md#s3-evidence), [S4 models](delivery.md#s4-models) and [S5 monitoring](delivery.md#s5-monitoring). Guidance, analyst judgment and confirmed actuals retain separate identities. The [brief ranking experiment](delivery.md#s7-machine-learning) measures usefulness independently of forecast accuracy.
+[Accepted M05 and M06 evidence](completion-tracker.md#milestone-board) covers the original scenario exercise. Apply the source and as-of policies above to [S3 review](delivery.md#s3-evidence), [S4 models](delivery.md#s4-models) and [S5 monitoring](delivery.md#s5-monitoring). Guidance, analyst judgment and confirmed actuals retain separate identities. The [brief ranking experiment](delivery.md#s7-machine-learning) measures usefulness independently of forecast accuracy. Proposed [monitoring](delivery.md#s16-monitoring-and-reopening) and [outcome review](delivery.md#s17-outcome-review-and-learning) require separate data, evaluation and permissions.
+
+## Case review
+
+Case review reuses the owner's financial receipts. A match requires the same issuer, period, scope, currency, unit and scale, source and related statement checks. A basis change, amended passage or unresolved decision keeps the issue visible. A missing value stays missing. A zero with a source remains zero. A source match still requires a review decision. Confirmation checks the source bytes again. The known dependencies name specific claims and model versions. Other consequences remain unknown. A balance comparison cannot silently update the saved case.

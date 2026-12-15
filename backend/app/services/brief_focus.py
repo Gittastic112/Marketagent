@@ -93,7 +93,17 @@ def change_relevance(db,owner,command):
         item=brief_focus(db,owner,command.portfolio_id,expose=command.shown)
         db.commit()
         return item
-    if action in ("standard","reset","enable"):
+    if action=="assisted":
+        original=next((r for r in logs(db,owner,now) if r.id==command.exposure_id and r.kind=="exposure"
+                       and r.details.get("portfolio_id")==command.portfolio_id),None)
+        if not original:
+            raise LookupError
+        existing=db.scalar(select(RelevanceRecord.id).where(RelevanceRecord.user_id==owner,
+            RelevanceRecord.dedupe=="assisted/"+str(original.id)))
+        if not existing:
+            db.add(RelevanceRecord(user_id=owner,kind="trial",action="assisted",created_at=now,
+                details={"exposure":original.id},dedupe="assisted/"+str(original.id)))
+    elif action in ("standard","reset","enable"):
         if action=="enable" and not brief_focus(db,owner).get("evaluation",{}).get("can_enable"):
             raise ValueError
         db.add(RelevanceRecord(user_id=owner,kind="preference",action=action,created_at=now,details={}))

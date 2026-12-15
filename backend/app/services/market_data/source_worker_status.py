@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from app.models.source_job import SourceWorkerHeartbeat
 from app.schemas.source_jobs import SourceWorkerStatus
 
-RELEASE = "laptop-20261215.2"
+RELEASE = "laptop-20261215.3"
 ROLE = "valuation-source"
 HEARTBEAT_SECONDS = 30
 STALE_AFTER_SECONDS = 90

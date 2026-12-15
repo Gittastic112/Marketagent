@@ -236,3 +236,72 @@ def test_post_reset_display_cannot_reuse_a_pre_reset_receipt(client, db):
     assert len(new["comparisons"]) == 1
     assert client.post(PATH,json=dict(action="useful",event_id=shown[0],
                                       exposure_id=receipt["review_id"])).status_code == 404
+
+
+def test_exclude_assisted_trial_and_its_labels(client,db):
+    _,events=seed(db)
+    db.get(Company,events[0].company_id).name="Issuer"
+    for i,e in enumerate(events):
+        e.title="Independent "+chr(65+i)
+    for a in db.scalars(select(Alert)):
+        a.review_status="unreviewed"
+    db.commit()
+    data=client.post(PATH,json=dict(action="expose",shown=[e["id"] for e in focus(client)["events"]][:5])).json()["data"]
+    for event in data["sample"]:
+        assert client.post(PATH,json=dict(action="useful",event_id=event,exposure_id=data["id"])).status_code==200
+    first=focus(client)["evaluation"]
+    assert first["days"]==1 and first["corrections"]["standard"]["reviewed"]==5
+    for _ in range(2):
+        assert client.post(PATH,json=dict(action="assisted",exposure_id=data["id"])).status_code==200
+    after=focus(client)
+    assert after["training_count"]==0 and after["evaluation"]["days"]==0
+    assert after["evaluation"]["assisted"]==1 and not after["personalized"]
+
+
+def test_unjudged_protected_miss_and_label_correction():
+    from types import SimpleNamespace as Record
+    from app.services.relevance_evaluation import evaluate_exposures
+    day=datetime.now(UTC)-timedelta(days=2)
+    ids=list(range(1,7))
+    data=dict(version="v",sample=ids,protected=[1],standard=ids,simple=ids,learned=ids[::-1],
+              candidates=[dict(family=str(i),id=i) for i in ids])
+    events=[Record(id=7,kind="exposure",created_at=day,details=data)]
+    for i,action in enumerate(("not_useful","useful")):
+        events.append(Record(kind="decision",created_at=day+timedelta(hours=i+1),event_id=1,
+                             action=action,details=dict(exposure=7)))
+    result=evaluate_exposures(events,"v")
+    assert result["protected_misses"]==1 and result["missing"]==5 and not result["eligible"]
+    assert result["corrections"]["standard"]==dict(changed=1,reviewed=1)
+    assert result["corrections"]["learned"]==dict(changed=0,reviewed=0)
+
+
+def test_forward_logistic_model_versus_rules_and_pattern_reversal():
+    """Mock Data only. Distinct earlier and later event families. No user or database state."""
+    from types import SimpleNamespace as EventRow
+    from app.services.brief_relevance import _fit,_features,compare_orders,family
+    def item(i,signal):
+        return EventRow(id=i,company_id=1,event_type="notice",information_speed="fast",
+            raw_document_id=i,title=("Renewal" if signal else "Calendar")+f" notice {i}")
+    prior=[item(i,i%2) for i in range(1,61)]
+    examples={e.id:(_features(e),e.id%2) for e in prior}
+    held_out={family(e) for e in prior}
+    fit=_fit(examples)
+    assert fit is not None
+    assert _fit(dict(list(examples.items())[:4])) is None
+    days=[]
+    for day in range(40):
+        later=[item(100+10*day+i,i%2) for i in range(10)]
+        assert not held_out.intersection(family(e) for e in later)
+        held_out.update(family(e) for e in later)
+        items=[dict(id=e.id,priority=60,reasons=[],effect=None) for e in later]
+        simple,learned=compare_orders(items,{e.id:e for e in later},examples,fit)
+        labels={e.id:int((e.id%2==1)==(day<30)) for e in later}
+        def hits(rows):
+            return sum(labels[r["id"]] for r in rows[:5])
+        days.append(dict(day=str(day),standard=hits(items),simple=hits(simple),learned=hits(learned),
+                         labels=labels,misses=[]))
+    clean=evaluate_days(days[:30])
+    assert clean["eligible"] and clean["averages"]=={"standard":2,"simple":2,"learned":5}
+    adverse=evaluate_days(days)
+    assert adverse["drift"] and not adverse["eligible"]
+    assert all(d["learned"]==0 and d["standard"]==3 for d in days[-10:])

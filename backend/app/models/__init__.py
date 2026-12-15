@@ -11,6 +11,7 @@ from app.models.financial_receipt import FinancialReceipt
 from app.models.relevance import RelevanceRecord
 from app.models.review_activity import ReviewActivity
 from app.models.workspace import ResearchRecord
+from app.models.investment_case import CaseRevision
 from app.models.daily_brief_schedule import DailyBriefSchedule
 from app.models.document_asset import DocumentAsset
 from app.models.event import Event, EventCorroboration, EventContradiction

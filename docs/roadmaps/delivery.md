@@ -1,18 +1,120 @@
 # Delivery work items
 
-[Roadmap and release gates](product-roadmap.md#immediate-delivery-order) · [Code and test links by section](../code-map.md#delivery-starting-points) · [Validation](../execution-runbook.md#choose-the-right-environment)
+[Roadmap and release gates](product-roadmap.md#immediate-delivery-order) · [Implementation and tests](../code-map.md#delivery-starting-points) · [Verification environments](../execution-runbook.md#choose-the-right-environment)
 
-Work for the local pilot. [Current qualification](../current-state.md#dated-validation) records which checks have run. Each W identifier matches the December 14 planning export. A row describes intended behavior, including work that extends existing features. Read the [current capability register](feature-register.md) before implementation. The as-of date, original source and reviewer retain their meaning throughout a change.
+[S10–S17 cases](#investment-case-work) · [S1–S9 installed scope](#earlier-laptop-work) · [Ranking protocol](#later-day-ranking-protocol)
 
-**Scope update, December 14.** The current build targets a laptop browser. Retain existing responsive behavior. Defer phone-specific design and acceptance testing. Check keyboard access, zoom and window resizing on desktop. Earlier measurements retain their original widths.
+## Investment case work
+
+**S10–S17.** Check [section evidence](../case-validation.md) for the current laptop workflow. Each section builds on its predecessor. Test the [user journey](../research/README.md), update affected references and record the result before advancing. Keep existing behavior at other widths. Phone-specific work is deferred.
+
+## S10 First investment case
+
+[Release gate](product-roadmap.md#immediate-delivery-order) · [Starting files and tests](../code-map.md#investment-case-starting-points)
+
+| ID | Work | Backend and data | Laptop interface | Acceptance test |
+|---|---|---|---|---|
+| W10.1 | Capture an idea | Store an owner, original observation, date, origin and question. Allow a missing company at capture. Distinguish issuer from listing and scope optional portfolio links by owner. | New idea and Resume case from Today. Offer possible duplicates and an existing research list. Show the question before the evidence list. | Capture without a ticker or holding. Retain separate ideas for two listings. No cross-user disclosure or provider call. |
+| W10.2 | Triage and resume | Separate research status, evidence condition and actual ownership. Save pass reason, watch test or next investigation and check date. Prefer explicit source links, then material open questions. | Label review tasks clearly. Show case, reason and next action. Remove Supports and Hold defaults and require deliberate choices at submission. | Replay 292 financial, three thesis and one alert record. An unrelated old backfill cannot displace an open test. A direct historical link must still win. |
+| W10.3 | Save and revisit | Validate linked sources and versions at confirmation. Record an immutable first decision and append corrections. Deduplicate lost retries and date-based reopenings. | Preview the question, evidence on each side, known gaps, choice and review date. Resume with the old reasoning next to the change. | Test a pass, watch, missed response, changed evidence in another tab, overdue date and restart. Preserve existing journal and ledger rows. |
+
+**Finish this section.** Document case states, capture, corrections and the legacy journal. Run the [first-case scenarios](../execution-runbook.md#verify-an-investment-case).
+
+## S11 Claims and evidence
+
+[Release gate](product-roadmap.md#immediate-delivery-order) · [Starting files and tests](../code-map.md#investment-case-starting-points)
+
+| ID | Work | Backend and data | Laptop interface | Acceptance test |
+|---|---|---|---|---|
+| W11.1 | Explain the business | Link revenue, cost, reinvestment and competitive drivers to issuer and segment history with exact units. Store comparable peer choices and exclusions. | Show a short business explanation, relevant measures, an appropriate comparison period and gaps. | Reject incompatible periods, missing provenance and silent unit conversions. Handle an issuer with no suitable peer. |
+| W11.2 | Define a test | Version a claim, prediction, measurement, baseline, expiry, disconfirming condition and link to a model driver. Keep original tests after revisions. | Show my view, what the price implies, alternatives and what could change my mind. Label inferred expectations. | Differentiate a missed forecast from a falsified claim. Keep absent guidance or consensus unavailable. |
+| W11.3 | Connect both sides | Track exact editions and public and observed times. Group dependent copies while retaining all sources. Recheck changed passages even with unchanged amounts. | Attach supporting, contrary or inconclusive evidence. Inspect a passage and return to the claim. | Test a copied story, amended footnote, private upload, future publication, missing evidence and a changed source shared by two claims. |
+
+**Finish this section.** Add a worked claim with two sides, time cutoffs and source corrections to the research guide. Verify keyboard return from the evidence panel.
+
+## S12 Financial review reuse
+
+[Release gate](product-roadmap.md#immediate-delivery-order) · [Starting files and tests](../code-map.md#investment-case-starting-points)
+
+| ID | Work | Backend and data | Laptop interface | Acceptance test |
+|---|---|---|---|---|
+| W12.1 | Remember the basis | Key review history by issuer, period, scope, field, currency, scale, source revision, dependencies and reviewer. Keep original receipt and promotion separate. | Show the previous disposition, rationale and exact missing component. | Test unchanged import, different units, corrected period, currency and ownership. Missing and sourced zero must remain distinct. |
+| W12.2 | Explain the consequence | Map changed dependencies to calculations and case claims. Retain new bytes when tracked fields repeat. Flag changed text and an unknown impact explicitly. | Prioritize exceptions by consequence. Show affected versions, range where supported and the original disclosure. | On an isolated copy compare the filing replay with its 757 original rows. Preserve all 35 exceptions. Change one note without changing the amount. |
+| W12.3 | Resolve deliberately | Revalidate the proposed batch and permissions at confirmation. Keep review, promotion and conditional estimates distinct. | Open the exact row and return. Offer a separate conditional preview when a balance cannot be reconciled. | Rehearse the saved cash discrepancy, a stale batch and an amendment after cutoff. One relevant change creates one actionable review per affected issue. |
+
+**Finish this section.** Update the financial review policy and user guide. Report effort and errors alongside grouping counts on equivalent input sets.
+
+## S13 Forecasts and valuation
+
+[Release gate](product-roadmap.md#immediate-delivery-order) · [Starting files and tests](../code-map.md#investment-case-starting-points)
+
+| ID | Work | Backend and data | Laptop interface | Acceptance test |
+|---|---|---|---|---|
+| W13.1 | Read the price | Bind a dated quote, share class and basis to a reverse calculation. Retain fixed assumptions, alternative solutions and any failure to solve. | Compare implied results, guidance, dated licensed estimates if present and user assumptions in separate columns. | Reject stale, split-incompatible or ambiguous quotes. No solution and missing external forecasts are valid outcomes. |
+| W13.2 | Forecast drivers | Link operating assumptions to revenue, costs, tax, reinvestment and dilution. Version central, stress and favorable paths. | Explain changes from history and connect each driver to its evidence and next test. Keep suggestions editable. | Change one driver and trace affected years. Reconcile investment and growth. Do not double count working capital or leases. |
+| W13.3 | Stress the range | Use supported methods, dated peer comparisons and a consistent equity bridge. Include financing pressure, terminal assumptions and break-even inputs. | Show sources, major sensitivities, a plausible failure path and conditional alternatives side by side. | Test invalid terminal assumptions, distress, partial debt, unsupported methodology and a conflicting price. A conditional preview cannot replace the saved case. |
+
+**Finish this section.** Record calculation methods, tests and unsupported cases in valuation reference. Verify an independent calculation and the model change history.
+
+## S14 Portfolio alternatives
+
+[Release gate](product-roadmap.md#immediate-delivery-order) · [Starting files and tests](../code-map.md#investment-case-starting-points)
+
+| ID | Work | Backend and data | Laptop interface | Acceptance test |
+|---|---|---|---|---|
+| W14.1 | Define objectives | Version optional horizon, currency, benchmark, liquidity and exposure limits per portfolio. Preserve effective dates. | Reuse a named context. Show missing choices without inventing a benchmark or hurdle. | Test two accounts, a changed policy, absent benchmark, insufficient FX and a case with no portfolio. |
+| W14.2 | Compare uses of capital | Calculate a hypothetical user-entered size including cash or replacement funding, dates, distributions and explicit costs. | Compare cash, a holding or another case with the unchanged book. Separate future return assumptions from present valuation gaps. | Test zero size, fees, dividends, incompatible horizons, price conflicts and split history. Reproduce the before and after arithmetic. |
+| W14.3 | Stress the book | Estimate exposure overlap and downside contributions where coverage supports them. Preserve unknown dependencies. | Show concentration, liquidity, common shocks and any policy conflict. Keep recorded trades in the ledger. | Model a shared customer shock and missing exposures. No stress calculation, decision or retry can create a trade. |
+
+**Finish this section.** Document policy inputs, scenario math and reconciliation limits. Confirm that a research-only case works without a book.
+
+## S15 Decision memo
+
+[Release gate](product-roadmap.md#immediate-delivery-order) · [Starting files and tests](../code-map.md#investment-case-starting-points)
+
+| ID | Work | Backend and data | Laptop interface | Acceptance test |
+|---|---|---|---|---|
+| W15.1 | Assemble the case | Extend the first snapshot with exact source editions, price date and currency, calculations, portfolio basis, forecasts, alternatives and unknowns. Store displayed values and references. | Populate one review page as the work progresses. Keep a short path for passes. Show gaps beside affected conclusions. | Missing input blocks its dependent calculation. Recording a real-world judgment with stated gaps remains possible. |
+| W15.2 | Confirm and correct | Check revision, owner and provenance atomically. Append corrections and tolerate retried confirmation. Leave legacy unknowns empty. | Show changes from the last decision with deliberate choice and editable reasoning. Separate later amendments. | Test a dropped confirmation, stale preview, inaccessible source and two simultaneous edits. The first confirmed version must remain reproducible. |
+| W15.3 | Export and reopen | Generate a version-specific private export with original labels and references. Apply authorization at read time. | Open the frozen version alongside the latest one. Mark a missing or no-longer-accessible reference. | Compare exported figures to the original after source and portfolio changes. Check that other users cannot retrieve private material. |
+
+**Finish this section.** Reconcile the [memo template](../research/decision-memo.md) with actual saved fields. Verify legacy entries, authorization and export integrity.
+
+## S16 Monitoring and reopening
+
+[Release gate](product-roadmap.md#immediate-delivery-order) · [Starting files and tests](../code-map.md#investment-case-starting-points)
+
+| ID | Work | Backend and data | Laptop interface | Acceptance test |
+|---|---|---|---|---|
+| W16.1 | Choose the scope | Keep held and unowned coverage distinct. Record owner, issuer identity, provider permission, revocation and eligibility before collection. | Display each watch condition, next eligible check, last success and coverage. Default any new external access to off. | Test withdrawn consent, listing changes, a sold holding, sleeping laptop and an unowned name with no permission. |
+| W16.2 | Compare like periods | Bind each test to metric, basis, period, threshold and expiry. Preserve preliminary, confirmed, amended and non-reliance states and original receipts. | Explain why a test is pending, breached or unanswerable. Show the old and new observations together. | A six-month amount cannot pass a quarter-only test. Test repeated content, narrative-only change, receipt corrections and a retry. |
+| W16.3 | Reopen the right work | Deduplicate actionable changes by case and dependency. Keep calculation previews separate from approved inputs and private notes. | Surface a reason and one next action on Today. Offer retain, revise or retire with rationale. | Simulate offline, quiet, expired and incomplete checks. Keep the original decision intact after a revision. |
+
+**Finish this section.** Document separate watch permissions, revocation and missed-check recovery. Use offline fixture replays before any separately authorized live test.
+
+## S17 Outcome review and learning
+
+[Release gate](product-roadmap.md#immediate-delivery-order) · [Starting files and tests](../code-map.md#investment-case-starting-points)
+
+| ID | Work | Backend and data | Laptop interface | Acceptance test |
+|---|---|---|---|---|
+| W17.1 | Score forecasts | Keep the original prediction and first eligible actual alongside later corrections. Track horizon, sample size, error and interval coverage against a simple baseline. | Show comparable actuals, revised figures and unscored reasons. | Test future leakage, new definitions, missing actuals, repeated reports and overlapping event families. |
+| W17.2 | Explain the outcome | Add dated follow-up checkpoints without replacing the existing journal review. Separate cash flows, benchmark, repricing and unexplained differences. | Compare reasoning and result. Ask for one lesson. Label hypothetical outcomes for passes and watched ideas. | Review a strong thesis with a poor price outcome and a weak thesis with a favorable one. Retain missing benchmark and cost caveats. |
+| W17.3 | Evaluate assistance | Compare corrections and later usefulness against simple rules. Preserve user isolation, opt-in, model metadata, abstention and reversible ranking. | Show coverage, uncertainty and unjudged events. Keep protected work visible and personal feedback voluntary. | Use the [ranking protocol](#later-day-ranking-protocol). Check independent held-out data and protected misses. No market-performance claim follows from relevance. |
+
+**Finish this section.** Document measurement and holdout rules. Keep real research days separate from fixtures and assisted trials. Record unmet evidence requirements explicitly.
+
+## Earlier laptop work
+
+W1.1–W9.5 retain their December 14 identifiers. The [installed scope](product-roadmap.md#installed-laptop-scope) and [dated checks](../current-state.md#laptop-follow-up) distinguish the original requirements from measured behavior. Retest affected paths. Keep keyboard access, zoom and laptop resizing in scope.
 
 ## S1 Performance
 
-[Domain owners](../code-map.md#filings-and-financial-evidence) · [Release gate](product-roadmap.md#immediate-delivery-order)
+[Domain owners](../code-map.md#filings-and-financial-evidence) · [Release gate](product-roadmap.md#installed-laptop-scope)
 
 [Reproduction commands](../execution-runbook.md#reproduce-the-financials-and-valuation-benchmark) · [Read contracts](../reference/workflows.md#financial-evidence-reads) · [Candidate limits](../limitations.md#what-is-not-product-ready)
 
-**W1.1–W1.5 passed on the isolated December 14 build.** [Evidence](../current-state.md#december-14-s1-isolated-validation) covers the original and revised answers, both browser widths, failures and speed. Personal installation remains separate.
+**W1.1–W1.5 passed on the isolated December 14 build.** [Evidence](../current-state.md#december-14-s1-isolated-validation) covers the original and revised answers, both browser widths, failures and speed. See the [later installation](../current-state.md#december-15-laptop-activation) for the signed-in check.
 
 The S1 candidate selects at most 2,001 eligible revisions before reading five JSON fields per distinct source document. PostgreSQL materializes the two stages. SQLite retains the same selection rules. The original company checks, order and overflow signal remain in the query. The page shares the issuer read with its layout for one render. It loads reviewed history and normalized snapshots on request, reducing ten initial financial reads to eight. No shared model cache, new index, data migration or background job is required.
 
@@ -26,7 +128,7 @@ The S1 candidate selects at most 2,001 eligible revisions before reading five JS
 
 ## S2 Daily workflow
 
-[Domain owners](../code-map.md#company-research-and-stock-charts) · [Release gate](product-roadmap.md#immediate-delivery-order)
+[Domain owners](../code-map.md#company-research-and-stock-charts) · [Release gate](product-roadmap.md#installed-laptop-scope)
 
 See [the isolated inbox replay](../current-state.md#december-14-s2-inbox-verification) for measured counts and [the runbook](../execution-runbook.md#verify-the-today-inbox) for the validation steps. Project one grouped view from existing identities. Show both group and underlying counts. Pin material conflicts and affected saved models. Rotate remaining issuers and work types with stable ties and an aging rule. Make every source reachable in a complete list. Keep severity separate from confidence.
 
@@ -40,7 +142,7 @@ See [the isolated inbox replay](../current-state.md#december-14-s2-inbox-verific
 
 ## S3 Evidence
 
-[Domain owners](../code-map.md#filings-and-financial-evidence) · [Release gate](product-roadmap.md#immediate-delivery-order)
+[Domain owners](../code-map.md#filings-and-financial-evidence) · [Release gate](product-roadmap.md#installed-laptop-scope)
 
 The [isolated replay](../current-state.md#december-14-s3-evidence-replay) documents the four-company results. Separate the identity of a fact from the document where it appeared. Version the comparison rules and store an append-only receipt linking the exact source, normalized value, reviewer, scope, decision, time and superseded receipt. Reuse only a still-valid, explicit decision for the same fact and evidence. A new filing that repeats a comparative period gets a linked proposal with fresh provenance.
 
@@ -54,7 +156,7 @@ The [isolated replay](../current-state.md#december-14-s3-evidence-replay) docume
 
 ## S4 Models
 
-[Domain owners](../code-map.md#valuation-and-assumptions) · [Release gate](product-roadmap.md#immediate-delivery-order)
+[Domain owners](../code-map.md#valuation-and-assumptions) · [Release gate](product-roadmap.md#installed-laptop-scope)
 
 See [the saved-version replay](../current-state.md#december-14-s4-valuation-replay) and [reproduction](../execution-runbook.md#verify-a-sourced-model-change). Start with the actual filing context for CashAndCashEquivalentsAtCarryingValue at 2026-09-26. Inspect the source fact and its context reference, entity, instant, unit, scope and accession. An annual label and missing start date cannot prove an instant. If unavailable, preserve the hold and identify the exact missing artifact.
 
@@ -68,7 +170,7 @@ See [the saved-version replay](../current-state.md#december-14-s4-valuation-repl
 
 ## S5 Monitoring
 
-[Domain owners](../code-map.md#providers-and-research-lab) · [Release gate](product-roadmap.md#immediate-delivery-order)
+[Domain owners](../code-map.md#providers-and-research-lab) · [Release gate](product-roadmap.md#installed-laptop-scope)
 
 See [historical packet results](../current-state.md#december-14-s5-earnings-monitoring) and [verification steps](../execution-runbook.md#verify-quarterly-monitoring).
 
@@ -84,7 +186,7 @@ Extend the existing source worker and Processing Runs. Start with submissions an
 
 ## S6 Portfolio
 
-[Domain owners](../code-map.md#portfolio-and-macro) · [Release gate](product-roadmap.md#immediate-delivery-order)
+[Domain owners](../code-map.md#portfolio-and-macro) · [Release gate](product-roadmap.md#installed-laptop-scope)
 
 See [close replay results](../current-state.md#december-14-s6-close-replay) and [verification steps](../execution-runbook.md#verify-the-portfolio-close).
 
@@ -100,7 +202,7 @@ Use the existing ledger, trading calendar and performance logic. Construct a can
 
 ## S7 Machine learning
 
-[Domain owners](../code-map.md#company-research-and-stock-charts) · [Release gate](product-roadmap.md#immediate-delivery-order)
+[Domain owners](../code-map.md#company-research-and-stock-charts) · [Release gate](product-roadmap.md#installed-laptop-scope)
 
 See [ranking and search results](../current-state.md#december-14-s7-ranking-and-search) and [verification steps](../execution-runbook.md#verify-ranking-and-retrieval).
 
@@ -122,7 +224,7 @@ For a later opt-in change, the proposed minimum is 30 eligible days, 100 distinc
 
 ## S8 Operations
 
-[Domain owners](../code-map.md#platform-and-data-health) · [Release gate](product-roadmap.md#immediate-delivery-order)
+[Domain owners](../code-map.md#platform-and-data-health) · [Release gate](product-roadmap.md#installed-laptop-scope)
 
 See the [recovery checks](../execution-runbook.md#verify-release-recovery) and [dated drill](../current-state.md#december-14-s8-recovery). Use existing backup, restore drills and release checks. Bring forward the lightweight data and authenticated smoke checks from day one. This phase makes them repeatable and visible. Keep release switching a guarded local operator action. A failed transport stays unavailable.
 
@@ -136,7 +238,7 @@ See the [recovery checks](../execution-runbook.md#verify-release-recovery) and [
 
 ## S9 Experience
 
-[Domain owners](../code-map.md#runtime-and-dependencies) · [Release gate](product-roadmap.md#immediate-delivery-order)
+[Domain owners](../code-map.md#runtime-and-dependencies) · [Release gate](product-roadmap.md#installed-laptop-scope)
 
 The [laptop workflow](../reference/workflows.md#dated-research-on-a-laptop) and [validation procedure](../execution-runbook.md#verify-the-laptop-workspace) cover this section. Introduce each feature’s usable controls in its own section. Use this last pass for shared navigation, consistent language, progressive disclosure, accessibility and full-session testing. Reuse domain API modules and server-only authentication. Preserve old URLs, deep links and saved history.
 
