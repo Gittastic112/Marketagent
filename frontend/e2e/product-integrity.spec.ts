@@ -251,10 +251,13 @@ test("SEC readiness blocks ineligible companies and failed ingestion is recovera
   });
   await page.goto("/data");
   const secCompany = page.locator("#sec-fetch-company-id:visible");
-  await expect(secCompany).toBeDisabled();
+  await expect(secCompany).toBeEnabled();
   await expect(secCompany).toHaveValue("");
-  await expect(page.getByRole("button", { name: "Fetch recent SEC filings" })).toBeDisabled();
-  await expect(secCompany.locator("option")).toHaveText(["Select company with CIK"]);
+  await expect(secCompany.locator('option[value=""]')).toHaveText("Select company with CIK");
+  await expect(secCompany.locator(`option[value="${company.id}"]`)).toHaveCount(0);
+  await expect(secCompany.getByRole("option", {name: company.ticker, exact: true})).toHaveCount(0);
+  await secCompany.selectOption({label: "E2EBATCH"});
+  await expect(page.getByRole("button", { name: "Fetch recent SEC filings" })).toBeEnabled();
 
   const source = await backendData<{ id: number }>(page, "/sources", {
     method: "POST",

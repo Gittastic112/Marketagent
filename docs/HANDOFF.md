@@ -6,7 +6,7 @@
 
 The [close replay](user-guide.md#review-portfolio-and-macro-results) works on the example portfolio. Preserve the original snapshot, three price conflicts and saved Apple valuation. No benchmark is selected. A successful replay alone does not resolve competing quotes.
 
-**Earnings checks and private drafts are enabled for four holdings.** Apple, Alphabet, Meta and NVIDIA each have one unread draft from [successful SEC runs](current-state.md#december-15-laptop-activation). Check **Daily Brief → Earnings monitor** for the latest attempt and next scheduled time. The first scheduled session was pending at handoff. Verify a scheduled run in Processing Runs before counting it as observed. Preserve the existing settings. New issuers need separate opt-in and a successful manual check. [Schedule and recovery](reference/workflows.md#quarterly-monitoring)
+**Earnings checks and private drafts are enabled for four holdings.** Apple, Alphabet, Meta and NVIDIA completed their [first scheduled SEC checks](current-state.md#december-15-laptop-activation). Review **Daily Brief → Earnings monitor** for the latest attempt and next scheduled time. [Changed file hashes](limitations.md#research-and-briefing-boundary) produced repeat drafts with unchanged figures. Preserve the existing settings. New issuers need separate opt-in and a successful manual check. [Schedule and recovery](reference/workflows.md#quarterly-monitoring)
 
 Keep financial decisions with the reviewer. Keep standard brief ordering until the [personal evidence requirements](reference/workflows.md#personal-relevance-and-search) are met.
 

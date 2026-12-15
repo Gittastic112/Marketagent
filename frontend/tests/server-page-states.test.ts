@@ -70,6 +70,17 @@ const company = {id: 7, name: "Mock Data company", ticker: "MOCK", market: "US"}
 const emptyQueue = {captured_at: "2026-11-12T12:00:00Z", portfolio_id: null, items: [], counts: {}, total: 0, returned: 0,
   limit: 50, truncated: false, basis: "Mock Data scoped research", limitations: []};
 
+test("SEC fetch stays disabled when every company is ineligible", async () => {
+  const companies = [
+    {...company, active: true, cik: null},
+    {...company, id: 8, ticker: "INACTIVE", active: false, cik: "1234"},
+    {...company, id: 9, ticker: "INDIA", market: "IN", active: true, cik: "5678"},
+  ];
+  const html = await pageHtml("app/data/page", url => success(url === "/companies" ? companies : []));
+  assert.match(html, /<select(?=[^>]*\bid="sec-fetch-company-id")(?=[^>]*\bdisabled="")[^>]*><option value="">Select company with CIK<\/option><\/select>/);
+  assert.match(html, /<button[^>]*disabled=""[^>]*>Fetch recent SEC filings<\/button>/);
+});
+
 test("company thesis selects the requested owned note and exposes supplemental notes", async () => {
   const notes = [1, 2].map(id => ({id, company_id: 7, title: `Mock Data note ${id}`, thesis_text: `Only note ${id} body`,
     status: "active", updated_at: `2026-11-${10 + id}T12:00:00Z`, assumptions: [], changes: []}));

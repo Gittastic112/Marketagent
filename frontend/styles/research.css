@@ -204,7 +204,9 @@
 .inbox-summary a, .inbox-controls a, .inbox-controls button, .inbox-top > a, .inbox-members a {
   color: var(--accent-strong); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
 }
-.inbox-controls button { padding: 6px 0; }
+.inbox-controls button, .inbox-controls button:hover {
+  padding: 6px 0; background: transparent; color: var(--accent-strong); box-shadow: none;
+}
 .inbox-controls button:disabled { opacity: .55; }
 .inbox-controls form { flex-basis: 100%; }
 .inbox-controls input, .inbox-controls select { max-width: 100%; padding: 5px; border: 1px solid var(--line); border-radius: 4px; }
