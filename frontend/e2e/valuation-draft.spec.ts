@@ -100,8 +100,13 @@ test("valuation draft save, reset, refresh, archive, and promotion", async ({ pa
   await expect(page.getByRole("main").getByText("User Assumption", { exact: true })).toBeVisible();
   await expect(page.getByRole("region", {name:"Selected valuation result"})).toContainText("Saved estimate per share");
   await expect(page.getByRole("textbox", {name:"Model name",exact:true})).toBeHidden();
-  await page.getByText("Edit model name and description",{exact:true}).click();
-  await page.getByRole("main").getByRole("textbox", { name: "Model name", exact: true }).fill(`E2E Updated DCF ${unique}`);
+  const modelPage = page.getByRole("main");
+  const editDetails = modelPage.getByText("Edit model name and description", {exact: true}).filter({visible: true});
+  await expect(editDetails).toHaveCount(1);
+  await editDetails.click();
+  const modelName = modelPage.getByRole("textbox", {name: "Model name", exact: true});
+  await expect(modelName).toHaveValue(`E2E Reviewed DCF ${unique}`);
+  await modelName.fill(`E2E Updated DCF ${unique}`);
   await page.getByRole("main").getByRole("textbox", { name: "Description", exact: true }).fill("Metadata update from the complete valuation workflow");
   await page.getByRole("button", { name: "Save model details" }).click();
   await expect(page.getByRole("main").getByText(`E2E Updated DCF ${unique}`, { exact: false })).toBeVisible();
