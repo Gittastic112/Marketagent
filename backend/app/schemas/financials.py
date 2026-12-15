@@ -2,6 +2,7 @@
 
 from app.schemas.evidence import (
     DocumentAssetRead,
+    SourceFactRevisionRead,
 )
 
 from datetime import (
@@ -159,6 +160,14 @@ class FinancialCandidatePromotion(BaseModel):
     expected_candidates: list[FinancialCandidateVersion] | None = Field(default=None, max_length=5000)
 
 
+class FinancialCandidateIndexRead(BaseModel):
+    id: int
+    company_id: int
+    fiscal_year: int | None
+    review_status: str
+    updated_at: datetime
+
+
 class FinancialExtractionCandidateRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -186,6 +195,15 @@ class FinancialExtractionCandidateRead(BaseModel):
     review_status: str
     created_at: datetime
     updated_at: datetime
+
+
+class SourceFactPage(BaseModel):
+    items: list[SourceFactRevisionRead]
+    candidates: list[FinancialExtractionCandidateRead]
+    as_of: datetime
+    total: int
+    next_before_id: int | None
+    next_before_end: date | None
 
 
 class FinancialExtractionResultRead(BaseModel):
@@ -358,3 +376,71 @@ class FinancialStatementIdentityReportRead(BaseModel):
     failed_check_count: int
     unavailable_check_count: int
     periods: list[FinancialStatementIdentityPeriodRead] = Field(default_factory=list)
+
+
+class ReviewBatchRequest(BaseModel):
+    fingerprint: str = Field(pattern=r"^[0-9a-f]{64}$")
+    candidate_ids: list[int] = Field(min_length=1, max_length=250)
+
+
+class BatchSample(FinancialReviewSourceLink):
+    fiscal_year: int | None
+
+
+class ReviewBatchPreview(ReviewBatchRequest):
+    company_id: int
+    checked_at: datetime
+    expires_at: datetime
+    samples: list[BatchSample]
+    remaining_matches: int
+    exception_counts: dict[str, int]
+    action: Literal["review_without_promotion"] = "review_without_promotion"
+
+
+class CandidateCheck(BaseModel):
+    id: int
+    updated_at: datetime
+    kind: Literal["conflict", "duplicate", "amendment", "incomplete", "component", "statement", "related"]
+    eligible: bool
+    reason: str
+    historical: bool
+    comparisons: list[FinancialReviewSourceLink]
+
+
+class AnnualFiling(BaseModel):
+    url: str
+    accession: str
+    filed: date
+    form: Literal["10-K", "10-K/A"]
+    end: date
+
+
+class FilingChange(BaseModel):
+    basis: Literal["annual", "revision"]
+    metric: str
+    concept: str
+    unit: str
+    previous: float
+    latest: float
+    delta: float
+    previous_end: date
+    latest_end: date
+
+
+class FilingComparison(BaseModel):
+    previous: AnnualFiling
+    latest: AnnualFiling
+    changes: list[FilingChange]
+    unchanged: int
+    held: list[str]
+
+
+class ReviewBatchRead(BaseModel):
+    filings: FilingComparison | None
+    company_id: int
+    fingerprint: str
+    checked_at: datetime
+    items: list[CandidateCheck]
+    matched_count: int = Field(ge=0)
+    exception_count: int = Field(ge=0)
+    claim_type: Literal["Calculation"] = "Calculation"

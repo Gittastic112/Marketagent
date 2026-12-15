@@ -27,9 +27,14 @@ from app.api.schemas import ApiResponse, FinancialExtractionCandidateRead, Finan
 from app.api.errors import PublicApiError
 from app.schemas.financials import FinancialCandidatePromotion, FinancialReviewPlanRead, FinancialCandidatePeriodReview
 from app.api.dependencies import get_current_user
+from app.schemas.financials import FinancialCandidateIndexRead, ReviewBatchPreview, ReviewBatchRead, ReviewBatchRequest
+from app.services.financial_review_batch import review_batch
+from app.schemas.financial_receipts import EvidenceReport, ReceiptCommand, ReceiptRead
+from app.services.financial_receipts import decide, decision_history, evidence_report
 from app.services.financial_review_plan import build_financial_review_plan
 from app.services.financial_extraction import (
     extract_financial_candidates_from_filing,
+    candidate_index,
     list_extracted_financial_candidates,
     update_candidate_review_status,
     review_candidate_period,
@@ -303,17 +308,27 @@ def ingest_screener_excel(
             os.remove(temp_path)
 
 
+@router.get("/api/companies/{company_id}/financial-statements/extracted/index",
+            response_model=ApiResponse[list[FinancialCandidateIndexRead]])
+def list_candidate_index(company_id: int, db: Session = Depends(get_db)):
+    if not db.get(Company, company_id):
+        raise HTTPException(status_code=404, detail="Company not found")
+    return ApiResponse(data=candidate_index(db, company_id))
+
+
 @router.get(
     "/api/companies/{company_id}/financial-statements/extracted",
     response_model=ApiResponse[list[FinancialExtractionCandidateRead]],
 )
 def list_extracted_financials(
     company_id: int, include_promoted: bool = False, db: Session = Depends(get_db),
+    candidate_id: list[int] | None = Query(None, min_length=1, max_length=12),
 ) -> ApiResponse[list[FinancialExtractionCandidateRead]]:
     company = db.get(Company, company_id)
     if not company:
         raise HTTPException(status_code=404, detail="Company not found")
-    return ApiResponse(data=list_extracted_financial_candidates(db, company_id, include_promoted=include_promoted))
+    return ApiResponse(data=list_extracted_financial_candidates(
+        db, company_id, include_promoted=include_promoted, candidate_ids=candidate_id))
 
 
 @router.get(
@@ -334,8 +349,10 @@ def get_financial_candidate(
     "/api/financial-line-items/{candidate_id}/review",
     response_model=ApiResponse[FinancialExtractionCandidateRead],
 )
-def review_financial_candidate(candidate_id: int, update: schemas.FinancialCandidateReviewUpdate, db: Session = Depends(get_db)):
-    return ApiResponse(data=update_candidate_review_status(db, candidate_id, update.review_status, update.expected_updated_at))
+def review_financial_candidate(candidate_id: int, update: schemas.FinancialCandidateReviewUpdate,
+                               db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
+    return ApiResponse(data=update_candidate_review_status(db, candidate_id, update.review_status,
+        update.expected_updated_at, user_id=current_user["id"]))
 
 
 @router.patch(
@@ -555,3 +572,42 @@ def backfill_normalized_snapshots(
         metadata_patch={"eligible_count": result["eligible_count"]},
     )
     return ApiResponse(data=result)
+
+
+@router.get("/api/companies/{company_id}/financial-statements/review-batch", response_model=ApiResponse[ReviewBatchRead])
+def check_financial_candidates(company_id: int, db: Session = Depends(get_db),
+                               current_user: dict = Depends(get_current_user)):
+    return ApiResponse(data=review_batch(db, company_id, user_id=current_user["id"]))
+
+
+@router.post("/api/companies/{company_id}/financial-statements/review-batch/preview",
+             response_model=ApiResponse[ReviewBatchPreview])
+def preview_selected_candidates(company_id: int, request: ReviewBatchRequest, db: Session = Depends(get_db),
+                                current_user: dict = Depends(get_current_user)):
+    return ApiResponse(data=review_batch(db, company_id, request=request, user_id=current_user["id"], preview=True))
+
+
+@router.post("/api/companies/{company_id}/financial-statements/review-batch",
+             response_model=ApiResponse[list[FinancialExtractionCandidateRead]])
+def review_selected_candidates(company_id: int, request: ReviewBatchRequest, db: Session = Depends(get_db),
+                               current_user: dict = Depends(get_current_user)):
+    return ApiResponse(data=review_batch(db, company_id, request=request, user_id=current_user["id"]))
+
+
+@router.get("/api/companies/{company_id}/financial-statements/evidence-review", response_model=ApiResponse[EvidenceReport])
+def get_evidence_review(company_id: int, db: Session = Depends(get_db),
+                        current_user: dict = Depends(get_current_user)):
+    return ApiResponse(data=evidence_report(db, company_id, current_user["id"]))
+
+
+@router.post("/api/companies/{company_id}/financial-statements/evidence-review", response_model=ApiResponse[ReceiptRead])
+def save_evidence_review(company_id: int, command: ReceiptCommand, db: Session = Depends(get_db),
+                         current_user: dict = Depends(get_current_user)):
+    return ApiResponse(data=decide(db, company_id, current_user["id"], command))
+
+
+@router.get("/api/companies/{company_id}/financial-statements/evidence-review/{candidate_id}/history",
+            response_model=ApiResponse[list[ReceiptRead]])
+def get_evidence_decisions(company_id: int, candidate_id: int, recorded_through: datetime | None = None,
+                           db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
+    return ApiResponse(data=decision_history(db, company_id, current_user["id"], candidate_id, recorded_through))

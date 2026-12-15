@@ -65,8 +65,10 @@ From frontend: npm test and npm run typecheck.
 Use the Docker production build for the supported Linux native dependency tree.
 Use browser checks for changed workflows; compilation alone is not UI proof.
 
-Utility tests use node:test with TypeScript stripping; imports they execute use
-.ts extensions. Existing source-integrity tests are location-aware smoke guards,
+Place node:test files directly in [tests/](tests/) as `*.test.ts`. Use its
+[fixtures](tests/fixtures/) and [support](tests/support/) for test-only material.
+Browser journeys live in [e2e/](e2e/). TypeScript stripping requires explicit
+.ts extensions on executed imports. Existing source-integrity tests are location-aware smoke guards,
 not a substitute for behavioral tests. Update their owner paths during extraction
 without dropping their assertions. api-boundaries.test.ts guards dependency flow,
 module size, transport ownership, and the compatibility export surface.

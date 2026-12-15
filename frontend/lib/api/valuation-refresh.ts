@@ -18,6 +18,12 @@ export type ValuationRefreshRun = {
   started_at: string;
   finished_at: string | null;
   scheduled_for: string | null;
+  retry_of?: number | null;
+  retry_steps?: string[];
+  automatic_retries?: number;
+  automatic_retry_at?: string | null;
+  automatic_retry_steps?: string[];
+  recovered_attempts?: {company_id: number | null; name: string; error_code: string; run_id: number | null}[];
   steps: Array<{ name: string; status: string; company_id?: number; run_id?: number; warnings?: string[];
     fetched_count?: number; created_count?: number; skipped_duplicate_count?: number; completed_text_count?: number;
     guidance_passages?: FilingPassageSearch; revision_review?: FredRevisionReview | null }>;
@@ -30,6 +36,7 @@ export type ValuationRefreshStatus = {
   timezone: string;
   local_time: string;
   next_scheduled_at: string | null;
+  schedule_gaps?: string[];
   latest_run: ValuationRefreshRun | null;
   policy: string;
   runtime_requirement: string;
@@ -39,8 +46,9 @@ export function fetchValuationRefreshStatus(companyId: number) {
   return fetchApi<ValuationRefreshStatus>(`/companies/${companyId}/valuation-source-refresh`);
 }
 
-export function queueValuationSourceRefresh(companyId: number) {
-  return postApi<ValuationRefreshRun>(`/companies/${companyId}/valuation-source-refresh`, {});
+export function queueValuationSourceRefresh(companyId: number, retryRunId?: number) {
+  const query = retryRunId == null ? "" : `?retry_run_id=${retryRunId}`;
+  return postApi<ValuationRefreshRun>(`/companies/${companyId}/valuation-source-refresh${query}`, {});
 }
 
 export function fetchValuationRefreshRun(runId: number) {

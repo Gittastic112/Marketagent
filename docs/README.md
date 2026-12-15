@@ -1,9 +1,11 @@
 # Documentation
 
+**For Codex and contributors** · Start with [repository rules](../AGENTS.md#start-here) and the [handoff](HANDOFF.md#next-work). To implement an assigned W item, read its [task](roadmaps/delivery.md), [release gate](roadmaps/product-roadmap.md#immediate-delivery-order) and [code and test row](code-map.md#delivery-starting-points). For a separate issue, jump straight to its domain. The old M milestones record demo acceptance.
+
 | Task | First document | Use it to find |
 |---|---|---|
 | Research a company | [User guide](user-guide.md) | Today, filings, chart pins, thesis decisions and valuation preview |
-| Resume work | [Handoff](HANDOFF.md#next-work) · [Ordered build](roadmaps/product-roadmap.md#immediate-delivery-order) | The active section, its exit criteria and what follows |
+| Resume work | [Handoff](HANDOFF.md#next-work) · [Ordered build](roadmaps/product-roadmap.md#immediate-delivery-order) | Requested scope, next proposed task and what would demonstrate completion |
 | Change a feature | [Code map by domain](code-map.md#route-a-domain-change) | The owning backend, screen, client and tests |
 | Verify a release claim | [Current state](current-state.md#dated-validation) | Evidence from the installed app, isolated runs and earlier releases |
 | Check financial gaps or acceptance | [Limitations](limitations.md#selected-company-review-follow-up) · [Milestone board](roadmaps/completion-tracker.md#milestone-board) | Required original disclosures and the evidence needed to close a milestone |
@@ -22,6 +24,7 @@
 |---|---|
 | Fresh install, sign-in or local configuration | [Local development](local-development.md) |
 | Operate a running installation, run providers or recover data | [Operations](operations.md) |
+| Find a maintenance script or data task | [Repository commands](../scripts/README.md) · [Backend commands](../backend/scripts/README.md) · [Compose roles](../docker/README.md) |
 | Choose a test environment, build or verify a release | [Execution runbook](execution-runbook.md) |
 | Understand runtime boundaries, data flow or permissions | [Architecture](architecture.md) · [Workflow implementation](reference/workflows.md) · [Security](security.md) |
 | Look up a screen, HTTP endpoint or database table | [Frontend routes](route-inventory.md) · [Backend API](reference/api-map.md) · [Database schema](database-schema.md) |
@@ -29,6 +32,6 @@
 
 ## Planning and maintenance
 
-The [planning index](roadmaps/README.md) routes delivery priorities, screen specifications, adapter work and recorded decisions. Start an agent task with the [repository rules](../AGENTS.md). Use the [workflow library](skills/README.md) for a particular kind of change. The [documentation rules](AGENTS.md) cover ownership, archiving and validation.
+The [planning index](roadmaps/README.md) separates the new work breakdown, accepted milestones, financial policy and recorded decisions. Use the [workflow library](skills/README.md) for a particular kind of change. The [documentation rules](AGENTS.md) cover ownership, archiving and validation.
 
 Historical handoffs, plans and checks live in the [archive](archive/README.md). Earlier workers’ original evidence has a separate [receipt index](workstreams/evidence/README.md).

@@ -19,6 +19,12 @@ test("inspect a marked close, pin to a private thesis and reopen its chart", asy
     await expect(chart.locator(".recharts-line-curve")).toBeVisible();
     await chart.getByRole("combobox", { name: /^Inspect date/ }).selectOption("2026-01-07");
     await chart.getByRole("button", { name: "Open point details" }).click();
+    const preceding=page.getByRole("region",{name:"Preceding close coverage"});
+    const inspect=preceding.getByRole("button",{name:"Inspect source"}).first();
+    await inspect.click();
+    await expect(page.getByRole("dialog",{name:"Source evidence"})).toContainText("Observed locally");
+    await page.keyboard.press("Escape");
+    await expect(inspect).toBeFocused();
     await expect(page.getByRole("region", { name: "Preceding close coverage" }).getByRole("link", { name: "Mock Data earnings filing" })).toBeVisible();
     await page.keyboard.press("Escape");
     await chart.getByLabel("Key moments").selectOption("2026-01-06");

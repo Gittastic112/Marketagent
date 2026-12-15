@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cache } from "react";
 import { connection } from "next/server";
 
 import { ApiError, errorResponse, type ApiResponse } from "@/lib/api/contract";
@@ -25,7 +26,18 @@ async function authenticatedBackendHeaders(secret: string | undefined): Promise<
   return createBackendAuthHeaders(identity, secret);
 }
 
-async function serverResponse<T>(
+// The layout and page ask for the same issuer. React cache is confined to
+// this server render. Never reuse a model, a user's data or a mutation here.
+const readCompany = cache((path: string) => requestBackend<unknown>("GET", path));
+
+function serverResponse<T>(method: string, path: string, payload?: unknown, timeoutMs?: number) {
+  if (method === "GET" && timeoutMs === undefined && /^\/companies\/\d+$/.test(path)) {
+    return readCompany(path) as Promise<ParsedServerResponse<T>>;
+  }
+  return requestBackend<T>(method, path, payload, timeoutMs);
+}
+
+async function requestBackend<T>(
   method: string,
   path: string,
   payload?: unknown,

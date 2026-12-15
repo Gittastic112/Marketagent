@@ -128,7 +128,14 @@ def test_alembic_migrations_contain_core_tables_and_company_fields() -> None:
     scripts = ScriptDirectory(str(versions_dir.parent))
     assert scripts.get_heads() == [EXPECTED_MIGRATION_HEAD]
     chain = list(scripts.walk_revisions())
-    assert [(item.revision, item.down_revision) for item in chain[:8]] == [
+    assert [(item.revision, item.down_revision) for item in chain[:15]] == [
+        ("ak11workspace", "aj10workers"),
+        ("aj10workers", "ai09relevance"),
+        ("ai09relevance", "ah08close"),
+        ("ah08close", "ag07earnings"),
+        ("ag07earnings", "af06receipts"),
+        ("af06receipts", "ae05reviewpos"),
+        ("ae05reviewpos", "ad04jobcount"),
         ("ad04jobcount", "ac03lists"),
         ("ac03lists", "ab02transcript"),
         ("ab02transcript", "aa01periodv2"),

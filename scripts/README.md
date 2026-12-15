@@ -9,7 +9,7 @@ touch an installation or data. Read the arguments and target before execution.
 | Tool | Purpose and side effects |
 |---|---|
 | [ci_scope.py](ci_scope.py) | CI-only change classification, complete-patch formatting, and required-job result gate; missing comparisons run the full suite |
-| [check_docs.py](check_docs.py) | Read-only current links/anchors, context budgets, route coverage, and migration-head agreement |
+| [check_docs.py](check_docs.py) | Read-only links and anchors, delivery IDs, frontend unit discovery, context budgets, routes and migration head |
 | [check_secrets.py](check_secrets.py) | Heuristic source credential scan; does not establish full-history safety |
 | [check_dependency_locks.py](check_dependency_locks.py) | Direct requirement and hash-lock consistency |
 | [check_api_contracts.py](check_api_contracts.py) | Critical wire-contract comparison; only explicit --write regenerates the fixture |
@@ -35,6 +35,8 @@ Application behavior tests live in backend/tests, frontend/lib, and frontend/e2e
 | [drill_backup_restore.sh](drill_backup_restore.sh) | Disposable isolated recovery drill, not a normal-database restore |
 | [recovery_common.sh](recovery_common.sh) | Shared project/target selection and recovery helpers |
 | [recovery_metadata.py](recovery_metadata.py), [recovery_inventory.sql](recovery_inventory.sql) | Manifest, hashes, and table/asset inventory support |
+| [release_guard.py](release_guard.py), [test_release_guard.py](test_release_guard.py) | Compare inventories and record read-only Compose checks for a supervised local switch |
+| [recovery_prices.sql](recovery_prices.sql) | Optional price row hashes for an append-only comparison |
 | [restore_drill_fixture.py](restore_drill_fixture.py) | Writes only the recovery drill's synthetic fixture |
 
 Preserve backup archives, failed evidence, source originals, and rollback images.

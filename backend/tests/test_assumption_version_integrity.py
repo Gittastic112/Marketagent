@@ -22,6 +22,22 @@ def basis(row):
     return {"base_assumption_set_id": row["id"], "base_assumption_set_updated_at": row["updated_at"]}
 
 
+def test_blocked_model_version_never_appears_in_loaded_history(db_session):
+    from app.schemas.valuation_inputs import DcfAssumptionVersionWrite
+    from app.services.assumption_versions import create_assumption_version
+
+    company, model, old = seed(db_session)
+    company.sector = "Financial Services"
+    db_session.commit()
+    assert list(model.assumption_sets) == [old]
+    with pytest.raises(ValueError, match="equity-based model"):
+        create_assumption_version(db_session, model, DcfAssumptionVersionWrite(**valid_inputs()))
+    # Even before a refresh or rollback, the held proposal must stay separate.
+    assert list(model.assumption_sets) == [old]
+    assert not db_session.new
+    assert db_session.scalar(select(func.count()).select_from(DcfAssumptionSet)) == 1
+
+
 def test_sparse_version_preserves_all_omitted_inputs_and_prior_record(client, db_session):
     model, old = saved(client, db_session)
     response = client.post(f"/valuation-models/{model.id}/assumptions", json={**basis(old), "story_text": "New story"})

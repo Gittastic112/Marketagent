@@ -239,6 +239,7 @@ def test_worker_lock_prevents_overlap_then_recovers_interrupted_children(pg_engi
         assert parent.finished_at and child.finished_at
 
 
+@pytest.mark.filterwarnings("error:Object of type <DcfAssumptionSet> not in session:sqlalchemy.exc.SAWarning")
 def test_competing_saved_valuation_versions_keep_one_winner_and_immutable_history(pg_engine):
     from app.models import User
     from app.models.dcf import DcfAssumptionSet, DcfOutput, ValuationModel
@@ -287,6 +288,7 @@ def test_competing_saved_valuation_versions_keep_one_winner_and_immutable_histor
         assert len(outputs) == 2 and outputs[0].equity_value == original_equity
 
 
+@pytest.mark.filterwarnings("error:Object of type <DcfAssumptionSet> not in session:sqlalchemy.exc.SAWarning")
 def test_identical_reviewed_save_retries_share_one_receipt_and_version(pg_engine):
     from app.models import User
     from app.models.dcf import DcfAssumptionSet, DcfDecisionLog, ValuationModel
@@ -608,3 +610,149 @@ def test_first_model_confirmation_serializes_with_retries_and_publication(pg_eng
         if first:
             assert db.get(DcfAssumptionSet,first["assumption_set_id"]).starting_revenue==100_000_000
             assert confirm_first_model(db,db.get(ValuationSetupDraft,draft_id),frozen)["replayed"]
+
+
+def test_concurrent_source_confirmation_only_one_review_receipt(pg_engine):
+    from types import SimpleNamespace
+    from fastapi import HTTPException
+    from app.models import FinancialExtractionCandidate, FinancialMetric
+    from app.schemas.financials import ReviewBatchRequest
+    from app.services.financial_review_batch import review_batch
+    from app.services.sec_xbrl_extractor import extract_xbrl_candidates
+
+    with Session(pg_engine) as db:
+        from app.models import User
+        db.add_all([User(id=user, email=f"{user}@example.invalid") for user in ("first", "second")])
+        company = Company(name="Mock Data group review", ticker="MOCK", cik="1234", market="US", currency="USD")
+        db.add(company)
+        db.commit()
+        issuer = company.id
+        obs = dict(start="2024-01-01", end="2024-12-31", filed="2025-02-14", accn="0000001234-25-000001",
+                   val=100, fy=2024, fp="FY", form="10-K")
+        facts = {"cik": 1234, "facts": {"us-gaap": {"Revenues": {"units": {"USD": [obs]}}}}}
+        extract_xbrl_candidates(db, issuer, http_get=lambda *args, **kwargs: SimpleNamespace(
+            json=lambda: facts, raise_for_status=lambda: None, status_code=200))
+        checks = {user: review_batch(db, issuer, user_id=user) for user in ("first", "second")}
+        candidate_id = checks["first"]["items"][0]["id"]
+    start = Barrier(2)
+
+    def write(user):
+        with Session(pg_engine) as db:
+            start.wait(timeout=10)
+            try:
+                request = ReviewBatchRequest(fingerprint=checks[user]["fingerprint"], candidate_ids=[candidate_id])
+                review_batch(db, issuer, request=request, user_id=user)
+                return 200, user
+            except HTTPException as error:
+                return error.status_code, user
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = sorted(pool.map(write, ["first", "second"]))
+    assert [status for status, _ in results] == [200, 409]
+    with Session(pg_engine) as db:
+        row = db.get(FinancialExtractionCandidate, candidate_id)
+        assert row.source_locator_json["batch_review"]["user_id"] == results[0][1]
+        assert db.scalar(select(FinancialMetric)) is None
+
+
+def test_deferred_refresh_does_not_block_next_owner_or_run_early(pg_engine, monkeypatch):
+    from datetime import timedelta
+    from app.core.config import get_settings
+    monkeypatch.setenv("VALUATION_REFRESH_ENABLED", "false")
+    get_settings.cache_clear()
+    now = datetime.now(UTC).replace(microsecond=0)
+    claimed = []
+
+    def finish(db, run):
+        claimed.append(run.metadata_json["user_id"])
+        run.status = "success"
+        db.commit()
+
+    monkeypatch.setattr(refresh, "execute_refresh", finish)
+    with Session(pg_engine) as db:
+        for meta in [{"user_id":"later", "retry_after_epoch":int(now.timestamp())+60}, {"user_id":"now"}]:
+            db.add(ProcessingRun(run_type=refresh.RUN_TYPE, status="queued", started_at=now, metadata_json=meta))
+        db.commit()
+        assert refresh.run_refresh_cycle(db, now=now)["processed"] == 1
+        assert claimed == ["now"]
+        assert refresh.run_refresh_cycle(db, now=now+timedelta(seconds=59))["processed"] == 0
+        assert refresh.run_refresh_cycle(db, now=now+timedelta(seconds=60))["processed"] == 1
+        assert claimed == ["now", "later"]
+
+
+def test_large_shared_document_preserves_issuer_and_revision_cap(pg_engine):
+    """Mock Data scale check. Durations are observations, never flaky CI limits."""
+    from time import perf_counter
+    from sqlalchemy import insert
+    from app.models import FinancialExtractionCandidate, Source, SourceFactRevision
+    from app.services.dated_financial_inputs import dated_financial_inputs
+
+    with Session(pg_engine) as db:
+        source = Source(name="Mock Data", source_type="filing")
+        db.add(source)
+        db.flush()
+        published = datetime(2026, 1, 15, tzinfo=UTC)
+        for i in range(1, 101):
+            company = Company(ticker=f"T{i}", name=f"Mock Data {i}", market="US")
+            db.add(company)
+            db.flush()
+            document = RawDocument(company_id=company.id, source_id=source.id, title="Mock Data",
+                document_type="annual_report", published_at=published, content_hash=f"scale-{i}",
+                raw_payload_json={"source_kind": "manual", "text": "Mock Data" * (120000 if i == 1 else 100)})
+            db.add(document)
+            db.flush()
+            if i == 1:
+                target = company.id
+                target_document = document.id
+            shared = dict(company_id=company.id, raw_document_id=document.id, value=i, unit="USD",
+                          period_type="annual")
+            ids = range(i * 10000, i * 10000 + (2001 if i == 1 else 200))
+            db.execute(insert(FinancialExtractionCandidate), [
+                dict(shared, id=k, metric_code="revenue", reported_label="Revenue", fiscal_year=2025,
+                     source_text="Mock Data", review_status="promoted") for k in ids])
+            db.execute(insert(SourceFactRevision), [
+                dict(shared, financial_candidate_id=k, fact_key="revenue", effective_at=date(2025, 12, 31),
+                     observed_at=published, revision_number=n) for n, k in enumerate(ids, 1)])
+            if i in (20, 100):
+                start = perf_counter()
+                report = dated_financial_inputs(db, target, valuation_date=date(2026, 2, 1))
+                print(f"Mock Data: {i} issuers, {2001 + (i-1)*200} revisions, {(perf_counter()-start)*1000:.1f} ms")
+                rows = report["rows"][0]["sources"]
+                assert report["truncated"] and len(rows) == 2000
+                assert {row["document_id"] for row in rows} == {target_document}
+                assert [row["revision_number"] for row in rows] == list(range(2001, 1, -1))
+
+
+def test_earnings_worker_race_does_not_send_two_requests(pg_engine, monkeypatch):
+    from datetime import timedelta
+    from app.models import Portfolio, PortfolioHolding, Source, User
+    from app.schemas.earnings import EarningsAction
+    from app.services import earnings_monitor as monitor
+
+    owner = "mock-earnings-owner"
+    now = datetime(2026, 9, 22, 13, tzinfo=UTC)
+    calls = []
+    monkeypatch.setattr(monitor, "get_valid_sec_user_agent", lambda: "Mock Data")
+    monkeypatch.setattr(monitor.sources, "discover", lambda cik: calls.append(cik) or [])
+    with Session(pg_engine) as db:
+        db.add(User(id=owner, email="mock-earnings@example.invalid", name="Mock Data owner"))
+        db.flush()
+        company = Company(name="Mock Data issuer", ticker="MOCK", cik="1234", market="US",
+                          currency="USD", primary_exchange="NASDAQ", local_symbol="MOCK")
+        portfolio = Portfolio(user_id=owner, name="Mock Data earnings")
+        db.add_all([company, portfolio, Source(name="Mock Data SEC", source_type="sec")])
+        db.flush()
+        db.add(PortfolioHolding(portfolio_id=portfolio.id, company_id=company.id, ticker="MOCK",
+                                as_of_date=now.date(), quantity=1))
+        db.commit()
+        monitor.queue(db, owner, company.id, now)
+        assert refresh.run_refresh_cycle(db, now=now)["processed"] == 1
+        monitor.record(db, owner, company.id, EarningsAction(action="automation", mode="check"), now)
+    start = Barrier(2)
+    def poll(_):
+        with Session(pg_engine) as db:
+            start.wait(timeout=10)
+            return refresh.run_refresh_cycle(db, now=now + timedelta(days=1))["processed"]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        assert sum(pool.map(poll, range(2))) == 1
+    assert calls == ["1234", "1234"]

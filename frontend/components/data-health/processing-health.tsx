@@ -4,7 +4,7 @@ import { hasUsableData } from "@/lib/data-state-meta";
 import type { DataHealthData } from "@/lib/server/data-health";
 import { formatDate, HealthMetric, statusBadge } from "./health-ui";
 
-type ProcessingProps = Pick<DataHealthData, "processingRunsRes" | "sourcesRes" | "processingRuns" | "sources" | "byType" | "latestBySource" | "sourcesById">;
+type ProcessingProps = Pick<DataHealthData, "selectedRunRes" | "processingRunsRes" | "sourcesRes" | "processingRuns" | "sources" | "byType" | "latestBySource" | "sourcesById">;
 type SummaryProps = Pick<DataHealthData, "processingRunsRes" | "successRuns" | "failedRuns" | "totalFetched" | "totalCreated" | "totalErrors">;
 
 export function OperationsSummary({ processingRunsRes, successRuns, failedRuns, totalFetched, totalCreated, totalErrors }: SummaryProps) {
@@ -27,7 +27,10 @@ export function OperationsSummary({ processingRunsRes, successRuns, failedRuns, 
   );
 }
 
-export function ProcessingHealthTables({ processingRunsRes, sourcesRes, processingRuns, sources, byType, latestBySource, sourcesById }: ProcessingProps) {
+export function ProcessingHealthTables({ selectedRunRes, processingRunsRes, sourcesRes, processingRuns, sources, byType, latestBySource, sourcesById }: ProcessingProps) {
+  const selected = selectedRunRes && hasUsableData(selectedRunRes) ? selectedRunRes.data[0] : undefined;
+  const recent = processingRuns.slice(0, 25);
+  const visible = selected ? [selected, ...recent.filter(row => row.id !== selected.id)] : recent;
   return <>
       {/* Freshness by Ingestion Type */}
       <Panel title="Ingestion Freshness by Type">
@@ -115,7 +118,8 @@ export function ProcessingHealthTables({ processingRunsRes, sourcesRes, processi
 
       {/* Recent Processing Runs */}
       <Panel title="Recent Processing Runs">
-        {!hasUsableData(processingRunsRes) ? <ErrorState message="Processing runs could not be loaded." errors={processingRunsRes.errors} /> : processingRuns.length === 0 ? (
+        {selectedRunRes && <p role="status">{selected ? `Selected run #${selected.id} appears first. Totals use the recent window.` : "Selected run unavailable."}</p>}
+        {!hasUsableData(processingRunsRes) ? <ErrorState message="Processing runs could not be loaded." errors={processingRunsRes.errors} /> : visible.length === 0 ? (
           <EmptyState label="No processing runs recorded." />
         ) : (
           <div tabIndex={0} className="table-wrap">
@@ -134,7 +138,7 @@ export function ProcessingHealthTables({ processingRunsRes, sourcesRes, processi
                 </tr>
               </thead>
               <tbody>
-                {processingRuns.slice(0, 25).map((run) => {
+                {visible.map((run) => {
                   const source = run.source_id ? sourcesById.get(run.source_id) : null;
                   const durationMs = run.finished_at && run.started_at
                     ? new Date(run.finished_at).getTime() - new Date(run.started_at).getTime()
@@ -146,7 +150,7 @@ export function ProcessingHealthTables({ processingRunsRes, sourcesRes, processi
                     : "—";
 
                   return (
-                    <tr key={run.id}>
+                    <tr id={"run-" + run.id} key={run.id}>
                       <td><strong>{run.run_type}</strong><br /><small>Run #{run.id}</small></td>
                       <td>{source?.name ?? (run.source_type || "—")}</td>
                       <td>{statusBadge(run.status)}{run.revision_review && <><br /><FredRevisionCounts review={run.revision_review} /></>}</td>

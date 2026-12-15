@@ -5,6 +5,7 @@ import {
   deletePortfolioBenchmark,
   updatePortfolioBenchmark,
 } from "@/app/actions";
+import {BenchmarkFields} from "./portfolio/benchmark-fields";
 import { TextAreaField, TextField } from "@/components/form-fields";
 import { EmptyState, Panel } from "@/components/page";
 import type { FxRateObservation, Portfolio, PortfolioBenchmarkConfig } from "@/lib/api";
@@ -33,10 +34,7 @@ export function PortfolioPerformanceSetup({
           <form action={benchmarkAction} className="form-grid">
             <input name="portfolio_id" type="hidden" value={portfolio.id} />
             {benchmark && <input name="id" type="hidden" value={benchmark.id} />}
-            <TextField defaultValue={benchmark?.ticker || ""} id="benchmark-ticker" label="Ticker" name="ticker" required />
-            <TextField defaultValue={benchmark?.currency || portfolio.base_currency} id="benchmark-currency" label="Currency" name="currency" required />
-            <TextField defaultValue={benchmark?.provider_name || "manual"} id="benchmark-provider" label="Provider" name="provider_name" required />
-            <TextField defaultValue={benchmark?.provider_symbol || ""} id="benchmark-provider-symbol" label="Provider Symbol" name="provider_symbol" />
+            <BenchmarkFields key={benchmark?.updated_at ?? "new"} id={portfolio.id} benchmark={benchmark} currency={portfolio.base_currency}/>
             <TextField defaultValue={benchmark?.effective_from || today} id="benchmark-effective" label="Effective From" name="effective_from" required type="date" />
             {benchmark && (
               <label style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>

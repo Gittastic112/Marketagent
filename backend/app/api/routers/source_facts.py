@@ -1,15 +1,18 @@
 from datetime import date, datetime
 from typing import Literal
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
+from pydantic import AwareDatetime
 from sqlalchemy.orm import Session
 
 from app.api.helpers import get_or_404
 from app.api.dependencies import get_current_user
-from app.api.schemas import ApiResponse, SourceFactRevisionRead
+from app.schemas.common import ApiResponse
+from app.schemas.evidence import SourceFactRevisionRead
 from app.db.session import get_db
 from app.models import Company
-from app.services.source_fact_history import list_source_facts_as_of
+from app.schemas.financials import SourceFactPage
+from app.services.source_fact_history import list_source_facts_as_of, source_fact_page
 from app.schemas.dated_inputs import DatedInputsRead
 from app.services.dated_financial_inputs import dated_financial_inputs
 from app.schemas.financial_period_history import FinancialPeriodHistoryPage
@@ -49,3 +52,16 @@ def get_company_source_facts(
 ) -> ApiResponse[list]:
     get_or_404(db, Company, company_id)
     return ApiResponse(data=list_source_facts_as_of(db, company_id, as_of=as_of))
+
+
+@router.get("/companies/{company_id}/source-facts/history", response_model=ApiResponse[SourceFactPage])
+def get_source_fact_history(
+    company_id: int, as_of: AwareDatetime | None = None, before_end: date | None = None,
+    before_id: int | None = Query(default=None, ge=1), limit: int = Query(default=25, ge=1, le=100),
+    db: Session = Depends(get_db),
+):
+    if (before_id is None) != (before_end is None) or (before_id is not None and as_of is None):
+        raise HTTPException(422, "Continue history with its recording cutoff, period end and revision ID.")
+    get_or_404(db, Company, company_id)
+    return ApiResponse(data=source_fact_page(db, company_id, as_of=as_of, before_end=before_end,
+                                             before_id=before_id, limit=limit))

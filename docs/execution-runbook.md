@@ -108,6 +108,8 @@ directory to an older incompatible major or overwrite normal data for a test.
 
 ## Focused and full source verification
 
+The frontend unit runner discovers `frontend/tests/*.test.ts`. Keep its fixtures and helpers under [tests](../frontend/tests/) so the runtime library contains only application code. From the frontend directory, run a single case with `node --experimental-strip-types --test tests/financial-evidence.test.ts`. For all tests, use the frontend working directory or the isolated runner below. [Browser journeys](../frontend/e2e/) have separate setup.
+
 Backend, using edited source and repository workbook fixtures without normal
 database settings or network access:
 
@@ -117,6 +119,8 @@ docker compose --env-file /dev/null -f docker-compose.test.yml run --rm backend-
 docker compose --env-file /dev/null -f docker-compose.test.yml run --rm backend-tests
 docker compose --env-file /dev/null -f docker-compose.test.yml run --rm --build frontend-tests
 ~~~
+
+On laptops with limited Docker memory, run builds, browser tests and timings separately. If the full backend runner hangs after reporting its total, split the same suite into sequential processes by test file. Include the adapter and integration directories. Check every process exit, report skips separately and compare the sum to the full collection. A printed total alone cannot confirm a clean exit.
 
 Replace the focused test path with the behavior being changed. Tests use their
 isolated database fixtures, not normal portfolio rows. The default database is
@@ -188,7 +192,7 @@ as a side effect of refactoring.
 Documentation and repository static checks, from root:
 
 ~~~bash
-python3 -m unittest scripts.test_check_docs scripts.test_check_secrets scripts.test_local_compose scripts.test_backup_workflow scripts.test_recovery_metadata scripts.test_dependency_locks scripts.test_container_scan
+python3 -m unittest scripts.test_check_docs scripts.test_check_secrets scripts.test_local_compose scripts.test_backup_workflow scripts.test_recovery_metadata scripts.test_release_guard scripts.test_dependency_locks scripts.test_container_scan
 python3 scripts/check_dependency_locks.py
 python3 scripts/check_docs.py
 python3 scripts/check_secrets.py
@@ -279,6 +283,30 @@ last tag can make an intermediate image ID unresolvable even while its container
 snapshot still starts. Preserve that intact container; do not delete it while
 attempting to recover image metadata. Preflight the new tagged image before stopping
 the old service, then verify settings, localhost ports and data after replacement.
+
+## Reproduce the Financials and Valuation benchmark
+
+The [S1 gate](roadmaps/product-roadmap.md#immediate-delivery-order) covers the signed-in Apple review and saved model. Use two successive local production builds against the same frozen, read-only four-company copy with the same test owner, dates and retained cash hold. Keep workers off, use disposable credentials, restrict network access and leave personal services alone.
+
+1. In a test API process with `APP_ENV=test` and an independently enforced read-only database, run `uvicorn performance_probe:create_probe --factory --host 127.0.0.1 --port 8000` with `backend` and `backend/tests` on the Python path. The [probe](../backend/tests/performance_probe.py) records GET route templates, opaque request IDs, query counts, SQL cursor time, framework serialization time, response bytes and total milliseconds. Retain only the JSON part of lines beginning with `PROFILE `. It modifies instrumentation in that test process only.
+2. Wait for readiness. Serve the production frontend at loopback port 3000 in the same isolated network. From `frontend`, supply the isolated session's local login variables and a Playwright Chromium installation. Set `CHROMIUM_PATH` for a system Chromium. The [runner](../frontend/scripts/research-latency.mjs) signs in through the UI and keeps cookies in memory.
+3. Run each build's comparison on the same New York date. Compare all twelve digests line by line. A changed answer or lost cash hold blocks qualification. Run the timing commands without other test loads. Run the journey checks on the candidate.
+
+~~~bash
+node scripts/research-latency.mjs 0 0 1440 compare
+node scripts/research-latency.mjs 30 5 1440
+sleep 65
+node scripts/research-latency.mjs 30 5 390
+sleep 65
+node scripts/research-latency.mjs 0 0 1440 journey
+node scripts/research-latency.mjs 0 0 390 journey
+~~~
+
+Separate batches by at least one quiet minute. Both pages read the same issuer route. Two fast batches together can exceed the normal per-path allowance of 100 requests per minute. Preserve a 429 as an unavailable trial, let the limit reset and repeat the complete batch with the same settings. Never relax the limiter for the benchmark.
+
+Separate five fresh browser launches from 30 warm trials per route. Exclude the single warmup. Cold refers to the browser process only. Use the median and nearest-rank p95. HTTP ends at the last response byte. Usable means a visible enabled review control or model disclosure. The later ready measurement includes the impact and selected result checks on Valuation. Preserve failures separately. Keep only sanitized timing traces, counts, digests and plans without parameters in ignored local output. Never retain login state, screenshots or response bodies from the personal-data copy.
+
+Use the [PostgreSQL scale fixture](../backend/tests/integration/test_ingestion_postgres.py) to check shared-document overflow at 20 and 100 synthetic issuers. Run the [financial review](../frontend/e2e/financial-review-recovery.spec.ts), [PDF](../frontend/e2e/pdf-review-promotion.spec.ts) and [valuation](../frontend/e2e/valuation-draft.spec.ts) workflows against a fresh writable Mock Data project. Roll back a trial by stopping its application processes and selecting the prior build. S1 requires no schema or record changes.
 
 ## Browser and release gates
 
@@ -396,3 +424,61 @@ database image, and PAM, zstd and zlib for bookworm. PostgreSQL's build checks
 the server, dump and restore binaries against their hashes before the OS upgrade.
 Use the actual rebuilt image scans to establish coverage. CI also has a separate
 whole-job timeout. [Debian snapshot selection](https://snapshot.debian.org/) · [APT transport timeouts](https://manpages.debian.org/trixie/apt/apt-transport-http.1.en.html)
+
+## Verify the Today inbox
+
+Use a disposable PostgreSQL copy migrated through `ae05reviewpos`. Keep the personal stack separate. Use read-only credentials for the replay. Run [the read-only probe](../backend/tests/review_probe.py) with `PYTHONPATH=backend python3 backend/tests/review_probe.py` against the disposable copy with the `_e2e` database suffix. On the December 14 four-company copy, compare an unpaged union of record identities from the legacy endpoint with both views of `/review-queue?state=needs_review`. Follow each view's own cursor. Require identical sets and lengths across all pages and verify the group member counts. See the [queue contract](reference/workflows.md#review-inbox).
+
+In the isolated browser environment used for S1, run [the signed-in inbox exercise](../frontend/scripts/research-inbox.mjs) with laptop width `1440` as its first argument. It expects the frozen membership and signs in on loopback. It opens two different conflicts, verifies the requested candidate's retained source, returns to the same view and emits timings and counts only. It also previews all four matched batches, checks Apple exclusions and cancels each preview. The disposable write test uses E2EDESK separately from the E2EBATCH Financials fixture. Repeated paths include browser history transitions. Hidden categories count absent conflict, thesis and alert categories on page one.
+
+On a fresh writable Mock Data installation run [financial review recovery](../frontend/e2e/financial-review-recovery.spec.ts) including two tabs, keyboard focus and double confirmation. Run [batch tests](../backend/tests/test_financial_review_batch.py), [inbox tests](../backend/tests/test_review_queue.py), PostgreSQL writers and both contract suites. Keep any failed first attempts with the results.
+
+## Verify filing evidence history
+
+Use the same isolated four-company test database as the inbox replay, migrated to `af06receipts` with no personal receipts. Run `PYTHONPATH=backend python3 backend/tests/review_probe.py --evidence`. It opens a read-only repeatable transaction. The check compares every candidate and its original triage class, checks all related pointers and requires zero inferred approvals. See the [review rules](reference/workflows.md#private-evidence-decisions).
+
+For writable tests use a separate disposable PostgreSQL copy. [Comparison fixtures](../backend/tests/test_fact_comparison.py) test unit, scope, precision and contributor ambiguity. [Replay cases](../backend/tests/test_financial_review_batch.py) exercise the selection limit, anonymous legacy status, owner checks, stale commands, amended disclosures, historical cutoffs and corrections. In [the browser test](../frontend/e2e/financial-receipts.spec.ts), use the E2EDIFF Mock Data issuer. Save a private retain decision, reopen from a fresh page and verify rejection of a stale save. Compare the shared queue count before and after.
+
+Exercise both [financial review races](../frontend/e2e/financial-review-recovery.spec.ts). Change a figure after reading the index but before fetching the details. The table must withhold the stale page and disable promotion until reload. In a separate case reopen the inspected correction, check the value and enabled action, then change it from a second client. Require the server to reject the stale selection. Neither case may create a financial period before inspection of the new version.
+
+To check restart recovery, use two separate test processes with the same isolated database. In the first, extract a Mock Data original, retain it, then repeat extraction. Expect one personal receipt and zero new candidates on repeat. In a fresh process verify the decision, reopen it, retain the original again and introduce an amendment with a different accession. Repeat that extraction. Require two distinct candidates flagged for comparison and exactly three original receipts with a continuous supersession chain after a further restart. The new candidate must have zero receipts.
+
+## Verify a sourced model change
+
+On the isolated PostgreSQL copy run `PYTHONPATH=backend python3 backend/tests/review_probe.py --models`. It requires the frozen model and verifies every coverage row, the explicit cash instant, the debt residual, the cash-flow sign and the preview without writing. Run the [context](../backend/tests/test_filing_balance_context.py), [bridge](../backend/tests/test_input_bridges.py) and [version](../backend/tests/test_valuation_preview.py) tests.
+
+With a model history already loaded, verify that an ineligible change leaves both the visible list and persisted version count unchanged before rollback. [Model history regression](../backend/tests/test_assumption_version_integrity.py) · [Concurrent saves and retries](../backend/tests/integration/test_ingestion_postgres.py)
+
+For the signed-in journey, use a **separate writable disposable copy**. Check the target database name and original assumption checksum. Follow [the change workflow](reference/workflows.md#sourced-valuation-changes). Verify that the first preview and cancellation leave the assumptions response unchanged. Select only the narrower cash candidate and save the isolated exercise with a reason. Check that exactly one version was added, the original checksum is unchanged and the receipt's source, currency, rates, isolated change and residual reproduce the difference in saved per-share outputs. Restart the test app and select the historical version. Never replay the save step against the personal installation.
+
+## Verify quarterly monitoring
+
+Run `pytest -q backend/tests/test_earnings_monitor.py backend/tests/test_valuation_source_refresh.py backend/tests/test_sec_ingestion.py` and the laptop workflow `earnings.spec.ts` against an isolated migrated database. Compare the output with the [dated labels](reference/workflows.md#historical-earnings-packet). Require the quiet replay to produce zero new receipts, non-reliance to suspend a conclusion and the amendment to change exactly three figures. Check that a timeout preserves the last valid check, never yields a clear result and only allows a delayed retry.
+
+For comparative releases, repeat the offline test with the earlier year first, separate month and year rows, adjacent year-to-date numbers and an exhibit link split across multiple anchors. Reject ambiguous columns, mixed currency, conflicting totals and non-GAAP headers. Check that a successful reparse keeps the earlier failed receipt visible at its original cutoff, links both readings and leaves no duplicate on the next run. An issuer that omits gross profit must still show that gap. Run live checks only for issuers the user has selected.
+
+For the frozen 46-document snapshot, independently label IDs 42, 44 and 46 as distinct formal reports. Inspect Items on 40, 43, 45, 47, 48 and 50 separately. The other 37 are outside this SEC quarterly scope, including a manual release summary. On a writable copy only, link stored 10-Qs, save a draft per holding, restart, repeat and compare receipt counts and the original Daily Brief history.
+
+## Verify the portfolio close
+
+Run `pytest -q backend/tests/test_session_close.py backend/tests/test_portfolio_replay.py backend/tests/test_portfolio_research_inputs_qualification.py` and the `session-close.spec.ts` and `portfolio-runtime-smoke.spec.ts` laptop workflows. On the isolated hypothetical book, sum the four recorded purchases at their December 10 and 11 prices and add remaining cash from deposits less each six-place purchase amount. Compare the original sessions, a December 11 cutoff before the quotes arrived and a December 14 cutoff after arrival. Export and save the December 11 proposal. Inject a **Mock Data** corrected price only on a separate writable fixture, repeat and verify both proposal versions and unchanged historical checksums. Never correct a personal quote for testing.
+
+## Verify the laptop workspace
+
+Run `pytest -q backend/tests/test_workspace.py backend/tests/test_release_status.py backend/tests/test_session_close.py backend/tests/test_research_lists.py` in the backend test environment. Include the full migration and PostgreSQL suite for schema changes. Run frontend unit tests, adapter checks, typecheck and production build. In the signed-in isolated browser harness select `e2e/workspace.spec.ts`, `e2e/release.spec.ts`, `e2e/earnings.spec.ts` and `e2e/session-close.spec.ts`. Use the exact path for workspace tests so the separate model-research suite is not selected by substring. Include the laptop chart source test in `e2e/price-timeline.spec.ts`. On a memory-constrained laptop, finish backend validation before launching browser workflows. Preserve PDF resource limits.
+
+On a disposable populated database follow [the laptop journey](reference/workflows.md#dated-research-on-a-laptop), reopen the saved edition after restarting both app services, interrupt one source read and one note confirmation, then retry. Verify exactly one new note for the request, no changed assumptions and zero ledger residual on the qualified date. Vary the date, issuer, focus, window width and zoom. Test stale, private and unavailable sources.
+
+Only a consenting owner can supply the five personal research days. Use **View local study** to compare runs with equivalent inputs. On the candidate, use **Mark first material issue** during the timed task. Check the elapsed time after a reload, retry an interrupted submission and verify that it counts once. Record misses, outcomes, interruptions, repeated decisions and needed help. Verify the remaining task list and distinct completed personal UTC dates against the ledger. Check lost work, silent decisions and inaccessible actions individually. Never count automated, replay or assisted sessions as genuine use.
+
+## Verify release recovery
+
+Run `python3 -m unittest scripts.test_release_guard scripts.test_recovery_metadata` at the root. Use the test PostgreSQL service for `pytest -q backend/tests/test_release_status.py backend/tests/test_runtime_readiness.py backend/tests/integration/test_source_jobs_postgres.py backend/tests/test_valuation_source_refresh.py backend/tests/test_daily_brief_schedule.py`. Exercise [the browser checks](../frontend/e2e/release.spec.ts) in the signed-in workflow harness.
+
+Follow the [isolated drill](operations.md#record-a-local-switch). Check the saved model and a dated ledger after migration. Exercise worker loss, older images, a stopped test API and expired sign-in separately. Verify the browser clears current values and the export omits private fields. Never use an installed worker or a personal database as a fault injection target.
+
+## Verify ranking and retrieval
+
+In the backend test environment run `pytest -q backend/tests/test_relevance.py backend/tests/test_review_queue.py backend/tests/test_evidence_passages.py`. Run `python backend/scripts/compare_relevance.py` for 12 groups of 200 **Mock Data** trials. Compare unrestricted proposals against both baselines and `guarded_holdings` after protecting every holding. Event families must be disjoint across training and test. These are ranking diagnostics. The [later-day gate](roadmaps/delivery.md#later-day-ranking-protocol) uses independent genuine ratings.
+
+On disposable PostgreSQL with the test dependencies run `python backend/scripts/evaluate_passage_retrieval.py --corpus data/reviews/retrieval-benchmark-v1.json --repeats 7` and `pytest -q backend/tests/integration/test_evidence_passages_postgres.py`. The `guarded` semantic arm is exploratory. The original gates still govern the unfiltered hybrid. Require independent, unseen questions before promotion. Check the December 10 corpus hash, 44 questions, no-answer misses and excluded records. The fresh scoped questions test exact citations, equivalent phrases, future material and absent evidence. Exercise rating, undo and phrase suggestions in `brief-focus.spec.ts` and `relevance-search.spec.ts`.

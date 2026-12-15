@@ -1,8 +1,6 @@
 # Contributing
 
-Start with the [setup guide](../docs/local-development.md),
-[architecture](../docs/architecture.md), and [code map](../docs/code-map.md).
-Agents also follow [AGENTS.md](../AGENTS.md) and the nearest nested rules.
+Use [setup](../docs/local-development.md) for a new installation. For existing work, read the [handoff](../docs/HANDOFF.md#next-work) and find the [domain owner](../docs/code-map.md#route-a-domain-change). Agents follow [AGENTS.md](../AGENTS.md#start-here) and the nearest nested rules. Use the [delivery index](../docs/roadmaps/README.md) only when a plan item is relevant.
 
 ## Make a change
 

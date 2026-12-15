@@ -1,6 +1,6 @@
 from datetime import UTC, date, datetime
 
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.models import FinancialExtractionCandidate, SourceFactRevision
@@ -85,6 +85,7 @@ def list_source_facts_as_of(
                 SourceFactRevision.effective_at.desc(),
                 SourceFactRevision.fact_key,
                 SourceFactRevision.observed_at.desc(),
+                SourceFactRevision.id.desc(),
             )
         )
     )
@@ -93,3 +94,31 @@ def list_source_facts_as_of(
         key = (revision.fact_key, revision.period_type, revision.effective_at)
         latest.setdefault(key, revision)
     return list(latest.values())
+
+
+def source_fact_page(db: Session, company_id: int, *, as_of: datetime | None, before_end: date | None,
+                     before_id: int | None, limit: int):
+    """Pick winners before paging. A cursor must never bring an older revision back into view."""
+    cutoff = as_of or datetime.now(UTC)
+    fact = SourceFactRevision
+    candidate = FinancialExtractionCandidate
+    ranked = (select(fact.id, fact.effective_at, func.row_number().over(
+        partition_by=(fact.fact_key, fact.period_type, fact.effective_at),
+        order_by=(fact.observed_at.desc(), fact.id.desc())).label("rank"))
+        .where(fact.company_id == company_id, fact.observed_at <= cutoff).subquery())
+    latest = select(ranked.c.id, ranked.c.effective_at).where(ranked.c.rank == 1).subquery()
+    total = db.scalar(select(func.count()).select_from(latest))
+    query = select(latest)
+    if before_end is not None and before_id is not None:
+        query = query.where(or_(latest.c.effective_at < before_end,
+            and_(latest.c.effective_at == before_end, latest.c.id < before_id)))
+    page = query.order_by(latest.c.effective_at.desc(), latest.c.id.desc()).limit(limit + 1).subquery()
+    rows = db.execute(select(fact, candidate)
+        .join(page, page.c.id == fact.id)
+        .outerjoin(candidate, and_(candidate.id == fact.financial_candidate_id,
+            candidate.company_id == company_id, candidate.raw_document_id == fact.raw_document_id))
+        .order_by(page.c.effective_at.desc(), page.c.id.desc())).all()
+    last = rows[limit - 1][0] if len(rows) > limit else None
+    return dict(items=[row for row, _ in rows[:limit]], candidates=[c for _, c in rows[:limit] if c],
+                as_of=cutoff, total=total, next_before_id=last.id if last else None,
+                next_before_end=last.effective_at if last else None)

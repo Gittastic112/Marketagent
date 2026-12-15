@@ -173,3 +173,40 @@ def test_discovery_rejects_mismatched_issuer_and_unsafe_archive(monkeypatch):
         source.discover_filings(
             date(2007, 3, 10), datetime(2007, 3, 16, tzinfo=UTC), "Fixture test@example.com"
         )
+
+
+def test_submission_pin_accepts_only_a_verified_delivery_change(client, db, pilot, monkeypatch):
+    co, originals = pilot
+    first = tr.EDITIONS[0]
+    url = f"/api/companies/{co.id}/source-adapters/transcript-research"
+    request = {"as_of": "2007-03-16", "overlap_days": 365}
+    # Mock Data. Model a changing SEC delivery path outside the archived issuer text.
+    block = originals[first.url].replace("</body>", "</BODY>")
+    monkeypatch.setattr(source, "SUBMISSION_DIGESTS", {first.accession: sha256(block.encode()).hexdigest()})
+    script = '<script type="text/javascript"  src="/aaaaaa/bbbbb/ccccc/dddd/eeeeeeeeeeeeee/ffffffff/gggggg/hhhhhh"></script>'
+    served = block.replace("</BODY>", script + "</BODY>")
+    originals[first.url] = served
+    created = client.post(url, json=request)
+    assert created.status_code == 200 and created.json()["data"]["created_count"] == 4
+    original_id = created.json()["data"]["raw_document_ids"][0]
+    saved = db.get(RawDocument, original_id)
+    assert saved.raw_text == served
+    recorded = sha256(served.encode()).hexdigest()
+    assert recorded != first.digest and saved.raw_payload_json["source_sha256"] == recorded
+    fresh = served.replace("aaaaaa", "zzzzzz")
+    originals[first.url] = fresh
+    repeat = client.post(url, json=request).json()["data"]
+    assert repeat["created_count"] == 0 and repeat["duplicate_count"] == 4
+    assert repeat["raw_document_ids"][0] == original_id
+    assert repeat["details"]["retrieved_sha256"][first.accession] == sha256(fresh.encode()).hexdigest()
+    assert client.get(url).json()["data"]["calls"][0]["editions"][0]["source_sha256"] == recorded
+    assert db.get(RawDocument, original_id).raw_text == served
+    for changed in (served.replace("200", "201"), served.replace(script, script * 2),
+                    served.replace('src="/', 'src="https://example.invalid/'), served.replace("></script>", ">text</script>")):
+        originals[first.url] = changed
+        assert client.post(url, json=request).status_code == 409
+    # An authorized second delivery is still a modification of the first stored copy.
+    saved.raw_text = fresh
+    db.commit()
+    assert client.get(url).status_code == 409
+    assert client.post(url, json={**request, "replay": True}).status_code == 409

@@ -6,6 +6,11 @@ from app.models.company_industry import CompanyIndustryAllocation, CompanyIndust
 from app.models.daily_brief import DailyBrief
 from app.models.brief_source import BriefSource
 from app.models.brief_review import BriefComparisonReview
+from app.models.earnings_record import EarningsRecord
+from app.models.financial_receipt import FinancialReceipt
+from app.models.relevance import RelevanceRecord
+from app.models.review_activity import ReviewActivity
+from app.models.workspace import ResearchRecord
 from app.models.daily_brief_schedule import DailyBriefSchedule
 from app.models.document_asset import DocumentAsset
 from app.models.event import Event, EventCorroboration, EventContradiction

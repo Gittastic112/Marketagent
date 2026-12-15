@@ -6,10 +6,11 @@ import { chooseDraftSources, previewFirstModel, confirmFirstModel, type DraftSou
 import type { ValuationSetupDraft } from "@/lib/api/valuation-drafts";
 import { formatNumber } from "@/lib/formatting";
 
+import { LeaseControls, initialLease, leaseCommand } from "./lease-controls";
 import { FinancialScenarioResults } from "../financial-scenario-comparison";
 import { FirstModelScenario, readScenarioInputs, type ScenarioEntry } from "./first-model-scenario";
 
-const fields: Record<string, string> = { revenue: "starting_revenue", net_income: "net_income", debt: "debt", cash: "cash",
+const fields: Record<string, string> = { revenue: "starting_revenue", net_income: "net_income", debt: "debt", cash: "cash", operating_leases: "operating_leases",
   minority_interests: "minority_interests", preferred_stock: "preferred_stock", employee_options_value: "employee_options_value",
   change_in_nwc: "change_in_nwc", depreciation: "depreciation", capex: "capex", diluted_shares: "diluted_shares" };
 type Props = { companyId: number; currency: string | null; draftId: number; modelType: string; formEpoch: number;
@@ -19,6 +20,7 @@ type Props = { companyId: number; currency: string | null; draftId: number; mode
 
 export function FirstModelReview({companyId, currency, draftId, modelType, formEpoch, initialDay, proposal, busy, setBusy, persist, accept}: Props) {
   const [day, setDay] = useState(initialDay || proposal?.valuation_date || new Intl.DateTimeFormat("sv-SE", {timeZone:"America/New_York"}).format(new Date()));
+  const [lease,setLease] = useState(initialLease);
   const [entries, setEntries] = useState<ScenarioEntry[]>([]);
   const [scenarioDay, setScenarioDay] = useState<string | null>(null);
   const [report, setReport] = useState<DatedInputs | null>(null);
@@ -56,8 +58,9 @@ export function FirstModelReview({companyId, currency, draftId, modelType, formE
     if (financialInputs.length && (!knowledgeDay || knowledgeDay < day || financialInputs.some(input => input.period_end > day))) {
       setMessage("Check the dates. The period must end by the research date and the scenario knowledge date must be on or after it."); return;
     }
+    const leaseInputs = leaseCommand(lease, currency, modelType);
     const saved = await persist();
-    const command = {name, description, valuation_date: day, model_type: modelType, expected_updated_at: saved.updated_at,
+    const command = {...leaseInputs, name, description, valuation_date: day, model_type: modelType, expected_updated_at: saved.updated_at,
       ...(financialInputs.length ? {financial_scenario: {valuation_date: day, scenario_as_of: knowledgeDay, inputs: financialInputs}} : {})};
     const result = await previewFirstModel(draftId, command);
     setReady({result, command, id:crypto.randomUUID(), epoch:formEpoch, reason:reason.trim()});
@@ -78,11 +81,25 @@ export function FirstModelReview({companyId, currency, draftId, modelType, formE
     <label>Research date<input type="date" value={day} disabled={busy} onChange={e=>{setDay(e.target.value);setReport(null);setReady(null);}} /></label>
     <details><summary>Choose dated financial evidence</summary>
       <button type="button" disabled={busy || !day} onClick={()=>run(async()=>{setReport(await getDatedInputs(companyId,day));})}>Inspect dated sources</button>
-      {report && <>{report.rows.filter(r=>fields[r.metric] && r.sources.length).map(row=><label key={row.metric}>{row.label}
+      {report && <>
+      <p>Choose a revision or keep the draft amount. Only eligible totals can replace an assumption. Review the source and the date before applying.</p>
+      <button type="button" className="secondary-button" disabled={busy || report.truncated} onClick={() => {
+        const permitted = modelType === "financial_services" ? ["net_income"] : ["revenue","net_income","cash","operating_leases"];
+        const proposals = report.rows.filter(r => permitted.includes(r.metric) && r.status === "available" && r.selected_revision_id
+          && !selected.some(s => s.target_field === fields[r.metric]) && !entries.some(e=>e.target_field === fields[r.metric]))
+          .map(r=>({kind:"source_fact_revision" as const, target_field:fields[r.metric], id:r.selected_revision_id!}));
+        setSelected([...selected, ...proposals]); setReady(null);
+        setMessage(proposals.length + " suggested. Apply to check the economic scope of each source.");
+      }}>Suggest dated revisions</button>
+      {report.rows.some(r=>fields[r.metric] && r.status !== "available") && <details>
+        <summary>Missing inputs and source conflicts</summary>
+        {report.rows.filter(r=>fields[r.metric] && r.status !== "available").map(r=><p key={r.metric}>{r.label} · {r.status.replaceAll("_"," ")}. {r.limitations.join(" ") || "Supply a reviewed revision or document a scenario assumption."}</p>)}
+      </details>}
+      {report.rows.filter(r=>fields[r.metric] && r.sources.length).map(row=><label key={row.metric}>{row.label}
         <select value={selected.find(s=>s.target_field===fields[row.metric])?.id ?? ""} disabled={busy}
           onChange={e=>{const rest=selected.filter(s=>s.target_field!==fields[row.metric]);setSelected(e.target.value ?
             [...rest,{kind:"source_fact_revision",target_field:fields[row.metric],id:Number(e.target.value)}] : rest);setReady(null);}}>
-          <option value="">Use the draft assumption</option>{row.sources.map(s=><option key={s.revision_id} value={s.revision_id}>
+          <option value="">Use the draft assumption</option>{row.sources.map(s=><option key={s.revision_id} value={s.revision_id} disabled={s.availability !== "available_by_date" || row.selected_revision_id !== s.revision_id}>
             Revision {s.revision_number} · {s.value} {s.unit} · {s.publication_date ?? "publication unknown"} · {s.availability.replaceAll("_"," ")}
           </option>)}</select></label>)}
         {!report.rows.some(r=>fields[r.metric] && r.sources.length) && <p>No preserved financial revisions are available for this date.</p>}</>}
@@ -92,11 +109,16 @@ export function FirstModelReview({companyId, currency, draftId, modelType, formE
     </details>
     <FirstModelScenario entries={entries} currency={currency} day={day} asOf={scenarioDay ?? day} busy={busy}
       onAsOf={value => {setScenarioDay(value); setReady(null);}} onChange={value => {setEntries(value); setReady(null);}} />
+    {modelType !== "financial_services" && <LeaseControls value={lease} currency={currency} busy={busy}
+      allowSchedule={modelType === "fcff_dcf"} onChange={v=>{setLease(v);setReady(null);}}/>}
     <label>Reason for this first version<input value={reason} maxLength={2000} disabled={busy} onChange={e=>{setReason(e.target.value);setReady(null);}} /></label>
     <button type="button" className="secondary-button" disabled={busy || unapplied || !day} onClick={()=>run(preview)}>Preview first valuation</button>
     {ready && unchanged && <div role="status">{ready.result.proposed_output ? <dl>
       {Object.entries(ready.result.proposed_output).slice(0,3).map(([key,value])=><div key={key}><dt>{key.replaceAll("_"," ")}</dt><dd>{value == null ? "Unavailable" : `${ready.result.currency ?? ""} ${formatNumber(value,2)}`}</dd></div>)}
     </dl> : <ul>{ready.result.blockers.map(x=><li key={x}>{x.replaceAll("_"," ")}</li>)}</ul>}
+      {ready.result.lease_bridge && <div><h3>Lease comparison · User Assumption</h3>
+        <p>Present value {currency} {formatNumber(ready.result.lease_bridge.present_value,2)} · Equity change {ready.result.lease_bridge.equity_change === null ? "unavailable without a prior deduction" : formatNumber(ready.result.lease_bridge.equity_change,2)}</p>
+        <p>{ready.result.lease_bridge.basis}</p></div>}
       {ready.result.financial_scenario && <><h3>Assumption-based valuation</h3><FinancialScenarioResults result={ready.result.financial_scenario} /></>}
       {ready.result.diagnostics.map((w,i)=><p key={i}>{typeof w.message === "string" ? w.message : "Review diagnostic"}</p>)}</div>}
     <button type="button" className="primary-button" disabled={busy || !unchanged || !ready?.result.ready || !reason.trim()} onClick={()=>run(confirm)}>Confirm and Create Model</button>

@@ -1,7 +1,6 @@
 # Frontend
 
-The frontend is a Next.js 16 App Router application for the local Market
-Intelligence Engine. It is a research workspace, not a minimal dashboard.
+Next.js App Router for Marketagent. Start with the [frontend rules](AGENTS.md), [page inventory](../docs/route-inventory.md) and [domain map](../docs/code-map.md#route-a-domain-change).
 
 ## Runtime Boundaries
 
@@ -18,17 +17,7 @@ Required local auth settings are documented in
 
 ## Product Surface
 
-The app includes company setup/research, filing and financial review, evidence,
-events, alerts, thesis notes, valuation workflows, portfolios, market/macro
-context, research sessions, narratives, search, Data Health, sources, and
-settings. Daily Brief includes private text/PDF intake with explicit AI scans;
-company/portfolio research cards retain filing sources and Comps opens the
-reviewed-peer workspace. The [company price chart](components/company-price-chart.tsx) shows backend-supplied moves, dated sources and private thesis notes. See the [chart workflow](../docs/user-guide.md#inspect-a-price-move-and-pin-a-thesis-note) and [browser regression](e2e/price-timeline.spec.ts).
-Capability status and limitations live in
-[`../docs/roadmaps/feature-register.md`](../docs/roadmaps/feature-register.md).
-
-Do not add mock values to make a route appear complete. Components must preserve
-loading, empty, error, stale, partial, not-configured, mock, and success states.
+The [user guide](../docs/user-guide.md) walks through current behavior. The [feature register](../docs/roadmaps/feature-register.md) tracks coverage. Preserve loading, empty, error, stale, partial, not-configured, Mock Data and success states.
 
 ## Run
 
@@ -36,7 +25,7 @@ For an existing installation, use the selected project and runtime override in
 [Operations](../docs/operations.md#select-the-installed-local-stack). Frontend
 changes require a production build and replacement of the frontend service;
 restarting its existing container does not install changed source. Follow the
-[frontend-only update](../docs/operations.md#update-only-the-frontend) procedure for presentation-only changes. The combined adapter release also updates the backend and follows the [release checklist](../docs/roadmaps/ui-adapter-worklist.md#release-checklist).
+[frontend-only update](../docs/operations.md#update-only-the-frontend) procedure for presentation-only changes.
 For a new installation, use [Local setup](../docs/local-development.md#start-and-sign-in).
 
 Open `http://localhost:3000`.
@@ -69,9 +58,7 @@ Bundled Geist fonts, neutral light/dark tokens, compact navigation and controls
 are owned by the [style map](styles/README.md). The sidebar stores its display
 preference in localStorage. Cmd/Ctrl+K opens company and evidence search. The sidebar links to the full evidence-search page.
 The [UI notes](../docs/geist-ui.md) explain the prototype-to-application scope,
-route behavior and visual checks. The [adapter worklist](../docs/roadmaps/ui-adapter-worklist.md) covers the combined release. The
-[current state](../docs/current-state.md#dated-validation) records verification;
-source availability does not mean the new UI is installed.
+route behavior and visual checks. See [installed checks](../docs/current-state.md#dated-validation) for deployment evidence.
 
 ## Key Locations
 
@@ -91,7 +78,8 @@ source availability does not mean the new UI is installed.
 | `lib/api/contract.ts` | Shared envelope types and error identity, no environment reads |
 | `lib/server-api.ts` | Authenticated server-side backend client |
 | `lib/auth-options.ts` | Local NextAuth credential configuration |
-| `e2e/` | Isolated browser workflows |
+| [tests/](tests/) | Node unit and source-boundary tests, with [fixtures](tests/fixtures/) and [helpers](tests/support/) |
+| [e2e/](e2e/) | Isolated Playwright browser workflows |
 
 See [`../docs/architecture.md`](../docs/architecture.md) for the full
 system boundary.

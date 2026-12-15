@@ -143,3 +143,16 @@ def test_india_defaults_country_currency_and_local_symbol(client: TestClient) ->
     assert company["local_symbol"] == "RELIANCE"
     assert company["currency"] == "INR"
     assert company["country"] == "India"
+
+
+def test_search_choices_preserve_cross_market_identity_without_company_graph(client: TestClient):
+    for market, exchange in [("US", "NASDAQ"), ("IN", "NSE")]:
+        response = client.post("/companies", json={"ticker":"BOTH", "name":"Mock Data " + market,
+            "market":market, "primary_exchange":exchange, "local_symbol":"BOTH"})
+        assert response.status_code == 201, response.text
+    choices = client.get("/companies/choices")
+    assert choices.status_code == 200
+    rows = choices.json()["data"]
+    assert [r["market"] for r in rows] == ["IN", "US"]
+    assert len({r["id"] for r in rows}) == 2
+    assert all(set(r) == {"id", "name", "ticker", "market", "primary_exchange"} for r in rows)

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-07.1",
+  "version": "2026-12-13.1",
   "notices": [
     {
       "exchange": "XNYS",
@@ -135,6 +135,321 @@
       "session_scope": "Cash equity continuous session for non-CAS securities. For closing-auction securities continuous trading ends at 15:15 IST, followed by a separate closing auction.",
       "opens_at": "2026-11-08T14:20:00+05:30",
       "closes_at": "2026-11-08T15:30:00+05:30"
+    },
+    {
+      "exchange": "XNSE",
+      "session_date": "2026-01-26",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "NSE/CMTR/71775",
+      "source_url": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XNSE",
+      "session_date": "2026-03-03",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "NSE/CMTR/71775",
+      "source_url": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XNSE",
+      "session_date": "2026-03-26",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "NSE/CMTR/71775",
+      "source_url": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XNSE",
+      "session_date": "2026-03-31",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "NSE/CMTR/71775",
+      "source_url": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XNSE",
+      "session_date": "2026-04-03",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "NSE/CMTR/71775",
+      "source_url": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XNSE",
+      "session_date": "2026-04-14",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "NSE/CMTR/71775",
+      "source_url": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XNSE",
+      "session_date": "2026-05-01",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "NSE/CMTR/71775",
+      "source_url": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XNSE",
+      "session_date": "2026-05-28",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "NSE/CMTR/71775",
+      "source_url": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XNSE",
+      "session_date": "2026-06-26",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "NSE/CMTR/71775",
+      "source_url": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XNSE",
+      "session_date": "2026-09-14",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "NSE/CMTR/71775",
+      "source_url": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XNSE",
+      "session_date": "2026-10-02",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "NSE/CMTR/71775",
+      "source_url": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XNSE",
+      "session_date": "2026-10-20",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "NSE/CMTR/71775",
+      "source_url": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XNSE",
+      "session_date": "2026-11-24",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "NSE/CMTR/71775",
+      "source_url": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XNSE",
+      "session_date": "2026-12-25",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "NSE/CMTR/71775",
+      "source_url": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XBOM",
+      "session_date": "2026-01-26",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "BSE 20251212-8",
+      "source_url": "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20251212-8",
+      "reviewed_via_url": "https://www.steelcitynettrade.com/Circulars/BSE-Trading%20Holidays%20for%20the%20Calendar%20Year%202026%20for%20Equity%20and%20Equity%20Derivatives%20Segments.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XBOM",
+      "session_date": "2026-03-03",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "BSE 20251212-8",
+      "source_url": "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20251212-8",
+      "reviewed_via_url": "https://www.steelcitynettrade.com/Circulars/BSE-Trading%20Holidays%20for%20the%20Calendar%20Year%202026%20for%20Equity%20and%20Equity%20Derivatives%20Segments.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XBOM",
+      "session_date": "2026-03-26",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "BSE 20251212-8",
+      "source_url": "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20251212-8",
+      "reviewed_via_url": "https://www.steelcitynettrade.com/Circulars/BSE-Trading%20Holidays%20for%20the%20Calendar%20Year%202026%20for%20Equity%20and%20Equity%20Derivatives%20Segments.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XBOM",
+      "session_date": "2026-03-31",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "BSE 20251212-8",
+      "source_url": "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20251212-8",
+      "reviewed_via_url": "https://www.steelcitynettrade.com/Circulars/BSE-Trading%20Holidays%20for%20the%20Calendar%20Year%202026%20for%20Equity%20and%20Equity%20Derivatives%20Segments.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XBOM",
+      "session_date": "2026-04-03",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "BSE 20251212-8",
+      "source_url": "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20251212-8",
+      "reviewed_via_url": "https://www.steelcitynettrade.com/Circulars/BSE-Trading%20Holidays%20for%20the%20Calendar%20Year%202026%20for%20Equity%20and%20Equity%20Derivatives%20Segments.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XBOM",
+      "session_date": "2026-04-14",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "BSE 20251212-8",
+      "source_url": "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20251212-8",
+      "reviewed_via_url": "https://www.steelcitynettrade.com/Circulars/BSE-Trading%20Holidays%20for%20the%20Calendar%20Year%202026%20for%20Equity%20and%20Equity%20Derivatives%20Segments.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XBOM",
+      "session_date": "2026-05-01",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "BSE 20251212-8",
+      "source_url": "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20251212-8",
+      "reviewed_via_url": "https://www.steelcitynettrade.com/Circulars/BSE-Trading%20Holidays%20for%20the%20Calendar%20Year%202026%20for%20Equity%20and%20Equity%20Derivatives%20Segments.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XBOM",
+      "session_date": "2026-05-28",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "BSE 20251212-8",
+      "source_url": "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20251212-8",
+      "reviewed_via_url": "https://www.steelcitynettrade.com/Circulars/BSE-Trading%20Holidays%20for%20the%20Calendar%20Year%202026%20for%20Equity%20and%20Equity%20Derivatives%20Segments.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XBOM",
+      "session_date": "2026-06-26",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "BSE 20251212-8",
+      "source_url": "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20251212-8",
+      "reviewed_via_url": "https://www.steelcitynettrade.com/Circulars/BSE-Trading%20Holidays%20for%20the%20Calendar%20Year%202026%20for%20Equity%20and%20Equity%20Derivatives%20Segments.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XBOM",
+      "session_date": "2026-09-14",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "BSE 20251212-8",
+      "source_url": "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20251212-8",
+      "reviewed_via_url": "https://www.steelcitynettrade.com/Circulars/BSE-Trading%20Holidays%20for%20the%20Calendar%20Year%202026%20for%20Equity%20and%20Equity%20Derivatives%20Segments.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XBOM",
+      "session_date": "2026-10-02",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "BSE 20251212-8",
+      "source_url": "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20251212-8",
+      "reviewed_via_url": "https://www.steelcitynettrade.com/Circulars/BSE-Trading%20Holidays%20for%20the%20Calendar%20Year%202026%20for%20Equity%20and%20Equity%20Derivatives%20Segments.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XBOM",
+      "session_date": "2026-10-20",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "BSE 20251212-8",
+      "source_url": "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20251212-8",
+      "reviewed_via_url": "https://www.steelcitynettrade.com/Circulars/BSE-Trading%20Holidays%20for%20the%20Calendar%20Year%202026%20for%20Equity%20and%20Equity%20Derivatives%20Segments.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XBOM",
+      "session_date": "2026-11-10",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "BSE 20251212-8",
+      "source_url": "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20251212-8",
+      "reviewed_via_url": "https://www.steelcitynettrade.com/Circulars/BSE-Trading%20Holidays%20for%20the%20Calendar%20Year%202026%20for%20Equity%20and%20Equity%20Derivatives%20Segments.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XBOM",
+      "session_date": "2026-11-24",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "BSE 20251212-8",
+      "source_url": "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20251212-8",
+      "reviewed_via_url": "https://www.steelcitynettrade.com/Circulars/BSE-Trading%20Holidays%20for%20the%20Calendar%20Year%202026%20for%20Equity%20and%20Equity%20Derivatives%20Segments.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XBOM",
+      "session_date": "2026-12-25",
+      "published_on": "2025-12-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "BSE 20251212-8",
+      "source_url": "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20251212-8",
+      "reviewed_via_url": "https://www.steelcitynettrade.com/Circulars/BSE-Trading%20Holidays%20for%20the%20Calendar%20Year%202026%20for%20Equity%20and%20Equity%20Derivatives%20Segments.pdf",
+      "status": "closed",
+      "session_scope": "Cash equity holiday in the annual circular"
+    },
+    {
+      "exchange": "XNSE",
+      "session_date": "2026-01-15",
+      "published_on": "2026-01-12",
+      "observed_on": "2026-12-13",
+      "notice_id": "NSE/CMTR/72260",
+      "source_url": "https://nsearchives.nseindia.com/content/circulars/CMTR72260.pdf",
+      "status": "closed",
+      "session_scope": "Capital market closed for the Maharashtra municipal election"
     }
   ]
 }

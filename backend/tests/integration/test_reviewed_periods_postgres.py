@@ -9,7 +9,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models import (Company, FinancialExtractionCandidate, FinancialMetric, FinancialPeriodRevision,
-                        FinancialStatementPeriod, SourceFactRevision)
+                        FinancialStatementPeriod, SourceFactRevision, User)
 from app.schemas.source_adapters import SecFactsAdapterRequest
 from app.services.financial_extraction import override_candidate_value, promote_reviewed_candidates, update_candidate_review_status
 from app.services.reviewed_financial_periods import period_history
@@ -102,6 +102,8 @@ def test_distinct_periods_and_amendments_survive_concurrent_promotion(pg_engine,
 
 def test_private_override_and_mismatched_source_are_never_public_facts(pg_engine, monkeypatch, issuer):
     with Session(pg_engine) as db:
+        db.add(User(id="mock-a", email="mock-a@example.invalid"))
+        db.flush()
         item = extract(db, monkeypatch, issuer, "quarterly", make_filing_sources())
         override_candidate_value(db, item.id, 101, "USD", item.updated_at, user_id="mock-a")
         with pytest.raises(HTTPException) as wrong_owner:

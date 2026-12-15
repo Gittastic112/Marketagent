@@ -26,6 +26,7 @@ from threadpoolctl import threadpool_limits
 from app.db.session import SessionLocal
 from app.providers.research_sources.issuer_transcripts import EDITIONS, passages as transcript_passages
 from app.schemas.evidence_passages import PassageFilters
+from app.services.passage_similarity import has_query_support
 from app.services.evidence_passages import iter_passages, lexical_scores, search_passages
 
 
@@ -254,6 +255,7 @@ def combine(lexical, dense):
 
 def evaluate(db, corpus, repeats):
     cache, outcomes = {}, []
+    methods = ("lexical", "hybrid", "guarded")
     issuers, records = load_temporary_sources(db, corpus)
     corpus_ids = {p["text"]: p["id"] for p in corpus["passages"]}
     assert len(corpus_ids) == len(corpus["passages"])
@@ -289,15 +291,21 @@ def evaluate(db, corpus, repeats):
             cache[ids] = (index, elapsed(start))
         index = cache[ids][0]
         candidate_text = [p["text"] for p in passages]
-        timings = {"lexical": [], "hybrid": []}
+        timings = {name: [] for name in methods}
         rankings = {}
         for iteration in range(repeats + 1):
             # Alternate execution order to avoid consistently assigning warmer DB caches to one arm.
-            arms = ("lexical", "hybrid") if iteration % 2 else ("hybrid", "lexical")
+            shift = iteration % len(methods)
+            arms = methods[shift:] + methods[:shift]
             for arm in arms:
                 start = perf_counter_ns()
                 lex = ranked(lexical_scores(db, query["q"], candidate_text))
-                order = lex if arm == "lexical" else combine(lex, ranked(index.similarities(query["q"])))
+                order = lex
+                if arm != "lexical":
+                    semantic = ranked(index.similarities(query["q"]))
+                    if arm == "guarded":
+                        semantic = [i for i in semantic if has_query_support(query["q"], candidate_text[i])]
+                    order = combine(lex, semantic)
                 if iteration:
                     timings[arm].append(elapsed(start))
                 ranked_ids = [ids[i] for i in order[:3]]
@@ -391,7 +399,7 @@ def main():
     for split in ("development", "held_out"):
         subset = [r for r in outcomes if r["split"] == split]
         metrics[split] = {
-            kind: {arm: score(rows, arm) for arm in ("lexical", "hybrid")}
+            kind: {arm: score(rows, arm) for arm in ("lexical", "hybrid", "guarded")}
             for kind, rows in [
                 ("all", subset),
                 *((k, [r for r in subset if r["kind"] == k]) for k in sorted({r["kind"] for r in subset})),
@@ -406,7 +414,7 @@ def main():
         "excluded_records_returned": all(
             set(out["top3"][arm]) <= {p["id"] for p in approved_passages(corpus, query)}
             for out, query in zip(outcomes, corpus["queries"], strict=True)
-            for arm in ("lexical", "hybrid")
+            for arm in ("lexical", "hybrid", "guarded")
         ),
         "warm_search_p95_budget_ms": challenger["warm_ms_p95"] < GATES["warm_search_p95_budget_ms"],
     }
@@ -427,6 +435,10 @@ def main():
             "query_or_label_training": False,
             "external_requests": 0,
         },
+        "guarded": {
+            "scope": "Exploratory only. Developed after inspection of these questions. Needs a new holdout.",
+            "method": "Preserve lexical hits. Require topical and numeric word support for semantic additions.",
+        },
         "environment": {
             "postgresql": pg,
             "pgvector_available": dict(pgvector) if pgvector else None,
@@ -435,7 +447,7 @@ def main():
         "measurement": {
             "k": 3,
             "warm_repetitions_per_query_per_arm": args.repeats,
-            "candidate_selection": "One filter pass before either ranker. A separate local index is fitted for each exact authorized candidate set. Identity, source type, source version, observed time, public date, and owner filters are independently checked in production route tests.",
+            "candidate_selection": "One filter pass before all three rankers. A separate local index is fitted for each exact authorized candidate set. Identity, source type, source version, observed time, public date, and owner filters are independently checked in production route tests.",
             "latency": "Timer includes PostgreSQL scoring round trip and, for the challenger, local query embedding/ranking. Excludes request transport, passage parsing, initial index fit and statement setup. One warm-up per arm. Index fit and one native stored search time per query are separate.",
             "stored_baseline": "Transaction-local PostgreSQL relations store each source's selected excerpts, corpus edition identifier and source URL where supplied. The production passage filter, chunker and search function compute text digests on the excerpt bodies. Historical dates simulate the source's known observation. For every query the full eligible set and ordered baseline top three must match independent eligibility and PostgreSQL scoring. No permanent rows are read or written.",
         },

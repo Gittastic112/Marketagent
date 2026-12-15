@@ -1,3 +1,4 @@
+import {SourceDrawer} from "@/components/research/source-drawer";
 import {PricePinDecision} from "@/components/price-pin-decision";
 import {ResearchOriginLink} from "@/components/chart-return-links";
 import {pinSourceLink, priceChartRange, researchReturn, withResearchReturn} from "@/lib/research-return";
@@ -230,7 +231,7 @@ export default async function ThesisNoteDetailPage({ params, searchParams }: The
                 <tbody>
                   {note.changes.map((c) => (
                     <tr key={c.id}>
-                      <td>{c.change_summary}{c.price_review && <p>{c.price_review.anchor?.date} · {c.price_review.anchor?.currency} {c.price_review.anchor?.price} · {c.price_review.original ? <Link href={c.price_review.anchor
+                      <td>{c.change_summary}{c.price_review?.original && <SourceDrawer company={note.company_id} source={"document."+c.price_review.original.id}/>}{c.price_review && <p>{c.price_review.anchor?.date} · {c.price_review.anchor?.currency} {c.price_review.anchor?.price} · {c.price_review.original ? <Link href={c.price_review.anchor
                         ? pinSourceLink(c.price_review.original.id,note.id,c.price_review.pin_id,c.price_review.anchor,origin,range)
                         : withResearchReturn(`/documents/${c.price_review.original.id}/sections`,origin)}>{c.price_review.original.title}</Link> : "No matched original reviewed"}{c.price_review.valuation_version && <> · <Link href={`/companies/${note.company_id}/valuation/${c.price_review.valuation_version.model_id}?version=${c.price_review.valuation_version.id}`}>Open linked valuation version</Link></>}</p>}</td>
                       <td>{c.drift_score.toFixed(2)}</td>

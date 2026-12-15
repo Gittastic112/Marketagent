@@ -6,6 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.models.portfolio import CloseProposal
 from app.api.schemas import (
     AlertCreate,
     AlertUpdate,
@@ -28,6 +29,7 @@ from app.models import (
     Alert,
     Company,
     CompanyResearchListMember,
+    ResearchRecord,
     Event,
     Portfolio,
     PortfolioCashBalance,
@@ -151,6 +153,7 @@ def validate_portfolio_snapshot_refs(db: Session, payload: PortfolioSnapshotCrea
 
 def company_has_linked_records(db: Session, company_id: int) -> bool:
     linked_queries = (
+        select(ResearchRecord.id).where(ResearchRecord.company_id == company_id),
         select(CompanyResearchListMember.company_id).where(CompanyResearchListMember.company_id == company_id),
         select(RawDocument.id).where(RawDocument.company_id == company_id),
         select(Event.id).where(Event.company_id == company_id),
@@ -164,6 +167,7 @@ def company_has_linked_records(db: Session, company_id: int) -> bool:
 
 def portfolio_has_linked_records(db: Session, portfolio_id: int) -> bool:
     linked_queries = (
+        select(CloseProposal.id).where(CloseProposal.portfolio_id == portfolio_id),
         select(PortfolioHolding.id).where(PortfolioHolding.portfolio_id == portfolio_id),
         select(PortfolioTransaction.id).where(PortfolioTransaction.portfolio_id == portfolio_id),
         select(PortfolioCashBalance.id).where(PortfolioCashBalance.portfolio_id == portfolio_id),

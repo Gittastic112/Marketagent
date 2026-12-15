@@ -12,7 +12,7 @@ async function openSample(page:Page, known = cutoff!) {
   await expect(page.getByLabel("Portfolio history source")).toHaveValue(portfolio!);
   await page.getByLabel("History start").fill("2026-12-03");
   await page.getByLabel("History end").fill("2026-12-07");
-  const localValue = known.replace(/Z$/, "").replace(/(T\d\d:\d\d):00$/, "$1");
+  const localValue = known.replace(/(?:Z|\+00:00)$/, "").replace(/(T\d\d:\d\d):00$/, "$1");
   await page.getByLabel("Evidence known by").fill(localValue);
   await page.getByRole("button",{name:"Inspect portfolio history"}).click();
   return page.getByRole("region",{name:"Portfolio history preview"});

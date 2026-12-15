@@ -79,7 +79,11 @@ def review_for_run(run: ProcessingRun, *, as_of: datetime | None = None) -> dict
                 inspected.add(row["stored_observation_id"])
     reviewed = len(inspected)
     pending = total - reviewed
+    available = len(rows) if consistent else 0
+    evidence_state = ("missing" if not evidence or not rows else "inconsistent" if not consistent
+                      else "incomplete" if available < total else "different" if pending else "matched")
     return {
+        "evidence_state": evidence_state, "unavailable": total - available,
         "series_id": record["series_id"],
         "status": "reviewed" if not pending else "partially_reviewed" if reviewed else "pending",
         "total_count": total,

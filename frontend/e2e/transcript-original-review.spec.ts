@@ -1,5 +1,5 @@
 import {expect, test} from "@playwright/test";
-import {backendData, signIn} from "./helpers";
+import {backendData, openResearchPanel, signIn} from "./helpers";
 
 test("corrected issuer remarks retain the original, private review and adjustable worker schedule", async ({page}) => {
   const company = process.env.E2E_BALLY_TRANSCRIPT_COMPANY;
@@ -9,10 +9,10 @@ test("corrected issuer remarks retain the original, private review and adjustabl
   const stored = await backendData<{schedule:{enabled:boolean; overlap_days:number}}>(page, path);
   expect(stored.schedule.enabled, "Run against a disposable account with polling off.").toBe(false);
   await page.goto("/research-lab");
-  await page.getByText("Source and document adapters", {exact:true}).click();
-  await page.getByLabel("Source action").selectOption("transcript");
-  await page.getByLabel("Company for source evidence").selectOption(company!);
-  const panel = page.getByRole("region", {name:"Issuer transcript editions"});
+  const sourcePanel = await openResearchPanel(page, "Source and document adapters");
+  await sourcePanel.getByLabel("Source action").selectOption("transcript");
+  await sourcePanel.getByLabel("Company for source evidence").selectOption(company!);
+  const panel = sourcePanel.getByRole("region", {name:"Issuer transcript editions"});
   await panel.getByLabel("Filing cutoff").fill("2007-03-16");
   await panel.getByLabel("Days to recheck").fill("365");
   await panel.getByLabel("Replay stored originals").check();

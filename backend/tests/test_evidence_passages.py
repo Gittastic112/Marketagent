@@ -131,3 +131,52 @@ def test_markup_entities_hidden_xbrl_and_source_offsets(db, client):
     assert not search(client, source_version="a-first", published_before="2024-05-08T15:59:59Z")
     assert len(search(client, source_version="a-first", published_before="2024-05-08T16:00:00Z")) == 1
     assert not search(client, source_kind="brief_source", published_before="2026-12-07T12:00:00Z")
+
+
+def test_related_search_is_explicit_and_never_relaxes_private_scope_or_negations(db, client):
+    company, _, private, _ = corpus(db)
+    query = "why did operating margin contract?"
+    options = {"company_id": company, "source_kind": "document", "source_version": "a-first"}
+    assert search(client, q=query, **options) == []
+    response = client.get(PATH, params={"q": query, **options, "related": True}).json()["data"]
+    assert response["ranking_method"] == "local_tfidf_fallback_v1"
+    assert response["results"][0]["quote"] == "Operating margin contracted by two points."
+    for guarded in ('"why did operating margin contract?"', "operating margin -contracted",
+                    "operating margin 2029", "not operating margin", "operating margin OR assets"):
+        assert client.get(PATH, params={"q": guarded, **options, "related": True}).json()["data"]["results"] == []
+    # Exact matches retain their original ranking, even if fallback is enabled.
+    assert search(client, related=True, **options) == search(client, **options)
+    for args in ({"record_id": private[1].id}, {"known_at": "2024-05-06T00:00:00Z"},
+                 {"source_version": "elsewhere"}, {"published_before": "2025-01-01T00:00:00Z"}):
+        data = client.get(PATH, params={"q": "why private margin comparison?", "related": True,
+                                      "source_kind": "brief_source", **args}).json()["data"]
+        assert data["results"] == []
+
+
+def test_related_search_abstains_when_scope_exceeds_limit(db, client, monkeypatch):
+    corpus(db)
+    from app.services import passage_similarity
+    monkeypatch.setattr(passage_similarity, "MAX_PASSAGES", 1)
+    result = client.get(PATH, params={"q": "why did operating margin contract?", "related": True}).json()["data"]
+    assert result["results"] == [] and result["ranking_method"] == "related_scope_too_large"
+
+
+def test_related_search_requires_subject_and_numbers_and_honors_page(db, client):
+    _, _, private, _ = corpus(db)
+    params = {"source_kind": "brief_source", "related": True, "record_id": private[0].id}
+    for query in ("absent operating margin comparison", "private operating margin 2034", "private operating margin 98"):
+        assert client.get(PATH, params={**params, "q": query}).json()["data"]["results"] == []
+    query = {"q": "why private operating margin changed?", **params}
+    result = client.get(PATH, params=query).json()["data"]["results"]
+    assert len(result) == 1
+    assert result[0]["scope"] == "private"
+    assert client.get(PATH, params={**query, "page": 99}).json()["data"]["results"] == []
+
+
+def test_experimental_semantic_support_never_ignores_numbers_or_missing_topics():
+    from app.services.passage_similarity import has_query_support
+    assert has_query_support("quarterly aircraft deliveries 2024", "Quarterly aircraft deliveries in 2024")
+    assert not has_query_support("quarterly aircraft deliveries 2025", "Quarterly aircraft deliveries in 2024")
+    assert not has_query_support("aircraft maintenance costs for 2024", "Equipment maintenance costs in 2024")
+    assert not has_query_support("aircraft or maintenance costs", "Aircraft maintenance costs fell")
+    assert not has_query_support("quarterly aircraft deliveries", "Quarterly sales increased")

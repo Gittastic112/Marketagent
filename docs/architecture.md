@@ -106,7 +106,7 @@ Server actions have domain owners behind the original compatibility import.
 
 [Contract checks](../scripts/check_api_contracts.py),
 [backend boundary tests](../backend/tests/test_schema_boundaries.py), and
-[frontend boundary tests](../frontend/lib/api-boundaries.test.ts) guard these
+[frontend boundary tests](../frontend/tests/api-boundaries.test.ts) guard these
 boundaries. The [adapter types](adapters/README.md#generated-api-types) are generated from the OpenAPI snapshot for three router groups. Other frontend domains maintain their response types manually.
 
 ## Sources, review, and external AI

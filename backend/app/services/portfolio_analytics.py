@@ -21,6 +21,10 @@ def record_daily_snapshot(db: Session, portfolio_id: int, as_of_date: date | Non
         .where(PortfolioSnapshot.snapshot_date == target_date)
     )
 
+    # Incomplete captures can receive their first close. Repeating a completed session
+    # must never rewrite prices, cash or evidence used in reported performance.
+    if existing_snapshot and existing_snapshot.calculation_status == "complete":
+        return existing_snapshot
     valuation = calculate_portfolio_valuation(db, portfolio_id, target_date)
     holdings = valuation["holdings"]
     missing_price_tickers = sorted(

@@ -5,6 +5,8 @@ import { RegimeInputForm } from "@/components/portfolio/RegimeInputForm";
 import { FredMacroRegimePanel } from "@/components/portfolio/fred-macro-regime-panel";
 import type { MarketRegimeMacroProviderRead, MarketRegimeScoreRead } from "@/lib/api";
 import Link from "next/link";
+import { MarketActivityPanel } from "@/components/portfolio/market-activity";
+import type { MarketActivity } from "@/lib/api/market-activity";
 import { sourceLink } from "@/lib/source-link";
 
 export const dynamic = "force-dynamic";
@@ -17,9 +19,10 @@ export default async function MarketRegimePage({searchParams}: {searchParams:Pro
     {asOf && <Link href="/portfolio/regime">Return to current market context</Link>}
   </form>;
   try {
-    const [regimeRes, macroProviderRes] = await Promise.all([
+    const [regimeRes, macroProviderRes, activityRes] = await Promise.all([
       serverFetchApiResponse<MarketRegimeScoreRead>(asOf ? `/market-regime/current?as_of=${encodeURIComponent(asOf)}` : "/market-regime/current"),
       asOf ? null : serverFetchApiResponse<MarketRegimeMacroProviderRead>("/market-regime/providers/fred/macro/preview"),
+      serverFetchApiResponse<MarketActivity>(asOf ? `/market-regime/activity?as_of=${encodeURIComponent(asOf)}` : "/market-regime/activity"),
     ]);
     const score = regimeRes.data;
     if (!score) {
@@ -39,7 +42,7 @@ export default async function MarketRegimePage({searchParams}: {searchParams:Pro
           eyebrow="Portfolio"
           title="Market Regime"
           status="Macro & Liquidity conditions"
-          description="Automatic options, liquidity, volume and breadth feeds are not available yet. This page uses dated manual inputs and, when available, stored FRED observations."
+          description="Automatic options, liquidity, volume and breadth feeds are not available yet for the weighted score. It uses dated inputs and stored FRED observations when available."
           badge={<span className="badge badge-outline">{score.mode}</span>}
         />
 
@@ -49,6 +52,9 @@ export default async function MarketRegimePage({searchParams}: {searchParams:Pro
           metas={[regimeRes.meta]}
           mockMessage="Market Regime data is simulated or incomplete. Please provide metric inputs."
         />
+
+        <MarketActivityPanel key={score.score_date} cutoff={score.score_date}
+          report={["success", "partial"].includes(activityRes.meta.status) ? activityRes.data : null} />
 
         <div className="regime-layout">
 

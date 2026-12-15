@@ -6,6 +6,44 @@ from scripts.check_docs import _local_target, validate
 
 
 class DocumentationCheckTests(unittest.TestCase):
+    def test_delivery_tasks_belong_to_one_linked_section(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            plans = root / "docs/roadmaps"
+            plans.mkdir(parents=True)
+            tasks = plans / "delivery.md"
+            tasks.write_text("## S1 Speed\n| W1.1 | Verify |\n", encoding="utf-8")
+            (plans / "product-roadmap.md").write_text("[Gate](delivery.md#s1-speed)", encoding="utf-8")
+            code_map = root / "docs/code-map.md"
+            code_map.write_text("[Files](roadmaps/delivery.md#s1-speed)", encoding="utf-8")
+            self.assertEqual(validate(root), ([], 2))
+            tasks.write_text("## S1 Speed\n| W1.1 | Verify |\n| W1.1 | Duplicate |\n"
+                             "## S2 Inbox\n| W1.2 | Wrong section |\n", encoding="utf-8")
+            errors, _ = validate(root)
+            self.assertIn("docs/roadmaps/delivery.md: duplicate W1.1", errors)
+            self.assertIn("docs/roadmaps/delivery.md: W1.2 belongs under S1", errors)
+            self.assertIn("docs/code-map.md: missing link to delivery.md#s2-inbox", errors)
+            self.assertIn("docs/roadmaps/product-roadmap.md: missing link to delivery.md#s2-inbox", errors)
+
+    def test_frontend_unit_suite_cannot_silently_lose_a_test(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            frontend = root / "frontend"
+            (frontend / "lib").mkdir(parents=True)
+            (frontend / "tests").mkdir()
+            manifest = frontend / "package.json"
+            manifest.write_text('{"scripts":{"test":"node --test tests/*.test.ts"}}', encoding="utf-8")
+            suite = frontend / "tests/check.test.ts"
+            suite.touch()
+            self.assertEqual(validate(root), ([], 0))
+            moved = frontend / "lib/check.test.ts"
+            suite.rename(moved)
+            errors, _ = validate(root)
+            self.assertIn("frontend/lib/check.test.ts: outside frontend/tests/*.test.ts", errors)
+            moved.rename(suite)
+            manifest.write_text('{"scripts":{"test":"node --test lib/*.test.ts"}}', encoding="utf-8")
+            self.assertIn("frontend/package.json: test must include tests/*.test.ts", validate(root)[0])
+
     def test_command_inventory_reports_missing_tools_and_ignores_test_helpers(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

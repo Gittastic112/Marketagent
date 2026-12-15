@@ -1,5 +1,9 @@
 # Superseded Plans
 
+- [Accepted demo and December 7 expansion sequence](accepted-release-2026-12-07.md)
+- [November workspace screen designs and test plan](research-workspace-plan.md)
+- [UI and adapter package reconciliation](ui-adapter-worklist.md)
+
 These plans preserve useful rationale, formulas, and old sequencing. They are
 not an active queue. Use [the roadmap](../../roadmaps/product-roadmap.md) for current work.
 

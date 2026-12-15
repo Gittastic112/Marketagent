@@ -25,7 +25,9 @@ Read the [root rules](../AGENTS.md). This file adds backend-specific guidance.
 - app/services/market_data/ingestion.py owns audited quote/history transactions.
   Both market routes delegate here; private price alerts require the caller's owner.
 
-[Code map](../docs/code-map.md) links domain routes, services, and test entry points.
+[Code map](../docs/code-map.md#route-a-domain-change) links domain routes, services and tests.
+For a cross-stack work item, inspect its [delivery row](../docs/code-map.md#delivery-starting-points)
+and [schema owner](../docs/database-schema.md) before changing persistence.
 Move one domain group at a time; do not rename routes or migrations cosmetically.
 
 ## API contracts

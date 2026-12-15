@@ -8,6 +8,7 @@ import time
 from app.core.config import get_settings
 from app.core.logging import configure_logging
 from app.db.session import SessionLocal
+from app.services.market_data.source_worker_status import mark_worker_seen
 from app.services.daily_brief_schedule import run_due_daily_brief_schedules
 
 
@@ -30,6 +31,7 @@ def scheduler_interval_seconds() -> int:
 
 def run_worker_cycle() -> dict[str, int]:
     with SessionLocal() as db:
+        mark_worker_seen(db, role="daily-brief")
         result = run_due_daily_brief_schedules(db)
     if result["schedules_checked"] or result["failures"]:
         logger.info("Daily Brief scheduler cycle completed", extra=result)

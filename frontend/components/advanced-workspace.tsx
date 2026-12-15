@@ -8,6 +8,7 @@ import type { DcfAssumptionSet, ValuationCompanyContext, ValuationModel } from "
 import { ReverseDcfPanel } from "@/components/valuation/reverse-dcf-panel";
 import { SelectField, TextField, TextAreaField } from "@/components/form-fields";
 import { buildDcfAssumptionSetPayload } from "@/lib/form-payloads";
+import { appliesToVersion } from "@/lib/valuation-output-state";
 import { previewValuationVersion, saveReviewedValuationVersion } from "@/lib/api/valuation-preview";
 import { FirstModelScenario, readScenarioInputs, savedScenarioEntries } from "@/components/valuation/first-model-scenario";
 import type { ValuationPreview, ValuationVersionReceipt } from "@/lib/api/valuation-preview";
@@ -134,11 +135,15 @@ export function AdvancedWorkspace({
   const [saveError, setSaveError] = useState<string | null>(null);
   const [saveSuccess, setSaveSuccess] = useState<string | null>(null);
   const [assumptionNotice, setAssumptionNotice] = useState<string | null>(null);
-  const saves = useMemo(createRequestGate, [modelId]);
+  const saves = useMemo(createRequestGate, [companyId, modelId, versionKey, latestAssumptionSet?.updated_at, readOnly, valuationContext]);
   const saving = useRef(false);
   const [preview, setPreview] = useState<ValuationPreview | null>(null);
   const reviewedSave = useRef<Record<string, unknown> | null>(null);
-  useEffect(() => () => saves.invalidate(), [saves]);
+  useEffect(() => {
+    saving.current = false;
+    setIsPending(false);
+    return () => saves.invalidate();
+  }, [saves]);
 
   const [cashFlowCurrency, setCashFlowCurrency] = useState(latestAssumptionSet ? latestAssumptionSet.cash_flow_currency ?? "" : valuationContext?.cash_flow_currency || valuationContext?.default_currency || "USD");
   const [discountRateCurrency, setDiscountRateCurrency] = useState(latestAssumptionSet ? latestAssumptionSet.discount_rate_currency ?? "" : valuationContext?.discount_rate_currency || valuationContext?.default_currency || "USD");
@@ -189,6 +194,8 @@ export function AdvancedWorkspace({
       return;
     }
     const current = saves.begin();
+    setPreview(null);
+    reviewedSave.current = null;
     saving.current = true;
     setIsPending(true);
     try {
@@ -211,18 +218,21 @@ export function AdvancedWorkspace({
         change_reason: String(formData.get("change_reason") || "") };
       const result = await previewValuationVersion(modelId, payload);
       if (!current()) return;
+      if (!appliesToVersion(result, modelId, latestAssumptionSet, payload.valuation_date)) {
+        throw new Error("The model, saved inputs or research date changed. Review the current version and preview again.");
+      }
       setPreview(result);
       reviewedSave.current = { ...payload, preview_hash: result.preview_hash, submission_id: crypto.randomUUID() };
     } catch (error) {
       if (current()) setSaveError(error instanceof Error ? error.message : "Could not save and calculate the valuation.");
     } finally {
-      saving.current = false;
-      if (current()) setIsPending(false);
+      if (current()) { saving.current = false; setIsPending(false); }
     }
   };
 
   async function savePreview() {
-    if (!preview?.ready || !reviewedSave.current || saving.current || readOnly) return;
+    if (!preview?.ready || !reviewedSave.current || saving.current || readOnly || !valuationContext ||
+      !currencyCheck.canSave || !appliesToVersion(preview, modelId, latestAssumptionSet, valuationDate)) return;
     const current = saves.begin(); saving.current = true; setIsPending(true); setSaveError(null);
     try {
       await saveReviewedValuationVersion(modelId, reviewedSave.current);
@@ -232,7 +242,7 @@ export function AdvancedWorkspace({
       setPreview(null); reviewedSave.current = null; router.refresh();
     } catch (error) {
       if (current()) setSaveError(error instanceof Error ? error.message : "Save failed. Your proposed inputs remain here for retry.");
-    } finally { saving.current = false; if (current()) setIsPending(false); }
+    } finally { if (current()) { saving.current = false; setIsPending(false); } }
   }
 
 
@@ -326,7 +336,7 @@ export function AdvancedWorkspace({
             onClick={() => {draft.scenario(scenarioEntries,valuationDate); setScenarioEdited(true); setScenarioDate(valuationDate); setPreview(null); reviewedSave.current = null;}}>
             Reassess these assumptions at the new research date
           </button>}</>}
-        {preview && <ProposedValuationChanges preview={preview} pending={isPending} onSave={() => void savePreview()} />}
+        {preview && !readOnly && valuationContext && appliesToVersion(preview, modelId, latestAssumptionSet, valuationDate) && <ProposedValuationChanges preview={preview} pending={isPending} onSave={() => void savePreview()} />}
 
         {saveError ? <div className="inline-error" role="alert">{saveError}</div> : null}
         {saveSuccess ? <p role="status" style={{ color: "var(--success)", fontWeight: 600 }}>{saveSuccess}</p> : null}

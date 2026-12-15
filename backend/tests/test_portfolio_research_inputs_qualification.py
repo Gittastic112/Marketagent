@@ -215,7 +215,7 @@ def test_offsetting_transfers_still_disclose_unknown_intraday_timing(client, db)
     assert "EXTERNAL_FLOWS_ASSUMED_AT_INTERVAL_END" in first["exclusions"]
 
 
-def test_recapture_requires_its_actual_recorded_time_for_performance(client, db):
+def test_repeat_keeps_original_capture_time_and_cutoff_for_performance(client, db):
     port, company = account(client), issuer(db)
     trade(client, port, DAYS[0], "deposit", 100)
     trade(client, port, DAYS[0], "buy", 5, company=company, price=10)
@@ -228,8 +228,12 @@ def test_recapture_requires_its_actual_recorded_time_for_performance(client, db)
     repeated.raise_for_status()
     refreshed = repeated.json()["data"]
     assert refreshed["id"] == saved[-1]["id"]
-    assert datetime.fromisoformat(refreshed["payload_json"]["captured_at"]) > previous_cutoff
-    result = inputs(client, port, previous_cutoff)
+    assert refreshed["payload_json"] == saved[-1]["payload_json"]
+    assert inputs(client, port, previous_cutoff)["report_returns"] is not None
+    # A cutoff immediately before the final capture must still exclude it.
+    from datetime import timedelta
+    before = datetime.fromisoformat(refreshed["payload_json"]["captured_at"]) - timedelta(microseconds=1)
+    result = inputs(client, port, before)
     assert result["dataset"] is not None
     assert result["report_returns"] is None
     assert result["intervals"][0]["portfolio_return"] == 0

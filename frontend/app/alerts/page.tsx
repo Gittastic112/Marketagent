@@ -1,3 +1,5 @@
+import {RateEvent} from "@/components/relevance";
+import type {RelevanceDecision} from "@/lib/api/relevance";
 import { RetainedActionForm } from "@/components/retained-action-form";
 import { hasUsableData } from "@/lib/data-state-meta";
 import Link from "next/link";
@@ -65,10 +67,11 @@ export default async function AlertsPage({ searchParams }: AlertsPageProps) {
     const rawOwned = Array.isArray(params?.owned_only) ? params.owned_only[0] : params?.owned_only;
     const ownedOnly = rawOwned === "true";
     const alertsPath = ownedOnly ? "/alerts?owned_only=true" : "/alerts";
-    const [alertsRes, companiesRes, eventsRes] = await Promise.all([
+    const [alertsRes, companiesRes, eventsRes, ratingsRes] = await Promise.all([
       serverFetchApiResponse<AlertRecord[]>(alertsPath),
       serverFetchApiResponse<Company[]>("/companies"),
-      serverFetchApiResponse<EventRecord[]>("/events")
+      serverFetchApiResponse<EventRecord[]>("/events"),
+      serverFetchApiResponse<Record<string,RelevanceDecision>>("/daily-brief/relevance")
     ]);
     const alerts = alertsRes.data || [];
     const companies = companiesRes.data || [];
@@ -194,6 +197,8 @@ export default async function AlertsPage({ searchParams }: AlertsPageProps) {
                       <td>{alert.confidence_bucket}</td>
                       <td>{alert.portfolio_priority_score > 0 ? alert.portfolio_priority_score.toFixed(1) : "—"}</td>
                       <td>
+                        {alert.event_id && (ratingsRes.data ? <RateEvent eventId={alert.event_id} alertId={alert.id}
+                          decision={ratingsRes.data[String(alert.event_id)]}/> : <p>Rating history unavailable.</p>)}
                         <RetainedActionForm label="Review alert" action={reviewAlert} className="inline-form">
                           <input name="id" type="hidden" value={alert.id} />
                           <SelectField defaultValue={alert.review_status} id={`quick-review-${alert.id}`} label="Review" name="review_status">

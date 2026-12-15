@@ -98,6 +98,9 @@ test("valuation draft save, reset, refresh, archive, and promotion", async ({ pa
   await expect(page.getByRole("main").getByText(`E2E Reviewed DCF ${unique}`, { exact: false })).toBeVisible();
 
   await expect(page.getByRole("main").getByText("User Assumption", { exact: true })).toBeVisible();
+  await expect(page.getByRole("region", {name:"Selected valuation result"})).toContainText("Saved estimate per share");
+  await expect(page.getByRole("textbox", {name:"Model name",exact:true})).toBeHidden();
+  await page.getByText("Edit model name and description",{exact:true}).click();
   await page.getByRole("main").getByRole("textbox", { name: "Model name", exact: true }).fill(`E2E Updated DCF ${unique}`);
   await page.getByRole("main").getByRole("textbox", { name: "Description", exact: true }).fill("Metadata update from the complete valuation workflow");
   await page.getByRole("button", { name: "Save model details" }).click();
@@ -199,7 +202,11 @@ test("bind a dated original and recover a first-model receipt after a lost respo
   await review.getByLabel("Research date").fill("2026-11-12");
   await review.getByText("Choose dated financial evidence").click();
   await review.getByRole("button", {name:"Inspect dated sources"}).click();
-  await review.getByRole("combobox", {name:/Revenue/i}).selectOption({index:1});
+  await review.getByRole("button",{name:"Suggest dated revisions"}).click();
+  await expect(review.getByRole("combobox", {name:/Revenue/i})).not.toHaveValue("");
+  const revenue = review.getByRole("combobox", {name:/Revenue/i});
+  await expect(revenue.locator("option:checked")).toContainText("100 USD million");
+  await expect(revenue.locator("option").filter({hasText:"110 USD million"})).toHaveJSProperty("disabled", true);
   await review.getByRole("button", {name:"Apply source selection"}).click();
   await expect(review.getByRole("link", {name:/Inspect original revision/})).toBeVisible();
   await expect(review.getByRole("button", {name:"Preview first valuation"})).toBeEnabled();
@@ -208,6 +215,17 @@ test("bind a dated original and recover a first-model receipt after a lost respo
   await review.getByLabel("Reason for this first version").fill("Mock Data dated revenue reviewed against the original filing");
   await review.getByRole("button", {name:"Preview first valuation"}).click();
   const confirm = review.getByRole("button", {name:"Confirm and Create Model"});
+  await expect(confirm).toBeEnabled();
+  await review.getByText("Operating lease treatment",{exact:true}).click();
+  await review.getByLabel("Lease basis").selectOption("schedule");
+  await review.getByLabel("Annual payments", {exact:false}).fill("110, 121");
+  await review.getByLabel("Borrowing rate").fill("0.1");
+  await review.getByLabel("Lease rationale").fill("Mock Data annual lease disclosures");
+  await review.getByLabel("Debt excludes these leases").check();
+  await review.getByLabel("Operating inputs reflect capitalization").check();
+  await expect(confirm).toBeDisabled();
+  await review.getByRole("button", {name:"Preview first valuation"}).click();
+  await expect(review.getByText(/Present value .*200/)).toBeVisible();
   await expect(confirm).toBeEnabled();
   const attempts:string[] = [];
   await page.route(`**/api/backend${path}/confirm`, async route=>{
@@ -222,6 +240,12 @@ test("bind a dated original and recover a first-model receipt after a lost respo
   await expect(confirm).toBeEnabled();
   await confirm.click();
   await expect(page).toHaveURL(new RegExp(`/companies/${company.id}/valuation/\\d+$`));
+  const impact = page.getByRole("region", {name:"Financial impact"});
+  await expect(impact).toContainText("100,000,000 → 110,000,000");
+  await expect(impact).toContainText("+1.50");
+  await expect(impact.getByRole("link", {name:/Mock Data/})).toBeVisible();
+  await page.reload();
+  await expect(impact).toContainText("+1.50");
   expect(attempts).toHaveLength(2);
   expect(attempts[1]).toBe(attempts[0]);
 });

@@ -7,6 +7,7 @@ from app.api.schemas import ApiMeta, ApiResponse, AlertCreate, AlertRead, AlertU
 from app.api.dependencies import get_current_user
 from app.db.session import get_db
 from app.models import Alert, Event, Portfolio, PortfolioHolding
+from app.services.brief_relevance import alert_decision
 from app.services.evidence_trail_service import build_evidence_trail
 
 
@@ -19,6 +20,8 @@ def create_alert(payload: AlertCreate, db: Session = Depends(get_db), current_us
     alert = Alert(**payload.model_dump(), user_id=current_user["id"])
     apply_alert_review_timestamp(alert, payload)
     db.add(alert)
+    if alert.event_id and (alert.company_id is None or alert.company_id==db.scalar(select(Event.company_id).where(Event.id==alert.event_id))):
+        alert_decision(db,current_user["id"],alert.event_id,alert.review_status)
     commit_or_conflict(db)
     db.refresh(alert)
     return ApiResponse(data=alert)
@@ -72,6 +75,14 @@ def update_alert(alert_id: int, payload: AlertUpdate, db: Session = Depends(get_
     validate_alert_refs(db, payload)
     alert = get_or_404(db, Alert, alert_id, user_id=current_user["id"])
     apply_alert_review_timestamp(alert, payload)
+    fields=payload.model_dump(exclude_unset=True)
+    event=fields.get("event_id",alert.event_id)
+    company=fields.get("company_id",alert.company_id)
+    if "review_status" in fields and event and (company is None or company==db.scalar(select(Event.company_id).where(Event.id==event))):
+        action=fields["review_status"]
+        if action=="unreviewed" and alert.review_status!="unreviewed":
+            action="withdraw"
+        alert_decision(db,current_user["id"],event,action,alert.id)
     return ApiResponse(data=update_record(db, alert, payload))
 
 

@@ -2,7 +2,7 @@
 
 The three adapter router groups cover market data, source intake and Research Lab. The local application runs the analysis and Camelot profiles. A capability can be implemented while a specific account lacks the entitlement or an installed worker lacks the assets to execute it. [API inventory](#api-inventory) · [Release evidence](../current-state.md#dated-validation)
 
-An adapter can retrieve or parse evidence. A review decision determines whether a financial candidate enters the company's reviewed history. Research Lab accepts supplied return series. In the expansion build it can also construct returns from the signed-in owner's dated portfolio evidence. The [16-package worklist](../roadmaps/ui-adapter-worklist.md#implementation-backlog-from-the-zip) identifies the remaining integration work.
+An adapter can retrieve or parse evidence. A review decision determines whether a financial candidate enters the company's reviewed history. Research Lab accepts supplied return series. In the expansion build it can also construct returns from the signed-in owner's dated portfolio evidence. The [16-package worklist](../archive/plans/ui-adapter-worklist.md#implementation-backlog-from-the-zip) identifies the remaining integration work.
 
 ## What is implemented
 
@@ -256,6 +256,6 @@ The Next.js dependency was patched from 16.4.1 to 16.4.5 for the two upstream ro
 
 ## Remaining roadmap work
 
-Use the [package worklist](../roadmaps/ui-adapter-worklist.md#implementation-backlog-from-the-zip) to see which source, portfolio, research and evaluation cases remain for each adapter. The [product roadmap](../roadmaps/product-roadmap.md#source-and-expansion-prerequisites) places broader coverage after the local release and gives each section a finish line. A durable-job implementation or search engine is chosen against its measured acceptance cases.
+Use the [package worklist](../archive/plans/ui-adapter-worklist.md#implementation-backlog-from-the-zip) to see which source, portfolio, research and evaluation cases remain for each adapter. The [product roadmap](../roadmaps/product-roadmap.md#source-and-expansion-prerequisites) places broader coverage after the local release and gives each section a finish line. A durable-job implementation or search engine is chosen against its measured acceptance cases.
 
 OpenBB, Riskfolio, skfolio, vectorbt and backtesting.py are alternatives for later specific needs, not additional copies of the selected provider/optimization/simulation stack. Ghostfolio, Wealthfolio and OpenStock informed workflow choices; their whole applications were not embedded. Dependencies and references are listed in [third-party notices](../../THIRD_PARTY_NOTICES.md).

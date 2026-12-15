@@ -18,7 +18,7 @@ registered in [app/api/routes.py](app/api/routes.py).
 | [scripts](scripts/README.md) | Inventoried operational/source-review commands and their side effects |
 
 The [API map](../docs/reference/api-map.md) lists every HTTP router module.
-The [code map](../docs/code-map.md) links domain owners and tests.
+The [domain map](../docs/code-map.md#route-a-domain-change) links routes to services, UI and tests. For a proposed S section, start with [delivery files](../docs/code-map.md#delivery-starting-points). See the [HTTP router inventory](../docs/reference/api-map.md) for endpoint ownership and [backend commands](scripts/README.md) for side effects.
 [Backend rules](AGENTS.md) explain import, ownership, and valuation invariants. For the company chart, the [timeline service](app/services/price_timeline.py) calculates comparable changes and resolves dated sources and private pins. For external market or document intake, use the [adapter guide](../docs/adapters/README.md).
 
 Use the [runbook](../docs/execution-runbook.md#focused-and-full-source-verification)

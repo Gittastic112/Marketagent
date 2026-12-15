@@ -23,6 +23,13 @@ def test_private_attempts_do_not_enter_public_counts_briefs_or_dashboard(client,
     assert {row["id"] for row in overview.json()["data"]["processing_runs"]} == {public.id}
     runs = client.get("/processing-runs")
     assert runs.status_code == 200
+    assert client.get(f"/processing-runs?run_id={private[0].id}").json()["data"] == []
+    assert client.get(f"/processing-runs?run_id={legacy_child.id}").json()["data"] == []
+    db_session.add_all([ProcessingRun(run_type="sec_ingestion", status="success", started_at=now)
+                        for _ in range(101)])
+    db_session.commit()
+    assert private[1].id not in [r["id"] for r in client.get("/processing-runs").json()["data"]]
+    assert [r["id"] for r in client.get(f"/processing-runs?run_id={private[1].id}").json()["data"]] == [private[1].id]
     assert {row["id"] for row in runs.json()["data"]} == {public.id, private[1].id}
 
 

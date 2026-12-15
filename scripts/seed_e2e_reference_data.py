@@ -8,6 +8,7 @@ import json
 from app.db.session import SessionLocal
 from app.models import (
     AiOutput,
+    Event,
     BriefSource,
     Company,
     DamodaranDatasetFile,
@@ -216,6 +217,8 @@ def _ensure_portfolio_fixture(db) -> None:
     )
     db.add(portfolio)
     db.flush()
+    db.add(Event(company_id=usd_company.id, title="Mock Data earnings revision for the held company",
+                 event_type="earnings", information_speed="fast", priority_score=85))
     usd_holding = PortfolioHolding(
         portfolio_id=portfolio.id,
         company_id=usd_company.id,
@@ -445,22 +448,101 @@ def _ensure_dated_revenue_fixture(db) -> None:
     source = Source(name="Mock Data opening valuation filing", source_type="filing")
     db.add(source)
     db.flush()
-    doc = RawDocument(company_id=company.id, source_id=source.id, document_type="annual_report",
-                      title=source.name, content_hash=digest, raw_text=payload,
-                      published_at=datetime(2026, 11, 1, 15, tzinfo=UTC))
-    db.add(doc)
+    for amount, day in [(100, 1), (110, 14)]:
+        text = payload.replace("100 million", f"{amount} million")
+        doc = RawDocument(company_id=company.id, source_id=source.id, document_type="annual_report",
+                          title=source.name, content_hash=sha256(text.encode()).hexdigest(), raw_text=text,
+                          published_at=datetime(2026, 11, day, 15, tzinfo=UTC))
+        db.add(doc)
+        db.flush()
+        candidate = FinancialExtractionCandidate(
+            company_id=company.id, raw_document_id=doc.id, metric_code="revenue", reported_label="Revenue",
+            value=amount, unit="USD million", fiscal_year=2026, period_type="annual", review_status="promoted",
+            extraction_method="mock", source_text=text, source_locator_json={
+                "start": "2025-10-01", "end": "2026-09-30", "claim_type": "Mock Data",
+                "accounting_basis": "us-gaap", "consolidation_scope": "consolidated",
+            },
+        )
+        db.add(candidate)
+        db.flush()
+        record_financial_fact_revision(db, candidate, effective_at=date(2026, 9, 30))
+
+
+def _ensure_financial_review_fixture(db) -> None:
+    """Mock Data only. Replay two facts offline, including an explicit zero."""
+    from types import SimpleNamespace
+    from app.services.sec_xbrl_extractor import extract_xbrl_candidates
+
+    if not db.get_bind().url.database.endswith("_e2e"):
+        raise RuntimeError("The financial review fixture requires a disposable E2E database")
+    issuer = _company(db, ticker="E2EBATCH", market="US", exchange="NASDAQ", currency="USD", country="United States")
+    if db.query(FinancialExtractionCandidate.id).filter_by(company_id=issuer.id).first():
+        return
+    issuer.cik = "1234"
     db.flush()
-    candidate = FinancialExtractionCandidate(
-        company_id=company.id, raw_document_id=doc.id, metric_code="revenue", reported_label="Revenue",
-        value=100, unit="USD million", fiscal_year=2026, period_type="annual", review_status="promoted",
-        extraction_method="mock", source_text=payload, source_locator_json={
-            "start": "2025-10-01", "end": "2026-09-30", "claim_type": "Mock Data",
-            "accounting_basis": "us-gaap", "consolidation_scope": "consolidated",
-        },
-    )
-    db.add(candidate)
+    obs = dict(start="2024-01-01", end="2024-12-31", filed="2025-02-14",
+               accn="0000001234-25-000001", val=100, fy=2024, fp="FY", form="10-K")
+    facts = {"cik": 1234, "facts": {"us-gaap": {
+        "Revenues": {"units": {"USD": [obs]}},
+        "ShareBasedCompensation": {"units": {"USD": [{**obs, "val": 0}]}}}}}
+    extract_xbrl_candidates(db, issuer.id, http_get=lambda *args, **kwargs: SimpleNamespace(
+        json=lambda: facts, raise_for_status=lambda: None, status_code=200))
+    # Today and the Financials tests each confirm a batch. Keep their evidence independent.
+    desk = _company(db, ticker="E2EDESK", market="US", exchange="NASDAQ", currency="USD", country="United States")
+    desk.cik = "3234"
     db.flush()
-    record_financial_fact_revision(db, candidate, effective_at=date(2026, 9, 30))
+    sample = dict(obs, accn="0000003234-25-000001")
+    desk_facts = {"cik": 3234, "facts": {"us-gaap": {
+        "Revenues": {"units": {"USD": [sample]}},
+        "ShareBasedCompensation": {"units": {"USD": [{**sample, "val": 0}]}}}}}
+    extract_xbrl_candidates(db, desk.id, http_get=lambda *args, **kwargs: SimpleNamespace(
+        json=lambda: desk_facts, raise_for_status=lambda: None, status_code=200))
+    # A comparative figure in a later filing is not necessarily another candidate.
+    # Give private review two actual amendments so it must advance and reopen.
+    amendments = _company(db, ticker="E2EAMEND", market="US", exchange="NASDAQ", currency="USD", country="United States")
+    amendments.cik = "4234"
+    db.flush()
+    corrected = dict(obs, accn="0000004234-25-000001", form="10-K/A")
+    amendments_facts = {"cik": 4234, "facts": {"us-gaap": {
+        "Revenues": {"units": {"USD": [corrected]}},
+        "NetIncomeLoss": {"units": {"USD": [{**corrected, "val": 3}]}}}}}
+    extract_xbrl_candidates(db, amendments.id, http_get=lambda *args, **kwargs: SimpleNamespace(
+        json=lambda: amendments_facts, raise_for_status=lambda: None, status_code=200))
+    comparison = _company(db, ticker="E2EDIFF", market="US", exchange="NASDAQ", currency="USD", country="United States")
+    comparison.cik = "2234"
+    db.flush()
+    old = dict(obs, val=80, accn="0000002234-24-000001", filed="2024-02-12", start="2023-01-01", end="2023-12-31", fy=2023)
+    new = dict(obs, accn="0000002234-25-000001")
+    revised = dict(old, val=83, accn=new["accn"], filed=new["filed"])
+    captured = {"cik": 2234, "facts": {"us-gaap": {"Revenues": {"units": {"USD": [old, revised, new]}}}}}
+    extract_xbrl_candidates(db, comparison.id, http_get=lambda *args, **kwargs: SimpleNamespace(
+        json=lambda: captured, raise_for_status=lambda: None, status_code=200))
+
+
+def _ensure_close_conflict(db) -> None:
+    name = "Mock Data Close Comparison"
+    if db.query(Portfolio.id).filter_by(user_id=E2E_USER_ID, name=name).first():
+        return
+    company = _company(db, ticker="E2EGAP", market="US", exchange="NASDAQ", currency="USD", country="United States")
+    book = Portfolio(user_id=E2E_USER_ID, name=name, base_currency="USD")
+    db.add(book)
+    db.flush()
+    funded = datetime(2026, 8, 10, 15, tzinfo=UTC)
+    db.add(PortfolioHolding(portfolio_id=book.id, company_id=company.id, ticker=company.ticker,
+                            quantity=10, average_cost=50, currency="USD", as_of_date=funded.date()))
+    for kind, qty, price in [("deposit", 500, 0), ("buy", 10, 50)]:
+        db.add(PortfolioTransaction(portfolio_id=book.id, transaction_type=kind,
+            company_id=company.id if price else None, ticker=company.ticker if price else "CASH",
+            transaction_date=funded.date(), quantity=qty, price=price, fees=0, currency="USD",
+            created_at=funded, updated_at=funded, notes="Mock Data"))
+    close = funded.replace(hour=20)
+    for provider, price, seen, source in [
+        ("Mock Data original", "55.430000", close, close),
+        ("Mock Data later", "55.429993", datetime(2026, 8, 11, 13, 42, tzinfo=UTC), None),
+    ]:
+        db.add(MarketPrice(company_id=company.id, ticker=company.ticker, currency="USD", price=price,
+            as_of_date=funded.date(), provider_name=provider, price_type="close", claim_type="Mock Data",
+            source_timestamp=source, observed_at=seen, created_at=seen, updated_at=seen))
 
 
 def main() -> None:
@@ -473,6 +555,8 @@ def main() -> None:
         _ensure_company_currency_fixture(db)
         _ensure_chart_fixture(db)
         _ensure_dated_revenue_fixture(db)
+        _ensure_financial_review_fixture(db)
+        _ensure_close_conflict(db)
         db.commit()
 
 

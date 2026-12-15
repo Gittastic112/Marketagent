@@ -266,3 +266,46 @@ def test_fcff_can_omit_unavailable_supplementary_capex_without_using_it(client, 
     result = client.post(base + "/preview", json={**command, "expected_updated_at": draft["updated_at"]}).json()["data"]
     assert result["ready"], result["blockers"]
     assert result["assumptions"]["capex"] is None
+
+
+def test_lease_schedule_discount_and_duplicate_treatment(client, db):
+    base, command, *_ = prepared(client, db)
+    old = client.post(base+"/preview", json=command).json()["data"]
+    method = dict(payments=[110,121], discount_rate=0.1, currency="USD",
+                  rationale="Mock Data reviewed rent adjustment and debt exclusion.",
+                  adjusted_operations=True, excluded_from_debt=True)
+    args = dict(command, lease_schedule=method)
+    response = client.post(base+"/preview", json=args)
+    assert response.status_code == 200, response.text
+    data = response.json()["data"]
+    assert data["ready"] and data["preview_hash"] != old["preview_hash"]
+    assert round(data["lease_bridge"]["present_value"], 6) == 200
+    assert data["proposed_output"]["equity_value"] == old["proposed_output"]["equity_value"] - 200
+    for change in (dict(adjusted_operations=False), dict(excluded_from_debt=False), dict(currency="INR")):
+        result = client.post(base+"/preview", json={**command,"lease_schedule":{**method,**change}})
+        assert not result.json()["data"]["ready"]
+    for invalid in (dict(payments=[-1]), dict(payments=[]), dict(discount_rate=-0.1)):
+        assert client.post(base+"/preview",json={**command,"lease_schedule":{**method,**invalid}}).status_code == 422
+    submit = {**args, "preview_hash":data["preview_hash"],"submission_id":str(uuid4()),"reason":"Mock Data lease schedule"}
+    assert client.post(base+"/confirm",json={**submit,"lease_schedule":{**method,"payments":[100]}}).status_code == 409
+    assert client.post(base+"/confirm", json=submit).status_code == 201
+    assert db.query(DcfAssumptionSet).one().operating_leases == data["lease_bridge"]["present_value"]
+    assert any("lease_schedule" in str(item.user_note) for item in db.query(DcfDecisionLog))
+
+
+def test_balance_sources_require_exact_dated_totals(client, db):
+    from app.services.draft_source_proposal import resolve_selections
+    company, source = setup(db)
+    for n, (metric, concept, ok) in enumerate([
+        ("cash", "CashAndCashEquivalentsAtCarryingValue", True),
+        ("operating_leases", "OperatingLeaseLiability", True),
+        ("debt", "LongTermDebt", False),
+    ]):
+        revision = fact(db, company, source, 5, datetime(2026,11,1,tzinfo=UTC), f"balance{n}",
+            metric=metric, accounting_basis="us-gaap", consolidation_scope="consolidated",
+            start=None, instant="2026-09-30", concept=concept)
+        row, = resolve_selections(db, company.id, "USD", date(2026,11,12),
+            [{"id":revision.id,"target_field":metric}])
+        assert (row["status"] == "eligible") == ok, row.get("reason")
+        if ok:
+            assert row["normalized_value"] == 5_000_000

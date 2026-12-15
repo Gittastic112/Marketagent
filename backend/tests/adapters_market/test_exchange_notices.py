@@ -110,3 +110,16 @@ def test_risk_interval_includes_nse_budget_sunday():
     assert risk_sessions.is_daily_interval("XNSE", friday, sunday)
     assert risk_sessions.is_daily_interval("XNSE", sunday, monday)
     assert not risk_sessions.is_daily_interval("XNSE", friday, monday)
+
+
+def test_december_calendar_expansion_distinguishes_originals_from_reproductions():
+    for venue, count in (("XNSE", 16), ("XBOM", 15)):
+        year = lookup(venue, "2026-01-01", "2026-12-31", observed_as_of="2026-12-13")
+        assert sum(n.status == "closed" for n in year.notices) == count
+        assert not lookup(venue, "2026-12-25", observed_as_of="2026-12-12").notices
+        holiday = lookup(venue, "2026-12-25", observed_as_of="2026-12-13")
+        assert holiday.notices[0].status == "closed"
+        assert (holiday.coverage == "partial") == (venue == "XBOM")
+        assert bool(holiday.notices[0].reviewed_via_url) == (venue == "XBOM")
+    assert not lookup("XNSE", "2026-01-15", published_as_of="2026-01-11").notices
+    assert lookup("XNSE", "2026-01-15", published_as_of="2026-01-12").notices[0].notice_id == "NSE/CMTR/72260"

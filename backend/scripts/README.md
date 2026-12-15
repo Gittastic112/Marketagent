@@ -7,6 +7,8 @@ imply that the command leaves no audit record.
 
 | Command | Purpose | Access and effects |
 |---|---|---|
+| [compare_relevance.py](compare_relevance.py) | Compare priority, type and local ranking across 2,400 **Mock Data** trials | In memory only. No user data or provider calls. |
+| [evaluate_related_search.py](evaluate_related_search.py) | Measure opt-in local passage suggestions against the frozen lexical questions | Disposable PostgreSQL database ending in `_e2e`. Uses temporary tables and checks owner and date filters. |
 | [evaluate_passage_retrieval.py](evaluate_passage_retrieval.py) | Compare literal and hybrid passage ranking on the versioned questions and evidence | Offline evaluation. Reports answer ranks, false answers and filter failures. |
 | [check_example_portfolio_reconciliation.py](check_example_portfolio_reconciliation.py) | Reconcile the four holdings and cash in the USD example against its dated prices, stored captures and returns | Read-only. Supply the portfolio and owner IDs, market date and replay date. |
 | [check_sample_research_inputs.py](check_sample_research_inputs.py) | Recompute the Sample portfolio's research inputs and their fingerprint from recorded activity and public closes | Read-only. Supply the signed-in response or archived source-qualification receipt. |

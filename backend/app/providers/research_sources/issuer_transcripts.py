@@ -82,6 +82,20 @@ EDITIONS = (
         2,
     ),
 )
+# Exact <DOCUMENT> sections from the complete SEC submissions. See
+# data/reviews/issuer-transcript-delivery-20261213.json for the independent captures.
+SUBMISSION_DIGESTS = {
+    "0000950137-06-007366": "233f1ad024b9f18e3466c7fc25844cc2050785c5ed7a8cce151c9fc22fa47c18",
+    "0000950137-06-007463": "2c8f8b4ab7b3468088f84adaf106172d3cc3a28f2c29664a143681e13a0d4184",
+    "0000950137-07-003928": "ac42c5ab32861903b7ff30550846253d3306b07e2af9f1c5e4ec66fbce2919ae",
+    "0000950137-07-003964": "dc76e821736cd9e7e7f0b8dfde08b52416463bcb9fd709011519aacefdaa9603",
+}
+# Only the empty, same-origin script observed directly before the closing body.
+# Keep the exact received text for storage, review and verification on every read.
+_DELIVERY_SCRIPT = re.compile(
+    r'<script type="text/javascript"  src="/[a-zA-Z0-9]{6}/[a-zA-Z0-9]{5}/[a-zA-Z0-9]{5}'
+    r'/[a-zA-Z0-9]{4}/[a-zA-Z0-9]{14}/[a-zA-Z0-9]{8}/[a-zA-Z0-9]{6}/[a-zA-Z0-9]{6}"></script>(?=</BODY>)'
+)
 SUBMISSIONS = f"https://data.sec.gov/submissions/CIK{CIK}.json"
 
 
@@ -186,17 +200,19 @@ PAST = re.compile(
 
 
 def verified_text(edition, text):
-    if (
-        not isinstance(text, str)
-        or not text.isascii()
-        or sha256(text.encode("ascii")).hexdigest() != edition.digest
-    ):
-        raise SourceAdapterError(
-            "TRANSCRIPT_ORIGINAL_CHANGED",
-            "The retained or received exhibit does not match its qualified source hash.",
-            409,
-        )
-    return text
+    if isinstance(text, str) and text.isascii():
+        if sha256(text.encode("ascii")).hexdigest() == edition.digest:
+            return text
+        pinned = SUBMISSION_DIGESTS.get(edition.accession)
+        if pinned:
+            section = _DELIVERY_SCRIPT.sub("", text, count=1)
+            if sha256(section.encode("ascii")).hexdigest() == pinned:
+                return text
+    raise SourceAdapterError(
+        "TRANSCRIPT_ORIGINAL_CHANGED",
+        "The retained or received exhibit does not match its qualified source hash.",
+        409,
+    )
 
 
 def fetch_edition(edition, user_agent):

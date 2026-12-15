@@ -1,7 +1,6 @@
 # Backend API map
 
-63 HTTP router modules. This inventory maps source ownership; capability
-status remains in the [feature register](../roadmaps/feature-register.md).
+64 HTTP router modules. See the [feature register](../roadmaps/feature-register.md) for capability status.
 
 [Route registration](../../backend/app/api/routes.py) assembles the authenticated
 router groups. [Application entry](../../backend/app/main.py) owns middleware and
@@ -11,9 +10,11 @@ health/readiness endpoints outside those groups. The
 
 Use the owning router's schema and service imports for request/response contracts
 and implementation. The [code map](../code-map.md#route-a-domain-change) connects
-common changes to calculation, persistence, frontend, and test owners.
+common changes to calculation, persistence, frontend, and test owners. [Evidence history](workflows.md#private-evidence-decisions), [review queue and batch routes](workflows.md#review-inbox) and [sourced valuation changes](workflows.md#sourced-valuation-changes) describe the separate steps.
 
 The authenticated `POST /api/companies/{company_id}/dated-inputs/scenario` compares up to twelve explicit financial assumptions with the reviewed evidence for their exact periods. Send the historical date, scenario date, value in full units, basis, provenance and evidence date. The response gives two statuses per input and a hold reason where applicable. It performs no write. [Request and response](../../backend/app/schemas/first_valuation.py) · [Four-issuer check](../../data/reviews/financial-scenario-verification-20261206.json)
+
+[Dated inputs, recorded history and saved-model impact](workflows.md#financial-evidence-reads) cover distinct cutoffs and pagination.
 
 ### Company price history contracts
 
@@ -43,9 +44,10 @@ The authenticated `POST /api/companies/{company_id}/dated-inputs/scenario` compa
 | Company research, price history and thesis pins | [company_research.py](../../backend/app/api/routers/company_research.py) |
 | Company setup | [company_setup.py](../../backend/app/api/routers/company_setup.py) |
 | Country market | [country_market.py](../../backend/app/api/routers/country_market.py) |
-| Daily brief | [daily_brief.py](../../backend/app/api/routers/daily_brief.py) |
+| Daily brief, private earnings and local relevance | [daily_brief.py](../../backend/app/api/routers/daily_brief.py) |
 | Daily brief schedule | [daily_brief_schedule.py](../../backend/app/api/routers/daily_brief_schedule.py) |
-| Dashboard | [dashboard.py](../../backend/app/api/routers/dashboard.py) |
+| Dated workspace, source reads, private notes, CSV and opt-in sessions | [workspace.py](../../backend/app/api/routers/workspace.py) · [Commands](../../backend/app/schemas/workspace.py) |
+| Dashboard and signed-in `GET /operations/release` | [dashboard.py](../../backend/app/api/routers/dashboard.py) |
 | Data adapters | [data_adapters.py](../../backend/app/api/routers/data_adapters.py) |
 | Durable source jobs and worker status | [source_jobs.py](../../backend/app/api/routers/source_jobs.py) |
 | Data transfer | [data_transfer.py](../../backend/app/api/routers/data_transfer.py) |
@@ -69,7 +71,7 @@ The authenticated `POST /api/companies/{company_id}/dated-inputs/scenario` compa
 | Narratives | [narratives.py](../../backend/app/api/routers/narratives.py) |
 | OAUTH | [oauth.py](../../backend/app/api/routers/oauth.py) |
 | PDF filings | [pdf_filings.py](../../backend/app/api/routers/pdf_filings.py) |
-| Portfolios | [portfolios.py](../../backend/app/api/routers/portfolios.py) |
+| Portfolios, close proposals and stored series by exact ticker (`GET /portfolios/{portfolio_id}/benchmark-series`) | [portfolios.py](../../backend/app/api/routers/portfolios.py) |
 | Processing runs | [processing_runs.py](../../backend/app/api/routers/processing_runs.py) |
 | Providers | [providers.py](../../backend/app/api/routers/providers.py) |
 | Raw documents | [raw_documents.py](../../backend/app/api/routers/raw_documents.py) |

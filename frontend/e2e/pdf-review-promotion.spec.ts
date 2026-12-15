@@ -49,7 +49,7 @@ test("PDF upload, candidate review, promotion, and reconciliation", async ({ pag
   const candidateHeading = page.getByRole("heading", { name: "Extracted Financial Candidates", exact: true });
   await expect(candidateHeading).toBeVisible();
   const candidateReview = candidateHeading.locator("xpath=../../..");
-  await expect(page.getByRole("main").getByText("There are 12 extraction candidates")).toBeVisible();
+  await expect(page.getByRole("main").getByText("12 for individual review")).toBeVisible();
 
   const evidenceLink = candidateReview.getByRole("link", {name: "Open evidence"}).first();
   await expect(evidenceLink).toHaveAttribute("href", /\/documents\/\d+\/financial-evidence\?candidate_id=\d+/);
@@ -75,12 +75,15 @@ test("PDF upload, candidate review, promotion, and reconciliation", async ({ pag
   await page.getByRole("link", {name:"Back to fundamentals",exact:true}).click();
   await expect(candidateHeading).toBeVisible();
 
+  const rows = candidateReview.getByRole("region", {name:"Extracted financial candidates"}).getByRole("row");
+  await expect(rows).toHaveCount(13);
   while (await page.getByRole("button", { name: "Accept" }).count()) {
     const acceptButtons = page.getByRole("button", { name: "Accept" });
     const reviewedStatuses = page.getByRole("main").getByText("reviewed", { exact: true });
     const reviewedBefore = await reviewedStatuses.count();
     await acceptButtons.first().click();
     await expect(reviewedStatuses).toHaveCount(reviewedBefore + 1);
+    await expect(rows).toHaveCount(13);
   }
 
   while (await page.getByRole("button", { name: "Add unit" }).count()) {
@@ -113,6 +116,7 @@ test("PDF upload, candidate review, promotion, and reconciliation", async ({ pag
   await expect(page.getByRole("region", { name: "Source Reconciliation" })).toContainText(/exact matches, 0 mismatches/);
   await page.reload();
   const history = page.getByRole("region", {name: "Reviewed financial history", exact: true});
+  await history.getByRole("button", {name: "Show reviewed history"}).click();
   await history.locator("summary").first().click();
   const historyEvidence = history.getByRole("link", {name: "Open evidence"}).first();
   await expect(historyEvidence).toHaveAttribute("href", /\/financial-evidence\?candidate_id=/);
@@ -121,6 +125,7 @@ test("PDF upload, candidate review, promotion, and reconciliation", async ({ pag
   await page.getByRole("link", {name: "Back to fundamentals", exact: true}).click();
 
   await page.setViewportSize({width:390,height:844});
+  await page.getByRole("link", {name: "Show normalized metrics", exact: true}).click();
   const normalizedRegion = page.getByRole("region", {name:"Normalized financial metrics",exact:true});
   await normalizedRegion.scrollIntoViewIfNeeded();
   for (let attempt = 0; attempt < 80; attempt++) {

@@ -10,11 +10,14 @@ from app.services.assumption_versions import _hash
 
 # Composite bridge inputs require separate evidence for their full economic scope.
 # Do not infer that scope from the name of an extracted component.
-SUPPORTED = {"starting_revenue": ("revenue", "annual"), "net_income": ("net_income", "annual")}
+BALANCE_CONCEPTS = {"cash": "CashAndCashEquivalentsAtCarryingValue",
+                    "operating_leases": "OperatingLeaseLiability"}
+SUPPORTED = {"starting_revenue": ("revenue", "annual"), "net_income": ("net_income", "annual"),
+             **{key: (key, "instant") for key in BALANCE_CONCEPTS}}
 REVENUE_CONCEPTS = {"Revenues", "SalesRevenueNet", "RevenueFromContractWithCustomerExcludingAssessedTax"}
 
 
-def resolve_selections(db, company_id, currency, day, selections, *, report=None):
+def resolve_selections(db, company_id, currency, day, selections, *, report=None, cash_context=None):
     if not selections:
         return []
     if report is None:
@@ -32,6 +35,13 @@ def resolve_selections(db, company_id, currency, day, selections, *, report=None
         if item is None:
             binding["reason"] = f"{target}: the chosen revision is unavailable for this company, metric or period."
             continue
+        if (target == "cash" and cash_context and cash_context["amount"] == item["value"]
+                and cash_context["accession"] == item["locator"].get("accession")
+                and cash_context["instant"] == str(row["effective_at"]) and cash_context["unit"] == currency):
+            # Only a separately re-read primary instance can add an instant. Never mutate the old fact.
+            item = {**item, "period":{**item["period"], "instant":cash_context["instant"], "scope":"instant",
+                                   "identity_status":"original_instance"},
+                    "locator":{**item["locator"], "consolidation_scope":"consolidated", "original_instance":cash_context}}
         binding["source"] = jsonable_encoder(item)
         candidate = db.get(FinancialExtractionCandidate, item["candidate_id"])
         document = db.get(RawDocument, item["document_id"])
@@ -50,14 +60,22 @@ def resolve_selections(db, company_id, currency, day, selections, *, report=None
             binding["reason"] = f"{target}: this revision contains an analyst override. Record its rationale as an explicit assumption."
         elif candidate.review_status != "promoted" or item["availability"] != "available_by_date":
             binding["reason"] = f"{target}: the revision requires review or was unavailable on the selected date."
-        elif (period.get("scope") != scope or not period.get("start") or not period.get("duration_days")
+        elif scope == "instant" and (period.get("start") or not period.get("instant")
+                or period.get("scope") != "instant" or period["instant"] != str(row["effective_at"])
+                or period.get("end") not in (None, period["instant"])
+                or period.get("accounting_basis") != "us-gaap"
+                or locator.get("concept") != BALANCE_CONCEPTS[target]
+                or locator.get("consolidation_scope") not in (None, "consolidated")
+                or locator.get("value_override") or item["value"] < 0):
+            binding["reason"] = f"{target}: select the consolidated total at the exact balance date, excluding components."
+        elif scope == "annual" and (period.get("scope") != scope or not period.get("start") or not period.get("duration_days")
               or not 350 <= period["duration_days"] <= 380 or period.get("end_basis") != "source"
               or not period.get("accounting_basis") or str(period.get("end")) != str(row["effective_at"])):
             binding["reason"] = f"{target}: the original needs a complete annual period and accounting basis."
         elif (locator.get("dimensions") or locator.get("segment") or
               not (locator.get("consolidation_scope") == "consolidated" or
                    (document.document_type == "xbrl_facts" and locator.get("type") == "xbrl_fact"
-                    and locator.get("concept") in (REVENUE_CONCEPTS if target == "starting_revenue" else {"NetIncomeLoss"})))):
+                    and locator.get("concept") in (REVENUE_CONCEPTS if target == "starting_revenue" else {BALANCE_CONCEPTS.get(target, "NetIncomeLoss")})))):
             binding["reason"] = f"{target}: the original does not establish a consolidated company total."
         elif row["normalized_unit"] != currency or row["normalized_value"] is None or not isfinite(row["normalized_value"]):
             binding["reason"] = f"{target}: the amount must convert to full units in the model currency."

@@ -36,3 +36,39 @@ def test_postgres_document_prefilter_preserves_visible_words_across_inline_marku
         filters = PassageFilters(record_id=doc.id)
         result = search_passages(db, "operating profit", user_id="test-owner", filters=filters, limit=5)
         assert [hit.quote for hit in result.results] == ["Our operating profit rose."]
+
+
+def test_unseen_dated_questions_exact_equivalent_and_no_evidence(pg_engine):
+    """Mock Data. Independent from both the retained 44 questions and the training labels."""
+    from datetime import timedelta
+    now=datetime.now(UTC)
+    with Session(pg_engine) as db:
+        source=Source(name="Mock Data strict dated questions",source_type="mock")
+        db.add(source)
+        db.flush()
+        def add(key,body,publication):
+            doc=RawDocument(source_id=source.id,title=key,raw_text=body,document_type="filing",content_hash=key,
+                published_at=publication,ingested_at=now,created_at=now)
+            db.add(doc)
+            db.flush()
+            return doc
+        first=add("mock-visible","Capital expenditures expanded in Rotterdam.\n\nShare repurchases slowed in June.",now)
+        later=add("mock-later","Capital expenditures accelerated in Oslo.",now+timedelta(days=1))
+        db.commit()
+        cases=[("capital expenditures Rotterdam",0),("capital spending Rotterdam",0),
+               ("share buybacks June",1),("forestry concessions",None),("capital spending Oslo",None)]
+        filters=PassageFilters(known_at=now)
+        for query,expected in cases:
+            reports=[search_passages(db,query,user_id="test-owner",filters=filters,limit=3,related=related)
+                     for related in [False,True]]
+            if expected is None:
+                assert all(not r.results for r in reports)
+                continue
+            hit=reports[1].results[0]
+            assert hit.record_id==first.id and hit.quote==first.raw_text.split("\n\n")[expected]
+            assert first.raw_text[hit.start_char:hit.end_char]==hit.quote
+            if reports[0].results:
+                assert reports[0].results[0].passage_id==hit.passage_id
+            else:
+                assert reports[1].ranking_method=="local_phrase_equivalent_v1"
+            assert all(item.record_id!=later.id for r in reports for item in r.results)

@@ -8,6 +8,11 @@ from app.api.schemas import ApiResponse, DailyBriefRead
 from app.api.dependencies import get_current_user
 from app.db.session import get_db
 from app.models import DailyBrief
+from app.schemas.brief import BriefFocusRead
+from app.schemas.earnings import EarningsAction
+from app.services import earnings_monitor
+from app.schemas.relevance import RelevanceCommand
+from app.services.brief_focus import brief_focus, change_relevance, alert_ratings
 from app.services.morning_briefing_engine import MorningBriefingEngine
 
 
@@ -27,6 +32,54 @@ def _brief_response(brief: DailyBrief) -> ApiResponse[DailyBrief]:
             "confidence": "high" if calculation_status == "complete" else "medium",
         },
     )
+
+
+@router.get("/daily-brief/earnings", response_model=ApiResponse[dict])
+def get_earnings(portfolio_id: int | None = None, db: Session = Depends(get_db),
+                 current_user: dict = Depends(get_current_user)):
+    try:
+        now = datetime.now(UTC)
+        data = earnings_monitor.report(db, current_user["id"], now, portfolio_id)
+        return ApiResponse(data=data, meta={"source":"stored_sec_earnings", "last_updated":now,
+            "is_stale":any(c["coverage"]["stale"] for c in data["companies"])})
+    except LookupError:
+        raise HTTPException(404, "Portfolio not found") from None
+
+
+@router.post("/daily-brief/earnings/{company_id}", response_model=ApiResponse[dict])
+def record_earnings(company_id: int, payload: EarningsAction, db: Session = Depends(get_db),
+                    current_user: dict = Depends(get_current_user)):
+    try:
+        item = earnings_monitor.record(db, current_user["id"], company_id, payload, datetime.now(UTC))
+        return ApiResponse(data={"id": item, "action":payload.action})
+    except LookupError:
+        raise HTTPException(404, "Holding not found") from None
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from None
+
+
+@router.get("/daily-brief/relevance", response_model=ApiResponse[dict])
+def get_alert_ratings(db:Session=Depends(get_db),current_user:dict=Depends(get_current_user)):
+    return ApiResponse(data=alert_ratings(db,current_user["id"]))
+
+
+@router.post("/daily-brief/relevance", response_model=ApiResponse[dict])
+def rate_brief(command:RelevanceCommand,db:Session=Depends(get_db),current_user:dict=Depends(get_current_user)):
+    try:
+        return ApiResponse(data=change_relevance(db,current_user["id"],command))
+    except LookupError:
+        raise HTTPException(404,"Rated event unavailable.") from None
+    except ValueError:
+        raise HTTPException(409,"Current order or eligibility changed. Refresh the brief.") from None
+
+
+@router.get("/daily-brief/focus", response_model=ApiResponse[BriefFocusRead])
+def get_brief_focus(portfolio_id: int | None = None, db: Session = Depends(get_db),
+                    current_user: dict = Depends(get_current_user)):
+    try:
+        return ApiResponse(data=brief_focus(db, current_user["id"], portfolio_id))
+    except LookupError:
+        raise HTTPException(status_code=404, detail="Portfolio not found") from None
 
 
 @router.get("/daily-brief", response_model=ApiResponse[DailyBriefRead])
