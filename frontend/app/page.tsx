@@ -51,11 +51,11 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
   return <div className="today-workspace">
     {heading}
-    <section className="button-row" aria-label="Investment cases">
+    <section className="button-row flex-wrap" aria-label="Investment cases">
       <Link className="primary-button" href={"/cases?return_to="+encodeURIComponent("/?"+origin)}>New idea</Link>
       <Link className="secondary-button" href="/cases">Resume case</Link>
       {!Array.isArray(cases.data?.items)?<span role="alert">Cases unavailable</span>:cases.data.items.filter(c=>!selectedId||!c.portfolio_id||String(c.portfolio_id)===selectedId).slice(0,3).map(c=>
-        <Link key={c.id} prefetch={false} href={"/cases?id="+c.id+"&return_to="+encodeURIComponent("/?"+origin)}>
+        <Link key={c.id} className="secondary-button max-w-full [overflow-wrap:anywhere]" prefetch={false} href={"/cases?id="+c.id+"&return_to="+encodeURIComponent("/?"+origin)}>
           {c.reopen??(c.due_now?"Due now":c.choice)} · {c.question} {!c.reopen&&c.next_test&&" · "+c.next_test}
         </Link>)}
     </section>

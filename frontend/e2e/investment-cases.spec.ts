@@ -52,6 +52,13 @@ for(const width of [1280,1440])test("Mock Data idea, retry and correction at "+w
   expect((await backendData<CaseFile>(page,"/cases/"+found[0].id)).history[1]).toEqual(snapshot.history[1]);
   await page.locator("body").evaluate(el=>el.style.zoom="1.25");
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+  await page.goto("/");
+  const resume=page.getByRole("region",{name:"Investment cases"}).getByRole("link",{name: new RegExp(question)});
+  await expect(resume).toBeVisible();
+  expect(await resume.evaluate(el=>el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(36);
+  await resume.click();
+  await expect(page.getByRole("heading",{name:question,exact:true})).toBeVisible();
+  await expect(page.getByText("Mock Data revised reasoning",{exact:true})).toBeVisible();
 });
 
 import type {Page} from "@playwright/test";
