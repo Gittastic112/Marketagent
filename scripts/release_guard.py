@@ -15,9 +15,9 @@ GROUPS = """companies company_research_lists dcf_assumption_sets dcf_outputs doc
 financial_extraction_candidates financial_metrics financial_statement_periods portfolio_cash_balances
 portfolio_holdings portfolios portfolio_snapshots portfolio_transactions raw_documents thesis_assumptions
 thesis_notes valuation_models""".split()
-HEAD="ak11workspace"
-RELEASE="laptop-20261215.2"
-ADDITIONS={"review_activity","financial_receipts","earnings_records","close_proposals","relevance_records","research_records"}
+HEAD="al12cases"
+RELEASE="laptop-20261215.3"
+ADDITIONS={"case_revisions","review_activity","financial_receipts","earnings_records","close_proposals","relevance_records","research_records"}
 PHASES=("preflight","writers_stopped","api_replaced","frontend_replaced","workers_started","verified")
 ROLES=("backend","frontend","scheduler","source_scheduler")
 
@@ -73,6 +73,10 @@ def compare(before,after,prior=None,latest=None):
     upgrading=version(before)==["ad04jobcount"] and version(after)==[HEAD]
     changed={key for key in set(original)|set(current) if original.get(key)!=current.get(key)}
     allowed=set()
+    if version(before) in (["ak11workspace"], ["aj10workers"]) and version(after)==[HEAD]:
+        allowed.add("alembic_version")
+        if "case_revisions" not in original and current.get("case_revisions",{}).get("rows")==0:
+            allowed.add("case_revisions")
     if version(before)==["aj10workers"] and version(after)==[HEAD]:
         allowed.add("alembic_version")
         if "research_records" not in original and current.get("research_records",{}).get("rows")==0:
@@ -88,7 +92,7 @@ def compare(before,after,prior=None,latest=None):
             original["market_prices"],current["market_prices"],prior,latest):
         allowed.add("market_prices")
     unexpected=changed-allowed
-    if version(after)!=[HEAD] or version(before) not in ([HEAD],["ad04jobcount"],["aj10workers"]):
+    if version(after)!=[HEAD] or version(before) not in ([HEAD],["ak11workspace"],["ad04jobcount"],["aj10workers"]):
         unexpected.add("migration")
     if not ADDITIONS<=current.keys():
         unexpected.add("missing_tables")
@@ -162,7 +166,7 @@ def inspect_target(names,db_name,db_role,candidate,storage,minimum):
     query="select system_identifier,current_database(),(select oid from pg_database where datname=current_database()),(select version_num from alembic_version) from pg_control_system()"
     identity=docker("exec",db,"psql","-XAtq","-U",db_role,"-d",db_name,"-v","ON_ERROR_STOP=1","-c",query)
     cluster,database,oid,head=identity.split("|")
-    if database!=db_name or not cluster.isdigit() or not oid.isdigit() or head not in ("ad04jobcount","aj10workers",HEAD):
+    if database!=db_name or not cluster.isdigit() or not oid.isdigit() or head not in ("ad04jobcount","aj10workers","ak11workspace",HEAD):
         raise ValueError("Database identity or revision unresolved")
     digests=docker("exec", db, "psql", "-XAtq", "-U", db_role, "-d", db_name,
                    "-v", "ON_ERROR_STOP=1", "-c", group_query())

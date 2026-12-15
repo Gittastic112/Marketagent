@@ -6,6 +6,7 @@ export type RankingComparison={
   items:(RelevanceDecision & {id:number;title:string;ticker:string;href:string;judged:boolean})[];
 };
 export type AttentionEvaluation={
+  assisted?:number;sparse?:number;corrections?:Record<string,{changed:number;reviewed:number}>;
   comparisons?:RankingComparison[];invalidated?:number;useful?:number;not_useful?:number;
   needed?:{days:number;events:number;useful:number;not_useful:number};
   days:number;judged:number;incomplete:number;missing:number;protected_misses:number;reason:string;

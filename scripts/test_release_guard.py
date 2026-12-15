@@ -113,3 +113,14 @@ class Guard(unittest.TestCase):
         after[-1] = dict(after[-1], rows=0)
         after = [dict(row, sha256="changed") if row.get("name")=="source_worker_heartbeats" else row for row in after]
         self.assertIn("source_worker_heartbeats", compare(before, after)["unexpected"])
+
+    def test_case_migration_preserves_every_prior_record(self):
+        before=[dict(kind="database",revisions=["ak11workspace"])]
+        before.extend(dict(kind="table",name=k,rows=1,sha256="same") for k in (set(GROUPS)|ADDITIONS)-{"case_revisions"})
+        new=dict(kind="table",name="case_revisions",rows=0,sha256="empty")
+        after=[dict(kind="database",revisions=[HEAD]),*before[1:],new]
+        self.assertEqual(compare(before,after)["allowed"],["case_revisions"])
+        self.assertEqual(compare(before,after)["state"],"candidate")
+        self.assertEqual(compare(before,after[:-1])["state"],"blocked")
+        self.assertIn("case_revisions",compare(before,[*after[:-1],dict(new,rows=1)])["unexpected"])
+        self.assertIn("research_records",compare(before,[dict(r,rows=2) if r.get("name")=="research_records" else r for r in after])["unexpected"])

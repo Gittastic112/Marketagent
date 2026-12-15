@@ -13,7 +13,7 @@ from sqlalchemy import select
 
 from app.core.config import get_settings
 from app.models import Company, FinancialExtractionCandidate as Candidate, RawDocument
-from app.services.financial_receipts import record_reviews
+from app.services.financial_receipts import _sources, record_reviews
 from app.services.filing_comparison import compare_filings
 from app.services.financial_statement_identity import FinancialStatementIdentityService, IDENTITIES
 from app.services.sec_xbrl_extractor import (
@@ -176,8 +176,8 @@ def review_batch(db, company_id, *, request=None, user_id=None, compare=True, pr
             eligible=kind in {"statement", "component"}, historical=bool(row.fiscal_year and row.fiscal_year < latest - 2),
             comparisons=[_source(r) for r in others[:8]]))
     state = [(r.id, r.raw_document_id, r.metric_code, r.fiscal_year, r.period_type, r.value, r.unit, r.review_status,
-              r.updated_at, r.source_locator_json) for r in rows]
-    digest = hashlib.sha256(json.dumps([company_id, state, items], default=str, sort_keys=True).encode()).hexdigest()
+              r.updated_at, r.source_locator_json, r.source_text, r.source_section, r.source_page, r.extraction_warnings) for r in rows]
+    digest = hashlib.sha256(json.dumps([company_id, state, items, _sources(db,company_id,{r.raw_document_id for r in rows},bool(request and not preview))], default=str, sort_keys=True).encode()).hexdigest()
     now = _now()
     micros = int(now.timestamp() * 1_000_000)
     eligible = {i["id"] for i in items if i["eligible"]}

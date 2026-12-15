@@ -432,3 +432,14 @@ def test_check_reopens_when_a_different_statement_contributor_changes(sample, cl
     changed = read_net()
     assert changed["next_review"] == "recheck" and "statement checks" in changed["changes"]
     assert changed["value"] == original["value"]
+
+
+def test_text_only_correction_expires_the_batch(sample,db,client):
+    url, rows, _ = sample
+    token = client.get(url).json()["data"]["fingerprint"]
+    db.get(RawDocument,rows[0].raw_document_id).raw_text="Mock Data correction without an amount change"
+    db.commit()
+    body={"fingerprint":token,"candidate_ids":[r.id for r in rows]}
+    assert client.post(url+"/preview",json=body).status_code==409
+    assert client.post(url,json=body).status_code==409
+    assert not db.scalar(select(FinancialMetric))

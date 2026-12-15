@@ -23,6 +23,9 @@ test("decision journal saves text, evidence dates, zero prices and an explicit o
   interruptSave = false;
   await page.getByRole("button", {name: "Save Perception"}).click();
   await expect(page.getByRole("main").getByText("Mock Data independent interpretation", {exact: true})).toBeVisible();
+  await expect(page.getByLabel("Decision", {exact:true})).toHaveValue("");
+  await expect(page.getByLabel("Effect on Thesis")).toHaveValue("");
+  await page.getByLabel("Effect on Thesis").selectOption("Neutral");
   await page.getByLabel("New Evidence", {exact: true}).fill("Mock Data source passage needs further review");
   await page.getByLabel("Date Discovered", {exact: true}).fill("2026-01-15");
   await page.getByLabel("Source URL (optional)", {exact: true}).fill("https://example.invalid/mock-source");

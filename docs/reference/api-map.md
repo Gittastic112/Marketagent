@@ -1,6 +1,5 @@
 # Backend API map
-
-64 HTTP router modules. See the [feature register](../roadmaps/feature-register.md) for capability status.
+65 HTTP router modules. See the [feature register](../roadmaps/feature-register.md) for capability status.
 
 [Route registration](../../backend/app/api/routes.py) assembles the authenticated
 router groups. [Application entry](../../backend/app/main.py) owns middleware and
@@ -51,7 +50,8 @@ The authenticated `POST /api/companies/{company_id}/dated-inputs/scenario` compa
 | Data adapters | [data_adapters.py](../../backend/app/api/routers/data_adapters.py) |
 | Durable source jobs and worker status | [source_jobs.py](../../backend/app/api/routers/source_jobs.py) |
 | Data transfer | [data_transfer.py](../../backend/app/api/routers/data_transfer.py) |
-| Decisions | [decisions.py](../../backend/app/api/routers/decisions.py) |
+| Investment cases | [investment_cases.py](../../backend/app/api/routers/investment_cases.py) · [Revision workflow](workflows.md#case-revisions) |
+| Decisions | [decisions.py](../../backend/app/api/routers/decisions.py) · [Journal fields and review contract](workflows.md#decision-journal) |
 | Evaluation | [evaluation.py](../../backend/app/api/routers/evaluation.py) |
 | Events | [events.py](../../backend/app/api/routers/events.py) |
 | Evidence | [evidence.py](../../backend/app/api/routers/evidence.py) |

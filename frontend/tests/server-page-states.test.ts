@@ -460,6 +460,7 @@ test("dashboard selector preserves explicit selection and never substitutes afte
   const data = dashboardData(null);
   data.portfolios.push({id: 1, name: "Old empty account", base_currency: "USD", description: null});
   const html = await pageHtml("app/page", url => {
+    if (url==="/cases") return success({items:[]});
     if (url.startsWith("/review-queue")) { assert.match(url, /portfolio_id=41/); return success(emptyQueue); }
     assert.equal(url, "/dashboard/overview?portfolio_id=41");
     return success(data);
@@ -482,8 +483,11 @@ test("Today starts with a bounded review queue and preserves the explicit All an
         if ("portfolio_id" in searchParams) assert.equal(query.get("portfolio_id"), "41");
         return success(emptyQueue);
       }
+      if (url==="/cases") return success({items:[{id:"abc",question:"First case",reopen:"Review claim #1",portfolio_id:41}]});
       return success(dashboardData(null));
     }, undefined, searchParams);
+    assert.match(html,/Review claim #1 · First case/);
+    assert.match(html,/New idea/);
     assert.ok(html.indexOf('aria-label="Research summary"') < html.indexOf('aria-label="Research review queue"'));
     assert.ok(html.indexOf('aria-label="Daily overview"') < html.indexOf('aria-label="Research review queue"'));
     assert.ok(html.includes('Continue your research') && html.indexOf('Continue your research') < html.indexOf('Daily Intelligence Brief'));
@@ -503,6 +507,7 @@ test("dashboard incomplete snapshot names exact price and FX gaps within the por
       payload_json: null, created_at: "2026-11-04T12:00:00Z"};
     const html = await pageHtml("app/page", url => {
       if (url.startsWith("/review-queue")) return success(emptyQueue);
+      if (url==="/cases") return success({items:[]});
       assert.equal(url, "/dashboard/overview");
       return success(dashboardData(snapshot));
     });
@@ -525,14 +530,14 @@ test("dashboard complete and valid zero snapshots never claim missing inputs", a
       base_currency: "USD", calculation_status: "complete", holdings_count: value === 0 ? 0 : 2,
       priced_holdings_count: value === 0 ? 0 : 2, missing_price_tickers_json: [], missing_fx_pairs_json: [],
       payload_json: null, created_at: "2026-11-04T12:00:00Z"};
-    const html = await pageHtml("app/page", url => success(url.startsWith("/review-queue") ? emptyQueue : dashboardData(snapshot)));
+    const html = await pageHtml("app/page", url => success(url==="/cases" ? {items:[]} : url.startsWith("/review-queue") ? emptyQueue : dashboardData(snapshot)));
     const card = html.match(/<a href="\/portfolio\/41">([\s\S]*?)<\/a>/)?.[1];
     assert.ok(card);
     assert.match(card, value === 0 ? /\$0\.00/ : /\$125\.00/);
     assert.match(card, /Stored snapshot · 2026-11-04/);
     assert.doesNotMatch(card, /holdings priced|Prices needed|FX rates needed|review missing inputs|Not available/);
   }
-  const absent = await pageHtml("app/page", url => success(url.startsWith("/review-queue") ? emptyQueue : dashboardData(null)));
+  const absent = await pageHtml("app/page", url => success(url==="/cases" ? {items:[]} : url.startsWith("/review-queue") ? emptyQueue : dashboardData(null)));
   const card = absent.match(/<a href="\/portfolio\/41">([\s\S]*?)<\/a>/)?.[1];
   assert.ok(card);
   assert.match(card, /Capture a priced snapshot/);

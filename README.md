@@ -1,15 +1,17 @@
 # Marketagent
 
-Marketagent is a local equity research workspace. Follow a filing to a reviewed financial input, a valuation assumption and the holdings it affects. The personal research release covers four selected companies. A new installation starts with its own database.
+Marketagent is a local equity research workspace. Start with a question about a company, inspect the evidence, test valuation assumptions, compare portfolio exposure and record the reasoning behind your decision.
+
+**[Open Today](http://localhost:3000) · [Research a company](docs/user-guide.md#from-an-idea-to-a-decision) · [Use the decision memo](docs/research/decision-memo.md) · [Find a guide](docs/README.md)**
 
 | What you came to do | Start here |
 |---|---|
-| Use the installed app | [Open Today](http://127.0.0.1:3000) · [Research guide](docs/user-guide.md) |
+| Investigate a new idea or revisit a holding | [16 research questions](docs/research/README.md) · [Worked example with Mock Data](docs/research/decision-memo.md#worked-example) |
 | Set up a new installation | [Local configuration and sign-in](docs/local-development.md#first-time-configuration) |
-| Maintain an existing installation | [Select the installed stack](docs/operations.md#select-the-installed-local-stack) |
-| Give Codex a task | [Agent instructions](AGENTS.md#start-here) · [Current handoff](docs/HANDOFF.md#next-work) · [Source and test owners](docs/code-map.md#route-a-domain-change) |
-| Plan a change | [Nine proposed sections and release gates](docs/roadmaps/product-roadmap.md#immediate-delivery-order) · [45 work items](docs/roadmaps/delivery.md) |
-| Check the release or find a guide | [Dated verification](docs/current-state.md#dated-validation) · [Documentation index](docs/README.md) |
+| Maintain an existing installation | [Select the installed stack](docs/operations.md#select-the-installed-local-stack) · [Troubleshoot a fetch failure](docs/operations.md#when-the-app-reports-a-fetch-failure) |
+| Give Codex a task | [Agent instructions](AGENTS.md#start-here) · [Handoff](docs/HANDOFF.md#next-work) · [Source and test owners](docs/code-map.md#route-a-domain-change) |
+| Use the candidate case workflow | [Investment case design](docs/product-brief.md#proposed-investment-case) · [S10–S17 gates](docs/roadmaps/product-roadmap.md#immediate-delivery-order) · [Work items](docs/roadmaps/delivery.md#investment-case-work) |
+| Check what works | [Feature register](docs/roadmaps/feature-register.md) · [Dated checks](docs/current-state.md#dated-validation) · [Known gaps](docs/limitations.md#investment-case-gaps) |
 
 ## Where work lives
 
@@ -20,13 +22,12 @@ Marketagent is a local equity research workspace. Follow a filing to a reviewed 
 
 ## Research workflows
 
-- Start on Today with the portfolio snapshot, Daily Brief and active alerts. Inspect a source's publication date, coverage and review state before using it.
-- Select a marked stock move to see the close, the previous comparable close and nearby filings. You can pin an observation to a private thesis and record a decision about an assumption. [Chart walkthrough](docs/user-guide.md#inspect-a-price-move-and-pin-a-thesis-note)
-- Apply a dated financial revision to a valuation draft. Review the remaining inputs, preview the calculation, then confirm the version with its sources and your reason. [Valuation walkthrough](docs/user-guide.md#review-a-filing-and-valuation)
-- The local valuation source worker collects annual SEC filings and source candidates for review. The four-company installation is configured for weekday updates at 07:00 New York. The December changes surface competing evidence and compare explicit assumptions with the historical view. [Operating the worker](docs/operations.md#valuation-source-refresh) · [Current installation](docs/current-state.md#dated-validation)
-- Review holdings, activity, dated returns, attribution and risk. Research Lab can run allocations, simulations and reports on supplied returns. Sample holdings are hypothetical. [Portfolio guide](docs/user-guide.md#review-portfolio-and-macro-results) · [Research Lab](docs/adapters/README.md)
+The [installed laptop release](docs/current-state.md#december-15-laptop-activation) covers four selected companies. The example holdings are hypothetical. A fresh installation starts with its own database. The [candidate case workflow](docs/user-guide.md#investment-cases-in-the-new-laptop-build) connects these records. Its [source checks](docs/case-validation.md) are separate from installed release evidence.
 
-Coverage varies by company and provider. Estimates, user assumptions, AI interpretations and Mock Data carry explicit labels. Financial review and private AI consent are separate actions. [Capabilities](docs/roadmaps/feature-register.md) · [Known limits](docs/limitations.md)
+1. **Capture and challenge.** Add a company to a research list. Open **Thesis → Decision journal** to compare your view with alternative explanations and record evidence on both sides.
+2. **Check the source.** Start at **Today → Research workspace**. Verify the date, period and basis. A [chart pin](docs/user-guide.md#inspect-a-price-move-and-pin-a-thesis-note) preserves an observed price separately from your interpretation.
+3. **Test a model.** [Review dated inputs](docs/user-guide.md#review-a-filing-and-valuation), inspect missing evidence and preview an estimate before confirming a new version.
+4. **Compare and revisit.** Check the [portfolio basis](docs/user-guide.md#review-portfolio-and-macro-results), record your rationale and next test, then revisit saved notes or [eligible earnings checks](docs/reference/workflows.md#quarterly-monitoring).
 
 ## Development
 

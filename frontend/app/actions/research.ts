@@ -185,7 +185,7 @@ export async function createEvidenceLedgerItem(formData: FormData, companyId: st
     company_id: parseInt(companyId, 10),
     evidence_text: getRequiredFormString(formData, "evidence_text"),
     source_link: formData.get("source_link") as string || null,
-    effect: formData.get("effect") as string || "Supports",
+    effect: getRequiredFormString(formData, "effect"),
     confidence: "Medium",
     date_discovered: getRequiredFormString(formData, "date_discovered")
   };
@@ -197,7 +197,7 @@ export async function createDecisionLogItem(formData: FormData, companyId: strin
   const price = formData.get("price_at_time");
   const payload = {
     company_id: parseInt(companyId, 10),
-    decision_type: formData.get("decision_type") as string || "Hold",
+    decision_type: getRequiredFormString(formData, "decision_type"),
     rationale: getRequiredFormString(formData, "rationale"),
     price_at_time: price ? parseFloat(price as string) : null,
     emotional_state: formData.get("emotional_state") as string || null,

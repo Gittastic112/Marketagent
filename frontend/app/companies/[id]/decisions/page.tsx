@@ -161,7 +161,8 @@ export default async function DecisionsPage(props: { params: Promise<{ id: strin
               <TextAreaField id="evidence_text" name="evidence_text" label="New Evidence" required rows={2} />
               <TextField id="source_link" name="source_link" label="Source URL (optional)" type="url" />
               <div className="responsive-field-row">
-                <SelectField id="effect" name="effect" label="Effect on Thesis" defaultValue="Supports">
+                <SelectField id="effect" name="effect" label="Effect on Thesis" defaultValue="" required>
+                  <option disabled value="">Choose an effect</option>
                   <option value="Supports">Supports</option>
                   <option value="Weakens">Weakens</option>
                   <option value="Contradicts">Contradicts</option>
@@ -253,7 +254,8 @@ export default async function DecisionsPage(props: { params: Promise<{ id: strin
             }} className="form-grid" style={{ gridTemplateColumns: "minmax(0, 1fr)", background: "var(--surface)", padding: "1rem", borderRadius: "8px", border: "1px solid var(--border-color)" }}>
               <input type="hidden" name="company_id" value={companyId} />
               <div className="responsive-field-row">
-                <SelectField id="decision_type" name="decision_type" label="Decision" defaultValue="Hold">
+                <SelectField id="decision_type" name="decision_type" label="Decision" defaultValue="" required>
+                  <option disabled value="">Choose a decision</option>
                   <option value="Buy">Buy</option>
                   <option value="Sell">Sell</option>
                   <option value="Hold">Hold</option>

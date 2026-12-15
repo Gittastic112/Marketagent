@@ -6,7 +6,7 @@ from io import StringIO
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
-from app.models import Company, Portfolio, PortfolioHolding, ResearchRecord, ThesisAssumption, ThesisNote
+from app.models import CaseRevision, Company, Portfolio, PortfolioHolding, ResearchRecord, ThesisAssumption, ThesisNote
 from app.models.dcf import DcfAssumptionSet as Version, ValuationModel
 from app.services.assumption_diff_service import AssumptionDiffService
 from app.services.assumption_provenance import required_fields_by_model, unavailable_discount_component
@@ -142,7 +142,23 @@ def workspace(db, user, issuer, context):
                ResearchRecord.kind == "note", ResearchRecord.created_at <= end, ResearchRecord.as_of <= context.on)
         .order_by(ResearchRecord.id.desc()).limit(100))
     assumptions = [dict(row._mapping) for row in assumptions]
-    result.update(assumptions=assumptions, evidence=cards, truncated=truncated,
+    # A backfilled document must not displace a currently open case test.
+    seen, preferred = set(), None
+    details = CaseRevision.details
+    for row in db.execute(select(CaseRevision.case_id, details["choice"].as_string(),
+            details["support"].as_string(), details["contrary"].as_string(),
+            details["context"]["portfolio_id"].as_integer()).where(
+            CaseRevision.user_id == user, CaseRevision.created_at <= end, CaseRevision.kind == "decision",
+            details["context"]["company_id"].as_integer() == issuer).order_by(CaseRevision.id.desc())):
+        key, choice, support, contrary, book = row
+        if key in seen or (book and book != context.portfolio_id):
+            continue
+        seen.add(key)
+        if choice in ("watch","investigate"):
+            preferred = next((k for k in (contrary,support) if k in current), None)
+            if preferred:
+                break
+    result.update(preferred_source=preferred, assumptions=assumptions, evidence=cards, truncated=truncated,
         display_key=digest("research-table", user)[:24],
         notes=[_revisit(n, current, result["model"], result["portfolio"]) for n in notes],
         inputs=digest(issuer, result["on"], result["model"], result["portfolio"], assumptions,

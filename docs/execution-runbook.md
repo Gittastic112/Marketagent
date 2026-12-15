@@ -286,7 +286,7 @@ the old service, then verify settings, localhost ports and data after replacemen
 
 ## Reproduce the Financials and Valuation benchmark
 
-The [S1 gate](roadmaps/product-roadmap.md#immediate-delivery-order) covers the signed-in Apple review and saved model. Use two successive local production builds against the same frozen, read-only four-company copy with the same test owner, dates and retained cash hold. Keep workers off, use disposable credentials, restrict network access and leave personal services alone.
+The [S1 gate](roadmaps/product-roadmap.md#installed-laptop-scope) covers the signed-in Apple review and saved model. Use two successive local production builds against the same frozen, read-only four-company copy with the same test owner, dates and retained cash hold. Keep workers off, use disposable credentials, restrict network access and leave personal services alone.
 
 1. In a test API process with `APP_ENV=test` and an independently enforced read-only database, run `uvicorn performance_probe:create_probe --factory --host 127.0.0.1 --port 8000` with `backend` and `backend/tests` on the Python path. The [probe](../backend/tests/performance_probe.py) records GET route templates, opaque request IDs, query counts, SQL cursor time, framework serialization time, response bytes and total milliseconds. Retain only the JSON part of lines beginning with `PROFILE `. It modifies instrumentation in that test process only.
 2. Wait for readiness. Serve the production frontend at loopback port 3000 in the same isolated network. From `frontend`, supply the isolated session's local login variables and a Playwright Chromium installation. Set `CHROMIUM_PATH` for a system Chromium. The [runner](../frontend/scripts/research-latency.mjs) signs in through the UI and keeps cookies in memory.
@@ -462,6 +462,22 @@ For the frozen 46-document snapshot, independently label IDs 42, 44 and 46 as di
 ## Verify the portfolio close
 
 Run `pytest -q backend/tests/test_session_close.py backend/tests/test_portfolio_replay.py backend/tests/test_portfolio_research_inputs_qualification.py` and the `session-close.spec.ts` and `portfolio-runtime-smoke.spec.ts` laptop workflows. On the isolated hypothetical book, sum the four recorded purchases at their December 10 and 11 prices and add remaining cash from deposits less each six-place purchase amount. Compare the original sessions, a December 11 cutoff before the quotes arrived and a December 14 cutoff after arrival. Export and save the December 11 proposal. Inject a **Mock Data** corrected price only on a separate writable fixture, repeat and verify both proposal versions and unchanged historical checksums. Never correct a personal quote for testing.
+
+## Verify an investment case
+
+**S10–S17 verification.** The [current manual workflow](user-guide.md#from-an-idea-to-a-decision) provides the baseline. Use the [starting files](code-map.md#investment-case-starting-points), [section tasks](roadmaps/delivery.md#s10-first-investment-case) and [test environments](#choose-the-right-environment). Add automated coverage alongside existing journal, list, workspace and portfolio tests. Run the [case journey](../frontend/e2e/investment-cases.spec.ts) and [backend tests](../backend/tests/test_investment_cases.py).
+
+The unowned journeys use Mock Data. The later signed-in examples need a disposable PostgreSQL restore with the December 15 four-company fixtures, portfolio 2, Apple annual disclosures and saved version 14. Keep external networking and workers off. Run the full spec serially. A skipped fixture cannot qualify the corresponding section. Check the [per-section record](case-validation.md) for the evidence and limits.
+
+| Scenario | Setup and action | Evidence required |
+|---|---|---|
+| Unowned idea | Isolated **Mock Data** issuer, no position or model. Capture a question, then pass with a reason. | Time to pass under two minutes is a proposed usability target. Count entries. Confirm zero new holdings, promotions, external requests and model writes. |
+| Waiting | Save a watch condition and date. Interrupt confirmation and retry. Return after the deadline, then refresh twice. | One decision and one due item, unchanged first snapshot, no duplicate or automatic external enrollment. |
+| Existing position | Use a read-only restore for baseline checks and a disposable copy for edits. Reopen a case with a cash discrepancy. Include unrelated historical evidence recorded later. | The unresolved question takes priority unless a deep link names an exact source. Inspect evidence within two selections. Retain old values, active cutoff, filter and keyboard focus on return. |
+| Evidence and judgment | Insert an amendment, a wrong-period value, a missing source and an unchanged replay. Try a stale preview and a second user. | Affected items reopen once. Missing and zero stay distinct. Cross-owner reads and writes fail. No default judgment. Review and promotion remain separate. |
+| Reproducibility | Save a decision, then change model, evidence, price and portfolio in the isolated copy, restart and reopen. | Reconstruct the exact earlier decision, including dates, references, limits and selected alternative. Show later changes separately. Validate export when S15 is implemented. |
+
+Use signed-in laptop browsers at 1,280 and 1,440 pixels. Check keyboard navigation, zoom, loading, empty, stale, unavailable, error recovery and return paths. Compare equivalent inputs for time, repeated entries and omissions. Record scenario, build, dataset basis, checks, blockers and actual observations. Keep automated results separate from the [personal study](#verify-the-laptop-workspace). Update the [research instructions](research/README.md), [feature register](roadmaps/feature-register.md), [limitations](limitations.md) and [current state](current-state.md#dated-validation) only as evidence warrants.
 
 ## Verify the laptop workspace
 

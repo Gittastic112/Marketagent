@@ -21,7 +21,9 @@ Dependency changes need a concrete reason and matching lockfile review.
 
 [The documentation index](../docs/README.md) assigns one owner per concern.
 Keep setup, validation, operations, product status, and limitations separate.
-Archive dated evidence; do not copy old task lists into current instructions.
+Use the [planning index](../docs/roadmaps/README.md) to match a section to its gate, tasks and tests.
+Keep the [analyst guide](../docs/research/README.md) free of personal records.
+Archive prior results with dated links and preserve active anchors.
 Run `python3 -m unittest scripts.test_check_docs` and
 `python3 scripts/check_docs.py` after edits. Add new HTTP modules to the
 [API map](../docs/reference/api-map.md), and new commands to the owning

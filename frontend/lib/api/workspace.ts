@@ -1,7 +1,7 @@
 import { fetchApi, postApi } from "./transport.ts";
 
 export type Citation = {
-  key:string; title:string; type:string; document:string; published:string|null; observed:string;
+  key:string; group?:number; metric?:string;period?:string;unit?:string; title:string; type:string; document:string; published:string|null; observed:string;
   claim:string; certainty:string; review:string; locator:string; href:string|null; available:boolean;
   missing:string[]; exportable:boolean; page:number|null; fingerprint:string; excerpt?:string;
   change?:{prior:string; title:string; status:string};
@@ -18,6 +18,7 @@ export type Basis = {
 export type SavedRef = {id:number;on:string;saved:string;next_test:string;
   changes:{reason:string;key:string|null}[]};
 export type Workspace = Basis & {
+  preferred_source?:string|null;
   evidence:Citation[]; truncated:boolean; versions:Version[]; notes:SavedRef[]; display_key:string; inputs:string;
   assumptions:{id:number;description:string;note:number}[];
 };

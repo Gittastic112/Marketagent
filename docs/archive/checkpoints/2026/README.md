@@ -1,5 +1,8 @@
 # 2026 Checkpoints
 
+- [December 14–15 laptop qualification, S1–S9 and earnings replay](laptop-qualification-2026-12-15.md)
+- [December 7 demo acceptance details and historical M01–M10 checklists](demo-acceptance-2026-12-07.md)
+
 - [December 14 repository cleanup, file dispositions and verification](repository-maintenance-2026-12-14.md)
 - [December 13 and earlier release checks](research-releases-through-2026-12-13.md)
 - [December 6–13 predecessor-specific upgrade commands](local-upgrade-commands-2026-12-13.md)

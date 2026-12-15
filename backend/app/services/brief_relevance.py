@@ -106,7 +106,10 @@ def decisions(db,owner,now,records,scope=None,event_ids=None):
     latest={}
     for row in db.execute(query.order_by(at,Alert.id)):
         latest[row.event_id]=(utc(row.at),row.id,row.review_status)
+    trials={r.details["exposure"] for r in records if r.kind=="trial" and r.action=="assisted"}
     for r in records:
+        if r.details.get("exposure") in trials:
+            continue
         if r.kind!="decision" or (event_ids is not None and r.event_id not in event_ids):
             continue
         when=utc(r.created_at)

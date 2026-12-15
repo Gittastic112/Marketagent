@@ -6,13 +6,15 @@ Do not make the app look more capable or certain than it is.
 ## Start here
 
 Read the [handoff](docs/HANDOFF.md#next-work) after checking Git status.
-For a requested plan item, open its [release gate](docs/roadmaps/product-roadmap.md#immediate-delivery-order),
-[work item](docs/roadmaps/delivery.md) and [source and test links](docs/code-map.md#delivery-starting-points).
+For a requested plan item, use the [planning index](docs/roadmaps/README.md) to match the release gate, work item and code/test row.
+For S10–S17, start with [investment case tasks](docs/roadmaps/delivery.md#investment-case-work) and [source owners](docs/code-map.md#investment-case-starting-points).
+Retain [S1–S9](docs/roadmaps/product-roadmap.md#installed-laptop-scope) as the installed laptop scope. M01–M10 cover the accepted demo.
 For other requests, go directly to the [domain map](docs/code-map.md#route-a-domain-change).
 Plans and archived assignments do not authorize work, installs or schedules.
 
 | Working on | Read next |
 |---|---|
+| Research and decision workflow | [Current app path](docs/user-guide.md#from-an-idea-to-a-decision) · [Research questions](docs/research/README.md) · [Journal contract](docs/reference/workflows.md#decision-journal) |
 | HTTP, data and calculations | [Backend rules](backend/AGENTS.md) · [API map](docs/reference/api-map.md) |
 | Pages, clients and interaction | [Frontend rules](frontend/AGENTS.md) · [Screens](docs/route-inventory.md) |
 | Documentation or automation guidance | [Docs rules](docs/AGENTS.md) · [Owner index](docs/README.md) |

@@ -1,4 +1,4 @@
-import { postApi } from "./transport.ts";
+import { fetchApi, postApi } from "./transport.ts";
 
 export type FilingReceipt = {
   id:number; run_id:number|null; form:string; kind:string; url:string; filed:string; release:string|null;
@@ -42,3 +42,5 @@ export function receiptHistory(receipt:Pick<FilingReceipt,"reprocessed_from"|"re
   if (receipt.reprocessed_from) return "Reprocessed from receipt #"+receipt.reprocessed_from+" · same source file.";
   return null;
 }
+
+export const readHeldCoverage=(book:number)=>fetchApi<EarningsReport>("/daily-brief/earnings?portfolio_id="+book);

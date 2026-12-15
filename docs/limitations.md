@@ -39,6 +39,14 @@ The [handoff](HANDOFF.md#next-work) gives the next action. The [roadmap](roadmap
 - **Dated research.** The [dated workspace](reference/workflows.md#dated-research-on-a-laptop) shows up to 500 recent extraction candidates, 100 documents, 100 private sources, 150 model choices, 50 thesis assumptions and 100 saved editions per issuer. Unavailable or later records stay out of historical reads. Older mutable values cannot be reconstructed from the current row. A difference may be a change of reporting scope. Private sources stay local. Tab drafts are optional, input-specific and temporary. Revisit compares evidence in the current bounded view and selected model and portfolio. Timings and defect counts rely on voluntary input. A day counts by UTC submission date. Under concurrent test load one earnings read returned unavailable and a PDF job reached its processing limit. Both passed on rerun, including all eight laptop journeys together. Five genuine days and a human screen reader evaluation remain unverified. [Study protocol](execution-runbook.md#verify-the-laptop-workspace)
 - **Use and recovery.** The [laptop activation](current-state.md#december-14-laptop-activation) verified a supervised local switch. The journal provides local evidence without a digital signature. Automatic rollback and encrypted off-device recovery remain untested. The previous images require a compatible schema. Preserve later writes before considering any recovery. [Recovery policy](operations.md#essential-retention-policy)
 
+## Investment case gaps
+
+| Area | Current boundary | Acceptance criteria |
+|---|---|---|
+| Capture and judgment | The case build separates decisions from review tasks. Older installations still preselect journal choices. Existing journal entries lack a complete snapshot. | [First case](roadmaps/delivery.md#s10-first-investment-case) |
+| Evidence and valuation | Research notes can flag changed sources, model versions and holdings. Opening an issuer can select recently observed old evidence. Legacy journal entries lack the new case snapshot. Decision exports exclude restricted sources. A case may have no verified close or comparable financing basis. | [Claims](roadmaps/delivery.md#s11-claims-and-evidence) · [Decision memo](roadmaps/delivery.md#s15-decision-memo) |
+| Follow-up | Case watches evaluate local evidence on open. Sleeping laptops can miss collection. Recurring SEC access still needs a separately eligible holding. Case checkpoints are user-confirmed. Multiple checkpoints do not change the legacy journal. Personal time savings, calibration and model gains lack a genuine qualifying sample. | [Monitoring](roadmaps/delivery.md#s16-monitoring-and-reopening) · [Learning](roadmaps/delivery.md#s17-outcome-review-and-learning) |
+
 ## Selected-company review follow-up
 
 Five of twenty company/input combinations are supported on their stated basis. Fourteen have partial evidence. Meta’s minority claim is held. The [November 12 review](../data/reviews/financial-five-input-review-20261112.json) recorded 47 original-source facts or calculations, with twelve annual values resolving the first four combinations. The November 19 review supported Alphabet’s minority estimate on the chosen book-value basis. The November 21 draft check applied consolidated revenue and net income without closing further gaps. [Checked disclosures](../data/reviews/release-completion-evidence-20261119.json) · [Issuer workflow results](../data/reviews/issuer-workflow-verification-20261121.json)
@@ -152,21 +160,12 @@ Each method needs at least three positive eligible observations. A current
 diagnostic receipt proves that specific displayed warnings were acknowledged,
 not that the facts, accounting, periods, or comparability are correct.
 
-- Edits, restores, evidence changes, and time-sensitive warnings can invalidate
-  receipts. Data Health checks on request, not in the background.
-- Audits are bounded to 100 sets per API response (50 in the UI); counts are
-  page-local. Cursor pages are live reads, not an immutable global snapshot.
-- CSV preview is non-writing. Apply requires the exact hash, is owner/company
-  idempotent, and creates Draft evidence. Limits are 1 MB and 50 peers.
-  Legacy pre-receipt imports can create one additional draft on their first retry.
-- Market-cap comparison requires matching stated currencies. There is no FX
-  normalization, accounting normalization, peer weighting, or calibrated score.
-- Saved DCF inputs preserve explicit zeros and disclose their basis. EBITDA
-  remains unavailable without complete D&A evidence. Currency/share scales and
-  the simplified bridge still require confirmation. A dated saved comparison withholds future peer observations and requires exact-version publication evidence for an industry workbook.
-- Stale browser requests cannot restore obsolete results, but cancellation is
-  logical rather than transport abortion. Remote edits still require refresh.
-  Backend calculation checks remain independent.
+- Edits, restores, evidence changes, and time-sensitive warnings can invalidate receipts. Data Health checks on request, not in the background.
+- Audits are bounded to 100 sets per API response (50 in the UI); counts are page-local. Cursor pages are live reads, not an immutable global snapshot.
+- CSV preview is non-writing. Apply requires the exact hash, is owner/company idempotent, and creates Draft evidence. Limits are 1 MB and 50 peers. Legacy pre-receipt imports can create one additional draft on their first retry.
+- Market-cap comparison requires matching stated currencies. There is no FX normalization, accounting normalization, peer weighting, or calibrated score.
+- Saved DCF inputs preserve explicit zeros and disclose their basis. EBITDA remains unavailable without complete D&A evidence. Currency/share scales and the simplified bridge still require confirmation. A dated saved comparison withholds future peer observations and requires exact-version publication evidence for an industry workbook.
+- Stale browser requests cannot restore obsolete results, but cancellation is logical rather than transport abortion. Remote edits still require refresh. Backend calculation checks remain independent.
 
 ## AI boundary
 
@@ -238,3 +237,4 @@ Historical drills do not replace an explicitly scoped populated restore or prove
 - Source-integrity/browser tests do not certify every form state, legacy caller, screen reader or concurrent-user load.
 - Four-request portfolio loading and query budgets are local guards, not global throttling or capacity certification.
 - Unique test projects prevent accidental target reuse; default ports/shared image tags still need coordinated test lanes. For host and image differences, use the [runbook](execution-runbook.md) and report unavailable checks.
+- Case forecasts require explicit saved bridge amounts. Some older versions lack them. The optional verified-close check can time out on a cold calendar load, especially when the development browser, database replay and API compete for memory. A timed-out check is unavailable and can be retried. Ordinary forecast previews skip this dependency. The tested restore lacked the close timestamp required for a verified reverse comparison. Independent examples cover the solver. Personal speed and verified price coverage require separate evidence.

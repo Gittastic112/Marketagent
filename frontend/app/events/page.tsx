@@ -15,7 +15,7 @@ import type { Company, EventRecord, RawDocument, ScoringConfig } from "@/lib/api
 
 export default async function EventsPage({ searchParams }: {
   searchParams?: Promise<{ event_id?: string | string[] }>;
-} = {}) {
+}) {
   const query = await searchParams;
   const requestedId = Array.isArray(query?.event_id) ? query.event_id[0] : query?.event_id;
   try {

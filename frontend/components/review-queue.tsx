@@ -33,7 +33,7 @@ export function ResearchReviewQueue({ report, error, selectedState = "", selecte
       <p className="review-queue-intro">Source updates do not change saved valuations.</p>
       {!compact && report.view && <div className="inbox-top">
         <nav aria-label="List view" className="review-queue-filters">
-          <Link prefetch={false} href={url(selectedState,report.domain,1,"decisions")} aria-current={view === "decisions" ? "page" : undefined}>Decisions</Link>
+          <Link prefetch={false} href={url(selectedState,report.domain,1,"decisions")} aria-current={view === "decisions" ? "page" : undefined}>Review tasks</Link>
           <Link prefetch={false} href={url(selectedState,report.domain,1,"records")} aria-current={view === "records" ? "page" : undefined}>All records</Link>
         </nav>
         <strong>{report.conflict_count} conflicts · {report.domain_counts.thesis ?? 0} thesis items · {report.domain_counts.alert ?? 0} alerts</strong>
@@ -50,7 +50,7 @@ export function ResearchReviewQueue({ report, error, selectedState = "", selecte
           {categories[key] ?? key} <span>{count}</span></Link>)}
       </nav>}
       <p className="review-queue-count">Showing {report.returned} of {report.view === "decisions"
-        ? <><strong>{report.group_total} decisions</strong> · {report.total} records</>
+        ? <><strong>{report.group_total} review tasks</strong> · {report.total} records</>
         : <>{report.total} matching records{!report.view && report.truncated ? " · newest first" : ""}</>}</p>
       {report.view && <div className="inbox-summary">
         <span>Checked through {new Date(report.captured_at).toLocaleString("en-US",{timeZone:"UTC"})} UTC · {report.source_status} coverage</span>

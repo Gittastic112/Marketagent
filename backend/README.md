@@ -17,8 +17,9 @@ registered in [app/api/routes.py](app/api/routes.py).
 | [tests](tests/) | Behavior tests and isolated fixtures |
 | [scripts](scripts/README.md) | Inventoried operational/source-review commands and their side effects |
 
-The [API map](../docs/reference/api-map.md) lists every HTTP router module.
-The [domain map](../docs/code-map.md#route-a-domain-change) links routes to services, UI and tests. For a proposed S section, start with [delivery files](../docs/code-map.md#delivery-starting-points). See the [HTTP router inventory](../docs/reference/api-map.md) for endpoint ownership and [backend commands](scripts/README.md) for side effects.
+Use the [HTTP router inventory](../docs/reference/api-map.md), [domain map](../docs/code-map.md#route-a-domain-change) and [command inventory](scripts/README.md) for ownership, tests and side effects.
+For proposed case work, trace the [current decision payload](../docs/reference/workflows.md#decision-journal) and [storage relationships](../docs/database-schema.md#domain-groups) before extending [these services](../docs/code-map.md#investment-case-starting-points).
+
 [Backend rules](AGENTS.md) explain import, ownership, and valuation invariants. For the company chart, the [timeline service](app/services/price_timeline.py) calculates comparable changes and resolves dated sources and private pins. For external market or document intake, use the [adapter guide](../docs/adapters/README.md).
 
 Use the [runbook](../docs/execution-runbook.md#focused-and-full-source-verification)

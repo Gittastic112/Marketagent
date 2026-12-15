@@ -44,8 +44,22 @@ def utc(dt):
 def evaluate_exposures(records,model,*,reviews=None,now=None,portfolio_id=None):
     labels={}
     by_day={}
+    assisted={r.details["exposure"] for r in records if r.kind=="trial" and r.action=="assisted"}
+    corrections=set()
+    losses=set()
+    arms=("standard","simple","learned")
+    corrected=Counter()
+    reviewed=Counter()
+    abstained=0
     for r in records:
         if r.kind=="decision":
+            exposure=r.details.get("exposure")
+            previous=labels.get(r.event_id)
+            if exposure in assisted or (now is not None and utc(r.created_at)>now):
+                continue
+            if exposure and (r.action in ("duplicate","wrong_source","false_positive","withdraw") or
+                    (previous and previous.details.get("exposure")==exposure and previous.action!=r.action)):
+                corrections.add((exposure,r.event_id))
             labels[r.event_id]=r
         if r.kind=="exposure" and r.details.get("version")==model and r.details.get("sample"):
             by_day.setdefault(utc(r.created_at).date(),r)
@@ -57,7 +71,13 @@ def evaluate_exposures(records,model,*,reviews=None,now=None,portfolio_id=None):
     used=set()
     for day,r in sorted(by_day.items()):
         info=r.details
+        if r.id in assisted or (now is not None and utc(r.created_at)>now):
+            continue
         ids=info["sample"]
+        # Displacement is observable even before any ratings are submitted.
+        losses.update(i for i in info["protected"] if i in info["standard"][:5] and i not in info["learned"][:5])
+        if info.get("fitting_count",0)<6:
+            abstained+=1
         families={entry["family"] for entry in info["candidates"] if entry["id"] in ids}
         if used & families or len(families)<len(ids):
             incomplete+=1
@@ -81,12 +101,21 @@ def evaluate_exposures(records,model,*,reviews=None,now=None,portfolio_id=None):
                     rated_at=utc(decision.created_at).isoformat() if linked else None))
             comparisons.append(dict(id=r.id,cutoff=utc(r.created_at).isoformat(),expires=deadline.isoformat(),
                                     remaining=len(ids)-len(valid),items=cards))
+        for arm in arms:
+            for i in info[arm][:5]:
+                if i in valid or (r.id,i) in corrections:
+                    reviewed[arm]+=1
+                    corrected[arm]+=int((r.id,i) in corrections)
         if len(valid)!=len(ids):
             missing+=len(ids)-len(valid)
             incomplete+=1
             continue
         used.update(families)
         scores={order:sum(valid[i] for i in info[order][:5]) for order in ("standard","simple","learned")}
-        losses=[i for i in info["protected"] if i in info["standard"][:5] and i not in info["learned"][:5]]
-        days.append(dict(day=day.isoformat(),labels=valid,misses=losses,**scores))
-    return dict(evaluate_days(days),incomplete=incomplete,missing=missing,comparisons=comparisons,invalidated=invalidated)
+        days.append(dict(day=day.isoformat(),labels=valid,misses=[],**scores))
+    result=evaluate_days(days)
+    if losses:
+        result.update(eligible=False,reason="A protected item was lost.",protected_misses=len(losses),
+                      miss_ids=sorted(losses)[:20])
+    return dict(result,incomplete=incomplete,missing=missing,comparisons=comparisons,invalidated=invalidated,
+        assisted=len(assisted),sparse=abstained,corrections={k:dict(changed=corrected[k],reviewed=reviewed[k]) for k in arms})
