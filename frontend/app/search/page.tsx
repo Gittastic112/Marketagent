@@ -31,7 +31,7 @@ export default async function EvidenceSearchPage({
 }) {
   const raw = await searchParams;
   const params: PassageParams & {type?: string} = {};
-  for (const key of ["q", "type", "mode", "passage", ...passageFilters] as const) {
+  for (const key of ["q", "type", "mode", "passage", "compare", ...passageFilters] as const) {
     const value = raw[key];
     if (Array.isArray(value)) return <>
       <PageHeader eyebrow="Evidence" title="Search"/>

@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-13",
+  "base_commit": "95e3e03499329e9c109600ad289dc419949bee10",
+  "scope": "Local source tested with disposable databases, retained public reports, new SEC captures and explicitly labeled Mock Data. Personal database observations were read-only. No activation or publication.",
+  "sections": [
+    {
+      "area": "Financial review",
+      "backend": "Verified retained annual SEC evidence, checked linked amounts and amendments, protected confirmations against concurrent or stale updates.",
+      "frontend": "Group eligible records by issuer, year or exception and confirm selected matches without promotion."
+    },
+    {
+      "area": "Research workflow",
+      "backend": "Owner and category filters applied before paging, counts split pending from in-progress items.",
+      "frontend": "Open an exact record and restore the original review page."
+    },
+    {
+      "area": "Valuation",
+      "backend": "Dated cash and lease balances and a separately approved discounted lease schedule with double-counting checks.",
+      "frontend": "Inspect eligibility, missing data and prior values before confirming an assumption."
+    },
+    {
+      "area": "Automation",
+      "backend": "Retry incomplete steps from the latest eligible company refresh and identify missing weekday runs.",
+      "frontend": "Inspect evidence and attempt history and retry from the appropriate company."
+    },
+    {
+      "area": "Market coverage",
+      "backend": "Compare dated closes and aligned volumes. Calculate activity ratios from explicitly supplied report inputs.",
+      "frontend": "Show evidence dates, coverage, missing values and report basis."
+    },
+    {
+      "area": "Search and AI",
+      "backend": "Local TF-IDF suggestions on a lexical miss, with source filters, private scope and numeric checks.",
+      "frontend": "Opt in to suggestions and compare two exact citations. Evaluation used an internal set that informed tuning."
+    },
+    {
+      "area": "Integration",
+      "backend": "Validate response contracts, review races, database queries and source integrity.",
+      "frontend": "Exercise desktop, mobile, accessibility, recovery and source navigation."
+    }
+  ],
+  "read_only": {
+    "classification": "Calculation using retained records",
+    "scheduled_run": {
+      "date": "2026-12-11",
+      "id": 354,
+      "already_stored_annual_observations": 528,
+      "already_stored_filings": 17
+    },
+    "issuer_review": {
+      "AAPL": {
+        "ms": 341,
+        "flagged": 106,
+        "eligible": 71,
+        "groups": {
+          "statement": 48,
+          "conflict": 11,
+          "amendment": 24,
+          "component": 23
+        }
+      },
+      "NVDA": {
+        "ms": 150,
+        "flagged": 73,
+        "eligible": 73,
+        "groups": {
+          "statement": 48,
+          "component": 25
+        }
+      },
+      "META": {
+        "ms": 131,
+        "flagged": 57,
+        "eligible": 57,
+        "groups": {
+          "statement": 42,
+          "component": 15
+        }
+      },
+      "GOOGL": {
+        "ms": 255,
+        "flagged": 56,
+        "eligible": 56,
+        "groups": {
+          "statement": 39,
+          "component": 17
+        }
+      }
+    },
+    "measured_queue": {
+      "counts": {
+        "financial": 292,
+        "alert": 1,
+        "thesis": 3
+      },
+      "total": 296,
+      "unique": 296,
+      "median_ms": 40.9,
+      "max_ms": 169.9,
+      "max_reads": 4,
+      "queries": 9,
+      "distinct_pages": 3,
+      "page_size": 100
+    },
+    "reviewed_by_this_work": 0,
+    "promoted_by_this_work": 0
+  },
+  "verification": {
+    "backend": {
+      "collected_final": 2732,
+      "base_suite_pass": 2678,
+      "base_suite_skipped": 7,
+      "rerun_with_public_inputs_pass": 49,
+      "notes": "The 49 include all seven skips and 42 repeats. A new SEC delivery regression passed with 19 related checks. The original PostgreSQL suite passed 45 checks, followed by one new concurrency test. These counts span runs and are not additive.",
+      "postgres_pass": 46,
+      "concurrent_confirmation": "One commit, one conflict and zero promotions.",
+      "late_focused_pass": 20
+    },
+    "frontend": {
+      "unit_pass": 449,
+      "typecheck": "pass",
+      "adapter_snapshot": "pass",
+      "production_build": "pass",
+      "checked_api_contracts": 46
+    },
+    "chromium": {
+      "tests": 149,
+      "files": 47,
+      "unique_passes": 149,
+      "unresolved": [],
+      "runs": [
+        {
+          "scope": "Production build with original configuration",
+          "pass": 129,
+          "skip": 19,
+          "fail": 0,
+          "new_passes": 129
+        },
+        {
+          "scope": "Rebuilt market and financial review screens, retained public reports and delayed Mock Data AI",
+          "pass": 13,
+          "skip": 0,
+          "fail": 1,
+          "new_passes": 8
+        },
+        {
+          "scope": "Sample ledger, twelve close records and three economic vintage cases with a scoped panel locator",
+          "pass": 7,
+          "skip": 0,
+          "fail": 0,
+          "new_passes": 5
+        },
+        {
+          "scope": "Two dated Alphabet versions and retained ICICI original",
+          "pass": 4,
+          "skip": 0,
+          "fail": 0,
+          "new_passes": 4
+        },
+        {
+          "scope": "Fresh Apple SEC capture and offline replay",
+          "pass": 1,
+          "skip": 0,
+          "fail": 0,
+          "new_passes": 1
+        },
+        {
+          "scope": "Source navigation and two Bally calls with corrections",
+          "pass": 3,
+          "skip": 0,
+          "fail": 0,
+          "new_passes": 2
+        }
+      ],
+      "notes": "Distinct file and title pairs matched to the final Playwright inventory. One initial strict locator failure in the original-report run passed after limiting interactions to the visible panel. Screens were exercised under different configurations, including an isolated delayed Mock Data AI provider."
+    },
+    "public_sources": {
+      "apple": {
+        "accession": "0000320193-24-000081",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000081/aapl-20240629.htm",
+        "filing_text_sha256": "8d8b29fa62610a0e7bcc2bcfbbe625a5cc130a78ead0d0b3bf43675cd22dfdff",
+        "basis": "New SEC capture, different raw hash from the December 7 receipt. Replayed matching quarterly and year-to-date revenue and confirmed historical cutoff behavior."
+      },
+      "bally": "issuer-transcript-delivery-20261213.json",
+      "fred": "Replayed original NFCI, GDP and DGS10 releases. Missing DGS10 remained missing.",
+      "icici": "Replayed the original annual report across two continued pages and checked original PDF navigation.",
+      "sample": "Hypothetical ledger and twelve dated prices verified against the five source file hashes in portfolio-research-source-qualification-20261207.json."
+    }
+  }
+}

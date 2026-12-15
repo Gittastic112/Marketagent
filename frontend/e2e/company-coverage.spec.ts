@@ -73,3 +73,22 @@ test("unsupported automatic market modules expose their input boundary", async (
   await expect(main.getByText("N/A", {exact:true})).toBeVisible();
   await expect(main.getByRole("heading", {name:"Entry Timing Readiness", exact:true})).toHaveCount(0);
 });
+
+test("market calculations keep incomplete evidence out of the score on mobile", async ({page}) => {
+  await page.setViewportSize({width: 390, height: 844});
+  await signIn(page);
+  await page.goto("/portfolio/regime?as_of=2025-10-08");
+  const main = page.getByRole("main");
+  await expect(main.getByRole("heading", {name: "Tracked companies"})).toBeVisible();
+  await main.getByText("Calculate from a dated report").click();
+  await main.getByLabel("Report source").fill("Mock Data activity report");
+  await main.getByLabel("Put contracts").fill("12");
+  await main.getByLabel("Call contracts").fill("20");
+  await main.getByRole("button", {name: "Calculate indicators"}).click();
+  await expect(main.getByText(/Puts per call.*0.6/)).toBeVisible();
+  await expect(main.getByText(/Relative volume.*Not available yet/)).toBeVisible();
+  await expect(main.getByText("N/A", {exact:true})).toBeVisible();
+  await main.getByLabel("Call contracts").fill("0");
+  await expect(main.getByText(/Puts per call.*0.6/)).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+});

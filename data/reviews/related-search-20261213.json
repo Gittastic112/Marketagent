@@ -1,0 +1,52 @@
+{
+  "method": "local_tfidf_fallback_v1",
+  "corpus_sha256": "efe7ac0561a83a82f6b848c4ba9da2c2fddc2f95315e21fc1d7e61985989f5f4",
+  "qualification": "Internal comparison only. This benchmark informed the choice of threshold.",
+  "metrics": {
+    "development": {
+      "lexical": {
+        "queries": 8,
+        "answerable": 6,
+        "no_answer": 2,
+        "recall_at_3": 0.666667,
+        "mrr_at_3": 0.666667,
+        "no_answer_false_positives": 0,
+        "warm_ms_p50": 2.42,
+        "warm_ms_p95": 7.791
+      },
+      "related": {
+        "queries": 8,
+        "answerable": 6,
+        "no_answer": 2,
+        "recall_at_3": 0.666667,
+        "mrr_at_3": 0.666667,
+        "no_answer_false_positives": 0,
+        "warm_ms_p50": 3.732,
+        "warm_ms_p95": 12.978
+      }
+    },
+    "held_out": {
+      "lexical": {
+        "queries": 36,
+        "answerable": 25,
+        "no_answer": 11,
+        "recall_at_3": 0.46,
+        "mrr_at_3": 0.48,
+        "no_answer_false_positives": 0,
+        "warm_ms_p50": 2.676,
+        "warm_ms_p95": 14.553
+      },
+      "related": {
+        "queries": 36,
+        "answerable": 25,
+        "no_answer": 11,
+        "recall_at_3": 0.54,
+        "mrr_at_3": 0.56,
+        "no_answer_false_positives": 0,
+        "warm_ms_p50": 3.435,
+        "warm_ms_p95": 31.58
+      }
+    }
+  },
+  "unsupported_result_queries": []
+}

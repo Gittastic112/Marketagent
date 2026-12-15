@@ -3,32 +3,26 @@
 Local-first equity research, valuation and portfolio software with source traceability.
 Do not make the app look more capable or certain than it is.
 
-## Compact repository map
+## Start here
 
-```json
-{
-  "backend/app": {"entry": "main.py", "owners": ["api/routers", "schemas", "services", "models", "providers"]},
-  "backend/tests": "backend behavior and isolated fixtures",
-  "backend/alembic": "ordered database migrations",
-  "frontend": {"entry": "app/layout.tsx", "owners": ["app", "components", "lib/api", "e2e"]},
-  "scripts": "repository checks and operations",
-  "docs": {"start": "HANDOFF.md", "lookup": "code-map.md", "commands": "execution-runbook.md"},
-  "data": "runtime assets and versioned review receipts",
-  "damodaran_knowledge_base_v1": "immutable source corpus; read its AGENTS.md"
-}
-```
+Read the [handoff](docs/HANDOFF.md#next-work) after checking Git status.
+For a requested plan item, open its [release gate](docs/roadmaps/product-roadmap.md#immediate-delivery-order),
+[work item](docs/roadmaps/delivery.md) and [source and test links](docs/code-map.md#delivery-starting-points).
+For other requests, go directly to the [domain map](docs/code-map.md#route-a-domain-change).
+Plans and archived assignments do not authorize work, installs or schedules.
 
-Quick checks: `python3 scripts/check_docs.py`; `npm --prefix frontend test`;
-`npm --prefix frontend run typecheck`. Backend tests and production builds use the
-[runbook's environment table](docs/execution-runbook.md#choose-the-right-environment).
+| Working on | Read next |
+|---|---|
+| HTTP, data and calculations | [Backend rules](backend/AGENTS.md) · [API map](docs/reference/api-map.md) |
+| Pages, clients and interaction | [Frontend rules](frontend/AGENTS.md) · [Screens](docs/route-inventory.md) |
+| Documentation or automation guidance | [Docs rules](docs/AGENTS.md) · [Owner index](docs/README.md) |
+| Runtime or recovery | [Select the installed stack](docs/operations.md#select-the-installed-local-stack) · [Retention](docs/operations.md#essential-retention-policy) |
+| Data or source corpus | [Data guide](data/README.md) · [Knowledge base rules](damodaran_knowledge_base_v1/AGENTS.md) |
 
 ## Start with the smallest relevant context
 
-1. Read [the handoff](docs/HANDOFF.md#next-work) and the nearest rules for
-   [backend](backend/AGENTS.md), [frontend](frontend/AGENTS.md), [documentation](docs/AGENTS.md)
-   or the [source corpus](damodaran_knowledge_base_v1/AGENTS.md).
-2. Use the [code map](docs/code-map.md) to jump to the affected domain.
-   Open the owning files and tests in that row.
+1. Apply the nearest rules above. Check the [repository layout](docs/code-map.md#repository-layout) if the owner is unclear.
+2. Open only the owning files, relevant callers and tests for the current request.
 3. Read only the relevant current reference from [the docs index](docs/README.md).
 4. For major architectural work, also read [current state](docs/current-state.md),
    [architecture](docs/architecture.md), and [the roadmap](docs/roadmaps/product-roadmap.md).
@@ -155,5 +149,5 @@ Read only the workflow matching the task; add security/operations references whe
 their boundaries are actually involved. A packaged SKILL.md and implicit
 invocation metadata do not prove that a skill is installed in the agent session.
 
-Keep this file under 160 lines and the handoff under 120. Replace status instead
-of appending history. Run python3 scripts/check_docs.py after documentation edits.
+Keep this file under 160 lines and the handoff under 120. Replace stale status.
+Run both [documentation checks](docs/AGENTS.md) after documentation edits.

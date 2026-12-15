@@ -1,8 +1,15 @@
-import {expect,test} from "@playwright/test";
+import {expect,test,type Page} from "@playwright/test";
 import {backendData,signIn} from "./helpers";
 
 const path = process.env.E2E_RESEARCH_MODEL_PATH;
 test.skip(!path,"Requires the isolated two-version Alphabet model and retained ICICI annual report.");
+
+async function modelVersions(page: Page) {
+  const modelId = path!.split("/").at(-1);
+  const rows = await backendData<{id: number}[]>(page, `/valuation-models/${modelId}/assumptions`);
+  expect(rows).toHaveLength(2);
+  return {latest:rows[0].id, historical:rows[1].id};
+}
 
 test("draft edits survive navigation only for the same saved version",async ({page}) => {
   await signIn(page);
@@ -13,8 +20,9 @@ test("draft edits survive navigation only for the same saved version",async ({pa
   await expect(page.getByText("Unsaved changes retained in this tab.",{exact:false})).toBeVisible();
   await page.getByRole("link",{name:/Back to Models/}).click();
   await expect(page).toHaveURL(path!.replace(/\/\d+$/,""));
-  await page.goto(path!+"?version=1");
-  await expect(page.getByText(/Viewing historical version/)).toBeVisible();
+  const {historical} = await modelVersions(page);
+  await page.goto(path!+"?version="+historical);
+  await expect(page.getByRole("main").getByText(/Viewing historical version/)).toBeVisible();
   await expect(page.getByLabel("Reason for this version")).toHaveCount(0);
   await page.getByRole("link",{name:"Return to latest version"}).click();
   await expect(page).toHaveURL(path!);
@@ -39,7 +47,8 @@ test("saved-model panes resize, retain their width and stack on mobile",async ({
   await page.reload();
   await summary.click();
   await expect(slider).toHaveValue("65");
-  await expect(model).toContainText("assumption set #2");
+  const {latest} = await modelVersions(page);
+  await expect(model).toContainText("assumption set #"+latest);
   await page.setViewportSize({width:390,height:840});
   const peers = page.getByRole("region",{name:"Saved model peer comparison"});
   await expect(slider).toBeHidden();
@@ -88,7 +97,8 @@ test("Alphabet peer comparison ties its class, fiscal period and prices to the s
   await peers.getByText("GOOGL sources",{exact:true}).click();
   await expect(peers.getByText(/10\.82 per diluted share/).first()).toBeVisible();
   await expect(peers.getByRole("link",{name:"Annual filing"}).first()).toHaveAttribute("href",/^https:\/\//);
-  await page.goto(path!+"?version=1");
+  const {historical} = await modelVersions(page);
+  await page.goto(path!+"?version="+historical);
   await summary.click();
   await expect(peers).toContainText("2026-12-06");
   await expect(peers.getByText(/Peer median/)).toHaveCount(0);

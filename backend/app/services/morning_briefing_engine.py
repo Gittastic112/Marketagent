@@ -64,6 +64,36 @@ def _event_status(event: Event, target_date: date, unresolved_event_ids: set[int
     return "New"
 
 
+def reviewed_coverage_end(db, user_id, captured_at):
+    last_reviewed_brief = db.scalar(
+        select(DailyBrief)
+        .where(
+            DailyBrief.user_id == user_id,
+            DailyBrief.review_status == "reviewed",
+        )
+        .order_by(
+            DailyBrief.created_at.desc(),
+            DailyBrief.id.desc(),
+        )
+        .limit(1)
+    )
+    last_review_date = None
+    if last_reviewed_brief:
+        # A review acknowledges captured coverage, never arrivals before the later click.
+        # Legacy snapshots without a coverage endpoint use their creation time conservatively.
+        last_review_date = last_reviewed_brief.created_at
+        coverage = (last_reviewed_brief.payload_json or {}).get("public_coverage") or {}
+        endpoint = coverage.get("window_end_inclusive") if isinstance(coverage, dict) else None
+        if isinstance(endpoint, str):
+            try:
+                parsed = datetime.fromisoformat(endpoint)
+                if parsed.tzinfo is not None and parsed <= captured_at:
+                    last_review_date = parsed
+            except ValueError:
+                pass
+    return last_review_date
+
+
 class MorningBriefingEngine:
     @staticmethod
     def get_or_generate_briefing(
@@ -577,32 +607,7 @@ class MorningBriefingEngine:
     ) -> DailyBrief:
         brief_date = target_date or date.today()
         captured_at = datetime.now(UTC)
-        last_reviewed_brief = db.scalar(
-            select(DailyBrief)
-            .where(
-                DailyBrief.user_id == user_id,
-                DailyBrief.review_status == "reviewed",
-            )
-            .order_by(
-                DailyBrief.created_at.desc(),
-                DailyBrief.id.desc(),
-            )
-            .limit(1)
-        )
-        last_review_date = None
-        if last_reviewed_brief:
-            # A review acknowledges captured coverage, never arrivals before the later click.
-            # Legacy snapshots without a coverage endpoint use their creation time conservatively.
-            last_review_date = last_reviewed_brief.created_at
-            coverage = (last_reviewed_brief.payload_json or {}).get("public_coverage") or {}
-            endpoint = coverage.get("window_end_inclusive") if isinstance(coverage, dict) else None
-            if isinstance(endpoint, str):
-                try:
-                    parsed = datetime.fromisoformat(endpoint)
-                    if parsed.tzinfo is not None and parsed <= captured_at:
-                        last_review_date = parsed
-                except ValueError:
-                    pass
+        last_review_date = reviewed_coverage_end(db, user_id, captured_at)
         event_query = (
             select(Event)
             .options(selectinload(Event.company), selectinload(Event.raw_document))

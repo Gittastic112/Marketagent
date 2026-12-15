@@ -61,27 +61,44 @@ def _latest_contenders(records, knowledge):
     return [r for r in same_day if r.published_at is None or r.published_at == last_instant]
 
 
-def dated_financial_inputs(db: Session, company_id: int, *, valuation_date: date,
-                           knowledge="available_by_date", track="operating", period_end: date | None = None):
+def _dated_revision_query(company_id, valuation_date, period_end):
+    # Keep all three issuer checks inside the limit so an inconsistent foreign
+    # record cannot displace a valid revision. Fetch one extra to flag overflow.
     query = (select(Revision.id, Revision.fact_key, Revision.value, Revision.unit,
         Revision.effective_at, Revision.observed_at, Revision.revision_number, Revision.claim_type,
         Candidate.id.label("candidate_id"), Candidate.fiscal_year, Candidate.period_type,
         Candidate.source_locator_json, Candidate.source_text, Candidate.extraction_method,
-        RawDocument.id.label("document_id"), RawDocument.document_type, RawDocument.url.label("document_url"),
-        RawDocument.raw_payload_json["source_kind"].as_string().label("source_kind"),
-        RawDocument.raw_payload_json["publication_precision"].as_string().label("precision"),
-        RawDocument.raw_payload_json["adapter"].as_string().label("adapter"),
-        RawDocument.raw_payload_json["provider"].as_string().label("source_provider"),
-        RawDocument.raw_payload_json["payload_sha256"].as_string().label("payload_sha256"),
-        RawDocument.published_at, RawDocument.ingested_at)
+        RawDocument.id.label("document_id"))
         .join(Candidate, Candidate.id == Revision.financial_candidate_id)
         .join(RawDocument, RawDocument.id == Revision.raw_document_id)
         .where(Revision.company_id == company_id, Candidate.company_id == company_id,
                RawDocument.company_id == company_id, Revision.effective_at <= valuation_date))
     if period_end is not None:
         query = query.where(Revision.effective_at == period_end)
-    records = db.execute(query.order_by(Revision.effective_at.desc(), Revision.observed_at.desc(), Revision.id.desc())
-        .limit(MAX_REVISIONS + 1)).all()
+    revisions = (query.order_by(Revision.effective_at.desc(), Revision.observed_at.desc(), Revision.id.desc())
+        .limit(MAX_REVISIONS + 1).cte("limited_revisions")
+        .prefix_with("MATERIALIZED", dialect="postgresql"))
+
+    # Many revisions share a large source payload. Materialize the five JSON
+    # fields once per distinct document, never once per fact on PostgreSQL.
+    documents = (select(RawDocument.id, RawDocument.document_type, RawDocument.url.label("document_url"),
+        RawDocument.raw_payload_json["source_kind"].as_string().label("source_kind"),
+        RawDocument.raw_payload_json["publication_precision"].as_string().label("precision"),
+        RawDocument.raw_payload_json["adapter"].as_string().label("adapter"),
+        RawDocument.raw_payload_json["provider"].as_string().label("source_provider"),
+        RawDocument.raw_payload_json["payload_sha256"].as_string().label("payload_sha256"),
+        RawDocument.published_at, RawDocument.ingested_at)
+        .where(RawDocument.company_id == company_id,
+               RawDocument.id.in_(select(revisions.c.document_id)))
+        .cte("document_metadata").prefix_with("MATERIALIZED", dialect="postgresql"))
+    return (select(revisions, *[column for column in documents.c if column.key != "id"])
+        .join(documents, documents.c.id == revisions.c.document_id)
+        .order_by(revisions.c.effective_at.desc(), revisions.c.observed_at.desc(), revisions.c.id.desc()))
+
+
+def dated_financial_inputs(db: Session, company_id: int, *, valuation_date: date,
+                           knowledge="available_by_date", track="operating", period_end: date | None = None):
+    records = db.execute(_dated_revision_query(company_id, valuation_date, period_end)).all()
     truncated = len(records) > MAX_REVISIONS
     grouped = defaultdict(list)
     for source_record in records[:MAX_REVISIONS]:
@@ -118,7 +135,8 @@ def dated_financial_inputs(db: Session, company_id: int, *, valuation_date: date
         if eligible:
             # Same-publication competing claims and distinct period/basis scopes stay unresolved.
             contenders = _latest_contenders(eligible, knowledge)
-            identities = {period_scope_key(s["period"]) for s in sources if s["revision_id"] in {r.id for r in eligible}}
+            eligible_ids = {r.id for r in eligible}
+            identities = {period_scope_key(s["period"]) for s in sources if s["revision_id"] in eligible_ids}
             if len({(r.value, r.unit) for r in contenders}) > 1 or len(identities) > 1:
                 status = "conflict"
                 limitations.append("Competing values or period/accounting scopes require source selection; no value was chosen.")

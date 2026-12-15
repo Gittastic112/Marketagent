@@ -1,10 +1,10 @@
+import { researchReturn } from "@/lib/research-return";
 import { RetainedActionForm } from "@/components/retained-action-form";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { RefreshCw } from "lucide-react";
 import type {
   Company,
-  FinancialExtractionCandidate,
   FinancialReconciliation,
   FinancialStatementIdentityReport,
   FinancialStatementPeriod,
@@ -18,6 +18,8 @@ import { ErrorState } from "@/components/page";
 import { DataHealthUpdater } from "@/components/providers/data-health-updater";
 import { DataStateNotices } from "@/components/ui/data-states";
 import { backfillNormalizedFinancialsAction, deleteFinancialStatementPeriod, normalizeFinancialPeriodAction } from "@/app/actions";
+import { candidateIndexPath, type CandidateIndex, type SourceChecks } from "@/lib/api/financial-review";
+import { FilingChanges } from "@/components/filing-changes";
 import { FinancialCandidateReview } from "@/components/financial-candidate-review";
 import { FinancialReviewPlanPanel } from "@/components/financial-review-plan";
 import { FinancialSourceHistory } from "@/components/financial-source-history";
@@ -25,7 +27,7 @@ import { FilingPeriodHistory } from "@/components/filing-period-history";
 import { DatedFinancialInputs } from "@/components/dated-financial-inputs";
 import { FinancialScenarioPanel } from "@/components/financial-scenario-comparison";
 import type { DatedInputs } from "@/lib/api/dated-inputs";
-import type { FinancialReviewPlan, SourceFactRevision } from "@/lib/api/financials";
+import type { FinancialReviewPlan } from "@/lib/api/financials";
 import { ScreenerUpload } from "@/components/screener-upload";
 import { formatNumber } from "@/lib/formatting";
 import { financialIdentityFormula, financialMetricLabel } from "@/lib/financial-evidence";
@@ -33,7 +35,7 @@ import { financialIdentityFormula, financialMetricLabel } from "@/lib/financial-
 export default async function FundamentalsPage(props: { params: Promise<{ id: string }>; searchParams?: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await props.params;
   const companyId = parseInt(params.id, 10);
-  if (isNaN(companyId)) {
+  if (!/^[1-9]\d*$/.test(params.id) || !Number.isSafeInteger(companyId)) {
     notFound();
   }
 
@@ -45,19 +47,29 @@ export default async function FundamentalsPage(props: { params: Promise<{ id: st
     return <ErrorState message="Company fundamentals could not be loaded. Reload to retry." />;
   }
 
+  if (company.id !== companyId) notFound();
   const query = (await props.searchParams) ?? {};
   const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value)?.trim() ?? "";
+  const origin = researchReturn(query.return_to);
   const reviewTrack = first(query.review_track) || "operating";
   const reviewYear = first(query.review_year);
-  const valuationDate = first(query.valuation_date) || new Date().toISOString().slice(0, 10);
+  const valuationDate = first(query.valuation_date) || new Intl.DateTimeFormat("en-CA", {timeZone: "America/New_York"}).format(new Date());
   const knowledge = first(query.knowledge) || "available_by_date";
+  const filters = new URLSearchParams({valuation_date: valuationDate, knowledge, review_track: reviewTrack});
+  if (reviewYear) filters.set("review_year", reviewYear);
+  if (origin) filters.set("return_to", origin);
+  const allYears = first(query.checklists) === "all";
+  if (allYears) filters.set("checklists", "all");
+  const showMetrics = first(query.metrics) === "all";
+  const metricLink = "?" + filters + (showMetrics ? "" : "&metrics=all") + "#normalized-metrics";
+  if (showMetrics) filters.set("metrics", "all");
   const datedParams = new URLSearchParams({ valuation_date: valuationDate, knowledge, track: reviewTrack });
   const reviewParams = new URLSearchParams({track: reviewTrack});
   if (reviewYear) reviewParams.set("latest_year", reviewYear);
-  const [periodsRes, extractedCandidatesRes, normalizedSnapshotsRes, coverageResponse, reconciliationResponse, identityResponse, reviewPlanResponse, sourceFactsResponse, datedResponse] = await Promise.all([
+  const [periodsRes, extractedCandidatesRes, normalizedSnapshotsRes, coverageResponse, reconciliationResponse, identityResponse, reviewPlanResponse, datedResponse, checksResponse] = await Promise.all([
     serverFetchApiResponse<FinancialStatementPeriod[]>(`/companies/${companyId}/financial-periods`),
-    serverFetchApiResponse<FinancialExtractionCandidate[]>(`/api/companies/${companyId}/financial-statements/extracted?include_promoted=true`),
-    serverFetchApiResponse<NormalizedSnapshotRead[]>(`/api/companies/${companyId}/financial-statements/normalized`),
+    serverFetchApiResponse<CandidateIndex[]>(candidateIndexPath(companyId)),
+    showMetrics ? serverFetchApiResponse<NormalizedSnapshotRead[]>(`/api/companies/${companyId}/financial-statements/normalized`) : null,
     serverFetchApiResponse<NormalizedCoverage>(`/api/companies/${companyId}/financial-statements/normalized/coverage`),
     serverFetchApiResponse<FinancialReconciliation>(
       `/api/companies/${companyId}/financial-statements/normalized/reconciliation`,
@@ -66,26 +78,29 @@ export default async function FundamentalsPage(props: { params: Promise<{ id: st
       `/api/companies/${companyId}/financial-statements/identities`,
     ),
     serverFetchApiResponse<FinancialReviewPlan>("/api/companies/" + companyId + "/financial-statements/review-plan?" + reviewParams),
-    serverFetchApiResponse<SourceFactRevision[]>(`/companies/${companyId}/source-facts`),
     serverFetchApiResponse<DatedInputs>(`/companies/${companyId}/dated-inputs?${datedParams}`),
+    serverFetchApiResponse<SourceChecks>(`/api/companies/${companyId}/financial-statements/review-batch`),
   ]);
   const periods = periodsRes.data || [];
-  const evidenceCandidates = extractedCandidatesRes.data || [];
-  const extractedCandidates = evidenceCandidates.filter(candidate => candidate.review_status !== "promoted");
-  const normalizedSnapshots = normalizedSnapshotsRes.data || [];
-  const coverage = coverageResponse.data;
-  const reconciliation = reconciliationResponse.data;
-  const identityReport = identityResponse.data;
+  const extractedCandidates = extractedCandidatesRes.data || [];
+  const normalizedSnapshots = normalizedSnapshotsRes?.data || [];
+  const coverage = hasUsableData(coverageResponse) ? coverageResponse.data : null;
+  const reconciliation = hasUsableData(reconciliationResponse) ? reconciliationResponse.data : null;
+  const identityReport = hasUsableData(identityResponse) ? identityResponse.data : null;
+  const checks = hasUsableData(checksResponse) && checksResponse.data.company_id === companyId
+    ? checksResponse.data : null;
+  const dated = hasUsableData(datedResponse) && datedResponse.data.company_id === companyId &&
+    datedResponse.data.knowledge === knowledge && datedResponse.data.valuation_date === valuationDate &&
+    datedResponse.data.track === reviewTrack ? datedResponse.data : null;
+  const scopedCandidates = hasUsableData(extractedCandidatesRes) &&
+    extractedCandidates.every(row => row.company_id === companyId);
+  const checklistFilters = new URLSearchParams(filters);
+  if (allYears) checklistFilters.delete("checklists");
+  else checklistFilters.set("checklists", "all");
 
-  const dataState = summarizeApiMetas([
-    periodsRes.meta,
-    extractedCandidatesRes.meta,
-    normalizedSnapshotsRes.meta,
-    coverageResponse.meta,
-    reconciliationResponse.meta,
-    identityResponse.meta,
-    sourceFactsResponse.meta,
-  ]);
+  const metas = [periodsRes, extractedCandidatesRes, normalizedSnapshotsRes, coverageResponse,
+    reconciliationResponse, identityResponse, reviewPlanResponse, datedResponse, checksResponse].flatMap(res => res ? [res.meta] : []);
+  const dataState = summarizeApiMetas(metas);
   const reconciliationIssues = reconciliation?.periods.flatMap((period) =>
     period.items
       .filter((item) => item.status !== "exact")
@@ -95,37 +110,60 @@ export default async function FundamentalsPage(props: { params: Promise<{ id: st
   return (
     <div className="space-y-6">
       <DataHealthUpdater segment="fundamentals" isStale={dataState.someStale || dataState.allStale} />
-      <DataStateNotices metas={[
-        periodsRes.meta,
-        extractedCandidatesRes.meta,
-        normalizedSnapshotsRes.meta,
-        coverageResponse.meta,
-        reconciliationResponse.meta,
-        identityResponse.meta,
-        sourceFactsResponse.meta,
-      ]} />
+      <DataStateNotices metas={metas} />
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Fundamentals: {company.ticker}</h1>
           <p className="text-muted-foreground">{company.name}</p>
         </div>
         <Link
-          href={`/companies/${company.id}`}
+          href={origin ?? `/companies/${company.id}`}
           className="text-sm font-medium text-[var(--accent)] hover:text-[var(--accent)]"
         >
-          &larr; Back to Dashboard
+          ← {origin ? "Return to review" : "Back to Dashboard"}
         </Link>
       </div>
 
-      <DatedFinancialInputs report={hasUsableData(datedResponse) ? datedResponse.data : null}
+      <nav aria-label="Financial sections" className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium underline">
+        <a href="#financial-candidate-review">Review candidates</a>
+        <a href="#dated-inputs">Dated inputs</a>
+        <a href="#reviewed-financial-history-title">Reviewed history</a>
+        <a href="#normalization-coverage-title">Coverage</a>
+        <a href="#financial-reconciliation-title">Reconciliation</a>
+        <a href="#statement-identities-title">Statement checks</a>
+        <a href="#normalized-metrics">Normalized metrics</a>
+      </nav>
+
+      <div className="bg-card shadow sm:rounded-lg overflow-hidden" id="financial-candidate-review">
+        <div className="px-4 py-5 sm:p-6">
+          <div className="flex justify-between items-center">
+            <div>
+              <h3 className="text-base font-semibold leading-6 text-foreground">Extracted Financial Candidates</h3>
+              <p className="text-sm text-muted-foreground">Review these before using them in valuation.</p>
+            </div>
+            <Link href={`/companies/${company.id}/filings`} className="text-sm font-medium text-[var(--accent)] hover:text-[var(--accent)]">
+              Manage filings
+            </Link>
+          </div>
+          <FilingChanges report={checks} />
+          <div className="mt-4 flow-root">
+            {scopedCandidates ? <div><FinancialCandidateReview key={company.id} initialCandidates={extractedCandidates} companyId={company.id}
+                initialChecks={checks} openAll={Boolean(origin)} /></div>
+              : <ErrorState message="Financial candidates could not be loaded. Reload to retry." />}
+          </div>
+        </div>
+      </div>
+
+      <DatedFinancialInputs report={dated}
+        expanded={first(query.evidence)} filters={filters.toString()}
         valuationDate={valuationDate} knowledge={knowledge} track={reviewTrack} error={datedResponse.errors[0]?.message} />
       <FinancialScenarioPanel key={companyId + valuationDate} companyId={companyId} day={valuationDate} currency={company.currency} />
-      <FinancialReviewPlanPanel report={hasUsableData(reviewPlanResponse) ? reviewPlanResponse.data : null}
+      <FinancialReviewPlanPanel
+        report={hasUsableData(reviewPlanResponse) && reviewPlanResponse.data.company_id === companyId && reviewPlanResponse.data.track === reviewTrack ? reviewPlanResponse.data : null}
+        filters={filters.toString()} showAll={allYears} toggleHref={"?" + checklistFilters + "#financial-review-plan-title"}
         error={reviewPlanResponse.errors[0]?.message} track={reviewTrack} year={reviewYear} />
 
-      <FinancialSourceHistory facts={hasUsableData(sourceFactsResponse) ? sourceFactsResponse.data : null}
-        candidates={hasUsableData(extractedCandidatesRes) ? evidenceCandidates : []}
-        error={sourceFactsResponse.errors[0]?.message} />
+      <FinancialSourceHistory key={companyId + ":" + (checks?.fingerprint ?? "unknown")} companyId={companyId} />
       <FilingPeriodHistory companyId={companyId} />
 
       <section className="border-y border-border bg-card px-4 py-5 sm:px-6" aria-labelledby="normalization-coverage-title">
@@ -392,29 +430,14 @@ export default async function FundamentalsPage(props: { params: Promise<{ id: st
 
       <div className="bg-card shadow sm:rounded-lg overflow-hidden">
         <div className="px-4 py-5 sm:p-6">
-          <div className="flex justify-between items-center">
-            <div>
-              <h3 className="text-base font-semibold leading-6 text-foreground">Extracted Financial Candidates</h3>
-              <p className="text-sm text-muted-foreground">Review these before using them in valuation.</p>
-            </div>
-            <Link href={`/companies/${company.id}/filings`} className="text-sm font-medium text-[var(--accent)] hover:text-[var(--accent)]">
-              Manage filings
-            </Link>
-          </div>
-          <div className="mt-4 flow-root">
-            {hasUsableData(extractedCandidatesRes) ? <div id="financial-candidate-review"><FinancialCandidateReview initialCandidates={extractedCandidates} companyId={company.id} /></div>
-              : <ErrorState message="Financial candidates could not be loaded. Reload to retry." />}
-          </div>
-        </div>
-      </div>
-
-      <div className="bg-card shadow sm:rounded-lg overflow-hidden">
-        <div className="px-4 py-5 sm:p-6">
-          <h3 className="text-base font-semibold leading-6 text-foreground">Normalized Metrics</h3>
+          <h3 id="normalized-metrics" className="text-base font-semibold leading-6 text-foreground">Normalized Metrics</h3>
+          <Link className="secondary-button" prefetch={false} href={metricLink}>
+            {showMetrics ? "Hide" : "Show"} normalized metrics
+          </Link>
           <p className="text-sm text-muted-foreground">
             Check coverage and missing inputs before using these figures in a valuation.
           </p>
-          <div className="mt-4 flow-root">
+          {normalizedSnapshotsRes && <div className="mt-4 flow-root">
             <div className="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8" role="region" aria-label="Normalized financial metrics" tabIndex={0}>
               <div className="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
                 {!hasUsableData(normalizedSnapshotsRes) ? <ErrorState message="Normalized metrics could not be loaded. Reload to retry." /> : normalizedSnapshots.length === 0 ? (
@@ -461,7 +484,7 @@ export default async function FundamentalsPage(props: { params: Promise<{ id: st
                 )}
               </div>
             </div>
-          </div>
+          </div>}
         </div>
       </div>
     </div>

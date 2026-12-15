@@ -2,7 +2,10 @@ from datetime import UTC, date, datetime
 
 import pytest
 
-from app.models import Company, FinancialExtractionCandidate, RawDocument, Source
+from sqlalchemy import insert
+
+from app.models import Company, FinancialExtractionCandidate, RawDocument, Source, SourceFactRevision
+from app.services.dated_financial_inputs import dated_financial_inputs
 from app.services.financial_period_basis import financial_period_basis
 from app.services.source_fact_history import record_financial_fact_revision
 
@@ -176,3 +179,56 @@ def test_sec_calendar_filing_cannot_outrank_an_intraday_revision_without_a_time(
     assert observations[filing.id]["publication_date"] == "2026-11-12"
     assert observations[filing.id]["published_at"] is None
     assert observations[timed.id]["publication_precision"] == "timestamp"
+
+
+@pytest.mark.parametrize("other_unit", ["USD", "EUR million"])
+def test_amendment_then_conflicting_units_on_the_same_instant(db, other_unit):
+    company, source = setup(db)
+    original = fact(db, company, source, 100, datetime(2026, 1, 8, tzinfo=UTC), "original")
+    filed = datetime(2026, 3, 1, 15, tzinfo=UTC)
+    amended = fact(db, company, source, 102, filed, "amendment", form="10-K/A")
+    competing = fact(db, company, source, 102, filed, "other")
+    competing.unit = other_unit
+    db.get(FinancialExtractionCandidate, competing.financial_candidate_id).unit = other_unit
+    competing.observed_at = amended.observed_at
+    db.flush()
+
+    def revenue(cutoff):
+        return dated_financial_inputs(db, company.id, valuation_date=cutoff)["rows"][0]
+
+    assert revenue(date(2026, 2, 28))["selected_revision_id"] == original.id
+    row = revenue(date(2026, 3, 1))
+    assert row["status"] == "conflict" and row["selected_revision_id"] is None
+    assert [s["revision_id"] for s in row["sources"]][:2] == [competing.id, amended.id]
+    assert row["sources"][1]["locator"]["form"] == "10-K/A"
+    assert {s["unit"] for s in row["sources"]} == {"USD million", other_unit}
+
+
+def test_exact_limit_overflow_ties_and_period_filter_on_one_document(db):
+    company, source = setup(db)
+    first = fact(db, company, source, 100, datetime(2026, 1, 8, tzinfo=UTC), "shared")
+    shared = dict(company_id=company.id, raw_document_id=first.raw_document_id, period_type="annual",
+                  value=100, unit="USD million")
+    candidates = [dict(shared, id=i, metric_code="revenue", reported_label="Revenue",
+                       source_text="Mock Data", fiscal_year=2025, review_status="promoted",
+                       source_locator_json={"start": "2025-01-01", "end": "2025-12-31"})
+                  for i in range(10_000, 12_000)]
+    db.execute(insert(FinancialExtractionCandidate), candidates)
+    revisions = [dict(shared, id=c["id"], financial_candidate_id=c["id"], fact_key="revenue",
+                      effective_at=first.effective_at, observed_at=first.observed_at,
+                      revision_number=i) for i, c in enumerate(candidates, 2)]
+    db.execute(insert(SourceFactRevision), revisions[:-1])
+
+    def read(period=None):
+        return dated_financial_inputs(db, company.id, valuation_date=date(2026, 2, 1), period_end=period)
+
+    exact = read()
+    assert not exact["truncated"]
+    assert len(exact["rows"][0]["sources"]) == 2000
+    assert exact["rows"][0]["sources"][-1]["revision_id"] == first.id
+    db.execute(insert(SourceFactRevision), revisions[-1:])
+    overflow = read(first.effective_at)
+    assert overflow["truncated"]
+    assert [s["revision_id"] for s in overflow["rows"][0]["sources"]] == list(range(11999, 9999, -1))
+    empty = read(date(2024, 12, 31))
+    assert not empty["truncated"] and not empty["rows"][0]["sources"]

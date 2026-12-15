@@ -21,6 +21,22 @@ rg -n -i '^\| company price history' docs/code-map.md
 
 An assigned parallel batch also uses its [explicit write allocations](workstreams/README.md#parallel-local-implementation).
 
+### Delivery starting points
+
+The [proposed roadmap](roadmaps/product-roadmap.md#immediate-delivery-order) owns order and exit criteria. Start at these existing files, then trace the route, contract, callers and test fixtures. The linked tests are starting coverage. Add the missing regression cases for the specific task.
+
+| Work | Services | Frontend | Tests |
+|---|---|---|---|
+| [S1 · Performance](roadmaps/delivery.md#s1-performance) | [Dated inputs](../backend/app/services/dated_financial_inputs.py) · [History](../backend/app/services/source_fact_history.py) · [financial_impact](../backend/app/services/financial_impact.py) | [Screen](../frontend/app/companies/[id]/fundamentals/page.tsx) · [Related UI](../frontend/app/companies/[id]/valuation/[model_id]/page.tsx) | [Boundaries](../backend/tests/test_dated_financial_inputs.py) · [History](../backend/tests/test_source_fact_history.py) · [Browser](../frontend/e2e/financial-review-recovery.spec.ts) · [Benchmark](../frontend/scripts/research-latency.mjs) |
+| [S2 · Daily workflow](roadmaps/delivery.md#s2-daily-workflow) | [Queue](../backend/app/services/review_queue.py) · [Policy and activity](../backend/app/services/review_decisions.py) · [brief_focus](../backend/app/services/brief_focus.py) | [Screen](../frontend/app/page.tsx) · [Queue](../frontend/components/review-queue.tsx) · [Resume](../frontend/components/review-activity.tsx) | [Backend](../backend/tests/test_review_queue.py) · [Browser](../frontend/e2e/financial-review-recovery.spec.ts) · [Timing](../frontend/scripts/research-inbox.mjs) |
+| [S3 · Evidence](roadmaps/delivery.md#s3-evidence) | [Identity](../backend/app/services/fact_comparison.py) · [Receipts](../backend/app/services/financial_receipts.py) · [Batch](../backend/app/services/financial_review_batch.py) | [Comparison](../frontend/components/financial-receipts.tsx) · [Review](../frontend/components/financial-candidate-review.tsx) | [Identity](../backend/tests/test_fact_comparison.py) · [Replay](../backend/tests/test_financial_review_batch.py) · [Browser](../frontend/e2e/financial-receipts.spec.ts) |
+| [S4 · Models](roadmaps/delivery.md#s4-models) | [Filing](../backend/app/services/filing_balance_context.py) · [Calculations](../backend/app/services/input_bridges.py) · [Review](../backend/app/services/valuation_bridges.py) · [Versions](../backend/app/services/assumption_versions.py) | [Impact](../frontend/components/valuation/financial-impact.tsx) · [Input review](../frontend/components/valuation/input-review.tsx) | [Filing](../backend/tests/test_filing_balance_context.py) · [Calculations](../backend/tests/test_input_bridges.py) · [Versions](../backend/tests/test_valuation_preview.py) · [Replay](../backend/tests/review_probe.py) |
+| [S5 · Monitoring](roadmaps/delivery.md#s5-monitoring) | [Monitor](../backend/app/services/earnings_monitor.py) · [Source worker](../backend/app/services/valuation_source_refresh.py) · [Claim tests](../backend/app/services/earnings_claims.py) | [Screen](../frontend/app/daily-brief/page.tsx) · [Monitor](../frontend/components/earnings-monitor.tsx) | [Backend](../backend/tests/test_earnings_monitor.py) · [Browser](../frontend/e2e/earnings.spec.ts) |
+| [S6 · Portfolio](roadmaps/delivery.md#s6-portfolio) | [Session](../backend/app/services/portfolio_close.py) · [Replay](../backend/app/services/portfolio_replay.py) | [Close](../frontend/components/portfolio/session-close.tsx) | [Backend](../backend/tests/test_session_close.py) · [Browser](../frontend/e2e/session-close.spec.ts) |
+| [S7 · Machine learning](roadmaps/delivery.md#s7-machine-learning) | [Ordering](../backend/app/services/brief_relevance.py) · [Evaluation](../backend/app/services/relevance_evaluation.py) · [Passages](../backend/app/services/evidence_passages.py) | [Feedback](../frontend/components/relevance.tsx) · [Search](../frontend/components/source-passage-search.tsx) | [Backend](../backend/tests/test_relevance.py) · [Browser](../frontend/e2e/brief-focus.spec.ts) · [Queries](../frontend/e2e/relevance-search.spec.ts) |
+| [S8 · Operations](roadmaps/delivery.md#s8-operations) | [Release checks](../backend/app/services/release_status.py) · [Operator](../scripts/release_guard.py) · [Heartbeat](../backend/app/services/market_data/source_worker_status.py) | [Release panel](../frontend/components/data-health/release-panel.tsx) · [Client](../frontend/lib/api/release.ts) | [API](../backend/tests/test_release_status.py) · [Journal](../scripts/test_release_guard.py) · [Browser](../frontend/e2e/release.spec.ts) |
+| [S9 · Experience](roadmaps/delivery.md#s9-experience) | [Workspace API](../backend/app/api/routers/workspace.py) · [Evidence](../backend/app/services/workspace_evidence.py) · [Notes](../backend/app/services/research_workspace.py) | [Laptop flow](../frontend/components/research/research-desk.tsx) · [Sources](../frontend/components/research/source-drawer.tsx) · [Client](../frontend/lib/api/workspace.ts) | [API](../backend/tests/test_workspace.py) · [Navigation](../frontend/tests/workspace.test.ts) · [Browser](../frontend/e2e/workspace.spec.ts) |
+
 ### Filings and financial evidence
 
 | Work | Start here | Contract/client and verification |
@@ -198,9 +214,9 @@ a text search finds no import; extras, tooling and dynamic imports need checking
   [scope selection and final result gate](../scripts/ci_scope.py), full application,
   browser, security, and recovery jobs for code/configuration changes.
 - [Schema boundaries](../backend/tests/test_schema_boundaries.py) and
-  [API boundaries](../frontend/lib/api-boundaries.test.ts): import/compatibility rules.
+  [API boundaries](../frontend/tests/api-boundaries.test.ts): import/compatibility rules.
 - [Contract manifest](../scripts/check_api_contracts.py), [backend check](../backend/tests/test_contract_manifest.py),
-  [frontend drift check](../frontend/lib/contract-drift.test.ts): 15 critical wire
+  [frontend drift check](../frontend/tests/contract-drift.test.ts): 15 critical wire
   contracts, including envelopes, aliases, nullable values and brief enums. New
   domains must extend this explicit coverage before a generated-client migration.
 - [Documentation checker](../scripts/check_docs.py): links, nested instructions,

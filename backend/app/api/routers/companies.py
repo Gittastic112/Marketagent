@@ -23,6 +23,7 @@ from app.api.schemas import (
 )
 from app.db.session import get_db
 from app.models import Company
+from app.schemas.evidence import EvidenceCompanySummaryRead
 from app.services.sec_ingestion import (
     SecFilingMetadata,
     fetch_recent_sec_filing_metadata,
@@ -140,6 +141,14 @@ def create_company(payload: CompanyCreate, db: Session = Depends(get_db)) -> Com
 @router.get("/companies", response_model=ApiResponse[list[CompanyRead]])
 def list_companies(db: Session = Depends(get_db)) -> list[Company]:
     return ApiResponse(data=list(db.scalars(select(Company).order_by(Company.id))))
+
+
+@router.get("/companies/choices", response_model=ApiResponse[list[EvidenceCompanySummaryRead]])
+def company_choices(db: Session = Depends(get_db)):
+    # The search picker needs stable identities, without relationship loading or provider calls.
+    choices = select(Company.id, Company.ticker, Company.name, Company.market, Company.primary_exchange).order_by(
+        Company.ticker, Company.market, Company.primary_exchange, Company.id)
+    return ApiResponse(data=[dict(row) for row in db.execute(choices).mappings()])
 
 
 @router.get("/companies/lookup", response_model=ApiResponse[CompanyLookupRead])

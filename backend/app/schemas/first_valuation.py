@@ -117,7 +117,28 @@ class DraftSourceProposal(StrictCommand):
         return self
 
 
+class LeaseSchedule(StrictCommand):
+    payments: list[Annotated[float, Field(strict=True, ge=0, allow_inf_nan=False)]] = Field(min_length=1, max_length=60)
+    discount_rate: float = Field(strict=True, ge=0, allow_inf_nan=False)
+    currency: str = Field(pattern="^[A-Z]{3}$")
+    excluded_from_debt: bool = Field(strict=True)
+    adjusted_operations: bool = Field(strict=True)
+    rationale: str = Field(min_length=10, max_length=1500)
+
+
+class LeaseBridge(BaseModel):
+    claim_type: Literal["User Assumption"]
+    schedule: LeaseSchedule
+    present_value: float
+    discounted_payments: list[float]
+    prior_deduction: float | None
+    equity_change: float | None
+    basis: str
+
+
 class FirstModelPreview(StrictCommand):
+    lease_schedule: LeaseSchedule | None = None
+    lease_basis_confirmed: bool = Field(default=False, strict=True)
     name: str = Field(min_length=1, max_length=255)
     description: str | None = Field(default=None, max_length=4000)
     model_type: Literal["fcff_dcf", "financial_services", "distressed"] = "fcff_dcf"
@@ -153,6 +174,7 @@ class BoundFinancialSource(BaseModel):
 
 
 class FirstModelPreviewRead(BaseModel):
+    lease_bridge: LeaseBridge | None = None
     draft_id: int
     valuation_date: date
     preview_hash: str

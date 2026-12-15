@@ -1,18 +1,15 @@
 # Planning and decisions
 
-Start with the [ordered build](product-roadmap.md#immediate-delivery-order). The [handoff](../HANDOFF.md#next-work) identifies the active section and first action.
+Start at the [handoff](../HANDOFF.md#next-work). Use one owner for each question.
 
-| Document | Owns |
+| Question | Authoritative guide |
 |---|---|
-| [Product roadmap](product-roadmap.md) | One section at a time, prerequisites, exit evidence and the proposed order for wider work after v1 |
-| [Financial automation](financial-automation.md) | Filing rules, guidance, historical cash flow, learning from corrections, provider choices and acceptance tests |
-| [Research workspace plan](research-workspace-plan.md) | Screen layouts, connected workflows and acceptance tests for the relevant roadmap section |
-| [UI and adapter worklist](ui-adapter-worklist.md) | Per-package implementation boundaries and verification cases for all 16 adapter packages |
-| [Completion tracker](completion-tracker.md) | Stable checklist IDs, dated acceptance decisions and approved scope deferrals |
-| [Feature register](feature-register.md) | Implemented, partial, experimental, and unavailable capability status |
-| [Review decisions](review-decisions.md) | Recorded user approvals and delegated judgments |
-| [Coordination guide](../workstreams/README.md) | Knull review packets, completed rounds, local edit assignments and integration |
+| What is proposed next and what counts as done? | [Product roadmap](product-roadmap.md#immediate-delivery-order) for S1–S9 and the release gates |
+| What does a specific task require? | [Delivery work items](delivery.md) for W1.1–W9.5, then [source and test locations](../code-map.md#delivery-starting-points) |
+| Which evidence can drive a financial calculation? | [Financial automation](financial-automation.md) for filing rules, guidance, forecasts and evaluation |
+| What actually exists? | [Feature register](feature-register.md) and [verification by date](../current-state.md#dated-validation) |
+| What was accepted? | [Completion tracker](completion-tracker.md#milestone-board) for M01–M10 and [review decisions](review-decisions.md#current-scope) for authority and deferrals |
+| What remains unverified? | [Limitations](../limitations.md) |
+| How do we coordinate a separately assigned batch? | [Workstreams](../workstreams/README.md#parallel-local-implementation) |
 
-Plans are not implementation evidence. Use [Current State](../current-state.md)
-for dated validation and the [limitation ledger](../limitations.md) for current
-trust boundaries. Superseded plans remain in the [archive](../archive/plans/README.md).
+The [archive](../archive/plans/README.md) retains earlier screen designs, adapter packages and delivery orders. Their checklists describe past work. No archived prompt selects a new task.

@@ -20,15 +20,17 @@ function filingSearch(companyId: number, term: string) {
 }
 
 function EvidenceLink({source}: {source: FinancialReviewSource}) {
-  return <Link href={source.href}>
+  return <Link prefetch={false} href={source.href}>
     {source.metric ? financialMetricLabel(source.metric) : "Source"}{source.value != null ? ` · ${source.value.toLocaleString("en-US", {maximumSignificantDigits: 15})} ${source.unit ?? ""}` : ""}
     {" · "}Document {source.document_id}, candidate {source.candidate_id}
   </Link>;
 }
 
-export function FinancialReviewPlanPanel({report, error, track, year}: {
+export function FinancialReviewPlanPanel({report, error, track, year, filters, showAll, toggleHref}: {
+  filters?: string; showAll?: boolean; toggleHref?: string;
   report: FinancialReviewPlan | null; error?: string; track: string; year: string;
 }) {
+  const params = new URLSearchParams(filters);
   const changes = (report?.periods ?? []).flatMap(period => period.fields.flatMap(field => {
     if (!field.recorded_source || !["candidate_review", "promotion_review"].includes(field.status)) return [];
     const next = field.source_links.find(source => source.candidate_id !== field.recorded_source?.candidate_id);
@@ -39,6 +41,8 @@ export function FinancialReviewPlanPanel({report, error, track, year}: {
     <div className="panel-content">
       <p>Choose the analysis and fiscal years you want to review.</p>
       <form className="form-grid" method="get">
+        {["return_to", "valuation_date", "knowledge", "metrics", "checklists"].map(key => params.has(key) &&
+          <input key={key} type="hidden" name={key} value={params.get(key) ?? ""} />)}
         <SelectField id="financial-review-track" name="review_track" label="Review track" defaultValue={track}>
           <option value="operating">Operating company</option>
           <option value="bank_equity">Bank / financial-services equity</option>
@@ -61,7 +65,11 @@ export function FinancialReviewPlanPanel({report, error, track, year}: {
         </section>}
         {!report.periods.length ? <p>Add an annual source or choose a target year to start. No financial periods or values have been created.</p> : null}
         {report.truncated ? <p>The evidence exceeds this report’s bounded window. Review the full source records before drawing a completeness conclusion.</p> : null}
-        {report.periods.map((period, index) => <details key={period.year} open={index === 0}>
+        {toggleHref && report.periods.length > 1 &&
+          <Link prefetch={false} className="secondary-button" href={toggleHref}>
+            {showAll ? "Show latest checklist only" : `Show all ${report.periods.length} annual checklists`}
+          </Link>}
+        {report.periods.slice(0, showAll || !toggleHref ? undefined : 1).map((period, index) => <details key={period.year} open={index === 0}>
           <summary>FY{period.year}: {period.source_linked_count} of {period.checklist_count} checklist items linked to reviewed sources</summary>
           <p className="muted">Currency: {period.currency || "Not recorded"} · Reporting date: {period.report_date || "Not recorded"}. Linked sources still require scope review.</p>
           {period.notes.length ? <ul>{period.notes.map(note => <li key={note}>{note}</li>)}</ul> : null}

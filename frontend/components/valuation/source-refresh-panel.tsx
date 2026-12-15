@@ -75,7 +75,7 @@ export function ValuationSourceRefreshPanel({ companyId, beforeQueue, onFinished
         setRun(null);
         callbacks.current.onBusyChange(false);
       }
-    }, 3000);
+    }, run.automatic_retry_at ? Math.max(3000, Math.min(15000, Date.parse(run.automatic_retry_at) - Date.now())) : 3000);
     return () => { cancelled = true; clearTimeout(timer); };
   }, [run, pending, cancelling]);
 
@@ -95,14 +95,14 @@ export function ValuationSourceRefreshPanel({ companyId, beforeQueue, onFinished
     }
   }
 
-  async function queue() {
+  async function queue(retryRunId?: number) {
     if (disabled || starting || pending) return;
     setStarting(true);
     setError(null);
     onBusyChange(true);
     try {
       await beforeQueue();
-      const next = await queueValuationSourceRefresh(companyId);
+      const next = await queueValuationSourceRefresh(companyId, retryRunId);
       if (alive.current) {
         resumedRunId.current = next.id;
         setRun(next);
@@ -130,7 +130,7 @@ export function ValuationSourceRefreshPanel({ companyId, beforeQueue, onFinished
           <h2 id="source-refresh-title">Refresh source inputs</h2>
           <p className="subtitle">Check recent SEC annual filings and amendments, tagged financial figures, FRED rates and available prices.</p>
         </div>
-        <button type="button" className="secondary-button" onClick={queue} disabled={disabled || starting || pending}>
+        <button type="button" className="secondary-button" onClick={() => queue()} disabled={disabled || starting || pending}>
           <RefreshCw size={16} aria-hidden="true" />
           {starting ? "Saving draft..." : pending ? "Refreshing in background..." : "Fetch latest source inputs"}
         </button>
@@ -140,10 +140,30 @@ export function ValuationSourceRefreshPanel({ companyId, beforeQueue, onFinished
         : resource.status === "error" ? "Schedule status unavailable."
         : status?.enabled ? "Weekdays at 7:00 a.m. New York time. Computer, Docker and the source-refresh service must be running."
         : "Weekday automation is off. Manual refreshes require the local source-refresh worker."}</span></p>
-      {pending ? <p role="status">{run?.status === "queued" ? "Queued. The local source-refresh service must be running to start this request. You can cancel it to continue editing."
+      {status?.enabled && !!status.schedule_gaps?.length && <p role="status">
+        No scheduled run recorded for {status.schedule_gaps.join(", ")}. Checked the latest five due weekdays since the first run. Earlier settings may have differed.
+      </p>}
+      {status?.enabled && status.next_scheduled_at && <p>Next scheduled check {new Date(status.next_scheduled_at).toLocaleString()} (your local time).</p>}
+      {displayedRun?.retry_of && <p>Retry of #{displayedRun.retry_of}. Results cover only this recovery attempt.</p>}
+      {!pending && !error && !!displayedRun?.retry_steps?.length && <div>
+        <p>For this company, retry {displayedRun.retry_steps.join(", ")}. Any shared rate checks apply across companies.</p>
+        <button type="button" className="secondary-button" disabled={disabled || starting}
+          onClick={() => queue(displayedRun.id)}>Retry incomplete steps</button>
+      </div>}
+      {!!displayedRun?.automatic_retries && <details>
+        <summary>Automatic recovery · {displayedRun.automatic_retries} of 2 retries scheduled</summary>
+        <ul>{displayedRun.recovered_attempts?.filter(s => !s.company_id || s.company_id === companyId).map((s,i) =>
+          <li key={i}>{s.name} · {s.error_code.replaceAll("_"," ").toLowerCase()} {s.run_id &&
+            <a className="underline" href={"/data-health?run="+s.run_id+"#run-"+s.run_id}>View attempt #{s.run_id}</a>}</li>)}</ul>
+      </details>}
+      {pending && run?.automatic_retry_at ? <p role="status">
+        Waiting for automatic retry {run.automatic_retries} of 2 · {run.automatic_retry_steps?.join(", ") || "Other companies in this batch"}.
+        {" "}Earliest retry {new Date(run.automatic_retry_at).toLocaleString()} local time. Completed sources are retained.
+        Draft editing resumes after completion or cancellation.
+      </p> : pending ? <p role="status">{run?.status === "queued" ? "Queued. The local source-refresh service must be running to start this request. You can cancel it to continue editing."
         : `Running. ${run?.steps.length ?? 0} source steps recorded.`} Draft editing is paused until this refresh finishes.</p> : null}
       {run?.status === "queued" ? <button type="button" className="secondary-button" onClick={cancelQueued} disabled={cancelling || starting}>
-        {cancelling ? "Cancelling..." : run.company_id === null ? "Cancel queued batch for all companies" : "Cancel queued refresh"}
+        {cancelling ? "Cancelling..." : run.company_id === null ? "Cancel queued batch for all companies" : run.automatic_retry_at ? "Cancel automatic retry" : "Cancel queued refresh"}
       </button> : null}
       {error || resource.error ? <p role="alert" className="form-error">Status unavailable: {error || resource.error}. The job may still be running; reload to check before retrying.</p> : null}
       {displayedRun && <SourceRefreshResults run={displayedRun} companyId={companyId} />}
@@ -171,7 +191,7 @@ export function SourceRefreshResults({run, companyId}: {run: ValuationRefreshRun
     <summary>Last {run.company_id === null ? "scheduled batch" : "refresh"}: {run.status.replaceAll("_", " ")} · run #{run.id}</summary>
     <p className="muted"><time dateTime={runTime}>{new Date(runTime).toLocaleString()}</time>{run.company_id === null ? ". Showing this company and shared rate steps; batch status includes other companies." : ""}</p>
     <ul className="source-refresh-steps">{visibleSteps.map((step, index) => <li key={`${step.name}-${index}`}>
-      <span>{step.name}</span>
+      <span>{step.name}{step.run_id && <> · <a href={`/data-health?run=${step.run_id}#run-${step.run_id}`}>Run #{step.run_id}</a></>}</span>
       <span className="source-refresh-state" data-state={step.status}>{step.status.replaceAll("_", " ")}</span>
       {step.fetched_count != null && <small>{step.fetched_count} found · {step.created_count ?? 0} new · {step.skipped_duplicate_count ?? 0} already stored{step.completed_text_count ? ` · ${step.completed_text_count} missing texts recovered` : ""}</small>}
       {step.revision_review && <FredRevisionCounts review={step.revision_review} />}

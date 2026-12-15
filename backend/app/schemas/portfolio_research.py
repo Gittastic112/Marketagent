@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from app.schemas.research_lab import ReportObservation, ResearchDataset
 
@@ -112,3 +112,12 @@ class PortfolioResearchInputs(BaseModel):
     def compute_input_sha256(self) -> str:
         snapshot = self.model_dump(mode="json", exclude={"input_sha256"})
         return sha256(json.dumps(snapshot, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+
+
+class SessionProposalRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    session: date
+    cutoff: AwareDatetime
+    basis: Literal["price","total_return"]
+    fingerprint: str = Field(pattern="^[a-f0-9]{64}$")
+    reason: str = Field(min_length=1,max_length=300)

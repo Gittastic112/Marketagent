@@ -24,6 +24,8 @@ FLOW_METRICS = {"revenue", "ebit", "net_income", "capex", "diluted_shares", "bas
     "long_term_debt_issued", "long_term_debt_repaid", "new_debt_issued", "debt_repaid", "interest_expense"}
 CORE_METRICS = {"revenue", "ebit", "net_income", "cash", "debt", "diluted_shares"}
 DEFAULT_ANNUAL_PERIODS = 5
+# Preserve declared context. Missing source fields must stay unknown on replay.
+COMPARISON_FIELDS = ("basis", "consolidation", "dimensions", "segment", "decimals", "scale", "restated")
 MAX_COMPANY_FACTS_BYTES = 32 * 1024 * 1024
 
 # Prefer the latest filing, then this concept order. Components keep explicit
@@ -348,6 +350,7 @@ def _candidate_locator(
     return {
         "type": "xbrl_fact",
         "namespace": "us-gaap",
+        **{name: observation[name] for name in COMPARISON_FIELDS if name in observation},
         "concept": item["concept"],
         "unit": item["unit"],
         "fiscal_year": item["fiscal_year"],
@@ -412,7 +415,8 @@ def extract_xbrl_candidates(
         if isinstance(origin, dict) and origin.get("original_recorded"):
             value, unit = origin["original_value"], origin["original_unit"]
         return (metric, year, value, unit, *(locator.get(key) for key in
-            ("concept", "start", "end", "filed", "accession")))
+            ("concept", "start", "end", "filed", "accession")),
+            json.dumps({key: locator[key] for key in COMPARISON_FIELDS if key in locator}, sort_keys=True))
 
     existing_keys = {identity(record.metric_code, record.fiscal_year, record.value, record.unit,
         record.source_locator_json or {}) for record in existing_records}

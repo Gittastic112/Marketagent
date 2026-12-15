@@ -1,3 +1,5 @@
+from app.schemas.market_activity import ActivityInputs, ActivityPreview, MarketActivity
+from app.services.market_activity import preview_activity, stored_activity
 from datetime import date
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
@@ -126,3 +128,20 @@ def apply_fred_macro_regime_input(
             confidence="low" if result["is_stale"] else "high",
         ),
     )
+
+
+@router.get("/activity", response_model=ApiResponse[MarketActivity])
+def tracked_activity(as_of: date | None = None, db: Session = Depends(get_db), user: dict = Depends(get_current_user)):
+    if as_of is not None and (as_of > date.today() or as_of.year < 1900):
+        raise PublicApiError(status_code=422, code="ACTIVITY_DATE", message="Choose a market date from 1900 through today.")
+    report = stored_activity(db, as_of or date.today())
+    partial = not report.groups or any(g.volume_covered < g.eligible for g in report.groups)
+    return ApiResponse(data=report, meta=ApiMeta(source="stored_provider_closes", confidence="low",
+        status="partial" if partial else "success", is_stale=any(g.stale for g in report.groups),
+        warnings=["Only matching unadjusted closes and separately dated volume qualify."] if partial else []))
+
+
+@router.post("/activity/preview", response_model=ApiResponse[ActivityPreview])
+def preview_activity_inputs(payload: ActivityInputs, user: dict = Depends(get_current_user)):
+    return ApiResponse(data=preview_activity(payload), meta=ApiMeta(source="user_supplied", confidence="low",
+        is_stale=(date.today() - payload.as_of).days > 2))

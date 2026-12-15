@@ -1,6 +1,6 @@
 # Frontend Route Inventory
 
-52 App Router pages. The [documentation checker](../scripts/check_docs.py) compares this inventory with the page files in the current checkout.
+54 App Router pages. The [documentation checker](../scripts/check_docs.py) compares this inventory with the page files in the current checkout.
 
 This indexes page entry points, not API handlers or browser-state certification.
 Dynamic segments are placeholders, not portable database IDs. A source file's
@@ -40,11 +40,11 @@ page source and the count. Auth/API routes are outside this page list.
 | `/companies/[id]/valuation` | [Page source](../frontend/app/companies/[id]/valuation/page.tsx) |
 | `/companies/[id]/valuation/peers` | [Page source](../frontend/app/companies/[id]/valuation/peers/page.tsx) |
 | `/companies` | [Page source](../frontend/app/companies/page.tsx) |
-| `/daily-brief` | [Page source](../frontend/app/daily-brief/page.tsx) |
+| `/daily-brief` | [Page source](../frontend/app/daily-brief/page.tsx) · [Quarterly coverage](../frontend/components/earnings-monitor.tsx) · [Relevance](../frontend/components/relevance.tsx) |
 | `/daily-brief/sources/[id]` | [Page source](../frontend/app/daily-brief/sources/[id]/page.tsx) |
 | `/daily-brief/triage` | [Page source](../frontend/app/daily-brief/triage/page.tsx) |
 | `/daily-brief/triage/reviews/[id]` | [Page source](../frontend/app/daily-brief/triage/reviews/[id]/page.tsx) |
-| `/data-health` | [Page source](../frontend/app/data-health/page.tsx) |
+| `/data-health` | [Page source](../frontend/app/data-health/page.tsx) · [Release checks](reference/workflows.md#check-the-local-release) |
 | `/data` | [Page source](../frontend/app/data/page.tsx) |
 | `/documents/[id]/ai` | [Page source](../frontend/app/documents/[id]/ai/page.tsx) |
 | `/documents/[id]/event-evidence` | [Page source](../frontend/app/documents/[id]/event-evidence/page.tsx) |
@@ -59,12 +59,14 @@ page source and the count. Auth/API routes are outside this page list.
 | `/market-prices` | [Page source](../frontend/app/market-prices/page.tsx) |
 | `/narratives` | [Page source](../frontend/app/narratives/page.tsx) |
 | `/` | [Page source](../frontend/app/page.tsx) |
-| `/portfolio/[id]` | [Page source](../frontend/app/portfolio/[id]/page.tsx) |
+| `/portfolio/[id]` | [Page source](../frontend/app/portfolio/[id]/page.tsx) · [Close](../frontend/components/portfolio/close-view.tsx) |
 | `/portfolio/manage` | [Page source](../frontend/app/portfolio/manage/page.tsx) |
 | `/portfolio` | [Page source](../frontend/app/portfolio/page.tsx) |
 | `/portfolio/regime` | [Page source](../frontend/app/portfolio/regime/page.tsx) |
 | `/research` | [Page source](../frontend/app/research/page.tsx) |
 | `/research-lab` | [Page source](../frontend/app/research-lab/page.tsx) |
+| `/research/workspace` | [Dated research and notes](../frontend/app/research/workspace/page.tsx) · [Workflow](reference/workflows.md#dated-research-on-a-laptop) |
+| `/research/workspace/source` | [Full-page citation](../frontend/app/research/workspace/source/page.tsx) |
 | `/research/sessions/[id]` | [Page source](../frontend/app/research/sessions/[id]/page.tsx) |
 | `/research/sessions` | [Page source](../frontend/app/research/sessions/page.tsx) |
 | `/search` | [Page source](../frontend/app/search/page.tsx) |

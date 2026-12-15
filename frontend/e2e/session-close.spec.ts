@@ -1,0 +1,97 @@
+import {readFile} from "node:fs/promises";
+import AxeBuilder from "@axe-core/playwright";
+import {test,expect} from "@playwright/test";
+import {backendData,signIn} from "./helpers";
+
+test("session close exposes incomplete evidence, history and export on laptop",async({page})=>{
+  await page.setViewportSize({width:1366,height:850});
+  await signIn(page);
+  const ps=await backendData<{id:number;name:string}[]>(page,"/portfolios");
+  const id=ps.find(p=>p.name==="Mock Data Multi-Currency Portfolio")!.id;
+  const before=await backendData(page,"/portfolio-snapshots?portfolio_id="+id);
+  await page.goto("/portfolio/"+id+"?tab=close&session=2026-08-09");
+  const panel=page.getByRole("region",{name:"Close reconciliation"});
+  await expect(panel).toContainText("Mock Data");
+  await expect(panel.getByRole("button",{name:"Save separate proposal"})).toBeDisabled();
+  const file=page.waitForEvent("download");
+  await panel.getByRole("button",{name:"Export reconciliation"}).click();
+  expect((await file).suggestedFilename()).toContain("2026-08-09.json");
+  await page.getByLabel("Session",{exact:true}).fill("2026-08-10");
+  await page.getByRole("button",{name:"Preview close"}).click();
+  await expect(panel).toContainText("2026-08-10");
+  await expect(panel).toContainText("Saved base scenarios");
+  expect(await backendData(page,"/portfolio-snapshots?portfolio_id="+id)).toEqual(before);
+});
+
+test("price comparisons preserve the hold, date and benchmark through an earlier replay",async({page})=>{
+  await page.setViewportSize({width:1280,height:800});
+  await signIn(page);
+  const books=await backendData<{id:number;name:string}[]>(page,"/portfolios");
+  const {id}=books.find(p=>p.name==="Mock Data Close Comparison")!;
+  const path="/portfolios/"+id+"/close?session=2026-08-10&basis=total_return";
+  const before=await backendData<{fingerprint:string;history:unknown[]}>(page,path);
+  await page.goto("/portfolio/"+id+"?tab=close&session=2026-08-10&basis=total_return");
+  const panel=page.getByRole("region",{name:"Close reconciliation"});
+  const conflicts=page.getByRole("region",{name:"Price conflicts"});
+  const prices=conflicts.getByRole("table",{name:"E2EGAP conflicting prices"});
+  await expect(prices).toContainText("55.430000");
+  await expect(prices).toContainText("55.429993");
+  await expect(prices).toContainText("date only");
+  await expect(conflicts).toContainText("Same at two decimals");
+  await expect(conflicts).toContainText("0.000007 apart per unit");
+  await expect(panel).not.toContainText("No eligible source");
+  await expect(panel.getByRole("button",{name:"Save separate proposal"})).toBeDisabled();
+  const download=page.waitForEvent("download");
+  await panel.getByRole("button",{name:"Export reconciliation"}).click();
+  const exported=JSON.parse(await readFile(await (await download).path(),"utf8"));
+  expect(exported.total).toBeNull();
+  expect(exported.lines[0].conflict.quotes).toHaveLength(2);
+  expect(exported.fingerprint).toEqual(before.fingerprint);
+  const audit=await new AxeBuilder({page}).include('[aria-label="Price conflicts"]')
+    .withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();
+  expect(audit.violations.map(v=>v.id)).toEqual([]);
+  await page.setViewportSize({width:960,height:720});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+  const replay=conflicts.getByRole("link",{name:/Replay before conflict/});
+  await replay.focus();
+  await page.keyboard.press("Enter");
+  await expect(panel).toContainText("2026-08-10 · provisional");
+  await expect(conflicts).toHaveCount(0);
+  await expect(page.getByLabel("Known by UTC",{exact:false})).toHaveValue("2026-08-11T13:41");
+  await expect(page.getByLabel("Benchmark basis")).toHaveValue("total_return");
+  await expect(panel).toContainText("554.30");
+  await expect(panel).not.toContainText("Mock Data later");
+  await panel.getByRole("link",{name:"Return to latest evidence"}).click();
+  await expect(prices).toBeVisible();
+  await expect(page.getByLabel("Benchmark basis")).toHaveValue("total_return");
+  expect(await backendData(page,path)).toMatchObject({fingerprint:before.fingerprint,history:before.history});
+});
+
+test("find a stored company and pin its benchmark series explicitly",async({page})=>{
+  await signIn(page);
+  const {id}=await backendData<{id:number}>(page,"/portfolios",{method:"POST",data:{
+    name:"Mock Data series lookup",base_currency:"USD"}});
+  await page.goto("/portfolio/"+id+"?tab=setup");
+  const field=page.locator("#benchmark-ticker:visible");
+  await field.fill("E2EBMK");
+  await page.getByRole("button",{name:"Find stored series"}).click();
+  const option=page.getByRole("button",{name:/Mock Data .*E2EBMK.*observations/});
+  await expect(option).toBeVisible();
+  await option.click();
+  await expect(page.locator("#benchmark-provider-symbol:visible")).toHaveValue("E2EBMK");
+  await expect(page.locator("#benchmark-provider:visible")).toHaveValue("e2e_mock_fixture");
+  await expect(page.getByText(/Linked to company #/)).toBeVisible();
+  const path="/portfolio-benchmarks?portfolio_id="+id;
+  expect(await backendData(page,path)).toEqual([]);
+  await page.locator("#benchmark-effective:visible").fill("2026-01-01");
+  await page.getByRole("button",{name:"Set Benchmark"}).click();
+  await expect(page.getByRole("button",{name:"Update Benchmark"})).toBeVisible();
+  const [saved]=await backendData<{benchmark_company_id:number}[]>(page,path);
+  expect(saved.benchmark_company_id).toBeGreaterThan(0);
+  await field.fill("DIFFERENT");
+  await expect(page.getByText(/No company linked/)).toBeVisible();
+  await page.goto("/portfolio/"+id+"?tab=close&session=2026-08-10");
+  const panel=page.getByRole("region",{name:"Close reconciliation"});
+  await panel.getByText(/Benchmark evidence · e2e_mock_fixture/).click();
+  await expect(panel).toContainText("A reconciled opening close is required");
+});

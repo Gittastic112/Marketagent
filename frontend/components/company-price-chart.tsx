@@ -1,5 +1,7 @@
 "use client";
 
+import {SourceDrawer} from "@/components/research/source-drawer";
+
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
@@ -17,10 +19,11 @@ const priceLabel = (price: number, currency: string) => `${currency} ${formatNum
 const seriesLabel = (series: PriceSeries) =>
   [series.claim_type === "Mock Data" && "Mock Data", formatDataLabel(series.provider), series.symbol, series.exchange, series.currency, formatDataLabel(series.adjustment)].filter(Boolean).join(" · ");
 
-function SourceList({ records, query }: { records: PricePoint["sources"]; query: string }) {
+function SourceList({ records, query, companyId }: { companyId:number; records: PricePoint["sources"]; query: string }) {
   return <ul className="price-detail-list">{records.map(source => <li key={`${source.document_id}-${source.event_id ?? "doc"}`}>
     <Link href={source.event_id ? `/events/${source.event_id}/evidence-resolution?${query}` : `/documents/${source.document_id}/sections?${query}`}>{source.title}</Link>
     <small>{source.sample ? "Mock Data · " : ""}{source.event_id ? `Event on ${source.context_date}` : "Stored source"} · {source.source} · Published {source.published}</small>
+    <SourceDrawer company={companyId} source={"document."+source.document_id}/>
     {source.summary && <p>{source.summary}</p>}
     {source.event_id && <Link href={`/documents/${source.document_id}/sections?${query}`}>Open source document</Link>}
   </li>)}</ul>;
@@ -72,10 +75,10 @@ function PointInspector({ point, series, notes, companyId, pins, precedingSource
       <h3>What happened around this close?</h3>
       {point.sources.length || precedingSources.length ? <>
         <p className="muted">Publication can follow the close. Timing alone cannot establish the cause.</p>
-        {point.sources.length > 0 && <SourceList query={context.toString()} records={point.sources} />}
+        {point.sources.length > 0 && <SourceList companyId={companyId} query={context.toString()} records={point.sources} />}
         {precedingSources.length > 0 && point.previous_date && <section aria-label="Preceding close coverage">
           <h4>On the preceding close date · {longDate(point.previous_date)}</h4>
-          <SourceList query={context.toString()} records={precedingSources} />
+          <SourceList companyId={companyId} query={context.toString()} records={precedingSources} />
         </section>}
       </> : <p className="muted">No matching dated source is shown. The cause of this move is unverified.</p>}
     </section>

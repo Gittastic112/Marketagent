@@ -21,7 +21,10 @@ from app.schemas.first_valuation import DraftSourceProposal, FirstModelConfirm, 
 from app.services.first_valuation import attach_sources, confirm_first_model, preview_first_model
 from app.services.valuation_setup_draft import ValuationSetupDraftService
 from app.services.assumption_versions import AssumptionVersionConflict, create_assumption_version, preview_assumption_version, version_receipts
-from app.schemas.valuation_preview import ValuationPreviewRead, ValuationVersionReceiptRead
+from app.services.financial_impact import financial_impact
+from app.services.valuation_bridges import input_review
+from app.schemas.valuation_preview import InputReview
+from app.schemas.valuation_preview import FinancialImpactRead, ValuationPreviewRead, ValuationVersionReceiptRead
 from app.services.quick_valuation import (
     calculate_quick_valuation,
     generate_quick_valuation_assumptions,
@@ -266,6 +269,21 @@ def preview_dcf_assumptions(model_id: int, payload: DcfAssumptionVersionWrite,
     except (ValidationError, ValueError):
         raise PublicApiError(status_code=422, code="VALUATION_PREVIEW_INVALID",
             message="Review the proposed inputs, units and currencies. No model values were saved.") from None
+
+
+@router.get("/valuation-models/{model_id}/input-review", response_model=ApiResponse[InputReview])
+def get_model_input_review(model_id: int, db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
+    model = get_owned_valuation_model(db, model_id, current_user["id"])
+    try:
+        return ApiResponse(data=input_review(db, model))
+    except ValueError:
+        raise PublicApiError(status_code=422, code="MODEL_REVIEW_UNAVAILABLE",
+                             message="Review the saved version and reporting currency first.") from None
+
+
+@router.get("/valuation-models/{model_id}/financial-impact", response_model=ApiResponse[FinancialImpactRead])
+def get_financial_impact(model_id: int, db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
+    return ApiResponse(data=financial_impact(db, get_owned_valuation_model(db, model_id, current_user["id"])))
 
 
 @router.get("/valuation-models/{model_id}/version-receipts", response_model=ApiResponse[list[ValuationVersionReceiptRead]])

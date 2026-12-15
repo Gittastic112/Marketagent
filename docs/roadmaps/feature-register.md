@@ -1,15 +1,8 @@
-# Feature Register
+# Feature register
 
-**The user accepted the local demo on December 7, 2026.** The local release covers Apple, NVIDIA, Meta and Alphabet, labeled Sample research and a separately sourced Apple Estimate. The signed-in installation reopened the example portfolio, research notes and rendered filing cover. [Installed browser check](../../data/reviews/integrated-installed-browser-20261207.json) · [Installed and published verification dates](../current-state.md#dated-validation)
+Use [current state](../current-state.md#dated-validation) for installed evidence and [limitations](../limitations.md) for unresolved inputs. The [December 7 demo](completion-tracker.md#milestone-board) covers four issuers, conditional valuations, a hypothetical USD portfolio and labeled Sample research. The [S1–S9 build](product-roadmap.md#immediate-delivery-order) has separate acceptance tests.
 
-First release: local research/demo using existing data, explicitly chosen October
-17. The [scope revision](completion-tracker.md#scope-revision-approved-october-17-2026)
-excludes genuine portfolio validation and defers Mac/off-device setup. This changes
-acceptance scope, not capability status or the truth labels of stored records.
-
-The installed release covers the four conditional issuer valuations, the dated USD example portfolio and the seven expansion sections. [Installed expansion](../../data/reviews/research-expansion-installed-20261207.json) The integrated candidate also carries the private research decision from its dated source through a separately confirmed valuation change. [Research workflow](../user-guide.md#review-a-filing-and-valuation) · [Verification by environment](../current-state.md#dated-validation)
-
-Status meanings:
+Status meanings
 
 - **Built:** real persisted behavior with meaningful tests.
 - **Partial:** useful foundation exists, but coverage or workflow is incomplete.
@@ -25,7 +18,12 @@ Status meanings:
 | SEC filing ingestion | Built | Requires SEC identity/configuration. The December installation includes recent annual filings and amendments in the enabled CompanyFacts worker. Scheduled run 298 verified SEC evidence and drafts for all four companies. Shared macro revision exceptions remain visible on the run. [Installation status](../current-state.md#dated-validation) |
 | RSS ingestion | Built | Feed quality and scheduling remain limited |
 | Official India PDF upload | Built, manual | Identity-bound official guidance covers five NSE entries in the historical source checklist, with checked date and required reports. Upload/excerpt/page/currency/scale review remains manual; source selection is not financial approval |
+| Financial evidence navigation | Qualified in isolation | Review rows in groups of twelve, link to one candidate and open dated details, older checklists, normalized metrics or paginated reviewed history as needed. Selection across pages is explicit. [Validation](../current-state.md#dated-validation) |
 | Financial extraction candidates | Built, coverage limited | Selected PDF/XBRL layouts produce reviewable candidates. Repeated evidence keeps source revisions; conflicting scopes/units block promotion. Full statements and independent certification remain open. |
+| [Today inbox](../reference/workflows.md#review-inbox) | Candidate, local | Decisions and All records show the same identities. Per-user position and deferral history use migration `ae05reviewpos`. Preview a specific selection before confirming it. |
+| Filing comparison and retained-source review | Built for supported annual SEC evidence | Inspect exceptions and compare periods. Confirming eligible matches moves them to In progress. Promotion stays separate. |
+| [Saved-model impact](../reference/workflows.md#sourced-valuation-changes) | Qualified in isolation | Automatic comparison remains read-only. A separate explicit source review supports select, preview and save as a new version. |
+| [Filing evidence decisions](../reference/workflows.md#private-evidence-decisions) | Local candidate | Inspect exceptions, compare related disclosures, see missing precision and trace a reviewer’s superseding decisions. Existing records have no inferred receipt. |
 | Financial review plan | Built, read-only | In the December 6 installation, changed evidence surfaces above the checklist with the prior revision, supporting component disclosures and issuer-filtered document search. [Financials walkthrough](../user-guide.md#review-a-filing-and-valuation) |
 | Financial scenario comparison | Built, read-only | An explicit amount can be tested against the historical result for the same input and period. The strict view can withhold while the conditional view reports an assumption. [Four-issuer proof](../../data/reviews/financial-scenario-verification-20261206.json) |
 | Outlook passage discovery | Built for annual SEC filings | Source refresh returns dated quotes and extracts explicit annual effective-tax-rate and capex ranges with their units, target year and conditions. Interim guidance revisions require separate review. Forecast scoring and training need later comparable outcomes. [Source checks and interim revisions](../../data/reviews/annual-guidance-ranges-20261206.json) |
@@ -37,6 +35,7 @@ Status meanings:
 | Events, scoring, and alerts | Built | Extraction remains primarily rule-based |
 | Thesis notes and evidence ledger | Built | Private notes can attach to an observed company close and reopen from the thesis with the saved price basis. The contradiction workflow remains partial. |
 | Company price history and key moments | Built, coverage limited | Stored comparable daily closes, markers for moves of at least 5%, company documents and linked events with their dates. Gaps and conflicting closes can withhold a change. [Walkthrough](../user-guide.md#inspect-a-price-move-and-pin-a-thesis-note) |
+| Personal research priorities | Built with experimental ordering | The brief prioritizes developments and actions. The user can restore standard order. Personal ranking quality remains unproven. |
 | Daily brief | Built with disclosed coverage | Deterministic assembly with stored-input windows, caps, exclusions, source metadata, and separate private review state. Historical unknown coverage remains unknown; linkage is not source verification. |
 | Private Daily Brief source inbox | Built, review-required | Text/PDF intake, explicitly consented AI scanning, exact passages, search, pagination, reversible archiving, and bounded private brief snapshots. No automatic facts or model edits. |
 | Company and portfolio research cards | Built with source limits | Dated filing-backed business excerpts and direct research navigation. Missing descriptions stay unavailable; Comps opens the reviewed-peer workspace. |
@@ -77,7 +76,4 @@ Status meanings:
 
 ## Next Status Changes Expected
 
-The local demo and seven expansion sections are installed. The next activity is the five-business-day personal research study. [Study criteria](product-roadmap.md#after-the-full-product-is-built) · [Milestone tracker](completion-tracker.md#milestone-board) · [Adapter coverage and gaps](ui-adapter-worklist.md#implementation-backlog-from-the-zip)
-
-Update this file when code changes a status. Put implementation proof in tests
-and a dated archived checkpoint, not in additional columns here.
+Update a capability only when the relevant implementation and validation exist. Record evidence in [current state](../current-state.md#dated-validation) and change the [handoff](../HANDOFF.md#next-work) when a gate is met. The [personal-use study](product-roadmap.md#after-the-full-product-is-built) has its own evidence requirements.

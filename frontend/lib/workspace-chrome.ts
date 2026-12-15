@@ -17,6 +17,7 @@ export function workspaceLocation(pathname: string): string {
     return sections[company[1]] || "Company overview";
   }
   const routes: [string, string][] = [
+    ["/research/workspace/source", "Source evidence"], ["/research/workspace", "Dated research"],
     ["/research/sessions", "Research sessions"], ["/research-lab", "Research Lab"], ["/portfolio/regime", "Market regime"],
     ["/valuation/quick", "Quick valuation"], ["/intelligence/review", "Contradiction review"],
     ["/admin/damodaran", "Benchmark data"], ["/daily-brief", "Daily brief"],

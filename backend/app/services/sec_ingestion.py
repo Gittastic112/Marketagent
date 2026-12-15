@@ -54,6 +54,8 @@ class SecFilingMetadata:
     report_date: date | None = None
     primary_document: str | None = None
     filing_url: str | None = None
+    items: str = ""
+    accepted_at: str | None = None
 
 
 @dataclass(frozen=True)
@@ -329,6 +331,7 @@ def fetch_recent_sec_filing_metadata(
     limit: int = 40,
     http_get: Callable[..., Any] | None = None,
     user_agent: str | None = None,
+    strict: bool = False,
 ) -> list[SecFilingMetadata]:
     normalized_cik = _normalize_cik(cik)
     url, headers = SEC_SUBMISSIONS_URL.format(cik=normalized_cik), _sec_headers(user_agent)
@@ -348,12 +351,19 @@ def fetch_recent_sec_filing_metadata(
     report_dates = recent.get("reportDate", [])
     primary_documents = recent.get("primaryDocument", [])
 
+    if strict and (not isinstance(accession_numbers, list) or not accession_numbers
+                   or str(data.get("cik", "")).zfill(10) != normalized_cik or
+                   any(not isinstance(column, list) or len(column) != len(accession_numbers)
+                       for column in (forms, filing_dates, primary_documents))):
+        raise ValueError("Incomplete SEC submissions response")
     for index, accession_number in enumerate(accession_numbers):
         form_type = _list_value(forms, index)
         if form_type not in accepted_forms:
             continue
         filing_date_value = _parse_date(_list_value(filing_dates, index))
         if filing_date_value is None:
+            if strict:
+                raise ValueError("Missing SEC filing date")
             continue
         if filing_year is not None and filing_date_value.year != filing_year:
             continue
@@ -367,6 +377,8 @@ def fetch_recent_sec_filing_metadata(
                 report_date=report_date,
                 primary_document=primary_document,
                 filing_url=_build_filing_url(cik, accession_number, primary_document),
+                items=_list_value(recent.get("items", []), index) or "",
+                accepted_at=_list_value(recent.get("acceptanceDateTime", []), index),
             )
         )
         if len(filings) >= limit:

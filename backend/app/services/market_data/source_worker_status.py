@@ -9,18 +9,20 @@ from sqlalchemy.orm import Session
 from app.models.source_job import SourceWorkerHeartbeat
 from app.schemas.source_jobs import SourceWorkerStatus
 
+RELEASE = "laptop-20261215.2"
 ROLE = "valuation-source"
 HEARTBEAT_SECONDS = 30
 STALE_AFTER_SECONDS = 90
 
 
-def mark_worker_seen(db: Session, *, now: datetime | None = None) -> None:
+def mark_worker_seen(db: Session, *, role: str = ROLE, now: datetime | None = None) -> None:
     now = now or datetime.now(UTC)
     insert = sqlite_insert if db.get_bind().dialect.name == "sqlite" else pg_insert
-    stmt = insert(SourceWorkerHeartbeat).values(worker_role=ROLE, last_seen_at=now)
+    stmt = insert(SourceWorkerHeartbeat).values(worker_role=role, last_seen_at=now, release_id=RELEASE)
     db.execute(stmt.on_conflict_do_update(index_elements=["worker_role"],
-               set_={"last_seen_at": now},
-               where=SourceWorkerHeartbeat.last_seen_at <= now - timedelta(seconds=HEARTBEAT_SECONDS)))
+               set_={"last_seen_at": now, "release_id": RELEASE},
+               where=(SourceWorkerHeartbeat.last_seen_at <= now - timedelta(seconds=HEARTBEAT_SECONDS)) |
+                     SourceWorkerHeartbeat.release_id.is_distinct_from(RELEASE)))
     db.commit()
 
 

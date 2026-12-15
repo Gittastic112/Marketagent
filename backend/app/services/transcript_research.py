@@ -57,6 +57,16 @@ def _rows(db, company_id):
     )
 
 
+def _verified_original(edition, row):
+    text = verified_text(edition, row.raw_text)
+    digest = sha256(text.encode("ascii")).hexdigest()
+    if row.url != edition.url or row.raw_payload_json.get("source_sha256") != digest:
+        raise SourceAdapterError(
+            "TRANSCRIPT_ORIGINAL_CHANGED", "The stored transcript locator or source hash changed.", 409
+        )
+    return text
+
+
 def poll(db: Session, company_id, request, *, user_agent):
     company = _company(db, company_id)
     _require(company)
@@ -85,7 +95,7 @@ def poll(db: Session, company_id, request, *, user_agent):
     for edition in selected:
         existing = retained.get(edition.accession)
         if existing:
-            verified_text(edition, existing.raw_text)
+            _verified_original(edition, existing)
         if request.replay:
             if existing is None:
                 raise SourceAdapterError(
@@ -95,6 +105,7 @@ def poll(db: Session, company_id, request, *, user_agent):
                 )
         else:
             originals[edition.accession] = fetch_edition(edition, user_agent)
+    retrieved = {key: sha256(body.encode("ascii")).hexdigest() for key, body in originals.items()}
     ids, created = [], 0
     if originals:
         # SQLite's legacy transaction mode defers BEGIN past SELECT and SAVEPOINT.
@@ -102,9 +113,15 @@ def poll(db: Session, company_id, request, *, user_agent):
         conn = db.connection()
         if conn.dialect.name == "sqlite" and not conn.connection.driver_connection.in_transaction:
             conn.exec_driver_sql("BEGIN")
+        # Serialize new editions after network I/O. Another poll may have stored a
+        # byte-distinct delivery of the same verified accession in the meantime.
+        db.scalar(select(Company.id).where(Company.id == company_id).with_for_update())
+        retained = {row.raw_payload_json["accession"]: row for row in _rows(db, company_id)}
     for edition in selected:
-        if request.replay:
-            ids.append(retained[edition.accession].id)
+        if edition.accession in retained:
+            existing = retained[edition.accession]
+            _verified_original(edition, existing)
+            ids.append(existing.id)
             continue
         original = originals[edition.accession]
         doc, added = _document(
@@ -114,11 +131,11 @@ def poll(db: Session, company_id, request, *, user_agent):
             record_id=edition.call_id,
             title=edition.title + " · " + edition.accession,
             kind="earnings_transcript",
-            raw_payload={"accession": edition.accession, "source_sha256": edition.digest},
+            raw_payload={"accession": edition.accession, "source_sha256": retrieved[edition.accession]},
             text=original,
             metadata={
                 "accession": edition.accession,
-                "source_sha256": edition.digest,
+                "source_sha256": retrieved[edition.accession],
                 "version": edition.version,
                 "call_date": edition.call,
                 "publication_basis": "SEC acceptanceDateTime",
@@ -132,7 +149,7 @@ def poll(db: Session, company_id, request, *, user_agent):
             url=edition.url,
             published_at=edition.published,
         )
-        verified_text(edition, doc.raw_text)
+        _verified_original(edition, doc)
         created += int(added)
         ids.append(doc.id)
     notice_rows = [notices[k] for k in sorted(notices)]
@@ -163,6 +180,7 @@ def poll(db: Session, company_id, request, *, user_agent):
             "unqualified_notices_truncated": len(pending) > 50,
             "discovery_basis": "SEC 8-K and 8-K/A submission dates and accession IDs. Only qualified call exhibits enter the transcript archive.",
             "automatic_assumptions": 0,
+            "retrieved_sha256": retrieved,
             "edition_accessions": [e.accession for e in selected],
         },
     )
@@ -174,11 +192,7 @@ def _calls(db, company_id, before=None):
         edition = BY_ACCESSION.get((row.raw_payload_json or {}).get("accession"))
         if not edition or before is not None and edition.published > before:
             continue
-        source = verified_text(edition, row.raw_text)
-        if row.url != edition.url or row.raw_payload_json.get("source_sha256") != edition.digest:
-            raise SourceAdapterError(
-                "TRANSCRIPT_ORIGINAL_CHANGED", "The stored transcript locator or source hash changed.", 409
-            )
+        source = _verified_original(edition, row)
         call = calls.setdefault(
             edition.call_id,
             {"call_id": edition.call_id, "title": edition.title, "call_date": edition.call, "editions": []},
@@ -196,7 +210,7 @@ def _calls(db, company_id, before=None):
                 "version": edition.version,
                 "accession": edition.accession,
                 "source_url": row.url,
-                "source_sha256": edition.digest,
+                "source_sha256": row.raw_payload_json["source_sha256"],
                 "published_at": edition.published,
                 "observed_at": row.raw_payload_json["observed_at"],
                 "previous_document_id": prior["document_id"] if prior else None,

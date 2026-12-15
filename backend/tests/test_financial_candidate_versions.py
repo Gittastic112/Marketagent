@@ -141,3 +141,53 @@ def test_conflicting_repeated_values_block_promotion_without_financial_writes(cl
     assert db.scalar(select(func.count()).select_from(SourceFactRevision)) == 0
     db.refresh(candidate); db.refresh(duplicate)
     assert candidate.review_status == duplicate.review_status == "reviewed"
+
+
+def test_compact_index_and_bounded_detail_are_lossless(client, db, candidate):
+    base = f"/api/companies/{candidate.company_id}/financial-statements/extracted"
+    for i in range(103):
+        db.add(FinancialExtractionCandidate(company_id=candidate.company_id,
+            raw_document_id=candidate.raw_document_id, metric_code="revenue",
+            reported_label="Mock Data", value=i, fiscal_year=2010+i%15, source_text="Mock Data " * 250,
+            review_status="promoted" if i == 18 else "needs_review"))
+    db.commit()
+    full = client.get(base)
+    compact = client.get(base + "/index")
+    assert compact.status_code == 200
+    rows, index = full.json()["data"], compact.json()["data"]
+    assert len(index) == len(rows) == 103
+    assert len(compact.content) < len(full.content) / 8
+    assert index == [{key: row[key] for key in ("id","company_id","fiscal_year","updated_at","review_status")}
+                     for row in rows]
+    def page(ids):
+        return client.get(base, params=[("candidate_id", n) for n in ids])
+    ids = [row["id"] for row in index]
+    assert [row for i in range(0,len(ids),12) for row in page(ids[i:i+12]).json()["data"]] == rows
+    assert page(ids[:13]).status_code == 422
+    assert page([ids[0], ids[0]]).status_code == 422
+    assert page([0]).status_code == 422
+    assert page([2**63]).status_code == 422
+    assert page([ids[0], max(ids)+1]).status_code == 409
+    other = Company(ticker="OTHERPAGE", name="Mock Data", currency="USD", market="US")
+    db.add(other)
+    db.commit()
+    assert client.get(base.replace(f"/{candidate.company_id}/", f"/{other.id}/"),
+                      params={"candidate_id":candidate.id}).status_code == 409
+    assert client.get(base + "/index").json()["data"] == index
+
+
+def test_candidate_index_keeps_the_end_of_large_histories(client, db, candidate):
+    from sqlalchemy import insert
+    db.execute(insert(FinancialExtractionCandidate), [
+        dict(company_id=candidate.company_id, raw_document_id=candidate.raw_document_id, fiscal_year=2021,
+             metric_code="revenue", reported_label="Mock Data", value=i, source_text="Mock Data " * 80)
+        for i in range(2_000)
+    ])
+    db.commit()
+    base = f"/api/companies/{candidate.company_id}/financial-statements/extracted"
+    index = client.get(base + "/index").json()["data"]
+    assert len(index) == len({item["id"] for item in index}) == 2_001
+    tail = index[-9:]
+    response = client.get(base, params=[("candidate_id", item["id"]) for item in tail])
+    assert [row["value"] for row in response.json()["data"]] == list(range(1991, 2000))
+    assert client.get(base + "/index").json()["data"] == index

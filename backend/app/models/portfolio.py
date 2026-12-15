@@ -160,3 +160,18 @@ class PortfolioSnapshot(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     portfolio = relationship("Portfolio", back_populates="snapshots", lazy="select")
+
+
+class CloseProposal(Base):
+    """Immutable alternative for a session. Never consumed as a reported return."""
+    __tablename__ = "close_proposals"
+    __table_args__ = (UniqueConstraint("portfolio_id","session_date","fingerprint",name="uq_close_inputs"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    portfolio_id: Mapped[int] = mapped_column(ForeignKey("portfolios.id"), index=True)
+    session_date: Mapped[date] = mapped_column(Date)
+    fingerprint: Mapped[str] = mapped_column(String(64))
+    supersedes_id: Mapped[int | None] = mapped_column(ForeignKey("close_proposals.id"))
+    reason: Mapped[str] = mapped_column(String(300))
+    details: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

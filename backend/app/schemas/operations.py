@@ -48,6 +48,8 @@ class RuntimeReadinessRead(BaseModel):
 
 
 class FredRevisionReviewRead(BaseModel):
+    evidence_state: str | None = None
+    unavailable: int | None = None
     series_id: str
     reviewed_count: int
     pending_count: int

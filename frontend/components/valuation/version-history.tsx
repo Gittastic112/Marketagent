@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import {ChangeAttribution} from "./input-review";
 import { FinancialScenarioResults } from "../financial-scenario-comparison";
 import { useState } from "react";
 import { exportSavedValuation } from "@/lib/api/valuation";
@@ -12,6 +13,7 @@ export function ValuationVersionHistory({ companyId, modelId, versions, selected
   receipts: ValuationVersionReceipt[] | null;
 }) {
   const selected = versions.find(v => v.id === selectedId);
+  const bridge = receipts?.find(r => r.assumption_set_id === selectedId)?.bridge;
   const financialScenario = receipts?.find(receipt => receipt.assumption_set_id === selectedId)?.financial_scenario;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -39,9 +41,12 @@ export function ValuationVersionHistory({ companyId, modelId, versions, selected
         </tbody></table>
       </div>
     </details>
+    {bridge && <details><summary>Saved per-share changes</summary><ChangeAttribution bridge={bridge}/></details>}
     {financialScenario && <details><summary>Saved assumption-based valuation</summary>
       <FinancialScenarioResults result={financialScenario} />
     </details>}
+    {selected&&<Link prefetch={false} className="secondary-button" href={"/research/workspace?company_id="+companyId+"&version="+selected.id}>
+      Compare inputs and write a note</Link>}
     <button className="secondary-button" type="button" onClick={download} disabled={!selected || busy}>{busy ? "Preparing saved archive…" : `Export exact saved version #${selectedId}`}</button>
     {error && <p role="alert">{error}</p>}
     <p>The export preserves the original stored calculations and warnings. Current interpretations on this page may differ. Unsaved edits are excluded.</p>

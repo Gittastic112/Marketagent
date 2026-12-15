@@ -27,7 +27,9 @@ from app.services.morning_briefing_engine import MorningBriefingEngine
 from app.services.brief_public_coverage import count_public_inputs, is_failed_run, public_coverage_context
 from app.services.processing_run_visibility import public_processing_run_filter
 from app.services.review_queue import build_review_queue
-from app.schemas.review_queue import ReviewQueueRead, ReviewQueueState
+from app.schemas.review_queue import ActivityRequest, ReviewDomain, ReviewQueueRead, ReviewQueueState, ReviewView
+from app.services.release_status import release_status
+from app.services.review_decisions import review_decisions, save_activity
 
 
 router = APIRouter()
@@ -36,14 +38,37 @@ DASHBOARD_QUERY_BUDGET = 20
 DASHBOARD_RESPONSE_BUDGET_MS = 1_000
 
 
+@router.get("/operations/release", response_model=ApiResponse[dict])
+def release_probe(db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
+    result = release_status(db,current_user["id"])
+    return ApiResponse(data=result,meta={"source":"local_runtime","last_updated":result["checked_at"],
+        "status":"success" if result["ready"] else "partial"})
+
+
+@router.post("/review-queue/activity", response_model=ApiResponse[dict])
+def record_activity(request: ActivityRequest, db: Session = Depends(get_db),
+                    current_user: dict = Depends(get_current_user)):
+    try:
+        return ApiResponse(data=save_activity(db, current_user["id"], request))
+    except LookupError:
+        raise HTTPException(404, "Portfolio not found") from None
+
+
 @router.get("/review-queue", response_model=ApiResponse[ReviewQueueRead])
-def get_review_queue(state: ReviewQueueState | None = None,
+def get_review_queue(state: ReviewQueueState | None = None, domain: ReviewDomain | None = None,
+    page: int = Query(default=1, ge=1, le=1000000), view: ReviewView | None = None,
+    cursor: str | None = Query(default=None, pattern=r"^\d{16}-[0-9a-f]{32}$"),
     company_id: int | None = Query(default=None, gt=0), portfolio_id: int | None = Query(default=None, gt=0),
     limit: int = Query(default=50, ge=1, le=100), db: Session = Depends(get_db),
     current_user: dict = Depends(get_current_user)):
     try:
+        if view is not None:
+            return ApiResponse(data=review_decisions(db, current_user["id"], view=view, state=state,
+                company_id=company_id, portfolio_id=portfolio_id, limit=limit, page=page, domain=domain, cursor=cursor))
+        if cursor:
+            raise HTTPException(422, "Choose an inbox view for this cursor.")
         return ApiResponse(data=build_review_queue(db, current_user["id"], state=state,
-            company_id=company_id, portfolio_id=portfolio_id, limit=limit))
+            company_id=company_id, portfolio_id=portfolio_id, limit=limit, domain=domain, page=page))
     except LookupError:
         raise HTTPException(status_code=404, detail="Portfolio not found") from None
 

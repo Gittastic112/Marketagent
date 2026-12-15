@@ -14,6 +14,7 @@ from app.models.brief_source import BriefSource
 from app.models.raw_document import RawDocument
 from app.schemas.evidence_passages import PassageFilters, PassageHit, PassageSearchRead
 from app.services.evidence_html import visible_html
+from app.services.passage_similarity import local_matches, query_terms
 
 
 PASSAGE_CHARS = 800
@@ -177,7 +178,7 @@ def lexical_scores(db: Session, query: str, texts: list[str]) -> dict[int, float
     return {index: float(score) for index, score in rows}
 
 
-def search_passages(db: Session, query: str, *, user_id: str, filters: PassageFilters, limit: int):
+def search_passages(db: Session, query: str, *, user_id: str, filters: PassageFilters, limit: int, related: bool = False):
     query = query.strip()
     if len(query) < 2:
         raise HTTPException(422, "Enter at least two non-space characters.")
@@ -190,6 +191,19 @@ def search_passages(db: Session, query: str, *, user_id: str, filters: PassageFi
             ranked.append(hit)
         ranked.sort(key=lambda hit: (-hit.rank, hit.source_kind, hit.record_id, hit.start_char))
         del ranked[limit:]
+    if related and not ranked and query_terms(query):
+        # Controlled phrase equivalents only. Keep scope, edition and all other qualifiers.
+        for phrase, alternative in (("capital spending","capital expenditures"),("share buybacks","share repurchases"),
+                                    ("r and d","research and development"),("top line","revenue")):
+            translated = re.sub(r"\b"+phrase+r"\b",alternative,query,flags=re.I)
+            if translated != query:
+                match = search_passages(db,translated,user_id=user_id,filters=filters,limit=limit,related=False)
+                if match.results:
+                    return PassageSearchRead(ranking_method="local_phrase_equivalent_v1",results=match.results)
+    if related and not ranked and (terms := query_terms(query)):
+        candidate_query = " OR ".join(re.findall(r"[A-Za-z0-9]+", query))
+        passages = iter_passages(db, user_id=user_id, filters=filters, lexical_query=candidate_query)
+        return local_matches(passages, terms, limit)
     method = "postgres_english_lexical_v1" if db.get_bind().dialect.name == "postgresql" else "sqlite_literal_substring_v1"
     return PassageSearchRead(ranking_method=method, results=ranked)
 

@@ -69,7 +69,7 @@ def search_stored_evidence(
 def search_original_passages(params: Annotated[PassageSearchQuery, Query()],
                              db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
     started = perf_counter()
-    result = search_passages(db, params.q, user_id=current_user["id"], filters=params, limit=params.limit)
+    result = search_passages(db, params.q, user_id=current_user["id"], filters=params, limit=params.limit, related=params.related)
     elapsed = round((perf_counter() - started) * 1000)
     return ApiResponse(data=result, meta=ApiMeta(source="stored_source_passages", processing_time_ms=elapsed,
         warnings=["Passage search exceeded the local response budget."] if elapsed > SEARCH_RESPONSE_BUDGET_MS else []))

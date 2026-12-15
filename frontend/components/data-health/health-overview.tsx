@@ -1,3 +1,4 @@
+import { ReleasePanel } from "@/components/data-health/release-panel";
 import Link from "next/link";
 import { PeerReceiptHealthPanel } from "@/components/peer-receipt-health-panel";
 import { EmptyState, ErrorState, PageHeader, Panel } from "@/components/page";
@@ -15,6 +16,7 @@ export function HealthOverview(data: DataHealthData) {
     <>
       <PageHeader eyebrow="System Health" title="Data Health" status={hasUsableData(processingRunsRes) ? `${totalRuns} recent runs` : "Runs unavailable"} />
 
+      <ReleasePanel />
       <section className="health-command-bar" aria-label="Health check mode and diagnostics">
         <div>
           <strong className="health-command-title">{auditMode ? `${auditMode[0].toUpperCase()}${auditMode.slice(1)} diagnostic` : "Fast health check"}</strong>

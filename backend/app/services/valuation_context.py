@@ -8,9 +8,10 @@ def company_calculation_context(company: Company | None) -> dict:
             getattr(company, "damodaran_industry", None)))) or None}
 
 
-def saved_model_selection_warnings(assumptions) -> list[dict]:
+def saved_model_selection_warnings(assumptions, *, model=None) -> list[dict]:
     from app.services.diagnostics_engine import DiagnosticsEngine
-    model = getattr(assumptions, "valuation_model", None)
+    if model is None:
+        model = getattr(assumptions, "valuation_model", None)
     if model is None or model.model_type == "financial_services":
         return []
     return [warning.model_dump() for warning in DiagnosticsEngine.check_financial_services_model(

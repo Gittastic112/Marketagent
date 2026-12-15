@@ -2,14 +2,29 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
 
-from sqlalchemy import select
+from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 
-from app.models import MarketPrice, PortfolioBenchmarkConfig, PortfolioSnapshot, PortfolioTransaction
+from app.models import Company, MarketPrice, PortfolioBenchmarkConfig, PortfolioSnapshot, PortfolioTransaction
 from app.models.market_price import DAILY_PRICE_TYPES
 from app.services.fx_rates import FxRateUnavailable, convert_amount
 from app.services.portfolio_cash_flows import normalize_external_cash_flows
 from app.services.portfolio_replay import snapshot_replay_is_verified
+
+
+def stored_series(db, ticker):
+    """Look up exact linked identities without treating observation counts as verified coverage."""
+    mock = case(((MarketPrice.claim_type == "Mock Data") | (MarketPrice.price_type == "Mock Data")
+                 | MarketPrice.provider_name.ilike("%mock%"), 1), else_=0)
+    keys = (MarketPrice.company_id, Company.name, Company.primary_exchange, MarketPrice.ticker, MarketPrice.currency,
+            MarketPrice.provider_name, MarketPrice.provider_symbol)
+    rows = db.execute(select(*keys, func.min(MarketPrice.as_of_date).label("first"),
+        func.max(MarketPrice.as_of_date).label("last"), func.count().label("observations"),
+        func.max(mock).label("mock")).join(Company, Company.id == MarketPrice.company_id)
+        .where(MarketPrice.ticker == ticker.strip().upper(), MarketPrice.ticker == Company.ticker,
+               MarketPrice.currency == Company.currency, MarketPrice.price_type.in_(DAILY_PRICE_TYPES))
+        .group_by(*keys).order_by(*keys).limit(51)).mappings().all()
+    return dict(series=[dict(row, mock=bool(row["mock"])) for row in rows[:50]], truncated=len(rows)>50)
 
 
 @dataclass(frozen=True)

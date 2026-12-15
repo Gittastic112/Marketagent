@@ -6,7 +6,7 @@ The current scope covers four selected technology companies, hypothetical holdin
 
 ## What 100% means
 
-The ten milestones score the accepted local demo. The full product build has seven further sections, ordered separately. Their current status and source receipts are maintained in the [expansion roadmap](product-roadmap.md#source-and-expansion-prerequisites).
+M01–M10 score only the accepted demo. The [December expansion](../archive/plans/accepted-release-2026-12-07.md#source-and-expansion-prerequisites) has its own dated evidence. The [new roadmap](product-roadmap.md#immediate-delivery-order) uses S identifiers. Never carry this percentage into that cycle.
 
 A local, single-user research/demo app using the existing database for the four
 selected companies, daily prices, reviewed financials, explainable valuation and an
@@ -74,7 +74,7 @@ from personal user approval and independent reference certification.
 - Follow the active build section in the handoff. If a required input is missing, record the missing source or decision in the ledger and keep the section active until it is resolved or its scope is explicitly revised.
 - Keep stable IDs and dated proof. Carry forward checks whose inputs and behavior still match. Close the gate when every in-scope item passes, record the evidence here and move the handoff. Reopen a gate if its evidence is invalidated.
 
-The [roadmap](product-roadmap.md#immediate-delivery-order) owns build order. The [workspace packages](research-workspace-plan.md#delivery-sequence) and [adapter packages](ui-adapter-worklist.md#implementation-backlog-from-the-zip) supply implementation detail for their consuming section. The [feature register](feature-register.md) records capability status, the [ledger](../limitations.md) records gaps and the [workstream guide](../workstreams/plan.md) governs assigned edits.
+The [roadmap](product-roadmap.md#immediate-delivery-order) owns build order. The [workspace packages](../archive/plans/research-workspace-plan.md#delivery-sequence) and [adapter packages](../archive/plans/ui-adapter-worklist.md#implementation-backlog-from-the-zip) supply implementation detail for their consuming section. The [feature register](feature-register.md) records capability status, the [ledger](../limitations.md) records gaps and the [workstream guide](../workstreams/plan.md) governs assigned edits.
 
 ## Milestone board
 

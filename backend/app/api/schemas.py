@@ -234,6 +234,9 @@ from app.schemas.research import (
 )
 
 from app.schemas.brief import (
+    BriefFocusRead,
+    FocusDecision,
+    FocusEvent,
     BriefSelectionCounts,
     BriefPublicCoverage,
     BriefingFiling,
@@ -299,7 +302,17 @@ from app.schemas.financials import (
     FinancialCandidatePeriodReview,
     FinancialCandidateVersion,
     FinancialCandidatePromotion,
+    BatchSample,
+    ReviewBatchPreview,
+    ReviewBatchRequest,
+    AnnualFiling,
+    FilingChange,
+    FilingComparison,
+    CandidateCheck,
+    ReviewBatchRead,
+    FinancialCandidateIndexRead,
     FinancialExtractionCandidateRead,
+    SourceFactPage,
     FinancialExtractionResultRead,
     PdfFinancialExtractionResultRead,
     NormalizedMetricRead,

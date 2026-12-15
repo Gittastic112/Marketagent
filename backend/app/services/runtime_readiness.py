@@ -4,8 +4,15 @@ from sqlalchemy import inspect, text
 from sqlalchemy.orm import Session
 
 
-EXPECTED_MIGRATION_HEAD = "ad04jobcount"
+EXPECTED_MIGRATION_HEAD = "ak11workspace"
 REQUIRED_SCHEMA: dict[str, set[str]] = {
+    "earnings_records": {"user_id","company_id","identity","details","run_id"},
+    "close_proposals": {"portfolio_id","session_date","fingerprint","supersedes_id","details"},
+    "relevance_records": {"user_id","event_id","action","dedupe","details","created_at"},
+    "financial_receipts": {"user_id", "company_id", "candidate_id", "sequence", "supersedes_id", "policy",
+                           "fingerprint", "decision", "reason", "snapshot", "created_at"},
+    "review_activity": {"user_id", "sequence", "group_id", "fingerprint", "action", "prior_action",
+                        "reason", "scope_json", "expires_at", "created_at"},
     "company_research_lists": {"id", "user_id", "name", "name_key", "version", "archived", "created_at", "updated_at"},
     "company_research_list_members": {"list_id", "company_id", "position"},
     "thesis_changes": {"id", "request_id", "price_review"},
@@ -28,7 +35,8 @@ REQUIRED_SCHEMA: dict[str, set[str]] = {
         "recorded_at", "source_url", "source_locator", "filing_document_id", "companyfacts_document_id",
     },
     "source_jobs": {"id", "user_id", "idempotency_key", "processing_run_id", "request_hash", "status", "lease_token", "checkpoint_document_id", "checkpoint_raw_hash", "finalization_attempts"},
-    "source_worker_heartbeats": {"worker_role", "last_seen_at"},
+    "research_records": {"user_id", "company_id", "kind", "request_id", "request_hash", "as_of", "details", "created_at"},
+    "source_worker_heartbeats": {"worker_role", "last_seen_at", "release_id"},
     "research_preset_revisions": {"id", "user_id", "name_key", "version", "source_run_id", "input_sha256", "output_sha256", "receipt_sha256"},
     "research_replay_requests": {"user_id", "request_key", "preset_id", "run_id"},
     "daily_briefs": {"id", "user_id", "brief_date", "reviewed_at"},
@@ -150,6 +158,9 @@ REQUIRED_SCHEMA: dict[str, set[str]] = {
     },
 }
 REQUIRED_UNIQUE_CONSTRAINTS: dict[str, set[str]] = {
+    "earnings_records": {"uq_earnings_identity"},
+    "close_proposals": {"uq_close_inputs"},
+    "relevance_records": {"uq_rank_exposure"},
     "company_research_lists": {"uq_research_list_owner_name"},
     "company_research_list_members": {"uq_research_list_position"},
     "source_jobs": {"uq_source_jobs_owner_key"},

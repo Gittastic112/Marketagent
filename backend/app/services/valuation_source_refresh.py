@@ -4,6 +4,7 @@ Each external step commits its own audit. Partial failure never approves facts,
 changes saved models, or prevents the remaining providers from being checked.
 """
 import asyncio
+import httpx
 from dataclasses import asdict
 from datetime import UTC, datetime, time, timedelta
 from zoneinfo import ZoneInfo
@@ -15,6 +16,7 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.models import Company, ProcessingRun
 from app.models.user import User
+from app.services import earnings_monitor
 from app.services.daily_brief_schedule import compute_next_scheduled_run
 from app.services.fred_revision_review import review_for_run
 from app.services.macro_ingestion import ingest_fred_series
@@ -32,6 +34,17 @@ WEEKDAYS = [0, 1, 2, 3, 4]
 LOCK_ID = 736218042
 ANNUAL_FORMS = ("10-K", "10-K/A")
 ANNUAL_FILING_LIMIT = 6
+RETRY_DELAYS = (60, 300)
+
+
+def _temporary(step):
+    return (step.get("status") == "failed" and step.get("retryable") is True
+            and step.get("error_code") in {"PROVIDER_TIMEOUT", "PROVIDER_UNAVAILABLE"})
+
+
+def _due_refresh(now):
+    due = ProcessingRun.metadata_json["retry_after_epoch"].as_integer()
+    return (ProcessingRun.status == "queued") & (due.is_(None) | (due <= int(now.timestamp())))
 
 
 def _owned_runs(user_id: str):
@@ -39,7 +52,49 @@ def _owned_runs(user_id: str):
         ProcessingRun.metadata_json["user_id"].as_string() == user_id)
 
 
-def run_response(run: ProcessingRun, db: Session) -> dict:
+REFRESH_STEPS = ("FRED DGS10", "FRED NFCI", "SEC annual filings", "SEC annual facts", "Prices", "Draft")
+
+
+def retry_steps(run: ProcessingRun, company_id: int | None) -> list[str]:
+    """Recover failed or interrupted work from server checkpoints only."""
+    if not company_id or run.status not in {"failed", "partial_success"}:
+        return []
+    meta = run.metadata_json or {}
+    if run.company_id != company_id and (run.company_id is not None or
+            not any(row.get("company_id") == company_id for row in meta.get("target_companies", []))):
+        return []
+    completed = {step["name"]: step for step in meta.get("steps", [])
+                 if step.get("company_id") in (None, company_id)}
+    interrupted = (run.error_details_json or {}).get("error_type") in {"worker_interrupted", "refresh_failed"}
+    retry = []
+    for name in REFRESH_STEPS:
+        if name not in meta.get("requested_steps", REFRESH_STEPS):
+            continue
+        step = completed.get(name)
+        if (step is None and interrupted) or (step and step["status"] == "failed" and step.get("retryable") is not False):
+            retry.append(name)
+    if retry and "Draft" not in retry:
+        retry.append("Draft")
+    return retry
+
+
+def _schedule_gaps(db: Session, user_id: str, now: datetime) -> list[str]:
+    # Only report missing records after the first observed scheduled day. An
+    # absent receipt cannot prove the worker was configured on that date.
+    local = now.astimezone(ZoneInfo(ZONE))
+    day = ProcessingRun.metadata_json["scheduled_for"].as_string()
+    receipts = _owned_runs(user_id).with_only_columns(day).where(day.is_not(None))
+    first = db.scalar(receipts.order_by(day).limit(1))
+    if first is None:
+        return []
+    days = [local.date() - timedelta(days=i) for i in range(7, -1, -1)]
+    due = [d.isoformat() for d in days if d.weekday() in WEEKDAYS and d.isoformat() > first
+           and (d < local.date() or local.time() >= LOCAL_TIME)][-5:]
+    present = set(db.scalars(receipts.where(day.in_(due))))
+    return [d for d in due if d not in present]
+
+
+def run_response(run: ProcessingRun, db: Session, company_id: int | None = None) -> dict:
     metadata = run.metadata_json or {}
     steps = metadata.get("steps", [])
     # A stored parent can refer to an old child. Match both the parent and owner
@@ -57,6 +112,12 @@ def run_response(run: ProcessingRun, db: Session) -> dict:
     return {"id": run.id, "company_id": run.company_id, "status": run.status,
         "started_at": run.started_at, "finished_at": run.finished_at,
         "scheduled_for": metadata.get("scheduled_for"), "steps": steps,
+        "automatic_retries": metadata.get("automatic_retries", 0),
+        "automatic_retry_at": metadata.get("automatic_retry_at") if run.status == "queued" else None,
+        "automatic_retry_steps": sorted({s["name"] for s in steps if _temporary(s)
+            and (company_id is None or s.get("company_id") in (None, company_id))}) if run.status == "queued" else [],
+        "recovered_attempts": metadata.get("recovered_attempts", []),
+        "retry_of": metadata.get("retry_of"), "retry_steps": retry_steps(run, company_id or run.company_id),
         "warnings": metadata.get("warnings", []), "draft_ids": metadata.get("draft_ids", [])}
 
 
@@ -71,22 +132,37 @@ def refresh_status(db: Session, user_id: str, company_id: int | None = None, now
     next_run = compute_next_scheduled_run(timezone_name=ZONE, local_time=LOCAL_TIME,
         days_of_week=WEEKDAYS, after_utc=now) if enabled else None
     return {"enabled": enabled, "timezone": ZONE, "local_time": "07:00", "weekdays": WEEKDAYS,
-        "next_scheduled_at": next_run, "latest_run": run_response(latest, db) if latest else None,
+        "next_scheduled_at": next_run, "latest_run": run_response(latest, db, company_id) if latest else None,
+        "schedule_gaps": _schedule_gaps(db, user_id, now) if enabled else [],
         "policy": "Latest completed annual financials; draft suggestions only; saved models and review decisions unchanged.",
         "runtime_requirement": "Computer, Docker and the source-refresh worker must be running. Missed weekdays are not backfilled."}
 
 
-def enqueue_company_refresh(db: Session, company_id: int, user_id: str) -> ProcessingRun:
+def enqueue_company_refresh(db: Session, company_id: int, user_id: str, *, retry_run_id: int | None = None) -> ProcessingRun:
     company = db.scalar(select(Company).where(Company.id == company_id).with_for_update())
     if company is None:
         raise HTTPException(status_code=404, detail="Company not found")
     existing = db.scalar(_owned_runs(user_id).where(ProcessingRun.company_id == company_id,
         ProcessingRun.status.in_(["queued", "running"])).order_by(ProcessingRun.id.desc()).limit(1))
+    metadata = {"user_id": user_id, "steps": []}
+    if retry_run_id is not None:
+        previous = db.scalar(_owned_runs(user_id).where(ProcessingRun.id == retry_run_id))
+        if previous is None or previous.company_id not in (None, company_id):
+            raise HTTPException(status_code=404, detail="Source refresh not found")
+        if existing and existing.metadata_json.get("retry_of") == retry_run_id:
+            db.commit()
+            return existing
+        latest = db.scalar(_owned_runs(user_id).where((ProcessingRun.company_id == company_id)
+            | ProcessingRun.company_id.is_(None)).order_by(ProcessingRun.id.desc()).limit(1))
+        requested = retry_steps(previous, company_id)
+        if not requested or existing or latest.id != retry_run_id:
+            raise HTTPException(status_code=409, detail="No current retry available. Reload to check the latest refresh.")
+        metadata.update(retry_of=retry_run_id, requested_steps=requested)
     if existing:
         db.commit()
         return existing
     run = ProcessingRun(run_type=RUN_TYPE, source_type="public_sources", company_id=company_id,
-        started_at=datetime.now(UTC), status="queued", metadata_json={"user_id": user_id, "steps": []})
+        started_at=datetime.now(UTC), status="queued", metadata_json=metadata)
     db.add(run)
     db.commit()
     db.refresh(run)
@@ -115,7 +191,7 @@ def cancel_queued_refresh(db: Session, run_id: int, user_id: str) -> ProcessingR
         run.finished_at = datetime.now(UTC)
         run.metadata_json = {**(run.metadata_json or {}), "cancelled_by": user_id,
             "warnings": [*((run.metadata_json or {}).get("warnings") or []),
-                "Cancelled before source processing. Existing source data and saved models were preserved."]}
+                "Cancelled while queued. Existing source data and saved models were preserved."]}
         db.commit()
         db.refresh(run)
         return run
@@ -149,11 +225,16 @@ def _source_step(db, parent, name, callback, *, run_type, company_id=None, metad
             **({"reviewed_revision_count": reviewed} if reviewed else {}),
             **({"guidance_passages": result["guidance_passages"]} if result.get("guidance_passages") else {}),
             "completed_text_count": completed_text, "warnings": list(result.get("warnings", [])) + errors}
-    except Exception:
+    except Exception as error:
         db.rollback()
+        transient = {}
+        if isinstance(error, (TimeoutError, httpx.TimeoutException)):
+            transient = dict(retryable=True, error_code="PROVIDER_TIMEOUT")
+        elif isinstance(error, httpx.HTTPStatusError) and error.response.status_code in {502, 503, 504} and "retry-after" not in error.response.headers:
+            transient = dict(retryable=True, error_code="PROVIDER_UNAVAILABLE")
         fail_processing_run(db, child, error_type="source_refresh_failed",
             message="Source refresh failed. Check provider configuration and Processing Runs.")
-        return {"name": name, "company_id": company_id, "status": "failed", "run_id": child.id,
+        return {"name": name, "company_id": company_id, "status": "failed", "run_id": child.id, **transient,
             "warnings": [f"{name} refresh failed; stored evidence was not replaced by a successful live response."]}
 
 
@@ -178,21 +259,38 @@ def execute_refresh(db: Session, run: ProcessingRun) -> ProcessingRun:
     else:
         query = query.where(Company.active.is_(True), Company.primary_exchange.is_not(None), Company.local_symbol.is_not(None))
     targets = [{"company_id": row.id, "ticker": row.ticker} for row in db.execute(query.order_by(Company.id))]
-    run.metadata_json = {**run.metadata_json, "target_companies": targets}
+    meta = run.metadata_json
+    attempt = meta.get("automatic_retries", 0)
+    previous_due = meta.get("retry_after_epoch", 0)
+    if attempt:
+        # Never expand a queued batch when the watchlist changes during a delay.
+        original = {item["company_id"] for item in meta["target_companies"]}
+        targets = [item for item in targets if item["company_id"] in original]
+    run.metadata_json = {**meta, "target_companies": targets, "automatic_retry_at": None, "retry_after_epoch": None}
     run.status = "running"
-    run.started_at = datetime.now(UTC)
+    if not attempt:
+        run.started_at = datetime.now(UTC)
     db.commit()
     if not targets:
         return fail_processing_run(db, run, error_type="empty_refresh_universe",
             message="No eligible companies were available for this refresh.")
-    steps, draft_ids = [], []
+    steps = list(meta.get("steps", [])) if attempt else []
+    draft_ids = list(meta.get("draft_ids", [])) if attempt else []
+    retry_scope = {(s.get("company_id"), s["name"]) for s in steps if _temporary(s)}
 
     def progress(step):
+        steps[:] = [s for s in steps if (s.get("company_id"), s["name"]) != (step.get("company_id"), step["name"])]
         steps.append(step)
         run.metadata_json = {**run.metadata_json, "steps": list(steps), "draft_ids": list(draft_ids)}
         db.commit()
 
+    requested = run.metadata_json.get("requested_steps", REFRESH_STEPS)
+    original_steps = requested
+    if attempt:
+        requested = {name for target, name in retry_scope if target is None}
     for series in ("DGS10", "NFCI"):
+        if f"FRED {series}" not in requested:
+            continue
         if not settings.fred_api_key:
             progress({"name": f"FRED {series}", "status": "not_configured", "warnings": ["FRED key is not configured."]})
             continue
@@ -201,73 +299,83 @@ def execute_refresh(db: Session, run: ProcessingRun) -> ProcessingRun:
             run_type="fred_ingestion", metadata={"series_id": series}))
     for target in targets:
         company_id = target["company_id"]
+        requested = original_steps
+        if attempt:
+            requested = {name for target_id, name in retry_scope if target_id == company_id}
+            if not requested and (None, "FRED DGS10") not in retry_scope and (None, "FRED NFCI") not in retry_scope:
+                continue
         company = db.get(Company, company_id)
         if company is None:
             progress({"name": "Company", "company_id": company_id, "status": "not_available",
                 "warnings": ["Company no longer exists. Review the original target list."]})
             continue
         cik = company_sec_cik(company)
-        if cik:
+        if cik and "SEC annual filings" in requested:
             progress(_source_step(db, run, "SEC annual filings", lambda: _refresh_annual_filings(db, company_id, cik),
                 run_type="sec_filing_ingestion", company_id=company_id,
                 metadata={"provider": "SEC submissions", "forms": list(ANNUAL_FORMS), "limit": ANNUAL_FILING_LIMIT}))
+        if cik and "SEC annual facts" in requested:
             progress(_source_step(db, run, "SEC annual facts", lambda: extract_xbrl_candidates(db, company_id),
                 run_type="sec_xbrl_extraction", company_id=company_id, metadata={"provider": "SEC companyfacts"}))
-        else:
+        elif not cik and ("SEC annual facts" in requested or "SEC annual filings" in requested):
             progress({"name": "SEC annual facts", "company_id": company_id, "status": "not_available",
                 "warnings": ["No supported SEC issuer identity. Upload and review annual statements for this company."]})
-        price_step = {"name": "Prices", "company_id": company_id, "coverage": "unavailable",
-                      "history_count": 0, "fetched_count": 0, "created_count": 0, "skipped_duplicate_count": 0,
-                      "quote_source_date": None, "quote_source_timestamp": None, "quote_observed_at": None}
-        try:
-            result = asyncio.run(ingest_company_prices(db, company=company, user_id=owner, days=7, parent_run_id=run.id))
-            history_count = result.fetched_count - 1  # A successful ingestion always commits one quote.
-            quote = result.market_price
-            source_time, observed = quote.source_timestamp, quote.observed_at
-            if source_time is not None and source_time.tzinfo is None:
-                source_time = source_time.replace(tzinfo=UTC)
-            if observed.tzinfo is None:
-                observed = observed.replace(tzinfo=UTC)
-            warnings = []
-            if not history_count:
-                warnings.append("A quote was retrieved. No daily history bars were returned for the requested seven-day window.")
-            if source_time is None and result.quote_source_date is not None:
-                warnings.append("The provider supplies a trading date with no exact quote timestamp.")
-            elif source_time is None:
-                warnings.append("The quote has no provider timestamp. Its retrieval time is recorded separately.")
-            elif observed - source_time > timedelta(days=1):
-                warnings.append("The quote's source timestamp was more than 24 hours before retrieval.")
-            if quote.warnings_json:
-                warnings.append("The stored quote includes provider qualifications. Inspect its source details.")
-            price_step.update(status="success" if history_count else "partial_success",
-                coverage="quote_and_history" if history_count else "quote_only", run_id=result.processing_run_id,
-                provider=result.provider, history_count=history_count, fetched_count=result.fetched_count,
-                created_count=result.created_count, skipped_duplicate_count=result.skipped_duplicate_count,
-                quote_source_date=result.quote_source_date.isoformat() if result.quote_source_date else None,
-                quote_source_timestamp=source_time.isoformat() if source_time else None,
-                quote_observed_at=observed.isoformat(), warnings=warnings)
-        except MarketDataProviderError as exc:
-            db.rollback()
-            unavailable = {"PROVIDER_ENTITLEMENT_REQUIRED", "PROVIDER_NOT_FOUND", "PROVIDER_UNSUPPORTED_IDENTITY", "PROVIDER_UNSUPPORTED_SERIES",
-                "PROVIDER_CAPABILITY_UNSUPPORTED", "PROVIDER_INVALID_SYMBOL", "MARKET_SYMBOL_MISSING",
-                "PROVIDER_QUOTE_UNAVAILABLE", "PROVIDER_EMPTY_RESPONSE"}
-            unconfigured = {"PROVIDER_NOT_CONFIGURED", "PROVIDER_NOT_SUPPORTED"}
-            failed = {"PROVIDER_RATE_LIMITED", "PROVIDER_AUTHENTICATION_FAILED", "PROVIDER_TIMEOUT",
-                "PROVIDER_UNAVAILABLE", "PROVIDER_PARTIAL_HISTORY", "PROVIDER_INVALID_RESPONSE",
-                "PROVIDER_CURRENCY_MISMATCH", "PROVIDER_IDENTITY_MISMATCH", "PROVIDER_REJECTED_REQUEST",
-                "MARKET_DATA_INGESTION_FAILED"}
-            # Diagnostics from adapter exceptions may include remote content. Emit only known identifiers.
-            code = exc.code if exc.code in unavailable | unconfigured | failed else "MARKET_DATA_INGESTION_FAILED"
-            status = "not_configured" if code in unconfigured else "not_available" if code in unavailable else "failed"
-            known_providers = {"alpha_vantage", "alphavantage", "fmp", "massive", "nse_mcp", "yfinance_personal"}
-            price_step.update(status=status, run_id=exc.processing_run_id, error_code=code, retryable=exc.retryable,
-                provider=exc.provider if exc.provider in known_providers else None,
-                warnings=[f"Price refresh did not complete ({code}). Check the price Processing Run."])
-        except Exception:
-            db.rollback()
-            price_step.update(status="failed", error_code="MARKET_DATA_INGESTION_FAILED",
-                retryable=None, run_id=None, provider=None, warnings=["Price refresh failed. Check Processing Runs."])
-        progress(price_step)
+        if "Prices" in requested:
+            price_step = {"name": "Prices", "company_id": company_id, "coverage": "unavailable",
+                          "history_count": 0, "fetched_count": 0, "created_count": 0, "skipped_duplicate_count": 0,
+                          "quote_source_date": None, "quote_source_timestamp": None, "quote_observed_at": None}
+            try:
+                result = asyncio.run(ingest_company_prices(db, company=company, user_id=owner, days=7, parent_run_id=run.id))
+                history_count = result.fetched_count - 1  # A successful ingestion always commits one quote.
+                quote = result.market_price
+                source_time, observed = quote.source_timestamp, quote.observed_at
+                if source_time is not None and source_time.tzinfo is None:
+                    source_time = source_time.replace(tzinfo=UTC)
+                if observed.tzinfo is None:
+                    observed = observed.replace(tzinfo=UTC)
+                warnings = []
+                if not history_count:
+                    warnings.append("A quote was retrieved. No daily history bars were returned for the requested seven-day window.")
+                if source_time is None and result.quote_source_date is not None:
+                    warnings.append("The provider supplies a trading date with no exact quote timestamp.")
+                elif source_time is None:
+                    warnings.append("The quote has no provider timestamp. Its retrieval time is recorded separately.")
+                elif observed - source_time > timedelta(days=1):
+                    warnings.append("The quote's source timestamp was more than 24 hours before retrieval.")
+                if quote.warnings_json:
+                    warnings.append("The stored quote includes provider qualifications. Inspect its source details.")
+                price_step.update(status="success" if history_count else "partial_success",
+                    coverage="quote_and_history" if history_count else "quote_only", run_id=result.processing_run_id,
+                    provider=result.provider, history_count=history_count, fetched_count=result.fetched_count,
+                    created_count=result.created_count, skipped_duplicate_count=result.skipped_duplicate_count,
+                    quote_source_date=result.quote_source_date.isoformat() if result.quote_source_date else None,
+                    quote_source_timestamp=source_time.isoformat() if source_time else None,
+                    quote_observed_at=observed.isoformat(), warnings=warnings)
+            except MarketDataProviderError as exc:
+                db.rollback()
+                unavailable = {"PROVIDER_ENTITLEMENT_REQUIRED", "PROVIDER_NOT_FOUND", "PROVIDER_UNSUPPORTED_IDENTITY", "PROVIDER_UNSUPPORTED_SERIES",
+                    "PROVIDER_CAPABILITY_UNSUPPORTED", "PROVIDER_INVALID_SYMBOL", "MARKET_SYMBOL_MISSING",
+                    "PROVIDER_QUOTE_UNAVAILABLE", "PROVIDER_EMPTY_RESPONSE"}
+                unconfigured = {"PROVIDER_NOT_CONFIGURED", "PROVIDER_NOT_SUPPORTED"}
+                failed = {"PROVIDER_RATE_LIMITED", "PROVIDER_AUTHENTICATION_FAILED", "PROVIDER_TIMEOUT",
+                    "PROVIDER_UNAVAILABLE", "PROVIDER_PARTIAL_HISTORY", "PROVIDER_INVALID_RESPONSE",
+                    "PROVIDER_CURRENCY_MISMATCH", "PROVIDER_IDENTITY_MISMATCH", "PROVIDER_REJECTED_REQUEST",
+                    "MARKET_DATA_INGESTION_FAILED"}
+                # Diagnostics from adapter exceptions may include remote content. Emit only known identifiers.
+                code = exc.code if exc.code in unavailable | unconfigured | failed else "MARKET_DATA_INGESTION_FAILED"
+                status = "not_configured" if code in unconfigured else "not_available" if code in unavailable else "failed"
+                known_providers = {"alpha_vantage", "alphavantage", "fmp", "massive", "nse_mcp", "yfinance_personal"}
+                price_step.update(status=status, run_id=exc.processing_run_id, error_code=code, retryable=exc.retryable,
+                    provider=exc.provider if exc.provider in known_providers else None,
+                    warnings=[f"Price refresh did not complete ({code}). Check the price Processing Run."])
+            except Exception:
+                db.rollback()
+                price_step.update(status="failed", error_code="MARKET_DATA_INGESTION_FAILED",
+                    retryable=None, run_id=None, provider=None, warnings=["Price refresh failed. Check Processing Runs."])
+            progress(price_step)
+        # Refresh suggestions once after all recoverable sources for this issuer settle.
+        if attempt < len(RETRY_DELAYS) and any(_temporary(s) and s.get("company_id") in (None, company_id) for s in steps):
+            continue
         try:
             draft = ValuationSetupDraftService.create_or_reopen(db, company_id, owner)
             draft = ValuationSetupDraftService.refresh(db, draft)
@@ -278,6 +386,17 @@ def execute_refresh(db: Session, run: ProcessingRun) -> ProcessingRun:
             db.rollback()
             progress({"name": "Draft", "company_id": company_id, "status": "failed",
                 "warnings": ["Draft could not be refreshed. Existing saved models remain unchanged."]})
+    failed = [s for s in steps if _temporary(s)]
+    if failed and attempt < len(RETRY_DELAYS):
+        after = max(int(datetime.now(UTC).timestamp()) + 1, previous_due or 0) + RETRY_DELAYS[attempt]
+        history = list(meta.get("recovered_attempts", []))
+        history.extend({key: s.get(key) for key in ("company_id", "run_id", "name", "error_code")} for s in failed)
+        run.status = "queued"
+        run.metadata_json = {**run.metadata_json, "automatic_retries": attempt + 1,
+            "recovered_attempts": history, "retry_after_epoch": after,
+            "automatic_retry_at": datetime.fromtimestamp(after, UTC).isoformat()}
+        db.commit()
+        return run
     warnings = [message for step in steps for message in step.get("warnings", [])]
     failures = sum(step["status"] in {"failed", "not_configured", "not_available", "no_data", "partial_success"} for step in steps)
     return complete_processing_run(db, run, fetched_count=len(targets), created_count=len(draft_ids),
@@ -291,8 +410,11 @@ def run_refresh_cycle(db: Session, *, now: datetime | None = None) -> dict:
     settings = get_settings()
     local = now.astimezone(ZoneInfo(ZONE))
     due = settings.valuation_refresh_enabled and local.weekday() in WEEKDAYS and local.time() >= LOCAL_TIME
-    pending = select(ProcessingRun.id).where(ProcessingRun.run_type == RUN_TYPE,
-        ProcessingRun.status.in_(["queued", "running"])).exists()
+    pending = select(ProcessingRun.id).where(ProcessingRun.run_type.in_((RUN_TYPE, earnings_monitor.RUN)),
+        (_due_refresh(now) | (ProcessingRun.status == "running"))).exists()
+    monitor = earnings_monitor.in_window(now)
+    if monitor:
+        pending = pending | earnings_monitor.active_schedules(now).exists()
     if due:
         owner = settings.valuation_refresh_owner_id
         day_key = local.date().isoformat()
@@ -313,7 +435,7 @@ def run_refresh_cycle(db: Session, *, now: datetime | None = None) -> dict:
     try:
         # Under the exclusive worker lock, a previously running job means its
         # worker exited. Mark it failed explicitly; do not retry providers blindly.
-        interrupted = db.scalars(select(ProcessingRun).where(ProcessingRun.run_type == RUN_TYPE,
+        interrupted = db.scalars(select(ProcessingRun).where(ProcessingRun.run_type.in_((RUN_TYPE, earnings_monitor.RUN)),
             ProcessingRun.status == "running")).all()
         for run in interrupted:
             children = db.scalars(select(ProcessingRun).where(ProcessingRun.status == "running",
@@ -328,11 +450,16 @@ def run_refresh_cycle(db: Session, *, now: datetime | None = None) -> dict:
                 db.add(ProcessingRun(run_type=RUN_TYPE, source_type="public_sources", started_at=now,
                     status="queued", metadata_json={"user_id": owner, "scheduled_for": day_key, "steps": []}))
                 db.commit()
-        queued = db.scalars(select(ProcessingRun).where(ProcessingRun.run_type == RUN_TYPE,
-            ProcessingRun.status == "queued").order_by(ProcessingRun.id).limit(5)).all()
+        if monitor:
+            earnings_monitor.enqueue_automatic(db, now)
+        queued = db.scalars(select(ProcessingRun).where(ProcessingRun.run_type.in_((RUN_TYPE, earnings_monitor.RUN)),
+            _due_refresh(now)).order_by(ProcessingRun.id).limit(5)).all()
         for run in queued:
             try:
-                execute_refresh(db, run)
+                if run.run_type == earnings_monitor.RUN:
+                    earnings_monitor.execute(db, run, now)
+                else:
+                    execute_refresh(db, run)
             except Exception:
                 db.rollback()
                 fail_processing_run(db, run, error_type="refresh_failed", message="Refresh did not complete. Review Processing Runs before retrying.")

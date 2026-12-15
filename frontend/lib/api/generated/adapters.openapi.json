@@ -10008,6 +10008,16 @@
           },
           {
             "in": "query",
+            "name": "related",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Related",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
             "name": "q",
             "required": true,
             "schema": {

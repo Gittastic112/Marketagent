@@ -1,6 +1,9 @@
-from datetime import date
+from datetime import UTC, date, datetime
+from typing import Literal
 from pydantic import AwareDatetime
-from app.schemas.portfolio_research import PortfolioResearchInputs
+from app.schemas.portfolio_research import PortfolioResearchInputs, SessionProposalRequest
+from app.services.portfolio_benchmark import stored_series
+from app.services.portfolio_close import preview_close, propose_close
 from app.services.portfolio_research_inputs import build_portfolio_research_inputs
 from app.services.portfolio_replay import manual_snapshot_basis
 
@@ -109,6 +112,40 @@ def get_owned_portfolio(
     return portfolio
 
 
+@router.get("/portfolios/{portfolio_id}/benchmark-series", response_model=ApiResponse[dict])
+def benchmark_series(portfolio_id: int, ticker: str = Query(min_length=1, max_length=20),
+                     db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)):
+    get_owned_portfolio(db, portfolio_id, current_user["id"])
+    data = stored_series(db, ticker)
+    return ApiResponse(data=data, meta={"source": "stored_market_prices", "last_updated": datetime.now(UTC),
+                                         "is_mock": any(row["mock"] for row in data["series"])})
+
+
+@router.get("/portfolios/{portfolio_id}/close", response_model=ApiResponse[dict])
+def session_preview(portfolio_id:int, session:date, cutoff:AwareDatetime | None=None,
+                    basis:Literal["price","total_return"]="price",db:Session=Depends(get_db),
+                    current_user:dict=Depends(get_current_user)):
+    portfolio=get_owned_portfolio(db,portfolio_id,current_user["id"])
+    try:
+        data=preview_close(db,portfolio,session,cutoff or datetime.now(UTC),basis)
+    except ValueError as exc:
+        raise HTTPException(422,"Invalid close session, evidence or cutoff.") from exc
+    return ApiResponse(data=data,meta={"source":"recorded_portfolio_close","is_mock":data["mock"],
+        "status":"success" if data["status"]=="reconciled" else "partial",
+        "last_updated":data["cutoff"],"warnings":data["blockers"]})
+
+
+@router.post("/portfolios/{portfolio_id}/close", response_model=ApiResponse[dict])
+def session_proposal(portfolio_id:int, payload:SessionProposalRequest,db:Session=Depends(get_db),
+                     current_user:dict=Depends(get_current_user)):
+    portfolio=get_owned_portfolio(db,portfolio_id,current_user["id"])
+    try:
+        item=propose_close(db,portfolio,payload.session,payload.cutoff,payload.basis,payload.fingerprint,payload.reason)
+    except ValueError:
+        raise HTTPException(409,"Close unavailable or evidence changed. Refresh and check the proposal.") from None
+    return ApiResponse(data={"id":item})
+
+
 def get_owned_portfolio_child(
     db: Session,
     model: type,
@@ -138,9 +175,11 @@ def require_owned_payload_portfolio(
         get_owned_portfolio(db, portfolio_id, user_id)
 
 
-def validate_benchmark_company(db: Session, company_id: int | None) -> None:
-    if company_id is not None and db.get(Company, company_id) is None:
-        raise HTTPException(status_code=422, detail="Benchmark company not found")
+def validate_benchmark_company(db: Session, company_id: int | None, ticker: str, currency: str) -> None:
+    if company_id is not None:
+        company = db.get(Company, company_id)
+        if not company or (company.ticker, company.currency) != (ticker, currency):
+            raise HTTPException(status_code=422, detail="Benchmark listing, ticker and currency must match.")
 
 
 @router.post("/portfolios", response_model=ApiResponse[PortfolioRead], status_code=status.HTTP_201_CREATED)
@@ -190,7 +229,7 @@ def create_portfolio_benchmark(
     current_user: dict = Depends(get_current_user),
 ) -> ApiResponse[PortfolioBenchmarkConfig]:
     get_owned_portfolio(db, payload.portfolio_id, current_user["id"])
-    validate_benchmark_company(db, payload.benchmark_company_id)
+    validate_benchmark_company(db, payload.benchmark_company_id, payload.ticker, payload.currency)
     return ApiResponse(data=create_record(db, PortfolioBenchmarkConfig, payload))
 
 
@@ -249,7 +288,9 @@ def update_portfolio_benchmark(
         benchmark_id,
         current_user["id"],
     )
-    validate_benchmark_company(db, payload.benchmark_company_id)
+    changes = payload.model_dump(exclude_unset=True)
+    validate_benchmark_company(db, changes.get("benchmark_company_id", benchmark.benchmark_company_id),
+                               changes.get("ticker", benchmark.ticker), changes.get("currency", benchmark.currency))
     return ApiResponse(data=update_record(db, benchmark, payload))
 
 
@@ -552,6 +593,8 @@ def update_portfolio_snapshot(
     )
     require_owned_payload_portfolio(db, payload, current_user["id"])
     validate_portfolio_snapshot_refs(db, payload)
+    if snapshot.calculation_status=="complete" and (snapshot.payload_json or {}).get("replay_basis",{}).get("input_sha256"):
+        raise HTTPException(409,"Use a close proposal to retain the recorded session.")
     source_payload = payload.payload_json if "payload_json" in payload.model_fields_set else snapshot.payload_json
     payload = payload.model_copy(update={"payload_json": manual_snapshot_basis(source_payload)})
     snapshot.calculation_status = "partial"
@@ -560,15 +603,10 @@ def update_portfolio_snapshot(
 
 @router.delete("/portfolio-snapshots/{snapshot_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_portfolio_snapshot(snapshot_id: int, db: Session = Depends(get_db), current_user: dict = Depends(get_current_user)) -> None:
-    delete_record(
-        db,
-        get_owned_portfolio_child(
-            db,
-            PortfolioSnapshot,
-            snapshot_id,
-            current_user["id"],
-        ),
-    )
+    snapshot = get_owned_portfolio_child(db,PortfolioSnapshot,snapshot_id,current_user["id"])
+    if snapshot.calculation_status=="complete" and (snapshot.payload_json or {}).get("replay_basis",{}).get("input_sha256"):
+        raise HTTPException(409,"Recorded closes retain their history.")
+    delete_record(db,snapshot)
 
 
 @router.post(
@@ -583,7 +621,7 @@ def capture_portfolio_snapshot(
 ) -> ApiResponse[PortfolioSnapshot]:
     get_owned_portfolio(db, portfolio_id, current_user["id"])
     snapshot = record_daily_snapshot(db, portfolio_id, as_of_date)
-    warnings = []
+    warnings = ["Completed sessions retain their first capture. Use Close to preview corrections."]
     if snapshot.calculation_status != "complete":
         warnings.append(
             "Snapshot is incomplete and cannot be used for precise performance calculations."

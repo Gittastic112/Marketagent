@@ -50,6 +50,7 @@ export async function createPortfolioBenchmark(formData: FormData) {
   const portfolioId = getRequiredFormId(formData, "portfolio_id");
   await serverPostApi("/portfolio-benchmarks", {
     portfolio_id: portfolioId,
+    benchmark_company_id: formData.get("benchmark_company_id") ? getRequiredFormId(formData,"benchmark_company_id") : null,
     ticker: actionFormString(formData, "ticker"),
     currency: actionFormString(formData, "currency"),
     provider_name: actionFormString(formData, "provider_name") || "manual",
@@ -65,6 +66,7 @@ export async function updatePortfolioBenchmark(formData: FormData) {
   const benchmarkId = getRequiredFormId(formData);
   const portfolioId = getRequiredFormId(formData, "portfolio_id");
   await serverPatchApi(`/portfolio-benchmarks/${benchmarkId}`, {
+    benchmark_company_id: formData.get("benchmark_company_id") ? getRequiredFormId(formData,"benchmark_company_id") : null,
     ticker: actionFormString(formData, "ticker"),
     currency: actionFormString(formData, "currency"),
     provider_name: actionFormString(formData, "provider_name") || "manual",

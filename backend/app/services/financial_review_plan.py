@@ -11,6 +11,7 @@ from app.models.financial import FinancialExtractionCandidate, FinancialMetric, 
 from app.models.raw_document import RawDocument
 from app.models.document_asset import DocumentAsset
 from app.models.source_fact_revision import SourceFactRevision
+from app.services.input_bridges import ACTIONS
 from app.services.valuation_input_units import canonical_financial_input
 
 
@@ -180,6 +181,8 @@ def build_financial_review_plan(db: Session, company_id: int, *, track: str = "o
                     status, action = "promotion_review", "Review period and statement scope, then use the existing reviewed-candidate promotion workflow."
                 else:
                     status, action = "candidate_review", "Review candidate values, units and exact source evidence before promotion."
+            if field in ACTIONS and status != "recorded_with_source":
+                action = f"{action} {ACTIONS[field]}"
             fields.append({"metric": field, "label": LABELS.get(field, field.replace("_", " ").capitalize()),
                 "status": status, "action": action, "recorded_metric_ids": [row.id for row in recorded],
                 "candidate_ids": candidate_ids[:20], "candidate_count": len(candidate_ids), "source_document_ids": source_ids[:20],

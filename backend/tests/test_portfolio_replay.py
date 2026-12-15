@@ -260,16 +260,18 @@ def test_deleted_closed_holding_keeps_historical_risk_identity(db):
     assert result["risk_reconciliation_error"] == pytest.approx(0)
 
 
-def test_snapshot_manual_edit_invalidates_server_calculated_provenance(client, db):
+def test_recorded_close_rejects_manual_rewrite_and_preserves_calculated_provenance(client, db):
     portfolio, _, _ = seed_book(db)
     portfolio.user_id = "admin_user_id_fallback"
     db.commit()
     snapshot = record_daily_snapshot(db, portfolio.id, date(2026, 1, 3))
     assert snapshot.calculation_status == "complete"
     response = client.patch(f"/portfolio-snapshots/{snapshot.id}", json={"total_market_value": 999, "calculation_status": "complete"})
-    assert response.status_code == 200, response.text
-    assert response.json()["data"]["calculation_status"] == "partial"
-    assert response.json()["data"]["payload_json"]["replay_basis"]["method"] == "manual-snapshot-v1"
+    assert response.status_code == 409
+    assert client.delete(f"/portfolio-snapshots/{snapshot.id}").status_code == 409
+    db.refresh(snapshot)
+    assert snapshot.calculation_status == "complete" and snapshot.total_market_value != 999
+    assert snapshot.payload_json["replay_basis"]["method"] == "recorded-portfolio-replay-v1"
 
 
 def test_bounded_replay_and_hash_are_read_only_and_changes_are_visible(db, monkeypatch):

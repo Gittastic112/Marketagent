@@ -5,6 +5,7 @@ from datetime import UTC, date, datetime
 from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+from app.services.financial_receipts import record_reviews
 from app.services.financial_period_context import pdf_annual_scope_supported
 
 from app.api.schemas import FinancialExtractionResultRead
@@ -204,21 +205,36 @@ def extract_financial_candidates_from_filing(db: Session, filing_id: int) -> Fin
     )
 
 
+def _candidate_query(company_id, include_promoted=False):
+    row = FinancialExtractionCandidate
+    query = select(row).where(row.company_id == company_id)
+    if not include_promoted:
+        query = query.where(row.review_status != "promoted")
+    return query.order_by(row.fiscal_year.desc().nullslast(), row.raw_document_id.desc(), row.id)
+
+
+def candidate_index(db: Session, company_id: int):
+    """Load navigation and version keys only. Source text and locators stay on the server."""
+    row = FinancialExtractionCandidate
+    query = _candidate_query(company_id).with_only_columns(
+        row.id, row.company_id, row.fiscal_year, row.review_status, row.updated_at)
+    return db.execute(query).mappings().all()
+
+
 def list_extracted_financial_candidates(
     db: Session, company_id: int, *, include_promoted: bool = False,
+    candidate_ids: list[int] | None = None,
 ) -> list[FinancialExtractionCandidate]:
-    query = select(FinancialExtractionCandidate).where(FinancialExtractionCandidate.company_id == company_id)
-    if not include_promoted:
-        query = query.where(FinancialExtractionCandidate.review_status != "promoted")
-    return list(
-        db.scalars(
-            query.order_by(
-                FinancialExtractionCandidate.fiscal_year.desc().nullslast(),
-                FinancialExtractionCandidate.raw_document_id.desc(),
-                FinancialExtractionCandidate.id,
-            )
-        )
-    )
+    query = _candidate_query(company_id, include_promoted)
+    if candidate_ids is not None:
+        if (not 1 <= len(candidate_ids) <= 12 or len(set(candidate_ids)) != len(candidate_ids)
+                or any(not 1 <= key <= 2_147_483_647 for key in candidate_ids)):
+            raise HTTPException(status_code=422, detail="Select up to twelve distinct candidate IDs.")
+        query = query.where(FinancialExtractionCandidate.id.in_(candidate_ids))
+    rows = list(db.scalars(query))
+    if candidate_ids is not None and len(rows) != len(candidate_ids):
+        raise HTTPException(status_code=409, detail="Candidates changed. Reload this company before reviewing.")
+    return rows
 
 
 def _review_candidate(db: Session, candidate_id: int, expected_updated_at: datetime | None) -> FinancialExtractionCandidate:
@@ -279,7 +295,7 @@ def _override_origin(candidate: FinancialExtractionCandidate) -> dict:
 
 
 def update_candidate_review_status(db: Session, candidate_id: int, status: str,
-                                  expected_updated_at: datetime | None = None) -> FinancialExtractionCandidate:
+                                  expected_updated_at: datetime | None = None, *, user_id: str | None = None) -> FinancialExtractionCandidate:
     candidate = _review_candidate(db, candidate_id, expected_updated_at)
     if status == "reviewed" and not (candidate.unit and candidate.unit.strip()):
         raise HTTPException(
@@ -289,6 +305,7 @@ def update_candidate_review_status(db: Session, candidate_id: int, status: str,
     if candidate.review_status == "overridden":
         candidate.source_locator_json = _override_origin(candidate)
     candidate.review_status = status
+    record_reviews(db, user_id, [candidate], status, "Individual value review")
     db.commit()
     db.refresh(candidate)
     return candidate
@@ -315,6 +332,7 @@ def override_candidate_value(db: Session, candidate_id: int, value: float, unit:
     candidate.value = value
     candidate.unit = effective_unit
     candidate.review_status = "overridden"
+    record_reviews(db, user_id, [candidate], "overridden", "Individual value correction")
     db.commit()
     db.refresh(candidate)
     return candidate

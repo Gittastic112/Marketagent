@@ -4969,6 +4969,7 @@ export interface operations {
                 published_before?: string | null;
                 q: string;
                 record_id?: number | null;
+                related?: boolean;
                 source_kind?: ("document" | "brief_source") | null;
                 source_version?: string | null;
             };

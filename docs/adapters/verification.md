@@ -29,7 +29,7 @@ The final frontend tree is `f4a8e90b2df3eb21d8cd63bf30edb5831fc3883e`; the integ
 
 ### Hosted follow-up
 
-GitHub reports [successful CI run 44228408999](https://github.com/Gittastic112/Marketagent/actions/runs/44228408999) on the final packaged head `33df697d0f33c584944c440b5ec5835aea0aee24`. The [combined checkout](../roadmaps/ui-adapter-worklist.md) has additional changes and its own verification record.
+GitHub reports [successful CI run 44228408999](https://github.com/Gittastic112/Marketagent/actions/runs/44228408999) on the final packaged head `33df697d0f33c584944c440b5ec5835aea0aee24`. The [combined checkout](../archive/plans/ui-adapter-worklist.md) has additional changes and its own verification record.
 
 The first complete hosted run on head `788855f` passed repository checks, the container-security job and the PostgreSQL recovery drill. It exposed three verification issues: a default PyPI timeout, optional calendar tests executing without their optional dependency, and NSE fixtures outside the baseline test image. The browser job ran 71 workflows: 70 passed and one stopped on an ambiguous Search-button selector. These findings produced the bounded timeout, test-packaging and exact-selector corrections below; no gates or assertions were removed. The [PR checks](https://github.com/Gittastic112/Marketagent/pull/20/checks) provide subsequent hosted status.
 
@@ -125,4 +125,4 @@ Next was upgraded from 16.4.1 to 16.4.5 after the host build reported its upstre
 | Provider connectivity | Six installed examples have original-source or pinned-reference evidence. Paid US actions and a corrected transcript still require suitable access and source examples. |
 | OCR | Compatible isolated runtime, approved local assets and a genuine scanned page remain prerequisites. The native PDF/Camelot result concerns selected table cells. |
 
-Use the [limitation ledger](../limitations.md#installed-adapters-and-remaining-source-prerequisites) for current holds and the [implementation worklist](../roadmaps/ui-adapter-worklist.md#implementation-backlog-from-the-zip) for what to build next.
+Use the [limitation ledger](../limitations.md#installed-adapters-and-remaining-source-prerequisites) for current holds and the [implementation worklist](../archive/plans/ui-adapter-worklist.md#implementation-backlog-from-the-zip) for what to build next.

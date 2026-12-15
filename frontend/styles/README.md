@@ -32,6 +32,6 @@ calculations, review gates, saved-version identity and export behavior. The demo
 fixture values and browser-only financial calculations are not application data.
 
 Source integrity tests follow local CSS imports through a
-[test helper](../lib/test-support/read-styles.ts). Run frontend tests and typecheck
+[test helper](../tests/support/read-styles.ts). Run frontend tests and typecheck
 from the [execution runbook](../../docs/execution-runbook.md); shared style changes
 also require the browser workflow.

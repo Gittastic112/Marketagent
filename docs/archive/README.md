@@ -1,5 +1,7 @@
 # Documentation Archive
 
+Completed review assignments are preserved in the [four-chat packet](instructions/four-pro-chats.md) and the [November 19 release packet](instructions/release-completion-chats.md). Use [current coordination guidance](../workstreams/README.md) for a newly assigned batch.
+
 These files are preserved for historical evidence. They are not current
 instructions and may contain obsolete paths, counts, priorities, or design ideas.
 

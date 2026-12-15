@@ -2,6 +2,8 @@
 import api from "./transport.ts";
 import { fetchApi, putApi } from "./transport.ts";
 
+export type CompanyChoice = {id: number; ticker: string; name: string; market: string; primary_exchange: string | null};
+
 export type SourceCapabilityStatus = "available" | "manual_only" | "not_configured" | "not_supported";
 
 export type SourceCapability = {

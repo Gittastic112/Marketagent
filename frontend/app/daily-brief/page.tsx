@@ -2,6 +2,10 @@ import { RetainedActionForm } from "@/components/retained-action-form";
 import Link from "next/link";
 
 import { generateDailyBrief, markDailyBriefReviewed } from "@/app/actions";
+import { EarningsMonitor } from "@/components/earnings-monitor";
+import type { EarningsReport } from "@/lib/api/earnings";
+import { BriefFocusPanel } from "@/components/brief-focus";
+import type { BriefFocus } from "@/lib/api/daily-brief";
 import { BriefingEventCard } from "@/components/briefing-event-card";
 import { BriefSourceInbox } from "@/components/brief-source-inbox";
 import { BriefPrivateResearch } from "@/components/brief-private-research";
@@ -24,17 +28,25 @@ function statusTone(value: string) {
   return "badge-outline";
 }
 
-export default async function DailyBriefPage() {
-  const [briefRes, savedBriefsRes, scheduleRes] = await Promise.all([
+export default async function DailyBriefPage({searchParams}: {searchParams?: Promise<{portfolio_id?: string}>} = {}) {
+  const portfolio = (await searchParams)?.portfolio_id;
+  const [briefRes, savedBriefsRes, scheduleRes, earningsRes, focusRes] = await Promise.all([
     serverFetchApiResponse<DailyBrief>("/daily-brief"),
     serverFetchApiResponse<SavedDailyBrief[]>("/daily-brief-history"),
     serverFetchApiResponse<DailyBriefSchedule | null>("/daily-brief-schedule"),
+    serverFetchApiResponse<EarningsReport>("/daily-brief/earnings" + (portfolio ? "?portfolio_id=" + encodeURIComponent(portfolio) : "")),
+    serverFetchApiResponse<BriefFocus>("/daily-brief/focus" + (portfolio ? "?portfolio_id=" + encodeURIComponent(portfolio) : "")),
   ]);
+  const focus = <>
+    <BriefFocusPanel report={focusRes.data} portfolio={portfolio} />
+    <EarningsMonitor key={portfolio??"all"} report={earningsRes.data} />
+  </>;
   const brief = briefRes.data;
   if (!brief) {
     return (
       <>
         <PageHeader eyebrow="Daily output" title="Daily Intelligence Brief" />
+        {focus}
         <ErrorState message="Daily Brief is unavailable." errors={briefRes.errors} />
         <BriefSourceInbox />
         <Panel title="Runtime recovery">
@@ -55,6 +67,7 @@ export default async function DailyBriefPage() {
         <PageHeader eyebrow="Daily output" title={brief.title} status={brief.brief_date} />
         <DataStateNotices metas={[briefRes.meta]} showMockNotice={false} showWarnings={false} />
         <DataStateNotices metas={[savedBriefsRes.meta, scheduleRes.meta]} />
+        {focus}
         <Panel title="Briefing State">
           <div className="briefing-summary-grid">
             <div className="briefing-summary-copy">

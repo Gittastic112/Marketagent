@@ -263,3 +263,46 @@ class DailyBriefScheduleRunResult(BaseModel):
     schedules_completed: int
     briefs_created: int
     failures: int
+
+
+class FocusEvent(BaseModel):
+    rating: str | None = None
+    rated_at: datetime | None = None
+    proposed_rank: int | None = None
+    type_rank: int | None = None
+    protected: bool = False
+    default_rank: int
+    effect: str | None
+    alert_id: int | None
+    id: int
+    title: str
+    ticker: str
+    recorded_at: datetime
+    priority: int
+    reasons: list[str]
+    href: str
+    claim_type: str
+
+
+class FocusDecision(BaseModel):
+    action: str
+    title: str
+    ticker: str | None
+    href: str
+    relevant_at: datetime
+
+
+class BriefFocusRead(BaseModel):
+    evaluation: dict = {}
+    mock_training_count: int = 0
+    method: str
+    training_count: int
+    personalized: bool
+    as_of: datetime
+    window_start: datetime
+    since_review: bool
+    company_count: int
+    event_count: int
+    events: list[FocusEvent]
+    decision_count: int
+    decisions: list[FocusDecision]

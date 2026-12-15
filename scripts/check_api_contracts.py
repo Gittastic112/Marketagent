@@ -9,12 +9,14 @@ from pathlib import Path
 from typing import Any
 
 from app.schemas import ai_consent, brief, companies, evidence, financials, ingestion, market, operations, research, dated_inputs, first_valuation, review_queue, valuation_preview, valuation
+from app.schemas import financial_receipts, market_activity
 from app.schemas.common import ApiErrorDetail, ApiMeta, ApiResponse
 
 CONTRACTS = {
     "contract": {"ApiMeta": ApiMeta, "ApiErrorDetail": ApiErrorDetail, "ApiResponse": ApiResponse[Any]},
-    "companies": {"Company": companies.CompanyRead, "ExposureTag": companies.ExposureTagRead, "Source": evidence.SourceRead},
+    "companies": {"CompanyChoice": evidence.EvidenceCompanySummaryRead, "Company": companies.CompanyRead, "ExposureTag": companies.ExposureTagRead, "Source": evidence.SourceRead},
     "daily-brief": {
+        "BriefFocus": brief.BriefFocusRead,
         "DailyBriefPayload": brief.DailyBriefPayload, "DailyBrief": brief.DailyBriefRead,
         "SavedDailyBrief": brief.DailyBriefRead, "DailyBriefSchedule": brief.DailyBriefScheduleRead,
         "DailyBriefScheduleRunResult": brief.DailyBriefScheduleRunResult,
@@ -26,9 +28,13 @@ CONTRACTS = {
                   "PdfFinancialExtractionResult": financials.PdfFinancialExtractionResultRead},
     "dated-inputs": {"DatedInputs": dated_inputs.DatedInputsRead, "DatedInputRow": dated_inputs.DatedInputRow,
                      "DatedInputSource": dated_inputs.DatedInputSource, "FinancialScenarioComparison": first_valuation.FinancialScenarioComparisonRead},
+    "financial-receipts": {"EvidenceReport": financial_receipts.EvidenceReport, "Receipt": financial_receipts.ReceiptRead},
+    "financial-review": {"SourceChecks": financials.ReviewBatchRead, "BatchPreview": financials.ReviewBatchPreview, "CandidateCheck": financials.CandidateCheck},
+    "market-activity": {"MarketActivity": market_activity.MarketActivity, "ActivityPreview": market_activity.ActivityPreview},
     "review-queue": {"ReviewQueue": review_queue.ReviewQueueRead},
     "first-valuation": {"DraftBinding": first_valuation.BoundFinancialSource, "FirstPreview": first_valuation.FirstModelPreviewRead},
-    "valuation-preview": {"ValuationPreview": valuation_preview.ValuationPreviewRead,
+    "valuation-preview": {"InputReview": valuation_preview.InputReview, "FinancialImpact": valuation_preview.FinancialImpactRead,
+                          "ValuationPreview": valuation_preview.ValuationPreviewRead,
                           "ValuationVersionReceipt": valuation_preview.ValuationVersionReceiptRead},
     "market": {"MarketPrice": market.MarketPriceRead, "CompanyMarketData": market.CompanyMarketDataRead},
     "research": {"ResearchSession": research.ResearchSessionDetail, "ResearchMessage": research.ResearchMessageRead,

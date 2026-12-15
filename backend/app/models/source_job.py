@@ -38,3 +38,4 @@ class SourceWorkerHeartbeat(Base):
 
     worker_role: Mapped[str] = mapped_column(String(40), primary_key=True)
     last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    release_id: Mapped[str | None] = mapped_column(String(40))

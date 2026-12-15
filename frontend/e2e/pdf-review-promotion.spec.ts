@@ -49,7 +49,7 @@ test("PDF upload, candidate review, promotion, and reconciliation", async ({ pag
   const candidateHeading = page.getByRole("heading", { name: "Extracted Financial Candidates", exact: true });
   await expect(candidateHeading).toBeVisible();
   const candidateReview = candidateHeading.locator("xpath=../../..");
-  await expect(page.getByRole("main").getByText("There are 12 extraction candidates")).toBeVisible();
+  await expect(page.getByRole("main").getByText("12 for individual review")).toBeVisible();
 
   const evidenceLink = candidateReview.getByRole("link", {name: "Open evidence"}).first();
   await expect(evidenceLink).toHaveAttribute("href", /\/documents\/\d+\/financial-evidence\?candidate_id=\d+/);
@@ -75,30 +75,30 @@ test("PDF upload, candidate review, promotion, and reconciliation", async ({ pag
   await page.getByRole("link", {name:"Back to fundamentals",exact:true}).click();
   await expect(candidateHeading).toBeVisible();
 
-  while (await page.getByRole("button", { name: "Accept" }).count()) {
-    const acceptButtons = page.getByRole("button", { name: "Accept" });
-    const reviewedStatuses = page.getByRole("main").getByText("reviewed", { exact: true });
-    const reviewedBefore = await reviewedStatuses.count();
-    await acceptButtons.first().click();
-    await expect(reviewedStatuses).toHaveCount(reviewedBefore + 1);
+  const rows = candidateReview.getByRole("region", {name:"Extracted financial candidates"}).getByRole("row");
+  await expect(rows).toHaveCount(13);
+  // The table reloads after edits. A momentary absence of buttons does not mean review is complete.
+  const candidatesPath = `/api/companies/${company.id}/financial-statements/extracted`;
+  type Candidate = {id: number; raw_document_id: number; fiscal_year: number; unit: string | null; review_status: string};
+  const candidates = await backendData<Candidate[]>(page, candidatesPath);
+  expect(candidates).toHaveLength(12);
+  for (const candidate of candidates) {
+    const row = candidateReview.locator(`#candidate-${candidate.id}`);
+    await expect(row.getByRole("link", {name: "Open evidence"})).toHaveAttribute("href",
+      `/documents/${candidate.raw_document_id}/financial-evidence?candidate_id=${candidate.id}`);
+    if (candidate.unit) {
+      await row.getByRole("button", {name: "Accept", exact: true}).click();
+      await expect(row.getByText("reviewed", {exact: true})).toBeVisible();
+    } else {
+      await row.getByRole("button", {name: "Add unit", exact: true}).click();
+      await row.getByLabel("Reporting unit").fill("million shares");
+      await row.getByRole("button", {name: "Save", exact: true}).click();
+      await expect(row.getByText("overridden", {exact: true})).toBeVisible();
+    }
   }
 
-  while (await page.getByRole("button", { name: "Add unit" }).count()) {
-    const addUnitButtons = page.getByRole("button", { name: "Add unit" });
-    const overriddenStatuses = page.getByRole("main").getByText("overridden", { exact: true });
-    const overriddenBefore = await overriddenStatuses.count();
-    await addUnitButtons.first().click();
-    await page.getByLabel("Reporting unit").fill("million shares");
-    await page.getByRole("button", { name: "Save" }).click();
-    await expect(overriddenStatuses).toHaveCount(overriddenBefore + 1);
-  }
-
-  const periodCandidates = await backendData<Array<{id: number; raw_document_id: number; fiscal_year: number}>>(page,
-    `/api/companies/${company.id}/financial-statements/extracted`);
-  for (const candidate of periodCandidates) {
-    const row = candidateReview.getByRole("row").filter({has: page.locator(
-      `a[href="/documents/${candidate.raw_document_id}/financial-evidence?candidate_id=${candidate.id}"]`,
-    )});
+  for (const candidate of candidates) {
+    const row = candidateReview.locator(`#candidate-${candidate.id}`);
     await row.getByRole("button", {name: "Confirm period end", exact: true}).click();
     await row.getByLabel("Exact period end").fill(`${candidate.fiscal_year}-03-31`);
     await row.getByLabel("Source location and explanation").fill("Mock Data test assumption: this fixture uses a March 31 year end. Not a real company fact.");
@@ -106,13 +106,25 @@ test("PDF upload, candidate review, promotion, and reconciliation", async ({ pag
     await expect(row).toContainText(`Confirmed end ${candidate.fiscal_year}-03-31`);
   }
   await expect(page.getByRole("heading", { name: "Review Required" })).toHaveCount(0);
-  await page.getByRole("button", { name: "Promote Reviewed Candidates" }).click();
+  const reviewed = await backendData<Candidate[]>(page, candidatesPath);
+  expect(reviewed).toHaveLength(12);
+  expect(reviewed.every(row => ["reviewed", "overridden"].includes(row.review_status))).toBe(true);
+  const [response] = await Promise.all([
+    page.waitForResponse(response => response.request().method() === "POST" &&
+      response.url().endsWith(`/api/companies/${company.id}/financial-statements/mark-reviewed`)),
+    page.waitForEvent("domcontentloaded"),
+    page.getByRole("button", { name: "Promote Reviewed Candidates" }).click(),
+  ]);
+  expect(response.ok()).toBe(true);
+  const submitted = response.request().postDataJSON().expected_candidates as {id: number}[];
+  expect(submitted.map(row => row.id).sort((a, b) => a - b)).toEqual(candidates.map(row => row.id).sort((a, b) => a - b));
   await expect(candidateReview.getByRole("status").filter({ hasText: "Successfully promoted 12 candidates" })).toBeVisible();
   await expect(candidateReview.getByText("No candidates awaiting review", { exact: false })).toBeVisible();
   await expect(page.getByRole("region", { name: "Normalization Coverage" })).toContainText("2 of 2 periods normalized");
   await expect(page.getByRole("region", { name: "Source Reconciliation" })).toContainText(/exact matches, 0 mismatches/);
   await page.reload();
   const history = page.getByRole("region", {name: "Reviewed financial history", exact: true});
+  await history.getByRole("button", {name: "Show reviewed history"}).click();
   await history.locator("summary").first().click();
   const historyEvidence = history.getByRole("link", {name: "Open evidence"}).first();
   await expect(historyEvidence).toHaveAttribute("href", /\/financial-evidence\?candidate_id=/);
@@ -121,6 +133,7 @@ test("PDF upload, candidate review, promotion, and reconciliation", async ({ pag
   await page.getByRole("link", {name: "Back to fundamentals", exact: true}).click();
 
   await page.setViewportSize({width:390,height:844});
+  await page.getByRole("link", {name: "Show normalized metrics", exact: true}).click();
   const normalizedRegion = page.getByRole("region", {name:"Normalized financial metrics",exact:true});
   await normalizedRegion.scrollIntoViewIfNeeded();
   for (let attempt = 0; attempt < 80; attempt++) {

@@ -1,5 +1,9 @@
 # 2026 Checkpoints
 
+- [December 14 repository cleanup, file dispositions and verification](repository-maintenance-2026-12-14.md)
+- [December 13 and earlier release checks](research-releases-through-2026-12-13.md)
+- [December 6–13 predecessor-specific upgrade commands](local-upgrade-commands-2026-12-13.md)
+
 - [November 18 and 19 installed chart, integration and local source checks](chart-and-integration-checks-2026-11-19.md)
 - [November 19 integration review and portfolio reconciliation](integration-review-2026-11-19.md)
 - [November 17 packaged adapter verification and subsequent release evidence](../../../adapters/verification.md)

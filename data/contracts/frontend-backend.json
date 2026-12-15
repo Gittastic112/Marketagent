@@ -787,6 +787,46 @@
         "title": "CompanyRead",
         "type": "object"
       },
+      "CompanyChoice": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "market": {
+            "title": "Market",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "primary_exchange": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Primary Exchange"
+          },
+          "ticker": {
+            "title": "Ticker",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "ticker",
+          "name",
+          "market",
+          "primary_exchange"
+        ],
+        "title": "EvidenceCompanySummaryRead",
+        "type": "object"
+      },
       "ExposureTag": {
         "properties": {
           "description": {
@@ -1199,6 +1239,266 @@
       }
     },
     "daily-brief": {
+      "BriefFocus": {
+        "$defs": {
+          "FocusDecision": {
+            "properties": {
+              "action": {
+                "title": "Action",
+                "type": "string"
+              },
+              "href": {
+                "title": "Href",
+                "type": "string"
+              },
+              "relevant_at": {
+                "format": "date-time",
+                "title": "Relevant At",
+                "type": "string"
+              },
+              "ticker": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Ticker"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              }
+            },
+            "required": [
+              "action",
+              "title",
+              "ticker",
+              "href",
+              "relevant_at"
+            ],
+            "title": "FocusDecision",
+            "type": "object"
+          },
+          "FocusEvent": {
+            "properties": {
+              "alert_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Alert Id"
+              },
+              "claim_type": {
+                "title": "Claim Type",
+                "type": "string"
+              },
+              "default_rank": {
+                "title": "Default Rank",
+                "type": "integer"
+              },
+              "effect": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Effect"
+              },
+              "href": {
+                "title": "Href",
+                "type": "string"
+              },
+              "id": {
+                "title": "Id",
+                "type": "integer"
+              },
+              "priority": {
+                "title": "Priority",
+                "type": "integer"
+              },
+              "proposed_rank": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Proposed Rank"
+              },
+              "protected": {
+                "default": false,
+                "title": "Protected",
+                "type": "boolean"
+              },
+              "rated_at": {
+                "anyOf": [
+                  {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Rated At"
+              },
+              "rating": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Rating"
+              },
+              "reasons": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Reasons",
+                "type": "array"
+              },
+              "recorded_at": {
+                "format": "date-time",
+                "title": "Recorded At",
+                "type": "string"
+              },
+              "ticker": {
+                "title": "Ticker",
+                "type": "string"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "type_rank": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Type Rank"
+              }
+            },
+            "required": [
+              "default_rank",
+              "effect",
+              "alert_id",
+              "id",
+              "title",
+              "ticker",
+              "recorded_at",
+              "priority",
+              "reasons",
+              "href",
+              "claim_type"
+            ],
+            "title": "FocusEvent",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "company_count": {
+            "title": "Company Count",
+            "type": "integer"
+          },
+          "decision_count": {
+            "title": "Decision Count",
+            "type": "integer"
+          },
+          "decisions": {
+            "items": {
+              "$ref": "#/$defs/FocusDecision"
+            },
+            "title": "Decisions",
+            "type": "array"
+          },
+          "evaluation": {
+            "additionalProperties": true,
+            "default": {},
+            "title": "Evaluation",
+            "type": "object"
+          },
+          "event_count": {
+            "title": "Event Count",
+            "type": "integer"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/$defs/FocusEvent"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "method": {
+            "title": "Method",
+            "type": "string"
+          },
+          "mock_training_count": {
+            "default": 0,
+            "title": "Mock Training Count",
+            "type": "integer"
+          },
+          "personalized": {
+            "title": "Personalized",
+            "type": "boolean"
+          },
+          "since_review": {
+            "title": "Since Review",
+            "type": "boolean"
+          },
+          "training_count": {
+            "title": "Training Count",
+            "type": "integer"
+          },
+          "window_start": {
+            "format": "date-time",
+            "title": "Window Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "method",
+          "training_count",
+          "personalized",
+          "as_of",
+          "window_start",
+          "since_review",
+          "company_count",
+          "event_count",
+          "events",
+          "decision_count",
+          "decisions"
+        ],
+        "title": "BriefFocusRead",
+        "type": "object"
+      },
       "DailyBrief": {
         "$defs": {
           "BriefPublicCoverage": {
@@ -8347,6 +8647,1626 @@
         "type": "object"
       }
     },
+    "financial-receipts": {
+      "EvidenceReport": {
+        "$defs": {
+          "ComparisonRead": {
+            "properties": {
+              "candidate_id": {
+                "title": "Candidate Id",
+                "type": "integer"
+              },
+              "differences": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Differences",
+                "type": "array"
+              },
+              "status": {
+                "title": "Status",
+                "type": "string"
+              }
+            },
+            "required": [
+              "candidate_id",
+              "status",
+              "differences"
+            ],
+            "title": "ComparisonRead",
+            "type": "object"
+          },
+          "EvidenceItem": {
+            "properties": {
+              "accession": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Accession"
+              },
+              "changes": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Changes",
+                "type": "array"
+              },
+              "comparisons": {
+                "items": {
+                  "$ref": "#/$defs/ComparisonRead"
+                },
+                "title": "Comparisons",
+                "type": "array"
+              },
+              "decimals": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Decimals"
+              },
+              "document_id": {
+                "title": "Document Id",
+                "type": "integer"
+              },
+              "fields": {
+                "additionalProperties": true,
+                "title": "Fields",
+                "type": "object"
+              },
+              "filed": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Filed"
+              },
+              "fingerprint": {
+                "title": "Fingerprint",
+                "type": "string"
+              },
+              "form": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Form"
+              },
+              "history": {
+                "items": {
+                  "$ref": "#/$defs/ReceiptRead"
+                },
+                "title": "History",
+                "type": "array"
+              },
+              "href": {
+                "title": "Href",
+                "type": "string"
+              },
+              "id": {
+                "title": "Id",
+                "type": "integer"
+              },
+              "key": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Key"
+              },
+              "kind": {
+                "title": "Kind",
+                "type": "string"
+              },
+              "locator_hash": {
+                "title": "Locator Hash",
+                "type": "string"
+              },
+              "metric": {
+                "title": "Metric",
+                "type": "string"
+              },
+              "missing": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing",
+                "type": "array"
+              },
+              "next_review": {
+                "enum": [
+                  "history",
+                  "batch",
+                  "inspect",
+                  "recheck",
+                  "checked",
+                  "open"
+                ],
+                "title": "Next Review",
+                "type": "string"
+              },
+              "normalized": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Normalized"
+              },
+              "reason": {
+                "title": "Reason",
+                "type": "string"
+              },
+              "related_versions": {
+                "items": {
+                  "type": "integer"
+                },
+                "title": "Related Versions",
+                "type": "array"
+              },
+              "reported_unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Reported Unit"
+              },
+              "review_status": {
+                "title": "Review Status",
+                "type": "string"
+              },
+              "source_hash": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Source Hash"
+              },
+              "source_revision": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/SourceRevision"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "statement": {
+                "title": "Statement",
+                "type": "string"
+              },
+              "status": {
+                "title": "Status",
+                "type": "string"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Value"
+              },
+              "year": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Year"
+              }
+            },
+            "required": [
+              "id",
+              "document_id",
+              "metric",
+              "year",
+              "fields",
+              "value",
+              "reported_unit",
+              "normalized",
+              "decimals",
+              "missing",
+              "form",
+              "filed",
+              "accession",
+              "key",
+              "href",
+              "review_status",
+              "source_hash",
+              "locator_hash",
+              "statement",
+              "next_review",
+              "changes",
+              "source_revision",
+              "fingerprint",
+              "status",
+              "kind",
+              "reason",
+              "related_versions",
+              "comparisons",
+              "history"
+            ],
+            "title": "EvidenceItem",
+            "type": "object"
+          },
+          "FactRead": {
+            "properties": {
+              "accession": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Accession"
+              },
+              "decimals": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Decimals"
+              },
+              "document_id": {
+                "title": "Document Id",
+                "type": "integer"
+              },
+              "fields": {
+                "additionalProperties": true,
+                "title": "Fields",
+                "type": "object"
+              },
+              "filed": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Filed"
+              },
+              "form": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Form"
+              },
+              "href": {
+                "title": "Href",
+                "type": "string"
+              },
+              "id": {
+                "title": "Id",
+                "type": "integer"
+              },
+              "key": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Key"
+              },
+              "locator_hash": {
+                "title": "Locator Hash",
+                "type": "string"
+              },
+              "metric": {
+                "title": "Metric",
+                "type": "string"
+              },
+              "missing": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing",
+                "type": "array"
+              },
+              "normalized": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Normalized"
+              },
+              "reported_unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Reported Unit"
+              },
+              "review_status": {
+                "title": "Review Status",
+                "type": "string"
+              },
+              "source_hash": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Source Hash"
+              },
+              "statement": {
+                "title": "Statement",
+                "type": "string"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Value"
+              },
+              "year": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Year"
+              }
+            },
+            "required": [
+              "id",
+              "document_id",
+              "metric",
+              "year",
+              "fields",
+              "value",
+              "reported_unit",
+              "normalized",
+              "decimals",
+              "missing",
+              "form",
+              "filed",
+              "accession",
+              "key",
+              "href",
+              "review_status",
+              "source_hash",
+              "locator_hash",
+              "statement"
+            ],
+            "title": "FactRead",
+            "type": "object"
+          },
+          "ReceiptRead": {
+            "properties": {
+              "created_at": {
+                "format": "date-time",
+                "title": "Created At",
+                "type": "string"
+              },
+              "decision": {
+                "title": "Decision",
+                "type": "string"
+              },
+              "fact": {
+                "$ref": "#/$defs/FactRead"
+              },
+              "id": {
+                "title": "Id",
+                "type": "integer"
+              },
+              "policy": {
+                "title": "Policy",
+                "type": "string"
+              },
+              "reason": {
+                "title": "Reason",
+                "type": "string"
+              },
+              "replacement_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Replacement Id"
+              },
+              "reviewer": {
+                "const": "You",
+                "default": "You",
+                "title": "Reviewer",
+                "type": "string"
+              },
+              "sequence": {
+                "title": "Sequence",
+                "type": "integer"
+              },
+              "supersedes_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Supersedes Id"
+              }
+            },
+            "required": [
+              "id",
+              "supersedes_id",
+              "sequence",
+              "policy",
+              "decision",
+              "reason",
+              "created_at",
+              "fact",
+              "replacement_id"
+            ],
+            "title": "ReceiptRead",
+            "type": "object"
+          },
+          "RelationshipRead": {
+            "properties": {
+              "accession": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Accession"
+              },
+              "actual": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Actual"
+              },
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "contributors": {
+                "items": {
+                  "type": "integer"
+                },
+                "title": "Contributors",
+                "type": "array"
+              },
+              "duplicates": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Duplicates",
+                "type": "array"
+              },
+              "expected": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Expected"
+              },
+              "formula": {
+                "title": "Formula",
+                "type": "string"
+              },
+              "missing": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing",
+                "type": "array"
+              },
+              "residual": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Residual"
+              },
+              "status": {
+                "title": "Status",
+                "type": "string"
+              },
+              "tolerance": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Tolerance"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Unit"
+              },
+              "year": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Year"
+              }
+            },
+            "required": [
+              "code",
+              "formula",
+              "year",
+              "accession",
+              "contributors",
+              "missing",
+              "duplicates",
+              "actual",
+              "expected",
+              "residual",
+              "tolerance",
+              "unit",
+              "status"
+            ],
+            "title": "RelationshipRead",
+            "type": "object"
+          },
+          "SourceRevision": {
+            "properties": {
+              "observed_at": {
+                "format": "date-time",
+                "title": "Observed At",
+                "type": "string"
+              },
+              "revision": {
+                "title": "Revision",
+                "type": "integer"
+              },
+              "superseded_at": {
+                "anyOf": [
+                  {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Superseded At"
+              }
+            },
+            "required": [
+              "revision",
+              "observed_at",
+              "superseded_at"
+            ],
+            "title": "SourceRevision",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "checked_at": {
+            "format": "date-time",
+            "title": "Checked At",
+            "type": "string"
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/$defs/RelationshipRead"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "claim_type": {
+            "const": "Calculation",
+            "default": "Calculation",
+            "title": "Claim Type",
+            "type": "string"
+          },
+          "company_id": {
+            "title": "Company Id",
+            "type": "integer"
+          },
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Counts",
+            "type": "object"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/$defs/EvidenceItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "policy": {
+            "title": "Policy",
+            "type": "string"
+          }
+        },
+        "required": [
+          "company_id",
+          "checked_at",
+          "policy",
+          "counts",
+          "items",
+          "checks"
+        ],
+        "title": "EvidenceReport",
+        "type": "object"
+      },
+      "Receipt": {
+        "$defs": {
+          "FactRead": {
+            "properties": {
+              "accession": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Accession"
+              },
+              "decimals": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Decimals"
+              },
+              "document_id": {
+                "title": "Document Id",
+                "type": "integer"
+              },
+              "fields": {
+                "additionalProperties": true,
+                "title": "Fields",
+                "type": "object"
+              },
+              "filed": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Filed"
+              },
+              "form": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Form"
+              },
+              "href": {
+                "title": "Href",
+                "type": "string"
+              },
+              "id": {
+                "title": "Id",
+                "type": "integer"
+              },
+              "key": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Key"
+              },
+              "locator_hash": {
+                "title": "Locator Hash",
+                "type": "string"
+              },
+              "metric": {
+                "title": "Metric",
+                "type": "string"
+              },
+              "missing": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing",
+                "type": "array"
+              },
+              "normalized": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Normalized"
+              },
+              "reported_unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Reported Unit"
+              },
+              "review_status": {
+                "title": "Review Status",
+                "type": "string"
+              },
+              "source_hash": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Source Hash"
+              },
+              "statement": {
+                "title": "Statement",
+                "type": "string"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Value"
+              },
+              "year": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Year"
+              }
+            },
+            "required": [
+              "id",
+              "document_id",
+              "metric",
+              "year",
+              "fields",
+              "value",
+              "reported_unit",
+              "normalized",
+              "decimals",
+              "missing",
+              "form",
+              "filed",
+              "accession",
+              "key",
+              "href",
+              "review_status",
+              "source_hash",
+              "locator_hash",
+              "statement"
+            ],
+            "title": "FactRead",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "decision": {
+            "title": "Decision",
+            "type": "string"
+          },
+          "fact": {
+            "$ref": "#/$defs/FactRead"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "policy": {
+            "title": "Policy",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "replacement_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replacement Id"
+          },
+          "reviewer": {
+            "const": "You",
+            "default": "You",
+            "title": "Reviewer",
+            "type": "string"
+          },
+          "sequence": {
+            "title": "Sequence",
+            "type": "integer"
+          },
+          "supersedes_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supersedes Id"
+          }
+        },
+        "required": [
+          "id",
+          "supersedes_id",
+          "sequence",
+          "policy",
+          "decision",
+          "reason",
+          "created_at",
+          "fact",
+          "replacement_id"
+        ],
+        "title": "ReceiptRead",
+        "type": "object"
+      }
+    },
+    "financial-review": {
+      "BatchPreview": {
+        "$defs": {
+          "BatchSample": {
+            "properties": {
+              "candidate_id": {
+                "title": "Candidate Id",
+                "type": "integer"
+              },
+              "document_id": {
+                "title": "Document Id",
+                "type": "integer"
+              },
+              "fiscal_year": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Fiscal Year"
+              },
+              "href": {
+                "title": "Href",
+                "type": "string"
+              },
+              "metric": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Metric"
+              },
+              "review_status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Review Status"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Unit"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": [
+              "candidate_id",
+              "document_id",
+              "href",
+              "fiscal_year"
+            ],
+            "title": "BatchSample",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "action": {
+            "const": "review_without_promotion",
+            "default": "review_without_promotion",
+            "title": "Action",
+            "type": "string"
+          },
+          "candidate_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 250,
+            "minItems": 1,
+            "title": "Candidate Ids",
+            "type": "array"
+          },
+          "checked_at": {
+            "format": "date-time",
+            "title": "Checked At",
+            "type": "string"
+          },
+          "company_id": {
+            "title": "Company Id",
+            "type": "integer"
+          },
+          "exception_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Exception Counts",
+            "type": "object"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "fingerprint": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Fingerprint",
+            "type": "string"
+          },
+          "remaining_matches": {
+            "title": "Remaining Matches",
+            "type": "integer"
+          },
+          "samples": {
+            "items": {
+              "$ref": "#/$defs/BatchSample"
+            },
+            "title": "Samples",
+            "type": "array"
+          }
+        },
+        "required": [
+          "fingerprint",
+          "candidate_ids",
+          "company_id",
+          "checked_at",
+          "expires_at",
+          "samples",
+          "remaining_matches",
+          "exception_counts"
+        ],
+        "title": "ReviewBatchPreview",
+        "type": "object"
+      },
+      "CandidateCheck": {
+        "$defs": {
+          "FinancialReviewSourceLink": {
+            "properties": {
+              "candidate_id": {
+                "title": "Candidate Id",
+                "type": "integer"
+              },
+              "document_id": {
+                "title": "Document Id",
+                "type": "integer"
+              },
+              "href": {
+                "title": "Href",
+                "type": "string"
+              },
+              "metric": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Metric"
+              },
+              "review_status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Review Status"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Unit"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": [
+              "candidate_id",
+              "document_id",
+              "href"
+            ],
+            "title": "FinancialReviewSourceLink",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "comparisons": {
+            "items": {
+              "$ref": "#/$defs/FinancialReviewSourceLink"
+            },
+            "title": "Comparisons",
+            "type": "array"
+          },
+          "eligible": {
+            "title": "Eligible",
+            "type": "boolean"
+          },
+          "historical": {
+            "title": "Historical",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "conflict",
+              "duplicate",
+              "amendment",
+              "incomplete",
+              "component",
+              "statement",
+              "related"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "updated_at",
+          "kind",
+          "eligible",
+          "reason",
+          "historical",
+          "comparisons"
+        ],
+        "title": "CandidateCheck",
+        "type": "object"
+      },
+      "SourceChecks": {
+        "$defs": {
+          "AnnualFiling": {
+            "properties": {
+              "accession": {
+                "title": "Accession",
+                "type": "string"
+              },
+              "end": {
+                "format": "date",
+                "title": "End",
+                "type": "string"
+              },
+              "filed": {
+                "format": "date",
+                "title": "Filed",
+                "type": "string"
+              },
+              "form": {
+                "enum": [
+                  "10-K",
+                  "10-K/A"
+                ],
+                "title": "Form",
+                "type": "string"
+              },
+              "url": {
+                "title": "Url",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url",
+              "accession",
+              "filed",
+              "form",
+              "end"
+            ],
+            "title": "AnnualFiling",
+            "type": "object"
+          },
+          "CandidateCheck": {
+            "properties": {
+              "comparisons": {
+                "items": {
+                  "$ref": "#/$defs/FinancialReviewSourceLink"
+                },
+                "title": "Comparisons",
+                "type": "array"
+              },
+              "eligible": {
+                "title": "Eligible",
+                "type": "boolean"
+              },
+              "historical": {
+                "title": "Historical",
+                "type": "boolean"
+              },
+              "id": {
+                "title": "Id",
+                "type": "integer"
+              },
+              "kind": {
+                "enum": [
+                  "conflict",
+                  "duplicate",
+                  "amendment",
+                  "incomplete",
+                  "component",
+                  "statement",
+                  "related"
+                ],
+                "title": "Kind",
+                "type": "string"
+              },
+              "reason": {
+                "title": "Reason",
+                "type": "string"
+              },
+              "updated_at": {
+                "format": "date-time",
+                "title": "Updated At",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "updated_at",
+              "kind",
+              "eligible",
+              "reason",
+              "historical",
+              "comparisons"
+            ],
+            "title": "CandidateCheck",
+            "type": "object"
+          },
+          "FilingChange": {
+            "properties": {
+              "basis": {
+                "enum": [
+                  "annual",
+                  "revision"
+                ],
+                "title": "Basis",
+                "type": "string"
+              },
+              "concept": {
+                "title": "Concept",
+                "type": "string"
+              },
+              "delta": {
+                "title": "Delta",
+                "type": "number"
+              },
+              "latest": {
+                "title": "Latest",
+                "type": "number"
+              },
+              "latest_end": {
+                "format": "date",
+                "title": "Latest End",
+                "type": "string"
+              },
+              "metric": {
+                "title": "Metric",
+                "type": "string"
+              },
+              "previous": {
+                "title": "Previous",
+                "type": "number"
+              },
+              "previous_end": {
+                "format": "date",
+                "title": "Previous End",
+                "type": "string"
+              },
+              "unit": {
+                "title": "Unit",
+                "type": "string"
+              }
+            },
+            "required": [
+              "basis",
+              "metric",
+              "concept",
+              "unit",
+              "previous",
+              "latest",
+              "delta",
+              "previous_end",
+              "latest_end"
+            ],
+            "title": "FilingChange",
+            "type": "object"
+          },
+          "FilingComparison": {
+            "properties": {
+              "changes": {
+                "items": {
+                  "$ref": "#/$defs/FilingChange"
+                },
+                "title": "Changes",
+                "type": "array"
+              },
+              "held": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Held",
+                "type": "array"
+              },
+              "latest": {
+                "$ref": "#/$defs/AnnualFiling"
+              },
+              "previous": {
+                "$ref": "#/$defs/AnnualFiling"
+              },
+              "unchanged": {
+                "title": "Unchanged",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "previous",
+              "latest",
+              "changes",
+              "unchanged",
+              "held"
+            ],
+            "title": "FilingComparison",
+            "type": "object"
+          },
+          "FinancialReviewSourceLink": {
+            "properties": {
+              "candidate_id": {
+                "title": "Candidate Id",
+                "type": "integer"
+              },
+              "document_id": {
+                "title": "Document Id",
+                "type": "integer"
+              },
+              "href": {
+                "title": "Href",
+                "type": "string"
+              },
+              "metric": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Metric"
+              },
+              "review_status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Review Status"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Unit"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Value"
+              }
+            },
+            "required": [
+              "candidate_id",
+              "document_id",
+              "href"
+            ],
+            "title": "FinancialReviewSourceLink",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "checked_at": {
+            "format": "date-time",
+            "title": "Checked At",
+            "type": "string"
+          },
+          "claim_type": {
+            "const": "Calculation",
+            "default": "Calculation",
+            "title": "Claim Type",
+            "type": "string"
+          },
+          "company_id": {
+            "title": "Company Id",
+            "type": "integer"
+          },
+          "exception_count": {
+            "minimum": 0,
+            "title": "Exception Count",
+            "type": "integer"
+          },
+          "filings": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FilingComparison"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fingerprint": {
+            "title": "Fingerprint",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/$defs/CandidateCheck"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "matched_count": {
+            "minimum": 0,
+            "title": "Matched Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "filings",
+          "company_id",
+          "fingerprint",
+          "checked_at",
+          "items",
+          "matched_count",
+          "exception_count"
+        ],
+        "title": "ReviewBatchRead",
+        "type": "object"
+      }
+    },
     "financials": {
       "FinancialExtractionCandidate": {
         "properties": {
@@ -9971,6 +11891,115 @@
             ],
             "title": "HistoricalInputComparison",
             "type": "object"
+          },
+          "LeaseBridge": {
+            "properties": {
+              "basis": {
+                "title": "Basis",
+                "type": "string"
+              },
+              "claim_type": {
+                "const": "User Assumption",
+                "title": "Claim Type",
+                "type": "string"
+              },
+              "discounted_payments": {
+                "items": {
+                  "type": "number"
+                },
+                "title": "Discounted Payments",
+                "type": "array"
+              },
+              "equity_change": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Equity Change"
+              },
+              "present_value": {
+                "title": "Present Value",
+                "type": "number"
+              },
+              "prior_deduction": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Prior Deduction"
+              },
+              "schedule": {
+                "$ref": "#/$defs/LeaseSchedule"
+              }
+            },
+            "required": [
+              "claim_type",
+              "schedule",
+              "present_value",
+              "discounted_payments",
+              "prior_deduction",
+              "equity_change",
+              "basis"
+            ],
+            "title": "LeaseBridge",
+            "type": "object"
+          },
+          "LeaseSchedule": {
+            "additionalProperties": false,
+            "properties": {
+              "adjusted_operations": {
+                "title": "Adjusted Operations",
+                "type": "boolean"
+              },
+              "currency": {
+                "pattern": "^[A-Z]{3}$",
+                "title": "Currency",
+                "type": "string"
+              },
+              "discount_rate": {
+                "minimum": 0,
+                "title": "Discount Rate",
+                "type": "number"
+              },
+              "excluded_from_debt": {
+                "title": "Excluded From Debt",
+                "type": "boolean"
+              },
+              "payments": {
+                "items": {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "maxItems": 60,
+                "minItems": 1,
+                "title": "Payments",
+                "type": "array"
+              },
+              "rationale": {
+                "maxLength": 1500,
+                "minLength": 10,
+                "title": "Rationale",
+                "type": "string"
+              }
+            },
+            "required": [
+              "payments",
+              "discount_rate",
+              "currency",
+              "excluded_from_debt",
+              "adjusted_operations",
+              "rationale"
+            ],
+            "title": "LeaseSchedule",
+            "type": "object"
           }
         },
         "properties": {
@@ -10013,6 +12042,17 @@
             "anyOf": [
               {
                 "$ref": "#/$defs/FinancialScenarioComparisonRead"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "lease_bridge": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/LeaseBridge"
               },
               {
                 "type": "null"
@@ -10496,11 +12536,440 @@
         "type": "object"
       }
     },
+    "market-activity": {
+      "ActivityPreview": {
+        "additionalProperties": false,
+        "properties": {
+          "advances": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Advances"
+          },
+          "as_of": {
+            "format": "date",
+            "title": "As Of",
+            "type": "string"
+          },
+          "ask": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 100000000000000.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ask"
+          },
+          "bid": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 100000000000000.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Bid"
+          },
+          "calls": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Calls"
+          },
+          "claim_type": {
+            "const": "Calculation",
+            "default": "Calculation",
+            "title": "Claim Type",
+            "type": "string"
+          },
+          "declines": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Declines"
+          },
+          "net_breadth_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net Breadth Pct"
+          },
+          "prior_shares": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Prior Shares"
+          },
+          "put_call_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Put Call Ratio"
+          },
+          "puts": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Puts"
+          },
+          "relative_volume": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relative Volume"
+          },
+          "shares": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Shares"
+          },
+          "source": {
+            "maxLength": 200,
+            "minLength": 2,
+            "title": "Source",
+            "type": "string"
+          },
+          "spread_bps": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spread Bps"
+          },
+          "unchanged": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Unchanged"
+          }
+        },
+        "required": [
+          "as_of",
+          "source",
+          "put_call_ratio",
+          "relative_volume",
+          "spread_bps",
+          "net_breadth_pct"
+        ],
+        "title": "ActivityPreview",
+        "type": "object"
+      },
+      "MarketActivity": {
+        "$defs": {
+          "ActivityEvidence": {
+            "properties": {
+              "basis": {
+                "title": "Basis",
+                "type": "string"
+              },
+              "company_id": {
+                "title": "Company Id",
+                "type": "integer"
+              },
+              "observed_at": {
+                "format": "date-time",
+                "title": "Observed At",
+                "type": "string"
+              },
+              "price_ids": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "title": "Price Ids",
+                "type": "array"
+              },
+              "prices": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "title": "Prices",
+                "type": "array"
+              },
+              "provider": {
+                "title": "Provider",
+                "type": "string"
+              },
+              "ticker": {
+                "title": "Ticker",
+                "type": "string"
+              },
+              "volume": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Volume"
+              },
+              "volume_timestamp": {
+                "anyOf": [
+                  {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Volume Timestamp"
+              }
+            },
+            "required": [
+              "company_id",
+              "ticker",
+              "price_ids",
+              "provider",
+              "basis",
+              "prices",
+              "observed_at",
+              "volume",
+              "volume_timestamp"
+            ],
+            "title": "ActivityEvidence",
+            "type": "object"
+          },
+          "ActivityGroup": {
+            "properties": {
+              "advances": {
+                "title": "Advances",
+                "type": "integer"
+              },
+              "covered": {
+                "title": "Covered",
+                "type": "integer"
+              },
+              "currency": {
+                "title": "Currency",
+                "type": "string"
+              },
+              "dates": {
+                "items": {
+                  "format": "date",
+                  "type": "string"
+                },
+                "title": "Dates",
+                "type": "array"
+              },
+              "declines": {
+                "title": "Declines",
+                "type": "integer"
+              },
+              "eligible": {
+                "title": "Eligible",
+                "type": "integer"
+              },
+              "evidence": {
+                "items": {
+                  "$ref": "#/$defs/ActivityEvidence"
+                },
+                "title": "Evidence",
+                "type": "array"
+              },
+              "market": {
+                "title": "Market",
+                "type": "string"
+              },
+              "share_volume": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Share Volume"
+              },
+              "stale": {
+                "title": "Stale",
+                "type": "boolean"
+              },
+              "turnover_proxy": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Turnover Proxy"
+              },
+              "unchanged": {
+                "title": "Unchanged",
+                "type": "integer"
+              },
+              "volume_covered": {
+                "title": "Volume Covered",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "market",
+              "currency",
+              "eligible",
+              "covered",
+              "volume_covered",
+              "dates",
+              "advances",
+              "declines",
+              "unchanged",
+              "share_volume",
+              "turnover_proxy",
+              "stale",
+              "evidence"
+            ],
+            "title": "ActivityGroup",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "as_of": {
+            "format": "date",
+            "title": "As Of",
+            "type": "string"
+          },
+          "claim_type": {
+            "const": "Calculation",
+            "default": "Calculation",
+            "title": "Claim Type",
+            "type": "string"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/$defs/ActivityGroup"
+            },
+            "title": "Groups",
+            "type": "array"
+          }
+        },
+        "required": [
+          "as_of",
+          "groups"
+        ],
+        "title": "MarketActivity",
+        "type": "object"
+      }
+    },
     "operations": {
       "ProcessingRun": {
         "$defs": {
           "FredRevisionReviewRead": {
             "properties": {
+              "evidence_state": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Evidence State"
+              },
               "pending_count": {
                 "title": "Pending Count",
                 "type": "integer"
@@ -10533,6 +13002,18 @@
               "total_count": {
                 "title": "Total Count",
                 "type": "integer"
+              },
+              "unavailable": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Unavailable"
               },
               "vintage_date": {
                 "anyOf": [
@@ -12098,6 +14579,230 @@
     "review-queue": {
       "ReviewQueue": {
         "$defs": {
+          "MatchBatch": {
+            "properties": {
+              "candidate_ids": {
+                "items": {
+                  "type": "integer"
+                },
+                "maxItems": 250,
+                "minItems": 1,
+                "title": "Candidate Ids",
+                "type": "array"
+              },
+              "company_id": {
+                "title": "Company Id",
+                "type": "integer"
+              },
+              "components": {
+                "title": "Components",
+                "type": "integer"
+              },
+              "count": {
+                "title": "Count",
+                "type": "integer"
+              },
+              "group_id": {
+                "title": "Group Id",
+                "type": "string"
+              },
+              "page": {
+                "title": "Page",
+                "type": "integer"
+              },
+              "preview_token": {
+                "title": "Preview Token",
+                "type": "string"
+              },
+              "ticker": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Ticker"
+              }
+            },
+            "required": [
+              "company_id",
+              "ticker",
+              "count",
+              "components",
+              "candidate_ids",
+              "preview_token",
+              "page",
+              "group_id"
+            ],
+            "title": "MatchBatch",
+            "type": "object"
+          },
+          "ReviewGroup": {
+            "properties": {
+              "count": {
+                "title": "Count",
+                "type": "integer"
+              },
+              "deferred_reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Deferred Reason"
+              },
+              "deferred_until": {
+                "anyOf": [
+                  {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Deferred Until"
+              },
+              "group_id": {
+                "title": "Group Id",
+                "type": "string"
+              },
+              "kind": {
+                "title": "Kind",
+                "type": "string"
+              },
+              "members": {
+                "items": {
+                  "$ref": "#/$defs/ReviewQueueItem"
+                },
+                "title": "Members",
+                "type": "array"
+              },
+              "reasons": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Reasons",
+                "type": "array"
+              },
+              "related_versions": {
+                "items": {
+                  "type": "integer"
+                },
+                "title": "Related Versions",
+                "type": "array"
+              },
+              "severity": {
+                "enum": [
+                  "critical",
+                  "review",
+                  "routine"
+                ],
+                "title": "Severity",
+                "type": "string"
+              },
+              "source_status": {
+                "title": "Source Status",
+                "type": "string"
+              }
+            },
+            "required": [
+              "group_id",
+              "kind",
+              "count",
+              "members",
+              "severity",
+              "reasons",
+              "related_versions",
+              "deferred_until",
+              "deferred_reason",
+              "source_status"
+            ],
+            "title": "ReviewGroup",
+            "type": "object"
+          },
+          "ReviewPosition": {
+            "properties": {
+              "domain": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "financial",
+                      "alert",
+                      "draft",
+                      "thesis",
+                      "source_failure",
+                      "source"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Domain"
+              },
+              "group_id": {
+                "title": "Group Id",
+                "type": "string"
+              },
+              "page": {
+                "title": "Page",
+                "type": "integer"
+              },
+              "portfolio_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Portfolio Id"
+              },
+              "state": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "needs_review",
+                      "waiting_for_source",
+                      "in_progress",
+                      "new_source"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "State"
+              },
+              "view": {
+                "enum": [
+                  "decisions",
+                  "records"
+                ],
+                "title": "View",
+                "type": "string"
+              }
+            },
+            "required": [
+              "group_id",
+              "page",
+              "state",
+              "portfolio_id",
+              "domain",
+              "view"
+            ],
+            "title": "ReviewPosition",
+            "type": "object"
+          },
           "ReviewQueueItem": {
             "properties": {
               "action": {
@@ -12198,6 +14903,11 @@
           }
         },
         "properties": {
+          "activity_version": {
+            "default": 0,
+            "title": "Activity Version",
+            "type": "integer"
+          },
           "basis": {
             "title": "Basis",
             "type": "string"
@@ -12207,12 +14917,97 @@
             "title": "Captured At",
             "type": "string"
           },
+          "conflict_count": {
+            "default": 0,
+            "title": "Conflict Count",
+            "type": "integer"
+          },
           "counts": {
             "additionalProperties": {
               "type": "integer"
             },
             "title": "Counts",
             "type": "object"
+          },
+          "critical_count": {
+            "default": 0,
+            "title": "Critical Count",
+            "type": "integer"
+          },
+          "critical_pages": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Critical Pages",
+            "type": "array"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          },
+          "domain": {
+            "anyOf": [
+              {
+                "enum": [
+                  "financial",
+                  "alert",
+                  "draft",
+                  "thesis",
+                  "source_failure",
+                  "source"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Domain"
+          },
+          "domain_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Domain Counts",
+            "type": "object"
+          },
+          "gaps": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Gaps",
+            "type": "array"
+          },
+          "group_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Group Total"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/$defs/ReviewGroup"
+            },
+            "title": "Groups",
+            "type": "array"
+          },
+          "has_next": {
+            "title": "Has Next",
+            "type": "boolean"
           },
           "items": {
             "items": {
@@ -12232,6 +15027,29 @@
             "title": "Limitations",
             "type": "array"
           },
+          "match_batches": {
+            "items": {
+              "$ref": "#/$defs/MatchBatch"
+            },
+            "title": "Match Batches",
+            "type": "array"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "policy_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Policy Version"
+          },
           "portfolio_id": {
             "anyOf": [
               {
@@ -12243,9 +15061,39 @@
             ],
             "title": "Portfolio Id"
           },
+          "position": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ReviewPosition"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
           "returned": {
             "title": "Returned",
             "type": "integer"
+          },
+          "skipped_run_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Skipped Run Ids",
+            "type": "array"
+          },
+          "source_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Source Status"
           },
           "total": {
             "title": "Total",
@@ -12254,6 +15102,22 @@
           "truncated": {
             "title": "Truncated",
             "type": "boolean"
+          },
+          "view": {
+            "anyOf": [
+              {
+                "enum": [
+                  "decisions",
+                  "records"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "View"
           }
         },
         "required": [
@@ -12265,6 +15129,10 @@
           "returned",
           "limit",
           "truncated",
+          "page",
+          "has_next",
+          "domain",
+          "domain_counts",
           "basis",
           "limitations"
         ],
@@ -12652,6 +15520,843 @@
       }
     },
     "valuation-preview": {
+      "FinancialImpact": {
+        "$defs": {
+          "ImpactInput": {
+            "properties": {
+              "claim_type": {
+                "title": "Claim Type",
+                "type": "string"
+              },
+              "end": {
+                "format": "date",
+                "title": "End",
+                "type": "string"
+              },
+              "field": {
+                "title": "Field",
+                "type": "string"
+              },
+              "href": {
+                "title": "Href",
+                "type": "string"
+              },
+              "proposed": {
+                "title": "Proposed",
+                "type": "number"
+              },
+              "published": {
+                "format": "date",
+                "title": "Published",
+                "type": "string"
+              },
+              "revision_id": {
+                "title": "Revision Id",
+                "type": "integer"
+              },
+              "saved": {
+                "title": "Saved",
+                "type": "number"
+              }
+            },
+            "required": [
+              "field",
+              "saved",
+              "proposed",
+              "revision_id",
+              "href",
+              "end",
+              "published",
+              "claim_type"
+            ],
+            "title": "ImpactInput",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "as_of": {
+            "format": "date",
+            "title": "As Of",
+            "type": "string"
+          },
+          "assumption_set_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assumption Set Id"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "inputs": {
+            "items": {
+              "$ref": "#/$defs/ImpactInput"
+            },
+            "title": "Inputs",
+            "type": "array"
+          },
+          "model_id": {
+            "title": "Model Id",
+            "type": "integer"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "per_share_change": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Per Share Change"
+          },
+          "proposed": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Proposed"
+          },
+          "saved": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Saved"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "model_id",
+          "assumption_set_id",
+          "as_of",
+          "currency",
+          "status",
+          "inputs",
+          "notes"
+        ],
+        "title": "FinancialImpactRead",
+        "type": "object"
+      },
+      "InputReview": {
+        "$defs": {
+          "BalanceComparison": {
+            "properties": {
+              "amount": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Amount"
+              },
+              "difference": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Difference"
+              },
+              "fact_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Fact Ids",
+                "type": "array"
+              },
+              "missing": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing",
+                "type": "array"
+              },
+              "movement": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Movement"
+              },
+              "prior": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Prior"
+              },
+              "prior_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Prior Ids",
+                "type": "array"
+              },
+              "saved": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Saved"
+              },
+              "scope": {
+                "title": "Scope",
+                "type": "string"
+              }
+            },
+            "required": [
+              "scope",
+              "saved",
+              "amount",
+              "prior",
+              "difference",
+              "movement",
+              "fact_ids",
+              "prior_ids",
+              "missing"
+            ],
+            "title": "BalanceComparison",
+            "type": "object"
+          },
+          "BalanceFact": {
+            "properties": {
+              "amount": {
+                "title": "Amount",
+                "type": "integer"
+              },
+              "concept": {
+                "title": "Concept",
+                "type": "string"
+              },
+              "context_id": {
+                "title": "Context Id",
+                "type": "string"
+              },
+              "decimals": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Decimals"
+              },
+              "entity": {
+                "title": "Entity",
+                "type": "string"
+              },
+              "fact_id": {
+                "title": "Fact Id",
+                "type": "string"
+              },
+              "instant": {
+                "format": "date",
+                "title": "Instant",
+                "type": "string"
+              },
+              "scale": {
+                "title": "Scale",
+                "type": "integer"
+              },
+              "unit": {
+                "title": "Unit",
+                "type": "string"
+              }
+            },
+            "required": [
+              "concept",
+              "context_id",
+              "instant",
+              "fact_id",
+              "amount",
+              "unit",
+              "entity",
+              "decimals",
+              "scale"
+            ],
+            "title": "BalanceFact",
+            "type": "object"
+          },
+          "CoverageRow": {
+            "properties": {
+              "action": {
+                "title": "Action",
+                "type": "string"
+              },
+              "href": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Href"
+              },
+              "metric": {
+                "title": "Metric",
+                "type": "string"
+              },
+              "status": {
+                "title": "Status",
+                "type": "string"
+              },
+              "year": {
+                "title": "Year",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "year",
+              "metric",
+              "status",
+              "action",
+              "href"
+            ],
+            "title": "CoverageRow",
+            "type": "object"
+          },
+          "DebtBridge": {
+            "properties": {
+              "amount": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Amount"
+              },
+              "excluded": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Excluded",
+                "type": "array"
+              },
+              "included": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Included",
+                "type": "array"
+              },
+              "missing": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing",
+                "type": "array"
+              },
+              "operating_leases": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Operating Leases"
+              },
+              "policy": {
+                "title": "Policy",
+                "type": "string"
+              },
+              "reason": {
+                "title": "Reason",
+                "type": "string"
+              },
+              "residual": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Residual"
+              }
+            },
+            "required": [
+              "policy",
+              "included",
+              "excluded",
+              "missing",
+              "amount",
+              "operating_leases",
+              "residual",
+              "reason"
+            ],
+            "title": "DebtBridge",
+            "type": "object"
+          },
+          "FilingProof": {
+            "properties": {
+              "accession": {
+                "title": "Accession",
+                "type": "string"
+              },
+              "amount": {
+                "title": "Amount",
+                "type": "integer"
+              },
+              "concept": {
+                "title": "Concept",
+                "type": "string"
+              },
+              "context_id": {
+                "title": "Context Id",
+                "type": "string"
+              },
+              "decimals": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Decimals"
+              },
+              "document_id": {
+                "title": "Document Id",
+                "type": "integer"
+              },
+              "entity": {
+                "title": "Entity",
+                "type": "string"
+              },
+              "fact_id": {
+                "title": "Fact Id",
+                "type": "string"
+              },
+              "filed": {
+                "format": "date",
+                "title": "Filed",
+                "type": "string"
+              },
+              "href": {
+                "title": "Href",
+                "type": "string"
+              },
+              "instant": {
+                "format": "date",
+                "title": "Instant",
+                "type": "string"
+              },
+              "policy": {
+                "title": "Policy",
+                "type": "string"
+              },
+              "scale": {
+                "title": "Scale",
+                "type": "integer"
+              },
+              "sha256": {
+                "title": "Sha256",
+                "type": "string"
+              },
+              "unit": {
+                "title": "Unit",
+                "type": "string"
+              },
+              "url": {
+                "title": "Url",
+                "type": "string"
+              }
+            },
+            "required": [
+              "concept",
+              "context_id",
+              "instant",
+              "fact_id",
+              "amount",
+              "unit",
+              "entity",
+              "decimals",
+              "scale",
+              "document_id",
+              "accession",
+              "filed",
+              "url",
+              "sha256",
+              "policy",
+              "href"
+            ],
+            "title": "FilingProof",
+            "type": "object"
+          },
+          "InputChoice": {
+            "properties": {
+              "claim_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Claim Type"
+              },
+              "eligible": {
+                "title": "Eligible",
+                "type": "boolean"
+              },
+              "end": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "End"
+              },
+              "field": {
+                "title": "Field",
+                "type": "string"
+              },
+              "href": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Href"
+              },
+              "proposed": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Proposed"
+              },
+              "published": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Published"
+              },
+              "reason": {
+                "title": "Reason",
+                "type": "string"
+              },
+              "revision_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Revision Id"
+              },
+              "saved": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Saved"
+              }
+            },
+            "required": [
+              "field",
+              "saved",
+              "proposed",
+              "eligible",
+              "reason",
+              "href",
+              "revision_id",
+              "end",
+              "published",
+              "claim_type"
+            ],
+            "title": "InputChoice",
+            "type": "object"
+          },
+          "TradeBridge": {
+            "properties": {
+              "cash_effect": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Cash Effect"
+              },
+              "change": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Change"
+              },
+              "closing": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Closing"
+              },
+              "closing_date": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Closing Date"
+              },
+              "included": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Included",
+                "type": "array"
+              },
+              "opening": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Opening"
+              },
+              "opening_date": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Opening Date"
+              },
+              "policy": {
+                "title": "Policy",
+                "type": "string"
+              },
+              "reason": {
+                "title": "Reason",
+                "type": "string"
+              }
+            },
+            "required": [
+              "policy",
+              "included",
+              "opening",
+              "closing",
+              "change",
+              "opening_date",
+              "closing_date",
+              "cash_effect",
+              "reason"
+            ],
+            "title": "TradeBridge",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "as_of": {
+            "format": "date",
+            "title": "As Of",
+            "type": "string"
+          },
+          "base_id": {
+            "title": "Base Id",
+            "type": "integer"
+          },
+          "checklist": {
+            "items": {
+              "$ref": "#/$defs/CoverageRow"
+            },
+            "title": "Checklist",
+            "type": "array"
+          },
+          "company_id": {
+            "title": "Company Id",
+            "type": "integer"
+          },
+          "comparisons": {
+            "items": {
+              "$ref": "#/$defs/BalanceComparison"
+            },
+            "title": "Comparisons",
+            "type": "array"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "debt": {
+            "$ref": "#/$defs/DebtBridge"
+          },
+          "facts": {
+            "items": {
+              "$ref": "#/$defs/BalanceFact"
+            },
+            "title": "Facts",
+            "type": "array"
+          },
+          "fields": {
+            "items": {
+              "$ref": "#/$defs/InputChoice"
+            },
+            "title": "Fields",
+            "type": "array"
+          },
+          "model_id": {
+            "title": "Model Id",
+            "type": "integer"
+          },
+          "open_count": {
+            "title": "Open Count",
+            "type": "integer"
+          },
+          "proof": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FilingProof"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "trade": {
+            "$ref": "#/$defs/TradeBridge"
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "comparisons",
+          "open_count",
+          "model_id",
+          "company_id",
+          "base_id",
+          "updated_at",
+          "as_of",
+          "currency",
+          "fields",
+          "proof",
+          "facts",
+          "debt",
+          "trade",
+          "checklist",
+          "truncated"
+        ],
+        "title": "InputReview",
+        "type": "object"
+      },
       "ValuationPreview": {
         "$defs": {
           "ConditionalInputComparison": {
@@ -12787,6 +16492,29 @@
               "message"
             ],
             "title": "DiagnosticWarning",
+            "type": "object"
+          },
+          "DriverChange": {
+            "properties": {
+              "change": {
+                "title": "Change",
+                "type": "number"
+              },
+              "field": {
+                "title": "Field",
+                "type": "string"
+              },
+              "revision_id": {
+                "title": "Revision Id",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "field",
+              "revision_id",
+              "change"
+            ],
+            "title": "DriverChange",
             "type": "object"
           },
           "FinancialInputComparisonRow": {
@@ -13026,6 +16754,68 @@
             "title": "HistoricalInputComparison",
             "type": "object"
           },
+          "PerShareBridge": {
+            "properties": {
+              "drivers": {
+                "items": {
+                  "$ref": "#/$defs/DriverChange"
+                },
+                "title": "Drivers",
+                "type": "array"
+              },
+              "interaction": {
+                "title": "Interaction",
+                "type": "number"
+              },
+              "tax_rate": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Tax Rate"
+              },
+              "total": {
+                "title": "Total",
+                "type": "number"
+              },
+              "wacc_start": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Wacc Start"
+              },
+              "wacc_terminal": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Wacc Terminal"
+              }
+            },
+            "required": [
+              "drivers",
+              "total",
+              "interaction",
+              "wacc_start",
+              "wacc_terminal",
+              "tax_rate"
+            ],
+            "title": "PerShareBridge",
+            "type": "object"
+          },
           "ValuationInputChange": {
             "properties": {
               "field": {
@@ -13071,6 +16861,17 @@
               }
             ],
             "title": "Base Assumption Set Updated At"
+          },
+          "bridge": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/PerShareBridge"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
           },
           "changes": {
             "items": {
@@ -13517,6 +17318,29 @@
             "title": "DraftSourceRef",
             "type": "object"
           },
+          "DriverChange": {
+            "properties": {
+              "change": {
+                "title": "Change",
+                "type": "number"
+              },
+              "field": {
+                "title": "Field",
+                "type": "string"
+              },
+              "revision_id": {
+                "title": "Revision Id",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "field",
+              "revision_id",
+              "change"
+            ],
+            "title": "DriverChange",
+            "type": "object"
+          },
           "FinancialInputComparisonRow": {
             "properties": {
               "historical": {
@@ -13753,12 +17577,85 @@
             ],
             "title": "HistoricalInputComparison",
             "type": "object"
+          },
+          "PerShareBridge": {
+            "properties": {
+              "drivers": {
+                "items": {
+                  "$ref": "#/$defs/DriverChange"
+                },
+                "title": "Drivers",
+                "type": "array"
+              },
+              "interaction": {
+                "title": "Interaction",
+                "type": "number"
+              },
+              "tax_rate": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Tax Rate"
+              },
+              "total": {
+                "title": "Total",
+                "type": "number"
+              },
+              "wacc_start": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Wacc Start"
+              },
+              "wacc_terminal": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Wacc Terminal"
+              }
+            },
+            "required": [
+              "drivers",
+              "total",
+              "interaction",
+              "wacc_start",
+              "wacc_terminal",
+              "tax_rate"
+            ],
+            "title": "PerShareBridge",
+            "type": "object"
           }
         },
         "properties": {
           "assumption_set_id": {
             "title": "Assumption Set Id",
             "type": "integer"
+          },
+          "bridge": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/PerShareBridge"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
           },
           "draft_id": {
             "anyOf": [

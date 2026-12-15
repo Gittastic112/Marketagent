@@ -94,6 +94,8 @@ export async function fetchOAuthStatus(): Promise<TokenStatusResponse[]> {
 }
 
 export type FredRevisionReview = {
+  evidence_state?:string|null;
+  unavailable?:number|null;
   series_id: string;
   reviewed_count: number;
   pending_count: number;

@@ -289,7 +289,8 @@ def test_price_failure_preserves_safe_provider_code_and_child_receipt(price_refr
         raise MarketDataProviderError(code=code, provider="fmp", retryable=retryable, message="private upstream URL")
     monkeypatch.setattr(provider, "get_quote", unavailable)
     parent, step = execute()
-    assert parent.status == "partial_success" and step["status"] == expected_status
+    assert parent.status == ("queued" if code == "PROVIDER_TIMEOUT" else "partial_success")
+    assert step["status"] == expected_status
     assert step["error_code"] == code and step["retryable"] is retryable and step["provider"] == "fmp"
     assert step["coverage"] == "unavailable" and step["fetched_count"] == step["created_count"] == 0
     child = db.get(ProcessingRun, step["run_id"])
@@ -347,7 +348,9 @@ def test_queued_refresh_recovers_from_worker_stop_and_provider_timeout(client, d
     timeout_receipt = receipt(timed_out_id)
     price_failure, = [step for step in timeout_receipt["steps"] if step["name"] == "Prices"]
     failed_child = db.get(ProcessingRun, price_failure["run_id"])
-    assert timeout_receipt["status"] == "partial_success"
+    assert timeout_receipt["status"] == "queued" and timeout_receipt["automatic_retry_at"]
+    assert timeout_receipt["automatic_retry_steps"] == ["Prices"]
+    assert timeout_receipt["automatic_retries"] == 1
     assert price_failure["error_code"] == "PROVIDER_TIMEOUT" and price_failure["retryable"]
     assert failed_child.status == "failed" and failed_child.finished_at
     assert failed_child.metadata_json["parent_run_id"] == timed_out_id
@@ -356,12 +359,154 @@ def test_queued_refresh_recovers_from_worker_stop_and_provider_timeout(client, d
     assert refresh.run_refresh_cycle(db)["processed"] == 0
 
     recovered_id = enqueue()
-    assert len({stopped_id, timed_out_id, recovered_id}) == 3
-    assert refresh.run_refresh_cycle(db)["processed"] == 1
+    assert recovered_id == timed_out_id != stopped_id
+    due = datetime.fromisoformat(timeout_receipt["automatic_retry_at"])
+    assert refresh.run_refresh_cycle(db, now=due)["processed"] == 1
     recovered = receipt(recovered_id)
     price_success, = [step for step in recovered["steps"] if step["name"] == "Prices"]
     assert recovered["status"] == price_success["status"] == "success"
     assert price_success["coverage"] == "quote_and_history" and price_success["created_count"] == 2
     assert db.get(ProcessingRun, price_success["run_id"]).metadata_json["parent_run_id"] == recovered_id
     assert client.get(queue_path).json()["data"]["latest_run"]["id"] == recovered_id
-    assert receipt(stopped_id) == stopped_receipt and receipt(timed_out_id) == timeout_receipt
+    assert receipt(stopped_id) == stopped_receipt
+    assert recovered["automatic_retry_at"] is None and recovered["automatic_retries"] == 1
+    assert recovered["recovered_attempts"][0]["run_id"] == price_failure["run_id"]
+    assert [s for s in recovered["steps"] if s["name"].startswith(("SEC", "FRED"))] == [
+        s for s in timeout_receipt["steps"] if s["name"].startswith(("SEC", "FRED"))]
+    assert db.get(ProcessingRun, price_failure["run_id"]).status == "failed"
+
+
+def test_retry_scope_retains_successful_steps_and_does_not_replay_wrong_owner(client, db, monkeypatch):
+    company = configured_company(db)
+    url = f"/companies/{company.id}/valuation-source-refresh"
+    first = client.post(url).json()["data"]["id"]
+    parent = db.get(ProcessingRun, first)
+    parent.status = "partial_success"
+    parent.metadata_json = {**parent.metadata_json, "steps": [
+        {"name": "FRED DGS10", "status": "success"},
+        {"name": "FRED NFCI", "status": "not_configured"},
+        {"name": "SEC annual facts", "company_id": company.id, "status": "failed"},
+        {"name": "SEC annual filings", "company_id": company.id, "status": "success"},
+        {"name": "Prices", "company_id": company.id, "status": "failed", "retryable": False},
+        {"name": "Draft", "company_id": company.id, "status": "success"}]}
+    db.commit()
+    assert client.get(url).json()["data"]["latest_run"]["retry_steps"] == ["SEC annual facts", "Draft"]
+    with pytest.raises(refresh.HTTPException) as error:
+        refresh.enqueue_company_refresh(db, company.id, "foreign", retry_run_id=first)
+    assert error.value.status_code == 404
+    retry_url = f"{url}?retry_run_id={first}"
+    queued = client.post(retry_url).json()["data"]
+    assert queued["retry_of"] == first
+    assert client.post(retry_url).json()["data"]["id"] == queued["id"]
+    def forbidden(*args, **kwargs):
+        pytest.fail("Do not replay an unrelated step")
+    for key in ("ingest_fred_series", "fetch_recent_sec_filing_metadata", "ingest_company_prices"):
+        monkeypatch.setattr(refresh, key, forbidden)
+    monkeypatch.setattr(refresh, "extract_xbrl_candidates", lambda *a, **k: {"fetched_count": 3, "created_count": 3})
+    finished = refresh.execute_refresh(db, db.get(ProcessingRun, queued["id"]))
+    assert [step["name"] for step in finished.metadata_json["steps"]] == ["SEC annual facts", "Draft"]
+    assert finished.status == "success"
+    assert client.post(retry_url).status_code == 409
+    assert client.post(f"{url}?retry_run_id={finished.id}").status_code == 409
+    assert client.post(f"{url}?retry_run_id=0").status_code == 422
+
+
+def test_interrupted_batch_recovery_is_company_scoped_and_bounded(db):
+    company = configured_company(db)
+    run = ProcessingRun(run_type=refresh.RUN_TYPE, status="failed", started_at=datetime.now(UTC),
+        error_details_json={"error_type": "worker_interrupted"},
+        metadata_json={"user_id": "owner", "target_companies": [{"company_id": company.id}],
+            "steps": [{"name": "FRED NFCI", "status": "success"},
+                      {"name": "Prices", "company_id": company.id, "status": "success"}]})
+    db.add(run)
+    db.commit()
+    assert refresh.retry_steps(run, 4000) == []
+    assert refresh.retry_steps(run, company.id) == ["FRED DGS10", "SEC annual filings", "SEC annual facts", "Draft"]
+    retry = refresh.enqueue_company_refresh(db, company.id, "owner", retry_run_id=run.id)
+    retry.status = "failed"
+    retry.error_details_json = {"error_type": "worker_interrupted"}
+    db.commit()
+    assert refresh.retry_steps(retry, company.id) == run.metadata_json.get("requested_steps", [
+        "FRED DGS10", "SEC annual filings", "SEC annual facts", "Draft"])
+
+
+def test_schedule_gap_monitor_excludes_weekends_manual_refreshes_and_other_users(db, monkeypatch):
+    monkeypatch.setenv("VALUATION_REFRESH_ENABLED", "true")
+    monkeypatch.setenv("VALUATION_REFRESH_OWNER_ID", "schedule-owner")
+    get_settings.cache_clear()
+    now = datetime(2026, 11, 2, 12, 1, tzinfo=UTC)
+    db.add_all([ProcessingRun(run_type=refresh.RUN_TYPE, status="success", started_at=now,
+        metadata_json={"user_id": owner, "scheduled_for": day})
+        for owner, day in [("schedule-owner", "2026-10-29"), ("other", "2026-10-30"), ("schedule-owner", None)]])
+    db.commit()
+    assert refresh.refresh_status(db, "other", now=now)["schedule_gaps"] == []
+    assert refresh.refresh_status(db, "schedule-owner", now=now)["schedule_gaps"] == ["2026-10-30", "2026-11-02"]
+    assert refresh.refresh_status(db, "schedule-owner", now=now.replace(hour=11))["schedule_gaps"] == ["2026-10-30"]
+
+
+def test_automatic_attempts_are_bounded_cancelable_and_do_not_block_other_work(client, db, monkeypatch, price_refresh):
+    from datetime import timedelta
+    monkeypatch.setenv("VALUATION_REFRESH_ENABLED", "false")
+    get_settings.cache_clear()
+    company = db.scalar(select(Company).where(Company.ticker == "Q"))
+    counts = []
+    def timeout(*args, **kwargs):
+        counts.append(1)
+        raise TimeoutError("private upstream text")
+    monkeypatch.setattr(refresh, "extract_xbrl_candidates", timeout)
+    url = f"/companies/{company.id}/valuation-source-refresh"
+    first = client.post(url).json()["data"]["id"]
+    assert refresh.run_refresh_cycle(db)["processed"] == 1
+    run_url = f"/valuation-source-refresh/{first}"
+    def detail():
+        return client.get(run_url).json()["data"]
+    last = None
+    for n in [1, 2]:
+        check = detail()
+        assert check["automatic_retries"] == n
+        assert check["automatic_retry_steps"] == ["SEC annual facts"]
+        assert "private upstream text" not in str(check)
+        due = datetime.fromisoformat(check["automatic_retry_at"])
+        if last:
+            assert due - last >= timedelta(minutes=5)
+        assert refresh.run_refresh_cycle(db, now=due-timedelta(seconds=1))["processed"] == 0
+        assert refresh.run_refresh_cycle(db, now=due)["processed"] == 1
+        last = due
+    assert len(counts) == 3
+    assert detail()["status"] == "partial_success" and detail()["automatic_retry_at"] is None
+    assert detail()["retry_steps"] == ["SEC annual facts", "Draft"]
+    assert refresh.run_refresh_cycle(db, now=last+timedelta(hours=1))["processed"] == 0
+    second = client.post(url).json()["data"]["id"]
+    refresh.run_refresh_cycle(db)
+    assert client.post(f"/valuation-source-refresh/{second}/cancel").json()["data"]["status"] == "cancelled"
+    assert refresh.run_refresh_cycle(db, now=last+timedelta(hours=1))["processed"] == 0
+    assert len(counts) == 4
+
+
+def test_batch_recovery_preserves_completed_company_and_excludes_new_members(db, monkeypatch):
+    first = configured_company(db)
+    second = Company(name="Mock Data second", ticker="SEC2", cik="234", market="US", currency="USD",
+                     primary_exchange="NASDAQ", local_symbol="SEC2")
+    db.add(second)
+    db.commit()
+    run = ProcessingRun(run_type=refresh.RUN_TYPE, status="queued", started_at=datetime.now(UTC),
+                        metadata_json={"user_id":"admin_user_id_fallback", "requested_steps":["SEC annual facts", "Draft"]})
+    db.add(run)
+    db.commit()
+    calls = []
+
+    def facts(db, issuer_id):
+        calls.append(issuer_id)
+        if issuer_id == second.id and calls.count(second.id) == 1:
+            raise TimeoutError()
+        return {"fetched_count":1, "created_count":1}
+
+    monkeypatch.setattr(refresh, "extract_xbrl_candidates", facts)
+    refresh.execute_refresh(db, run)
+    assert run.status == "queued"
+    db.add(Company(name="Mock Data later", ticker="AFTER", cik="543", primary_exchange="NASDAQ", local_symbol="AFTER"))
+    db.commit()
+    refresh.execute_refresh(db, run)
+    assert calls == [first.id, second.id, second.id]
+    assert len([s for s in run.metadata_json["steps"] if s["name"] == "Draft"]) == 2
+    assert len(set(run.metadata_json["draft_ids"])) == 2

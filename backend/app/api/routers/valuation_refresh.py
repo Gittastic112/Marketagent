@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_current_user
@@ -13,8 +13,9 @@ router = APIRouter(tags=["valuation source refresh"])
 
 @router.post("/companies/{company_id}/valuation-source-refresh", status_code=202,
     response_model=ApiResponse[ValuationSourceRefreshRead])
-def queue_refresh(company_id: int, db: Session = Depends(get_db), user: dict = Depends(get_current_user)):
-    return ApiResponse(data=run_response(enqueue_company_refresh(db, company_id, user["id"]), db))
+def queue_refresh(company_id: int, retry_run_id: int | None = Query(None, gt=0),
+                  db: Session = Depends(get_db), user: dict = Depends(get_current_user)):
+    return ApiResponse(data=run_response(enqueue_company_refresh(db, company_id, user["id"], retry_run_id=retry_run_id), db))
 
 
 @router.get("/companies/{company_id}/valuation-source-refresh",

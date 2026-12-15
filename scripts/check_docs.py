@@ -4,8 +4,10 @@
 from __future__ import annotations
 
 import ast
-import re
+import json
 import os
+import re
+import shlex
 import sys
 from pathlib import Path
 from urllib.parse import unquote
@@ -75,7 +77,7 @@ def active_markdown_files(root: Path = ROOT) -> list[Path]:
     files = [path for path in root.glob("*.md") if not path.name.endswith("-Codex-Handoff.md")]
     files.extend((root / ".github").glob("*.md"))
     files.extend(root / directory / "README.md" for directory in (
-        "backend", "backend/scripts", "frontend", "frontend/styles", "scripts", "data", "docker",
+        "backend", "backend/scripts", "frontend", "frontend/styles", "scripts", "scripts/retired", "data", "docker",
     ))
     files.extend(
         path
@@ -196,6 +198,62 @@ def _backend_api_map_errors(root: Path) -> list[str]:
     return errors
 
 
+def _delivery_errors(root: Path) -> list[str]:
+    """Keep the gate and code indexes navigable when a section moves."""
+    delivery = root / "docs/roadmaps/delivery.md"
+    if not delivery.is_file():
+        return []
+    errors: list[str] = []
+    seen: set[str] = set()
+    section = ""
+    sections: set[str] = set()
+    text = FENCE_PATTERN.sub("", delivery.read_text(encoding="utf-8"))
+    for line in text.splitlines():
+        if line.startswith("## "):
+            heading = re.match(r"## S(\d+)\s", line)
+            section = heading[1] if heading else ""
+            if section:
+                if section in sections:
+                    errors.append(f"docs/roadmaps/delivery.md: duplicate S{section}")
+                sections.add(section)
+        task = re.match(r"\|\s*(W(\d+)\.\d+)\s*\|", line)
+        if task:
+            if task[1] in seen:
+                errors.append(f"docs/roadmaps/delivery.md: duplicate {task[1]}")
+            seen.add(task[1])
+            if task[2] != section:
+                errors.append(f"docs/roadmaps/delivery.md: {task[1]} belongs under S{task[2]}")
+    for number in sorted(sections):
+        if not any(task.startswith(f"W{number}.") for task in seen):
+            errors.append(f"docs/roadmaps/delivery.md: S{number} has no tasks")
+    anchors = {name for name in _markdown_anchors(text) if re.match(r"s\d+-", name)}
+    for relative in ("docs/code-map.md", "docs/roadmaps/product-roadmap.md"):
+        source = root / relative
+        page = source.read_text(encoding="utf-8") if source.is_file() else ""
+        links = [_link_destination(link) for link in LINK_PATTERN.findall(FENCE_PATTERN.sub("", page))]
+        linked = {unquote(link.rstrip(">").partition("#")[2]) for link in links
+                  if _local_target(source, link) == delivery}
+        for anchor in sorted(anchors - linked):
+            errors.append(f"{relative}: missing link to delivery.md#{anchor}")
+    return errors
+
+
+def _frontend_test_errors(root: Path) -> list[str]:
+    frontend = root / "frontend"
+    manifest = frontend / "package.json"
+    if not manifest.is_file():
+        return []
+    errors: list[str] = []
+    command = json.loads(manifest.read_text(encoding="utf-8")).get("scripts", {}).get("test", "")
+    if "tests/*.test.ts" not in shlex.split(command):
+        errors.append("frontend/package.json: test must include tests/*.test.ts")
+    for folder in ("app", "lib", "components", "tests"):
+        for test in sorted((frontend / folder).rglob("*.test.ts")):
+            if test.parent != frontend / "tests":
+                errors.append(f"{test.relative_to(root)}: outside frontend/tests/*.test.ts")
+    return errors
+
+
 def _schema_head_errors(root: Path) -> list[str]:
     schema = root / "docs" / "database-schema.md"
     runtime = root / "backend" / "app" / "services" / "runtime_readiness.py"
@@ -282,6 +340,8 @@ def validate(root: Path = ROOT) -> tuple[list[str], int]:
         errors.extend(f"{path.relative_to(root)}: unreachable from docs/README.md"
                       for path in sorted(guides.keys() - reached))
     errors.extend(_route_inventory_errors(root))
+    errors.extend(_delivery_errors(root))
+    errors.extend(_frontend_test_errors(root))
     errors.extend(_schema_head_errors(root))
     errors.extend(_command_inventory_errors(root))
     errors.extend(_backend_api_map_errors(root))

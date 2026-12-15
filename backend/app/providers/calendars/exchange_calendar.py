@@ -86,7 +86,7 @@ def get_exchange_schedule(request: CalendarScheduleRequest) -> CalendarScheduleR
         if request.exchange == "XNAS":
             warnings.append("The library's NASDAQ alias uses its NYSE calendar outside the selected Nasdaq notices.")
     if any(n.reviewed_via_url for n in notices.values()):
-        warnings.append("BSE hours are reported by the linked reproduction. The original exchange notice could not be verified.")
+        warnings.append("BSE hours or closures are reported by the linked reproduction. The original exchange notice could not be verified.")
     if request.overrides:
         warnings.append("User overrides take precedence. Their linked announcements have not been independently checked.")
     return CalendarScheduleResult(exchange=request.exchange, timezone=str(zone),

@@ -179,3 +179,13 @@ export type DailyBriefScheduleRunResult = {
   briefs_created: number;
   failures: number;
 };
+
+export type BriefFocus = {
+  method: string; training_count: number; mock_training_count:number; personalized: boolean;
+  evaluation:Record<string,unknown>;
+  as_of: string; window_start: string; since_review: boolean; company_count: number;
+  event_count: number; decision_count: number;
+  events: {default_rank: number; rating:string|null; rated_at:string|null; proposed_rank:number|null; type_rank:number|null; protected:boolean; effect: string | null; alert_id: number | null; id: number; title: string; ticker: string; recorded_at: string; priority: number;
+    reasons: string[]; href: string; claim_type: string}[];
+  decisions: {action: string; ticker: string | null; title: string; href: string; relevant_at: string}[];
+};

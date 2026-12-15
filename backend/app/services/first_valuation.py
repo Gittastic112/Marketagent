@@ -1,5 +1,6 @@
 """Preview and atomically confirm the first version of an owned valuation."""
 import json
+import math
 from datetime import datetime
 from functools import lru_cache
 from hashlib import sha256
@@ -95,7 +96,7 @@ def _historical_comparison(db, company, day, item, report, approved_inputs):
         binding, = resolve_selections(db, company.id, company.currency, day, [ref], report=report)
         if binding["status"] != "eligible":
             return {"status": "withheld", "reason": binding["reason"]}
-        basis = f"Consolidated annual {metric.replace('_', ' ')} ({source['period']['accounting_basis']})"
+        basis = f"Consolidated {SUPPORTED[field][1]} {metric.replace('_', ' ')} ({source['period']['accounting_basis']})"
     else:
         # This dated review approved these exact economic scopes. Other records,
         # including financing subtotals and carrying-value proxies, remain the
@@ -202,6 +203,32 @@ def attach_sources(db, draft, command):
     return draft
 
 
+def _lease_bridge(command, values, bound_fields, blockers):
+    schedule = command.lease_schedule
+    if not schedule:
+        return None
+    if (command.model_type != "fcff_dcf" or "operating_leases" in bound_fields
+            or schedule.currency != values.get("cash_flow_currency")
+            or not schedule.adjusted_operations or not schedule.excluded_from_debt):
+        blockers.append("Use a single FCFF lease basis in model currency. Exclude leases from debt and adjust operating inputs first.")
+        return None
+    try:
+        payments = [amount / (1 + schedule.discount_rate) ** year
+                    for year, amount in enumerate(schedule.payments, 1)]
+        pv = math.fsum(payments)
+        if not math.isfinite(pv):
+            raise ArithmeticError
+    except ArithmeticError:
+        blockers.append("Lease payments or discount rate exceed the supported range.")
+        return None
+    prior = values.get("operating_leases")
+    values["operating_leases"] = pv
+    return dict(claim_type="User Assumption", schedule=schedule.model_dump(mode="json"),
+                discounted_payments=payments, present_value=pv, prior_deduction=prior,
+                equity_change=None if prior is None else prior - pv,
+                basis="End-of-year payments discounted at the supplied borrowing rate. Equity change holds enterprise value fixed.")
+
+
 def _prepare(db, draft, company, command):
     Draft._assert_mutable(draft)
     Draft._assert_version(draft, command.expected_updated_at)
@@ -217,8 +244,8 @@ def _prepare(db, draft, company, command):
     bound_fields = {ref["target_field"] for ref in refs}
     for binding in bindings:
         target = binding["ref"]["target_field"]
-        if target == "starting_revenue" and command.model_type == "financial_services":
-            blockers.append("Starting revenue does not apply to a financial services model.")
+        if target != "net_income" and command.model_type == "financial_services":
+            blockers.append(f"{target} does not apply to a financial services model.")
         if binding["status"] == "eligible":
             values[target] = binding["normalized_value"]
             reviewed.add(target)
@@ -233,6 +260,13 @@ def _prepare(db, draft, company, command):
         applied = {row["target_field"] for row in scenario["rows"]}
         reviewed.update(applied)
         bound_fields.update(applied)
+    if ("operating_leases" in bound_fields and values.get("operating_leases")
+            and not command.lease_basis_confirmed):
+        blockers.append("Confirm the lease deduction is excluded from debt and operating inputs are adjusted.")
+    lease_bridge = _lease_bridge(command, values, bound_fields, blockers)
+    if lease_bridge:
+        bound_fields.add("operating_leases")
+        reviewed.add("operating_leases")
     effective = SimpleNamespace(assumptions_json=values, source_metadata_json=metadata, reviewed_fields_json=reviewed)
     blockers.extend(Draft._unresolved_fields(effective, command.model_type))
     if Draft._source_basis_changed(db, draft, company, command.model_type):
@@ -258,15 +292,21 @@ def _prepare(db, draft, company, command):
         except (ValueError, ArithmeticError):
             blockers.append("The proposed valuation cannot produce a finite result. Review the inputs.")
     settings = command.model_dump(mode="json", exclude={"reason", "submission_id", "preview_hash"})
+    if command.lease_schedule is None:
+        settings.pop("lease_schedule", None)
+    if not command.lease_basis_confirmed:
+        settings.pop("lease_basis_confirmed", None)
     if not scenario:
         settings.pop("financial_scenario", None)  # Preserve outstanding pre-upgrade preview hashes.
     basis = {"draft": draft.id, "settings": settings, "assumptions": values, "reviewed": sorted(reviewed),
              "provenance": draft.provenance_json, "source_metadata": metadata, "bindings": bindings,
              "classification": company_calculation_context(company), "blockers": blockers, "diagnostics": diagnostics,
              "proposed_output": summary}
+    if lease_bridge:
+        basis["lease_bridge"] = lease_bridge
     if scenario:
         basis["financial_scenario"] = scenario
-    return dict(draft_id=draft.id, valuation_date=command.valuation_date, preview_hash=_hash(basis),
+    return dict(draft_id=draft.id, valuation_date=command.valuation_date, lease_bridge=lease_bridge, preview_hash=_hash(basis),
                 ready=not blockers and summary is not None, blockers=blockers, assumptions=values,
                 sources=bindings, financial_scenario=scenario, diagnostics=diagnostics, proposed_output=summary,
                 currency=values.get("cash_flow_currency")), inputs, excluded
@@ -285,6 +325,10 @@ def confirm_first_model(db, draft, command):
     request = command.model_dump(mode="json")
     if command.financial_scenario is None:
         request.pop("financial_scenario", None)
+    if command.lease_schedule is None:
+        request.pop("lease_schedule", None)
+    if not command.lease_basis_confirmed:
+        request.pop("lease_basis_confirmed", None)
     request_hash = _hash(request)
     key = f"version_save:{command.submission_id}"
     if draft.promoted_model_id:
@@ -307,6 +351,11 @@ def confirm_first_model(db, draft, command):
     for source in preview["sources"]:
         field = source["ref"]["target_field"]
         snapshot["assumption_provenance"][field] = {"source_type": "dated_financial_revision", "binding": source}
+    if command.lease_basis_confirmed:
+        snapshot["lease_basis_confirmed"] = True
+    if preview["lease_bridge"]:
+        snapshot["assumption_provenance"]["operating_leases"] = {
+            "source_type": "lease_schedule", **preview["lease_bridge"]}
     if preview["financial_scenario"]:
         snapshot["financial_scenario"] = preview["financial_scenario"]
         for row in preview["financial_scenario"]["rows"]:

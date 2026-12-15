@@ -217,7 +217,18 @@ def test_upgrade_from_previous_release_keeps_existing_run_and_accepts_jobs(prede
     now = datetime.now(UTC)
     with Session(engine) as db:
         assert get_worker_status(db, now=now).status == "never_seen"
+        # Simulate a predecessor worker before installing the release-aware worker.
+        db.execute(text("INSERT INTO source_worker_heartbeats (worker_role, last_seen_at) "
+                        "VALUES ('valuation-source', :seen)"), {"seen": now})
+        db.commit()
+    upgrade("head")
+    with Session(engine) as db:
+        assert db.get(ProcessingRun, run_id).metadata_json == existing
+        assert get_worker_status(db, now=now).last_seen_at == now
+        assert db.scalar(text("SELECT release_id FROM source_worker_heartbeats")) is None
         mark_worker_seen(db, now=now)
+        from app.services.market_data.source_worker_status import RELEASE
+        assert db.scalar(text("SELECT release_id FROM source_worker_heartbeats")) == RELEASE
     with Session(engine) as db:
         assert get_worker_status(db, now=now).status == "recent"
         later = now + timedelta(seconds=STALE_AFTER_SECONDS)

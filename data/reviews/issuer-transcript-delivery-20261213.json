@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-13",
+  "evidence": "Fact and Calculation",
+  "scope": "Bally Total Fitness Holding Corporation, two historic calls and two corrections. These are four specific SEC public exhibits.",
+  "source_method": "The configured SEC client retrieved each exhibit and its full submission in an isolated in-memory database. The initial direct check stopped on a different exhibit hash. A separate pair of SEC responses was checked for each accession. No personal database records changed.",
+  "comparison": "The exact ASCII DOCUMENT block, including its final newline, matched the current web copy byte for byte after excluding one empty 110-byte script before the closing BODY tag. The submission digest covers that complete block. Delivery text is preserved and hashed in full. Both the original approved web hashes and the new submission pins remain in use.",
+  "limits": "The December 7 response bodies were unavailable for direct comparison. The current SEC submission independently verifies the current exhibit contents. The historical hashes remain unchanged.",
+  "historical_receipt": "issuer-transcript-corrections-20261207.json",
+  "editions": [
+    {
+      "accession": "0000950137-06-007366",
+      "exhibit_url": "https://www.sec.gov/Archives/edgar/data/770944/000095013706007366/c06397exv99w1.htm",
+      "submission_url": "https://www.sec.gov/Archives/edgar/data/770944/000095013706007366/0000950137-06-007366.txt",
+      "exhibit_sha256": "c23787359f2e348c4d95f55e79f81b2131887efef7c1c365cae7c9deea1d6349",
+      "exhibit_bytes": 42371,
+      "full_submission_text_sha256": "04fbdace931c5b81d3f42f50b68bece97e9f0f5fbafd7e72fe790ab176527da6",
+      "submission_document_sha256": "233f1ad024b9f18e3466c7fc25844cc2050785c5ed7a8cce151c9fc22fa47c18",
+      "submission_document_bytes": 42261,
+      "selected_passages": 17,
+      "source_run": {
+        "id": 1,
+        "status": "success",
+        "fetched": 2,
+        "started_utc": "2026-12-13 22:09:34.186187",
+        "finished_utc": "2026-12-13 22:09:35.145066"
+      }
+    },
+    {
+      "accession": "0000950137-06-007463",
+      "exhibit_url": "https://www.sec.gov/Archives/edgar/data/770944/000095013706007463/c06452exv99w1.htm",
+      "submission_url": "https://www.sec.gov/Archives/edgar/data/770944/000095013706007463/0000950137-06-007463.txt",
+      "exhibit_sha256": "a70a111a9366d379ca1d6a97e3a3992dcc96877977dbabdc0a5d5f10f920e815",
+      "exhibit_bytes": 38503,
+      "full_submission_text_sha256": "4029a1d880c12785781619546cb821f139f1758c900e3ef3f898b5779d404af8",
+      "submission_document_sha256": "2c8f8b4ab7b3468088f84adaf106172d3cc3a28f2c29664a143681e13a0d4184",
+      "submission_document_bytes": 38393,
+      "selected_passages": 17,
+      "source_run": {
+        "id": 2,
+        "status": "success",
+        "fetched": 2,
+        "started_utc": "2026-12-13 22:09:35.712930",
+        "finished_utc": "2026-12-13 22:09:36.560095"
+      }
+    },
+    {
+      "accession": "0000950137-07-003928",
+      "exhibit_url": "https://www.sec.gov/Archives/edgar/data/770944/000095013707003928/c13365exv99w1.htm",
+      "submission_url": "https://www.sec.gov/Archives/edgar/data/770944/000095013707003928/0000950137-07-003928.txt",
+      "exhibit_sha256": "1ee51c1feb9eefc7d67a062704ddf563844c4931e2ca1c7f3cc650faee01ac1f",
+      "exhibit_bytes": 19343,
+      "full_submission_text_sha256": "a4f81a19d196f835d328aadd92a0f4865af420cec29764d1ac9bba21f407bb87",
+      "submission_document_sha256": "ac42c5ab32861903b7ff30550846253d3306b07e2af9f1c5e4ec66fbce2919ae",
+      "submission_document_bytes": 19233,
+      "selected_passages": 15,
+      "source_run": {
+        "id": 3,
+        "status": "success",
+        "fetched": 2,
+        "started_utc": "2026-12-13 22:09:37.125607",
+        "finished_utc": "2026-12-13 22:09:37.945145"
+      }
+    },
+    {
+      "accession": "0000950137-07-003964",
+      "exhibit_url": "https://www.sec.gov/Archives/edgar/data/770944/000095013707003964/c13365a1exv99w1.htm",
+      "submission_url": "https://www.sec.gov/Archives/edgar/data/770944/000095013707003964/0000950137-07-003964.txt",
+      "exhibit_sha256": "94aab2a7fc04c967c920d1d579e56360c0218261ccd7e6b6983ebba37ac76df1",
+      "exhibit_bytes": 19046,
+      "full_submission_text_sha256": "06729db0d2d7011b795f241e22ab9cda5e106ab6cca798b0e684beabb8c88a13",
+      "submission_document_sha256": "dc76e821736cd9e7e7f0b8dfde08b52416463bcb9fd709011519aacefdaa9603",
+      "submission_document_bytes": 18936,
+      "selected_passages": 15,
+      "source_run": {
+        "id": 4,
+        "status": "success",
+        "fetched": 2,
+        "started_utc": "2026-12-13 22:09:38.506995",
+        "finished_utc": "2026-12-13 22:09:39.642371"
+      }
+    }
+  ],
+  "replay": {
+    "source": "Stored responses in isolated PostgreSQL",
+    "first_created": 4,
+    "second_created": 0,
+    "second_duplicates": 4,
+    "passage_filters": "Verified original link, publication date, version mismatch and pre-capture cutoff",
+    "corrections": "Verified before and after correction, separate passage review and schedule controls in a disposable account"
+  }
+}

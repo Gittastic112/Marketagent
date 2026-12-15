@@ -326,3 +326,8 @@ a.secondary-button {
 .research-command-help { color: var(--text-secondary); font-size: 0.78rem; margin-bottom: 0; }
 .topbar-search-link kbd { font-family: inherit; font-size: 0.7rem; opacity: 0.7; }
 @media (max-width: 700px) { .topbar-search-link kbd { display: none; } .research-command-dialog { width: calc(100vw - 1rem); max-height: 90dvh; } }
+
+@media (max-width: 600px) {
+  .workspace-tabs[aria-label="Portfolio sections"] { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
+  .workspace-tabs[aria-label="Portfolio sections"] a { text-align: center; padding: 12px 2px; }
+}

@@ -10,9 +10,9 @@ import type { Alert } from "@/lib/api/evidence";
 
 export type HealthAuditMode = "evidence" | "coverage" | "backfill" | null;
 
-export async function loadDataHealth(auditMode: HealthAuditMode, peerAfter: number) {
+export async function loadDataHealth(auditMode: HealthAuditMode, peerAfter: number, runId?: number) {
   const [runtimeReadinessRes, processingRunsRes, sourcesRes, providerHealthRes, alertsRes, peerReceiptHealthRes,
-    evidenceIntegrityRes, eventBackfillRes, damodaranCoverageRes] = await Promise.all([
+    evidenceIntegrityRes, eventBackfillRes, damodaranCoverageRes, selectedRunRes] = await Promise.all([
     serverFetchApiResponse<RuntimeReadiness>("/api/readiness"),
     serverFetchApiResponse<ProcessingRun[]>("/processing-runs"),
     serverFetchApiResponse<Source[]>("/sources"),
@@ -25,6 +25,7 @@ export async function loadDataHealth(auditMode: HealthAuditMode, peerAfter: numb
       ? serverFetchApiResponse<EventEvidenceBackfillReport>("/data-health/event-evidence-backfill?limit=100", { timeoutMs: 30_000 }) : null,
     auditMode === "coverage"
       ? serverFetchApiResponse<DamodaranCoverageReport>("/data-health/damodaran-coverage", { timeoutMs: 30_000 }) : null,
+    runId ? serverFetchApiResponse<ProcessingRun[]>(`/processing-runs?run_id=${runId}`) : null,
   ]);
 
   const processingRuns = hasUsableData(processingRunsRes) ? processingRunsRes.data : [];
@@ -62,7 +63,7 @@ export async function loadDataHealth(auditMode: HealthAuditMode, peerAfter: numb
   return {
     auditMode, runtimeReadinessRes, peerReceiptHealthRes, evidenceIntegrityRes, eventBackfillRes, damodaranCoverageRes,
     processingRunsRes, sourcesRes, providerHealthRes, alertsRes,
-    processingRuns, sources, providerHealth, evidenceIntegrity, eventBackfill, damodaranCoverage,
+    selectedRunRes, processingRuns, sources, providerHealth, evidenceIntegrity, eventBackfill, damodaranCoverage,
     overviewMetas, unreviewedContradictions, sourcesById,
     ...summarizeProcessingRuns(processingRuns),
     workingProviders, missingCoreProviders, missingOptionalProviders, failingProviders,

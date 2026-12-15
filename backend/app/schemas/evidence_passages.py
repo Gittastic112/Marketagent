@@ -58,5 +58,6 @@ class PassageSearchRead(BaseModel):
 
 
 class PassageSearchQuery(PassageFilters):
+    related: bool = False
     q: str = Field(min_length=2, max_length=200)
     limit: int = Field(default=20, ge=1, le=100)

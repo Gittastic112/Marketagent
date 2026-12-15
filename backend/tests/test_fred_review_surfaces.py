@@ -66,3 +66,21 @@ def test_queue_keeps_a_changed_value_after_a_later_success(client, reviewed_runs
     ids = [row["record_id"] for row in response["items"]]
     assert ids == [changed.id] and reviewed.id not in ids
     assert response["total"] == response["counts"]["waiting_for_source"] == 1
+
+
+def test_missing_receipts_are_distinct_from_changed_values_even_after_success(db, reviewed_runs):
+    from app.services.release_status import revision_holds
+    parent, reviewed, changed = reviewed_runs
+    now = ReviewClock.now()
+    owner = "admin_user_id_fallback"
+    open_row, = revision_holds(db, owner, now)["rows"]
+    assert open_row["id"] == changed.id and open_row["evidence_state"] == "different"
+    assert not revision_holds(db,"other",now)["rows"]
+    assert not revision_holds(db,owner,datetime(2026,12,1,tzinfo=UTC))["rows"]
+    changed.metadata_json = {k:v for k,v in changed.metadata_json.items() if k!="revision_evidence"}
+    db.commit()
+    report = revision_holds(db, owner, now)
+    assert report["pending"] == 1 and report["rows"][0]["evidence_state"] == "missing"
+    assert report["rows"][0]["unavailable"] == 1 and report["rows"][0]["later_success"]
+    assert "incoming_value" not in repr(report)
+    assert changed.status == "partial_success" and not db.dirty

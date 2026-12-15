@@ -1,5 +1,16 @@
 import type { DcfAssumptionSet, DcfOutput, DiagnosticWarning } from "./api.ts";
 
+import type { ValuationPreview } from "./api/valuation-preview.ts";
+
+export function appliesToVersion(
+  result: Pick<ValuationPreview, "model_id" | "base_assumption_set_id" | "base_assumption_set_updated_at" | "valuation_date">,
+  modelId: number, version: Pick<DcfAssumptionSet, "id" | "updated_at"> | undefined, day: string,
+) {
+  return result.model_id === modelId && result.base_assumption_set_id === (version?.id ?? null) &&
+    result.base_assumption_set_updated_at === (version?.updated_at ?? null) &&
+    result.valuation_date === (day || null);
+}
+
 type SavedAssumptions = Omit<Partial<DcfAssumptionSet>, "outputs">;
 type SavedOutputContext = SavedAssumptions & {
   outputs?: (Omit<Partial<DcfOutput>, "warnings_json"> & { warnings_json?: unknown }) | null;

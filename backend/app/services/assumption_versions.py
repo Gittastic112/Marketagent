@@ -18,7 +18,7 @@ from app.services.valuation_review import saved_version_receipt, version_receipt
 
 
 COMMAND_FIELDS = {"base_assumption_set_id", "base_assumption_set_updated_at", "submission_id",
-                  "preview_hash", "change_reason", "valuation_date", "financial_scenario"}
+                  "preview_hash", "change_reason", "valuation_date", "financial_scenario", "selected_revisions"}
 OUTPUT_FIELDS = ("enterprise_value", "equity_value", "intrinsic_value_per_share", "terminal_value_pct_of_ev")
 
 
@@ -85,20 +85,69 @@ def _dated_version_basis(db, model, request, previous, inputs):
                 raise AssumptionVersionConflict(f"{field}: supply a revised dated scenario for the changed amount.")
 
     scenario_fields = {r["target_field"] for r in (scenario or {}).get("rows", [])}
+    selections = {ref.target_field:ref.model_dump() for ref in request.selected_revisions}
+    if selections:
+        from app.services.dated_financial_inputs import RESEARCH_ZONE
+        supported = {"starting_revenue","cash"} if model.model_type in {"fcff_dcf","distressed"} else {"net_income"}
+        if (not model.company_id or previous.is_stale or not previous.outputs or scenario
+                or not set(selections) <= supported or request.valuation_date > datetime.now(RESEARCH_ZONE).date()
+                or (prior.get("valuation_date") or "") > day):
+            raise AssumptionVersionConflict("Review the saved model, date, source scope or scenario before changing inputs.")
+    refs = [s["ref"] for s in prior.get("sources") or [] if s["ref"]["target_field"] not in scenario_fields | set(selections)
+            and inputs.get(s["ref"]["target_field"]) == s["normalized_value"]]
+    refs.extend(selections.values())
     sources = []
-    if prior.get("sources"):
-        from app.services.draft_source_proposal import resolve_selections
-        refs = [s["ref"] for s in prior["sources"] if s["ref"]["target_field"] not in scenario_fields
-                and inputs.get(s["ref"]["target_field"]) == s["normalized_value"]]
-        sources = resolve_selections(db, model.company_id, inputs.get("cash_flow_currency"), date.fromisoformat(day), refs)
+    if refs:
+        from app.services.valuation_bridges import resolve_version_sources
+        sources, _, _ = resolve_version_sources(db,model,inputs["cash_flow_currency"],date.fromisoformat(day),
+                                                 refs, lock=bool(request.preview_hash))
+        ends = set()
         for source in sources:
-            if source["status"] != "eligible" or inputs.get(source["ref"]["target_field"]) != source["normalized_value"]:
+            field = source["ref"]["target_field"]
+            if source["status"] != "eligible":
+                raise AssumptionVersionConflict(source.get("reason") or "The selected evidence is unavailable.")
+            if field in selections:
+                original = source["source"]
+                if (inputs.get(field) is None or inputs[field] == source["normalized_value"]
+                        or (field == "cash" and not original["locator"].get("original_instance"))):
+                    raise AssumptionVersionConflict("Require a changed, comparable input with an exact source context.")
+                inputs[field] = source["normalized_value"]
+                ends.add(original["period"]["end"])
+            if inputs.get(field) != source["normalized_value"]:
                 raise AssumptionVersionConflict("A dated input changed. Review the source or enter a new explicit assumption.")
+        if len(ends) > 1:
+            raise AssumptionVersionConflict("Review different financial periods separately.")
     return {"valuation_date": day, "sources": sources, "financial_scenario": scenario}
 
 
 def preview_assumption_version(db, model, request):
-    return _preview(model, request, *_prepare(db, model, request))
+    previous, inputs, basis = _prepare(db, model, request)
+    result = _preview(model, request, previous, inputs, basis)
+    if request.selected_revisions:
+        _attribute(result, model, request, previous, inputs, basis)
+    return result
+
+
+def _attribute(result, model, request, previous, inputs, basis):
+    def estimate(preview, key):
+        return (preview.get(key) or {}).get("intrinsic_value_per_share")
+
+    old, new = estimate(result, "previous_output"), estimate(result, "proposed_output")
+    if old is None or new is None or not isfinite(new-old):
+        raise AssumptionVersionConflict("The per-share results cannot be compared on the saved basis.")
+    drivers = []
+    for ref in request.selected_revisions:
+        single = dict(inputs)
+        for other in request.selected_revisions:
+            if other.target_field != ref.target_field:
+                single[other.target_field] = getattr(previous,other.target_field)
+        after = estimate(_preview(model,request,previous,single,basis),"proposed_output")
+        if after is None or not isfinite(after-old):
+            raise AssumptionVersionConflict("A selected input cannot be isolated.")
+        drivers.append(dict(field=ref.target_field, revision_id=ref.id, change=after-old))
+    result["bridge"] = dict(drivers=drivers, total=new-old, interaction=new-old-sum(d["change"] for d in drivers),
+        wacc_start=previous.wacc_start, wacc_terminal=previous.wacc_terminal, tax_rate=previous.tax_rate)
+    return result["bridge"]
 
 
 def _preview(model, request, previous, inputs, basis):
@@ -165,6 +214,8 @@ def create_assumption_version(db: Session, model: ValuationModel, request: DcfAs
             if json.loads(receipt.user_note or "{}").get("request_hash") != fingerprint:
                 raise AssumptionVersionConflict("This save request was already used with different inputs. Preview again before saving.")
             return db.get(DcfAssumptionSet, receipt.assumption_set_id)
+    if request.selected_revisions and not request.preview_hash:
+        raise AssumptionVersionConflict("Preview the sourced change before saving it.")
     previous, inputs, basis = _prepare(db, model, request)
     if inputs.get("diluted_shares") is None:
         raise ValueError("Explicit positive diluted shares are required. No one-share fallback is allowed.")
@@ -174,10 +225,13 @@ def create_assumption_version(db: Session, model: ValuationModel, request: DcfAs
             raise AssumptionVersionConflict("Inputs or saved basis changed after preview. Preview the current proposal before saving.")
         if not preview["ready"]:
             raise ValueError("Resolve the required inputs and blocking diagnostics before saving this preview.")
+        if request.selected_revisions:
+            basis["bridge"] = _attribute(preview,model,request,previous,inputs,basis)
     row = DcfAssumptionSet(**inputs)
-    row.valuation_model = model
-    if saved_model_selection_warnings(row):
+    # Attaching the row adds it to the model's version history immediately.
+    if saved_model_selection_warnings(row, model=model):
         raise ValueError("This company's financial classification requires an equity-based model. FCFF assumptions were not saved.")
+    row.valuation_model = model
     db.add(row)
     db.flush()
     try:
@@ -208,5 +262,5 @@ def version_receipts(db, model):
         snapshot = version_receipt_data(receipt)
         result.append(dict(assumption_set_id=receipt.assumption_set_id, saved_at=receipt.created_at,
             **{key: snapshot.get(key) for key in ("previous_assumption_set_id", "valuation_date", "reason",
-                                                  "preview_hash", "draft_id", "sources", "financial_scenario")}))
+                                                  "preview_hash", "draft_id", "sources", "financial_scenario", "bridge")}))
     return result
