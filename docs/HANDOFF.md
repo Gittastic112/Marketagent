@@ -2,7 +2,7 @@
 
 ## Next work
 
-**The laptop build is installed.** The [December 15 switches](current-state.md#december-15-laptop-activation) passed all six checks. The last build before the earnings repeat fix was `laptop-20261215.1` on `ak11workspace`. Verify the [selected images and release proof](operations.md#select-the-installed-local-stack) before another switch. See the [S1–S9 verification](current-state.md#laptop-follow-up). Start at [Today → Research workspace](user-guide.md#start-on-today). Phone work remains deferred.
+**The laptop build is installed.** The [December 15 switches](current-state.md#december-15-laptop-activation) passed all six checks. The earnings repeat fix targets `laptop-20261215.2` and keeps the existing `ak11workspace` schema. Verify the [selected images and release proof](operations.md#select-the-installed-local-stack) before another switch. See the [S1–S9 verification](current-state.md#laptop-follow-up). Start at [Today → Research workspace](user-guide.md#start-on-today). Phone work remains deferred.
 
 The [close replay](user-guide.md#review-portfolio-and-macro-results) works on the example portfolio. Preserve the original snapshot, three price conflicts and saved Apple valuation. No benchmark is selected. A successful replay alone does not resolve competing quotes.
 

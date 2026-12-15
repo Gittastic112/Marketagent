@@ -16,7 +16,7 @@ financial_extraction_candidates financial_metrics financial_statement_periods po
 portfolio_holdings portfolios portfolio_snapshots portfolio_transactions raw_documents thesis_assumptions
 thesis_notes valuation_models""".split()
 HEAD="ak11workspace"
-RELEASE="laptop-20261215.1"
+RELEASE="laptop-20261215.2"
 ADDITIONS={"review_activity","financial_receipts","earnings_records","close_proposals","relevance_records","research_records"}
 PHASES=("preflight","writers_stopped","api_replaced","frontend_replaced","workers_started","verified")
 ROLES=("backend","frontend","scheduler","source_scheduler")

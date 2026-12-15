@@ -1,7 +1,7 @@
 import {ApiError} from "./contract.ts";
 import {fetchApi} from "./transport.ts";
 
-export const release="laptop-20261215.1";
+export const release="laptop-20261215.2";
 export const migration="ak11workspace";
 type Worker={role:string;last_seen:string|null;release:string|null;status:string};
 export type RuntimeJob={id:number;company_id:number|null;source:string;state:string;deadline:string;last_success:string|null;
