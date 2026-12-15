@@ -29,18 +29,23 @@ test("holdings default to manual and private draft settings persist without SEC 
   const holding=page.getByRole("region",{name:"Earnings monitor"}).locator("details").filter({
     has:page.locator("summary strong",{hasText:"E2EUSD"})}).first();
   const control=holding.getByLabel("Earnings automation for E2EUSD");
-  const expand=()=>holding.locator("summary").first().click();
+  const summary=holding.locator("summary").first();
+  const automaticDrafts=summary.getByText("Automatic drafts",{exact:true});
+  const expand=()=>summary.click();
   await expand();
   await expect(control).toHaveValue("off");
   await expect(control.locator("option[value=check]")).toHaveJSProperty("disabled",true);
   await control.selectOption("draft");
   await holding.getByRole("button",{name:"Save automation"}).click();
-  await expect(holding).toContainText("Automatic drafts");
+  await expect(automaticDrafts).toBeVisible();
   await page.reload();
   await expand();
   await expect(control).toHaveValue("draft");
   await control.selectOption("off");
   await holding.getByRole("button",{name:"Save automation"}).click();
-  await expect(holding).not.toContainText("Automatic drafts");
+  await expect(automaticDrafts).toHaveCount(0);
+  await page.reload();
+  await expand();
   await expect(control).toHaveValue("off");
+  await expect(automaticDrafts).toHaveCount(0);
 });
